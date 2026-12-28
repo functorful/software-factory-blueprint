@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[4]
 SRC = ROOT / "prototypes" / "p2-end-to-end" / "src" / "p2"
 GROUPS = {"workers and work driver": ("workers.py", "runs.py", "patches.py"), "router and gap form": ("router.py", "gap.py"), "brief and the agent's checks": ("brief.py", "checks.py"),
           "recorder": ("recorder.py",), "specs and approvals": ("specs.py", "approve.py")}
-EXPERIMENT = ("experiment.py", "report.py", "stats.py", "judge.py", "heldout.py", "walk.py", "scripted.py", "session.py", "bench.py", "repos.py", "corpus.py", "size.py", "__init__.py")
+EXPERIMENT = ("experiment.py", "report.py", "stats.py", "judge.py", "heldout.py", "walk.py", "scripted.py", "session.py", "bench.py", "repos.py", "corpus.py", "second_look.py", "wrong_tests.py", "size.py", "__init__.py")
 SHARED = ("shared", "adapters", "prototypes/p14-gate-core/src", "prototypes/p14-gate-core/gate-store", "prototypes/p15-test-integrity/src", "prototypes/p20-scheduler/src")
 
 

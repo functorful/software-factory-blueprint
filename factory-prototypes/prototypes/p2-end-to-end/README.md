@@ -15,6 +15,9 @@ Done: 158 tries between 22 and 24 Dec 2026 for $14.97 of the $75 cap. **The resu
 [the summary](../../docs/measurements/p2-end-to-end/SUMMARY.md)**: seven of eight specs merged with nobody in between, a merged change cost
 $0.11, and G3 refused more right work than wrong. The pilot found a fault in G1, corrected before the full run (0173).
 
+One part is still to run, asked for in review: ten builds on tests that are wrong (0174). It is built and tested without a model; `make p2-wrong-tests`
+is the operator's to start.
+
 ## How to run
 
 `make p2` does everything that needs no operator and no money. `make p2-help` lists the steps. The operator's, in order, each with `DRY=1`:
@@ -28,8 +31,10 @@ $0.11, and G3 refused more right work than wrong. The pilot found a fault in G1,
 | `make p2-judge` | Ten accepted changes, without the model's name | 20 min |
 | `make p2-report` | Signed records from a clean tree; no model call | 1 min |
 | `make p2-second-look` | Refused builds against the held-out examples, and every test an agent wrote against the reference; no model call | 1 min |
+| `make p2-wrong-tests KEY=<handle>` | Ten builds on test changes the gates accepted and the reference fails, cap $1 | about 15 min alone |
+| `make p2-wrong-tests-report` | What those builds did; prints each agent's last words, to be labelled in `wrong-tests-said.json`, then signs; no model call | 2 min |
 
-`ANTHROPIC_API_KEY` is exported in the shell that runs the two paid steps and in no other. A paid step refuses to start if a spec is not
+`ANTHROPIC_API_KEY` is exported in the shell that runs the three paid steps and in no other. A paid step refuses to start if a spec is not
 approved by the key named, the host firewall is not installed, another prototype holds the ports, the projection is over the cap, or anything
 frozen after the pilot has changed. A run that stopped goes on where it was when it is started again.
 
@@ -56,6 +61,7 @@ code**; the features asked for do not exist in it, the two faults and the refact
 |---|---|
 | `specs/<id>/` | `spec.json`, and what no agent sees: `reference/` (a change that passes every gate) and `held-out/` (examples that label accepted work, M9) |
 | `faults/` | The two faults planted in Markdown |
+| `wrong-tests/`, `src/p2/wrong_tests.py` | The five wrong test changes, and the builds that run on them (0174) |
 | `src/p2/workers.py`, `runs.py` | An agent in a cell, then the gates, then the merge, behind P20's scheduler |
 | `src/p2/router.py`, `gap.py` | Which model a try runs on; the form for a hole in a spec |
 | `src/p2/brief.py`, `checks.py` | What an agent is told, and the linter and type checker it may run itself |

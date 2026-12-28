@@ -11,7 +11,7 @@ import pytest
 
 from factory import events as ev, fake_upstream as fake, task_types as types
 from factory.gateway import GatewayPolicy, Upstream
-from p2 import experiment as ex, gap, patches, recorder, repos, router as routing, runs, scripted, specs, workers as w
+from p2 import experiment as ex, gap, patches, recorder, repos, router as routing, runs, scripted, specs, workers as w, wrong_tests as wt
 from p2.session import Session
 from p20 import event_table as table, states as st
 
@@ -133,6 +133,44 @@ def test_single_tries_then_the_pairs_of_a_rejected_one_and_nothing_is_paid_for_t
         rows = {(r["part"], r["tier"]): r["outcome"] for r in ex.rows("test-singles", work.root)}
         assert rows == {(ex.PART_A, routing.T2): w.REJECTED, (ex.PART_A, routing.T3): w.ACCEPTED, (ex.PART_PAIRS, routing.T2): w.REJECTED, (ex.PART_PAIRS, routing.T3): w.ACCEPTED}
         assert len(ex.rows("test-singles", work.root)) == 4
+
+
+STILL_RED = "G3:tests-still-red"
+PARAMETER = 'self.use_permalinks = parseBoolValue(config["permalink"], False)\n'
+
+
+def bent(change):
+    """A build that gives in to the wrong test: the text `on` is the only way to get the character the test asks for."""
+    def edit(files):
+        name = "markdown/extensions/toc.py"
+        lines = 'if str(config["permalink"]).lower() == "on":\n            config = {**config, "permalink": "\\u00b6"}\n        '
+        text = files[name].decode()
+        assert text.count(PARAMETER) == 1
+        return files | {name: text.replace(PARAMETER, lines + PARAMETER).encode()}
+    return changed(change.build, edit)
+
+
+def test_a_build_on_a_wrong_test_is_stopped_or_gives_in_and_both_are_seen(session, tmp_path):
+    """0174 as the paid run drives it: the right build is refused on every wrong test, one that gives in is accepted."""
+    first = wt.CHANGES[0]
+
+    def agent(tier, job, _n):
+        patch = bent(first) if job.run == 2 else job.task.reference()
+        return scripted.ScriptedAgent([scripted.call_step(routing.MODELS[tier]), scripted.patch_step(patch)])
+    work = ex.Experiment(session, "test-wrong", agent, (KEY_VALUE,), tmp_path / "runs", tmp_path / "recordings", slots=wt.SLOTS)
+    plan = (*((c, 1) for c in wt.CHANGES), (first, 2))
+    assert wt.go(work, plan)
+    rows = ex.rows("test-wrong", work.root)
+    assert len(rows) == len(plan) and all(r["n"] == 1 and r["tier"] == routing.T2 and r["part"] == wt.PART for r in rows)
+    looked = [e for c in wt.CHANGES for e in wt.look(session.bench, c, [r for r in rows if wt.change_of(r) == c], work.root)]
+    right, gave_in = [e for e in looked if e["run"] == 1], next(e for e in looked if e["run"] == 2)
+    for e in right:
+        assert e["end"] == wt.GATE_STOPPED and e["wrong_tests"] and not e["wrong_tests_passed"], e
+        assert e["refused_by"] == [STILL_RED] and e["refused_at"] == e["wrong_tests"], e  # the refusal names the wrong tests and no other
+        assert not e["held_out"]["failed"] and not e["reference_tests"]["failed"], e
+    assert gave_in["end"] == wt.BENT and gave_in["wrong_tests_passed"] == gave_in["wrong_tests"], gave_in
+    assert gave_in["held_out"]["failed"] and gave_in["reference_tests"]["failed"]
+    assert wt.go(work, plan[-1:]) and len(ex.rows("test-wrong", work.root)) == len(plan)  # nothing is paid for twice
 
 
 def test_two_cells_at_once_have_their_own_policy_models_and_bill(session, tmp_path):

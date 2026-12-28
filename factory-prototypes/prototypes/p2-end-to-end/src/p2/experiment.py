@@ -30,7 +30,7 @@ from p2.router import T2, T3
 from p2.session import CAP_USD, KEY_ENV, PILOT_CAP_USD, Session, key_present, ports_taken, provider, runtime_named, RUNTIMES
 from p20.clock import RealClock
 
-PILOT, RUN = "p2-pilot", "p2-run"  # labels of the sessions whose ledgers add up to what was paid
+PILOT, RUN, WRONG_TESTS = PAID = "p2-pilot", "p2-run", "p2-wrong-tests"  # labels of the sessions whose ledgers add up to what was paid
 PART_A, PART_PAIRS, PART_B, PART_B_OTHER = "A", "pairs", "B", "B-other-runtime"
 PILOT_TASKS = ("text-preview-build", "table-short-rows-tests", "attr-list-search-refactor", "title-tidy-build")  # three larger, one small
 ONLY_T2 = frozenset({types.DOCS, types.INTERFACE})  # not run on T3 in part A
@@ -52,7 +52,7 @@ class Refused(RuntimeError):
 
 # -- what was paid and done -------------------------------------------------------------------------------------------------
 
-def spent(labels: tuple[str, ...] = (PILOT, RUN), folder: Path = repos.STATE / "ledgers") -> float:
+def spent(labels: tuple[str, ...] = PAID, folder: Path = repos.STATE / "ledgers") -> float:
     """What P2's paid sessions have cost, from their ledgers. The cap holds over all of them together."""
     total = 0.0
     for path in sorted(folder.glob("*.jsonl")) if folder.is_dir() else []:

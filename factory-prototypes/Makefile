@@ -399,7 +399,7 @@ P2 := prototypes/p2-end-to-end
 P2_PATH := .:shared:shared/stub_agent:$(P14)/src:$(P15)/src:$(P18)/src:$(P20)/src:$(P2)/src
 P2_PY := PYTHONPATH=$(P2_PATH) $(PY) python
 P2_AWAKE := caffeinate -is
-.PHONY: p2 p2-help p2-unit p2-source p2-references p2-cells p2-corpus p2-size p2-approve p2-pilot p2-run p2-judge p2-report p2-second-look
+.PHONY: p2 p2-help p2-unit p2-source p2-references p2-cells p2-corpus p2-size p2-approve p2-pilot p2-run p2-judge p2-report p2-second-look p2-wrong-tests p2-wrong-tests-report
 
 p2-help:
 	@echo "make p2         - P2 with no operator and no money: unit suite, references and held-outs through the gates, part B with scripted agents, corpus cases 60-69, core size (RUNTIME=...)"
@@ -412,6 +412,8 @@ p2-help:
 	@echo "make p2-judge   - judge ten accepted changes, without the model's name (about 20 minutes)"
 	@echo "make p2-report  - P2-M1 to P2-M10 from what the runs left; signed records from a clean tree (no model call)"
 	@echo "make p2-second-look - runs refused builds and every test an agent wrote against what is known to be right (no model call)"
+	@echo "make p2-wrong-tests KEY=<handle> - ten builds on tests that are wrong, cap \$$1 (ANTHROPIC_API_KEY in this shell only)"
+	@echo "make p2-wrong-tests-report - what those builds did, from what they left; a signed record from a clean tree (no model call)"
 
 p2-unit: setup
 	$(PYTEST) -m unit $(P2)
@@ -450,3 +452,9 @@ p2-report: setup
 
 p2-second-look: setup  ## was refused work wrong, are accepted tests right? no model call, about a minute
 	FACTORY_RECORD=1 $(P2_PY) -m p2.second_look $(RUNTIME)
+
+p2-wrong-tests: setup  ## OPERATOR STEP, paid: cap $$1, inside the $$75
+	$(if $(DRY),,$(P2_AWAKE)) env $(P2_PY) -m p2.wrong_tests run $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY))
+
+p2-wrong-tests-report: setup  ## what the builds did; no model call
+	FACTORY_RECORD=1 $(P2_PY) -m p2.wrong_tests report $(RUNTIME)

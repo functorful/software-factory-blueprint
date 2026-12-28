@@ -112,7 +112,8 @@ the mistake the gate did not see. None of the seven was merged in part B.
 
 **Would a reviewer or held-out tests have caught them?** Not measured directly.
 
-- Held-out examples check behaviour, so they do not catch a wrong test. The build after it would: it cannot pass, and the task parks.
+- Held-out examples check behaviour, so they do not catch a wrong test. Whether the build after it would is not known: it may fail, and the task
+  parks, or it may bend the behaviour to fit. No build in these runs had a wrong test to pass. Ten builds that do are ready to run (0174).
 - Reading the diff alone did not work. The operator judged ten accepted builds and refactors, blind to the model: 4 right, 1 wrong, 5 can't
   tell, mostly for lack of context, at about two and a half minutes each. The one called wrong is right as far as we can tell: it
   passes all nine held-out examples, and the methods said to be missing come from Python's `HTMLParser`.

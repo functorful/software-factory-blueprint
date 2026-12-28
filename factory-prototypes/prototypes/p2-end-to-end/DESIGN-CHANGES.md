@@ -34,6 +34,9 @@ whether the test is *right*.
   Re-planning looks at the test before it issues the build again."
 - *P17*, add to its question: "seeded wrong tests as well as seeded wrong code, with and without running code".
 
+**Still open.** What a build does with a wrong test is not measured yet. If it fails, a wrong test costs a parked task; if it bends the behaviour,
+both merge. "At every risk tier" above assumes the second. Ten builds are ready to answer it (0174).
+
 **For the session to decide.** Running code moves the reviewer away from "acts on text" in the table of judges and adversaries. The cheaper
 choice is to let it read the files around the diff and not run anything. P17 can compare the two. In P2 a person reading diffs alone could not
 tell in 5 of 10 cases; those were builds and refactors, not tests.
