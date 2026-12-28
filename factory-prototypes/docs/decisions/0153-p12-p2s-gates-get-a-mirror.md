@@ -54,3 +54,8 @@ P12's corpus is signed again, on both runtimes.
 - P12's code is part of the gate set, so the gate set has changed since P2's pilot, and the sandbox and the environments
   with it. A further paid run of P2 would have to judge its patches again first. None is planned.
 - A session of P2 needs the registries, or a filled cache, when it builds an environment for the first time.
+
+## Re-evaluate when
+
+- P2 or another prototype judges on benches in several processes at once: two builds would then want the same port.
+- A factory runs its gates on another machine than its broker.
