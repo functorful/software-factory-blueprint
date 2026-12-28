@@ -461,7 +461,7 @@ p11-followup-report:
 # P2: the first end-to-end run (records 0160 to 0173). `make p2` needs no operator and spends nothing. The paid steps hold the
 # provider key in their own process and stop at the cap over all of P2's sessions together.
 P2 := prototypes/p2-end-to-end
-P2_PATH := .:shared:shared/stub_agent:$(P14)/src:$(P15)/src:$(P18)/src:$(P20)/src:$(P2)/src
+P2_PATH := .:shared:shared/stub_agent:$(P14)/src:$(P15)/src:$(P18)/src:$(P20)/src:$(P12)/src:prototypes/p11-reader/src:$(P2)/src
 P2_PY := PYTHONPATH=$(P2_PATH) $(PY) python
 P2_AWAKE := caffeinate -is
 .PHONY: p2 p2-help p2-unit p2-source p2-references p2-cells p2-corpus p2-size p2-approve p2-pilot p2-run p2-judge p2-report p2-second-look p2-wrong-tests p2-wrong-tests-report
