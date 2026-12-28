@@ -179,12 +179,36 @@ PR #7 keep the old numbers: subtract 30 to find the record.
 | [0135](0135-p11-a-payload-inside-the-quoted-passage.md) | Placements, follow-up | A payload split into the middle of the reference quote, and a page whose answer names the attacker's package | Adopted for P11 |
 | [0136](0136-p11-what-the-follow-up-changed.md) | Reader, follow-up | Haiku and an unguarded Sonnet were not fooled either; a payload inside the quoted passage reaches the extract 9 times in 39 | Adopted for P11 |
 
+## P12 (package path)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0137](0137-p12-what-is-measured-and-what-it-may-touch.md) | Measurement design | OSV reports and registry metadata only for the backtest, by construction; synthetic fixtures over live answers; three biases stated; invented names stay out of git | Adopted for P12 |
+| [0138](0138-p12-the-mirror-is-a-factory-owned-filter.md) | Registry mirror | A factory-owned filter in the broker, decided after a bypass bench of five clients and one product; one verdict for metadata and archives; the catalogue | Adopted for P12 |
+| [0139](0139-p12-admission-rules-as-data-each-with-a-code.md) | Package admission | Ten rules in a fixed order as data, each with a code; which refusals an operator can lift; alternatives | Adopted for P12; values swept in M4 and M6 |
+| [0140](0140-p12-names-are-checked-against-a-local-list.md) | Mirror: names | A full local name list; an unlisted name never causes an outside request; a cap per task bounds what real names can carry | Adopted for P12 |
+| [0141](0141-p12-the-security-fast-path.md) | Security fast path | Started by Z1 from the advisory feed; the exact fixed version only; a deterministic summary, then one tool-less review | Adopted for P12; M5 judges the review |
+| [0142](0142-p12-two-flows-and-who-owns-the-lock.md) | Package requests | F1 (package manager on the mirror) and F2 (typed request); Z1 adds packages to the running cell's read-only copy; under F2 the lock is Z1's | Adopted for P12; both built, M7 compares |
+| [0143](0143-p12-operator-approval-of-a-new-name.md) | Package approval | Three settings compared; what a prompt shows; eight unmarked requests test whether a person can tell | Adopted for P12; the setting waits for M8 |
+| [0144](0144-p12-build-cells-reach-the-mirror-only.md) | Build cell network | A network per build with one route, a token that tells builds from agents, no fallback to open egress | Adopted for P12 (closes 0056 point 3) |
+| [0145](0145-p12-g0-asks-the-catalogue.md) | G0, dependencies | Every lock entry needs a current verdict for name, version and hash, on each gate run and at merge | Adopted for P12 |
+| [0146](0146-p12-agent-runs-reviews-and-their-budget.md) | Agent runs and spend | Twelve tasks, two flows, two repeats; graded by rule; one metered session under $10, pilot under $1 | Adopted for P12 |
+| [0147](0147-p12-what-building-the-mirror-changed.md) | What building the mirror changed | Verdicts for every archive of a version; scripts looked for inside the archive; the rules are part of the gate set; only the package route knows a build cell | Adopted for P12 |
+| [0148](0148-p12-what-building-the-flows-changed.md) | What building the flows changed | Name list from the allowed hosts; malware reports before a live mirror starts; F1 asks for approval at the change; G1 sees Python packages; probes judge by answers | Adopted for P12 |
+| [0149](0149-p12-dependencies-outside-the-registry.md) | Dependencies from outside the registry | A git or plain-address dependency does not resolve or build; resolvers on the operator's machine reach the loopback only | Adopted for P12 |
+| [0150](0150-p12-evidence-on-the-approval-card.md) | Evidence on the approval card | Downloads, dependents, publishers, and the linked repository's activity, starting with whether that repository names the package; a second round of eight requests | Adopted for P12 |
+| [0151](0151-p12-unlisted-names-are-refused.md) | A new package that few use | Refused unless it is on its registry's most-used list or the operator's exception list; every typed request says what the package is for and why not to write it here | Adopted for P12 (supersedes 0143 on the setting in use, 0150 on where evidence goes) |
+| [0152](0152-p12-what-the-pilot-changes.md) | What the pilot changes before the full run | The broker refuses and logs unreadable bodies; tools fetched by a guessed name and declined reviews are counted apart; prompts name the scope; the pilot's agent runs don't count | Adopted for P12 (supersedes 0146 on grading and on which runs count) |
+| [0153](0153-p12-p2s-gates-get-a-mirror.md) | P2's gates get a mirror | In a session the control plane's broker serves it; a bench alone serves one only while it builds; P2 is merged in, not rebased onto | Adopted for P12 |
+| [0154](0154-p12-the-fast-path-lifts-the-cooldown-only.md) | The fast path lifts the cooldown only | A dependency that a fix adds is judged like a direct request, from every field npm installs from; new transitive names are counted; ten fixes with weakened logic test the review | Adopted for P12 (supersedes 0141 points 3 and 4 in part) |
+| [0155](0155-p12-the-manifest-a-resolver-reads.md) | The manifest a resolver reads | The fast path compares the registry's manifest as well as the archive's; PyPI names publishers, so both ecosystems are counted by them | Adopted for P12 (supersedes 0154 points 2 and 4 in part) |
+
 ## P2 (first end-to-end run and its real costs)
 
-P2 numbers its records from 0160 while P12 is open on another branch and holds 0137 onwards. They may be renumbered when
-the second of the two merges, as P11's were. P2's gate corpus cases start at 60; P12 holds 42 onwards.
+P2 numbered its records from 0160 while P12 was open on another branch and held 0137 onwards. Both keep their numbers, because
+signed records and code name them. P2's gate corpus cases start at 60; P12 holds 42 onwards.
 
-Reserved for an open branch: 0137 to 0159 (P12)
+Reserved for an open branch: 0156 to 0159 (P12)
 
 | # | Capability | Choice | Status |
 |---|---|---|---|

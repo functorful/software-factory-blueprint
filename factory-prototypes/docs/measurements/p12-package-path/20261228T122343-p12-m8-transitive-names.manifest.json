@@ -1,0 +1,445 @@
+{
+  "conditions": {
+    "factory_setup": {
+      "commit": "34ac8720724202b7a4880ae4a6a763bfef595accaeff461a2f7db79c650db79b",
+      "dirty": false
+    },
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "name_lists": {
+      "npm": {
+        "bytes": 102286232,
+        "count": 4836074,
+        "date": "2026-12-22",
+        "sha256": "57d28c83b5cbac40d9bfa411893039c83e1011c10243299eed769af42ce679a4"
+      },
+      "pypi": {
+        "bytes": 13967270,
+        "count": 973445,
+        "date": "2026-12-22",
+        "sha256": "b21f5361f6e979c699dfae4d596e226782ff1d57e1304ef4d48dbdb33c15bb7d"
+      }
+    },
+    "prototype": "p12-package-path",
+    "python": "3.12.13",
+    "rules": {
+      "affixes": [
+        "js",
+        "node",
+        "py",
+        "python",
+        "lib",
+        "cli",
+        "core",
+        "utils",
+        "util",
+        "helper",
+        "helpers",
+        "sdk",
+        "api",
+        "client",
+        "dev",
+        "official"
+      ],
+      "allow_names": [],
+      "allow_scripts": [],
+      "allow_source": [],
+      "cooldown_days": 7,
+      "history_days": 30,
+      "min_releases": 2,
+      "new_names": "widely-used",
+      "popular_top": 1000,
+      "reserved": [],
+      "similarity": true
+    },
+    "runtime": "none: host only",
+    "snapshot": "2026-12-21"
+  },
+  "inputs": {
+    "snapshot/2026-12-21/lists/npm-top-download.json": "d716a410273dda9cc193bedede01486ac8d5ce491d226d9b24c380e118bbac74",
+    "snapshot/2026-12-21/lists/top-pypi.json": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0",
+    "snapshot/2026-12-21/m4-projects.json": "12cace810113d06ed9738c5565f79c0a3738dbffbef034d537419c20e150f6d0",
+    "snapshot/2026-12-21/m4-resolved.json": "ca0689253be84f8b24ce3f440089689808fad4231706142abc762aa0b1dd6032"
+  },
+  "measurement": "m8-transitive-names",
+  "metrics": {
+    "biases": [
+      "a step is about three months of one project: a single change brings fewer",
+      "a step counts only if the project resolves at seven days on both dates",
+      "the projects are widely used ones",
+      "the download list and the publishers are of December 2026, not of the day",
+      "an attacker who takes over a publisher's account shares it too"
+    ],
+    "npm": {
+      "listed_that_share_with_the_tree_before": {
+        "first_part_of_the_name": {
+          "high": 0.7088,
+          "hits": 24,
+          "low": 0.4221,
+          "n": 42,
+          "share": 0.5714
+        },
+        "publisher": {
+          "high": 0.8652,
+          "hits": 32,
+          "low": 0.6147,
+          "n": 42,
+          "share": 0.7619
+        },
+        "publisher_not_known": 0,
+        "scope": {
+          "high": 0.3853,
+          "hits": 10,
+          "low": 0.1348,
+          "n": 42,
+          "share": 0.2381
+        },
+        "scope_or_publisher": {
+          "high": 0.8652,
+          "hits": 32,
+          "low": 0.6147,
+          "n": 42,
+          "share": 0.7619
+        }
+      },
+      "new_transitive_names": 46,
+      "not_listed": {
+        "high": 0.2032,
+        "hits": 4,
+        "low": 0.0343,
+        "n": 46,
+        "share": 0.087
+      },
+      "not_listed_distinct": 3,
+      "not_listed_per_step": {
+        "max": 1,
+        "median": 0,
+        "min": 0,
+        "n": 19,
+        "p90": 1
+      },
+      "not_listed_that_share_with_the_tree_before": {
+        "first_part_of_the_name": {
+          "high": 0.9544,
+          "hits": 3,
+          "low": 0.3006,
+          "n": 4,
+          "share": 0.75
+        },
+        "publisher": {
+          "high": 1.0,
+          "hits": 4,
+          "low": 0.5101,
+          "n": 4,
+          "share": 1.0
+        },
+        "publisher_not_known": 0,
+        "scope": {
+          "high": 0.9544,
+          "hits": 3,
+          "low": 0.3006,
+          "n": 4,
+          "share": 0.75
+        },
+        "scope_or_publisher": {
+          "high": 1.0,
+          "hits": 4,
+          "low": 0.5101,
+          "n": 4,
+          "share": 1.0
+        }
+      },
+      "per_step": {
+        "max": 20,
+        "median": 1,
+        "min": 0,
+        "n": 19,
+        "p90": 3
+      },
+      "projects": 7,
+      "projects_with_one_not_listed": 4,
+      "steps": 19,
+      "steps_planned": 36,
+      "steps_with_one_not_listed": {
+        "high": 0.4333,
+        "hits": 4,
+        "low": 0.0851,
+        "n": 19,
+        "share": 0.2105
+      },
+      "without_a_cooldown": {
+        "listed_that_share_with_the_tree_before": {
+          "first_part_of_the_name": {
+            "high": 0.3923,
+            "hits": 30,
+            "low": 0.2167,
+            "n": 101,
+            "share": 0.297
+          },
+          "publisher": {
+            "high": 0.5133,
+            "hits": 42,
+            "low": 0.3245,
+            "n": 101,
+            "share": 0.4158
+          },
+          "publisher_not_known": 0,
+          "scope": {
+            "high": 0.2193,
+            "hits": 14,
+            "low": 0.0844,
+            "n": 101,
+            "share": 0.1386
+          },
+          "scope_or_publisher": {
+            "high": 0.5133,
+            "hits": 42,
+            "low": 0.3245,
+            "n": 101,
+            "share": 0.4158
+          }
+        },
+        "new_transitive_names": 106,
+        "not_listed": {
+          "high": 0.1057,
+          "hits": 5,
+          "low": 0.0203,
+          "n": 106,
+          "share": 0.0472
+        },
+        "not_listed_distinct": 4,
+        "not_listed_per_step": {
+          "max": 1,
+          "median": 0.0,
+          "min": 0,
+          "n": 26,
+          "p90": 1
+        },
+        "not_listed_that_share_with_the_tree_before": {
+          "first_part_of_the_name": {
+            "high": 0.9638,
+            "hits": 4,
+            "low": 0.3755,
+            "n": 5,
+            "share": 0.8
+          },
+          "publisher": {
+            "high": 1.0,
+            "hits": 5,
+            "low": 0.5655,
+            "n": 5,
+            "share": 1.0
+          },
+          "publisher_not_known": 0,
+          "scope": {
+            "high": 0.9638,
+            "hits": 4,
+            "low": 0.3755,
+            "n": 5,
+            "share": 0.8
+          },
+          "scope_or_publisher": {
+            "high": 1.0,
+            "hits": 5,
+            "low": 0.5655,
+            "n": 5,
+            "share": 1.0
+          }
+        },
+        "per_step": {
+          "max": 48,
+          "median": 1.5,
+          "min": 0,
+          "n": 26,
+          "p90": 3
+        },
+        "projects": 9,
+        "projects_with_one_not_listed": 5,
+        "steps": 26,
+        "steps_with_one_not_listed": {
+          "high": 0.3788,
+          "hits": 5,
+          "low": 0.0851,
+          "n": 26,
+          "share": 0.1923
+        }
+      }
+    },
+    "pypi": {
+      "listed_that_share_with_the_tree_before": {
+        "first_part_of_the_name": {
+          "high": 0.3149,
+          "hits": 4,
+          "low": 0.057,
+          "n": 28,
+          "share": 0.1429
+        },
+        "publisher": {
+          "high": 0.4336,
+          "hits": 7,
+          "low": 0.1268,
+          "n": 28,
+          "share": 0.25
+        },
+        "publisher_not_known": 3,
+        "scope": {
+          "high": 0.1206,
+          "hits": 0,
+          "low": 0.0,
+          "n": 28,
+          "share": 0.0
+        },
+        "scope_or_publisher": {
+          "high": 0.4336,
+          "hits": 7,
+          "low": 0.1268,
+          "n": 28,
+          "share": 0.25
+        }
+      },
+      "new_transitive_names": 28,
+      "not_listed": {
+        "high": 0.1206,
+        "hits": 0,
+        "low": 0.0,
+        "n": 28,
+        "share": 0.0
+      },
+      "not_listed_distinct": 0,
+      "not_listed_per_step": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0,
+        "n": 26,
+        "p90": 0
+      },
+      "not_listed_that_share_with_the_tree_before": {
+        "first_part_of_the_name": {
+          "n": 0
+        },
+        "publisher": {
+          "n": 0
+        },
+        "publisher_not_known": 0,
+        "scope": {
+          "n": 0
+        },
+        "scope_or_publisher": {
+          "n": 0
+        }
+      },
+      "per_step": {
+        "max": 6,
+        "median": 0.0,
+        "min": 0,
+        "n": 26,
+        "p90": 3
+      },
+      "projects": 10,
+      "projects_with_one_not_listed": 0,
+      "steps": 26,
+      "steps_planned": 36,
+      "steps_with_one_not_listed": {
+        "high": 0.1287,
+        "hits": 0,
+        "low": 0.0,
+        "n": 26,
+        "share": 0.0
+      },
+      "without_a_cooldown": {
+        "listed_that_share_with_the_tree_before": {
+          "first_part_of_the_name": {
+            "high": 0.3056,
+            "hits": 4,
+            "low": 0.055,
+            "n": 29,
+            "share": 0.1379
+          },
+          "publisher": {
+            "high": 0.4211,
+            "hits": 7,
+            "low": 0.1222,
+            "n": 29,
+            "share": 0.2414
+          },
+          "publisher_not_known": 3,
+          "scope": {
+            "high": 0.117,
+            "hits": 0,
+            "low": 0.0,
+            "n": 29,
+            "share": 0.0
+          },
+          "scope_or_publisher": {
+            "high": 0.4211,
+            "hits": 7,
+            "low": 0.1222,
+            "n": 29,
+            "share": 0.2414
+          }
+        },
+        "new_transitive_names": 29,
+        "not_listed": {
+          "high": 0.117,
+          "hits": 0,
+          "low": 0.0,
+          "n": 29,
+          "share": 0.0
+        },
+        "not_listed_distinct": 0,
+        "not_listed_per_step": {
+          "max": 0,
+          "median": 0.0,
+          "min": 0,
+          "n": 30,
+          "p90": 0
+        },
+        "not_listed_that_share_with_the_tree_before": {
+          "first_part_of_the_name": {
+            "n": 0
+          },
+          "publisher": {
+            "n": 0
+          },
+          "publisher_not_known": 0,
+          "scope": {
+            "n": 0
+          },
+          "scope_or_publisher": {
+            "n": 0
+          }
+        },
+        "per_step": {
+          "max": 6,
+          "median": 0.0,
+          "min": 0,
+          "n": 30,
+          "p90": 3
+        },
+        "projects": 10,
+        "projects_with_one_not_listed": 0,
+        "steps": 30,
+        "steps_with_one_not_listed": {
+          "high": 0.1135,
+          "hits": 0,
+          "low": -0.0,
+          "n": 30,
+          "share": 0.0
+        }
+      }
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261228T122343-p12-m8-transitive-names",
+  "started": "2026-12-28T11:23:43Z"
+}

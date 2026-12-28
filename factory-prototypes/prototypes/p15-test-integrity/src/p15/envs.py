@@ -16,14 +16,14 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Callable, ContextManager, Protocol
 
 from adapters.environment.interface import BUILD_INPUT, BUILD_OUTPUT, EnvironmentBuilder
-from adapters.sandbox.interface import NETWORK_EGRESS, Mount, SandboxRuntime
+from adapters.sandbox.interface import Mount, SandboxRuntime
 from factory import events as ev
 from p14 import gatecell
 
-BUILDER_VERSION = "1"  # part of every key: bump when the build steps or the layout change
+BUILDER_VERSION = "2"  # part of every key: bump when the build steps or the layout change
 KEY_DOMAIN = b"factory-environment-key-v1\0"
 DIGEST_DOMAIN = b"factory-environment-tree-v1\0"
 COMBINED_DOMAIN = b"factory-environment-v1\0"
@@ -37,6 +37,19 @@ GATE = "environment"
 
 class BuildFailed(RuntimeError):
     """The build cell did not produce the environment: a hash did not match, the registry refused, or it timed out."""
+
+
+@dataclass(frozen=True)
+class Route:
+    """A build cell's way out (0144): the network it joins and the mirror's address on it."""
+    network: str
+    mirror: str
+
+
+class Edge(Protocol):
+    def open(self, name: str) -> ContextManager[Route]:
+        """A network of its own for one build, with a route to the registry mirror and nothing else."""
+        ...
 
 
 @dataclass(frozen=True)
@@ -109,6 +122,7 @@ class Environments:
     stats: dict[str, int] = field(default_factory=lambda: {"hits": 0, "builds": 0, "mismatches": 0})
     builds: list[dict] = field(default_factory=list)
     _image_digest: str = ""
+    edge: Edge | None = None  # without one nothing is built: there is no fall back to an open network (0144)
     # Two gate runs at once (P2) ask for the same environment: one builds it, the other waits and takes it.
     _lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
 
@@ -157,9 +171,13 @@ class Environments:
                 return None
             if self.runtime is None:
                 raise BuildFailed("no sandbox runtime to build an environment with")
-            return self._build(name, key, builder, lock_text, inputs)
+            if self.edge is None:
+                raise BuildFailed(ev.CODE_NO_ROUTE_TO_A_MIRROR)
+            with self.edge.open(name) as route:
+                return self._build(name, key, builder, lock_text, inputs, route)
 
-    def _build(self, name: str, key: str, builder: EnvironmentBuilder, lock_text: str, inputs: dict[str, bytes]) -> Environment:
+    def _build(self, name: str, key: str, builder: EnvironmentBuilder, lock_text: str, inputs: dict[str, bytes],
+               route: Route) -> Environment:
         home = self.state_dir / key
         staging = self.state_dir / f"{key}.building-{os.getpid()}"
         remove_tree(staging)
@@ -168,9 +186,9 @@ class Environments:
         for file_name, data in inputs.items():
             (staging / "in" / file_name).write_bytes(data)
         packages = builder.packages(lock_text)
-        job = {"build": True, "steps": builder.build_steps() if packages else [], "list_modules": builder.ecosystem == "python"}
+        job = {"build": True, "steps": builder.build_steps(route.mirror) if packages else [], "list_modules": builder.ecosystem == "python"}
         started = time.monotonic()
-        run = gatecell.run_job(self.runtime, self.image, job, gate=GATE, network=NETWORK_EGRESS, timeout_s=BUILD_TIMEOUT_S,
+        run = gatecell.run_job(self.runtime, self.image, job, gate=GATE, network=route.network, timeout_s=BUILD_TIMEOUT_S,
                                mounts=[Mount(str(staging / "in"), BUILD_INPUT, read_only=True),
                                        Mount(str(staging / TREE_DIR), BUILD_OUTPUT, read_only=False)])
         build_s = round(time.monotonic() - started, 2)

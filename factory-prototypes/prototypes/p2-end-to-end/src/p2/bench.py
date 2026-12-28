@@ -1,26 +1,52 @@
 """Gates without a control plane: a confirmed test release, its store, the environments and remotes of their own.
 
-It holds no port and starts no agent cell, so it can run beside another prototype's cells. The free checks, the
-held-out examples and the gate phase of the workers all judge through it.
+It starts no agent cell and holds no port but while it builds an environment, so it can run beside another prototype's
+cells. The free checks, the held-out examples and the gate phase of the workers all judge through it.
 """
 
 from __future__ import annotations
 
 import secrets
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from adapters.sandbox.interface import SandboxRuntime
+from factory import host_firewall
 from factory.ledger import Ledger
+from factory.orchestrator import ensure_image
+from p12 import service
 from p14 import fixture
 from p14.gatecell import ensure_gate_image
 from p14.merge import MergeIdentity
 from p14.pipeline import GateEnv
 from p14.store import GateStore
 from p15 import envs
+from p15.ecosystems import ECOSYSTEMS
 from p18 import apply as confirmation, build
 from p2 import repos
+
+
+class MirrorWhileBuilding:
+    """The edge of a bench with no control plane (0153): the broker's port is open for the length of one build."""
+
+    def __init__(self, runtime: SandboxRuntime, locks: list[service.Lock], state: Path):
+        self.runtime, self.locks, self.state = runtime, locks, state
+
+    @contextmanager
+    def open(self, name: str) -> Iterator[envs.Route]:
+        relay_image = ensure_image(self.runtime, {})[0]
+        with service.serving(self.runtime, relay_image, self.locks, self.state, host_firewall.load().broker_port) as edge, edge.open(name) as route:
+            yield route
+
+
+def locks(store: GateStore) -> list[service.Lock]:
+    """Every lock P2 builds from, so every name its mirror knows: its two repositories' and the gates' tools'."""
+    own = [(ECOSYSTEMS[store.ecosystem(name)].builder, repos.repository(name).text()[store.repository(name)["lock"]])
+           for name in (repos.MARKDOWN, repos.NOTES)]
+    return own + [(eco.builder, store.tools(eco.name)[0]) for eco in ECOSYSTEMS.values()]
 
 
 @dataclass
@@ -42,8 +68,9 @@ class Bench:
         name = f"{time.strftime('%Y%m%dT%H%M%S')}-{label}-{runtime.name}-{secrets.token_hex(3)}"
         state = fixture.test_support().TestFactoryState.seed(repos.STATE / "factory-states" / name, build.tree())
         store = confirmation.install(state.flow, repos.STATE / "gate-stores" / name)
-        return cls(runtime, image, state, store, MergeIdentity(repos.STATE / "keys").ensure(),
-                   envs.Environments(runtime, image, repos.STATE / "environments"), ledger or Ledger(repos.STATE / "ledgers" / f"{name}.jsonl"))
+        environments = envs.Environments(runtime, image, repos.STATE / "environments",
+                                         edge=MirrorWhileBuilding(runtime, locks(store), repos.STATE / "mirrors" / name))
+        return cls(runtime, image, state, store, MergeIdentity(repos.STATE / "keys").ensure(), environments, ledger or Ledger(repos.STATE / "ledgers" / f"{name}.jsonl"))
 
     def remote(self, name: str, files: dict[str, bytes]) -> tuple[GateEnv, str]:
         """A protected remote holding `files`, the gate runner's clone of it, and the base commit."""

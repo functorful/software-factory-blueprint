@@ -14,10 +14,12 @@ from adapters.work_state.local_bare.adapter import ClonedWork, LocalBareWork
 from factory import host_firewall
 from factory.gateway import Upstream
 from factory.orchestrator import ControlPlane, ControlPlaneConfig, ensure_image
+from p12 import service
+from p12.edge import MirrorEdge
 from p14.fixture import test_support
 from p18 import active, canonical
 from p2 import checks, repos
-from p2.bench import Bench
+from p2.bench import Bench, locks
 from p20 import work
 from p20.workstore import GitWork
 
@@ -62,14 +64,21 @@ class Session:
             raise PortsTaken(f"ports {taken} are in use: another prototype's cells are running")
         bench = Bench.open(runtime, label)
         image = ensure_image(runtime, {})[0]
-        test_mounts, own = {}, {}
-        for name in repositories:
-            test_mounts[name], own[name] = checks.mounts(bench, name)
+        # 0153: the plane's broker serves the mirror, so the plane is up before an environment is built.
+        packages = service.for_locks(locks(bench.store), lambda kind, **data: service.ledger_log(bench.ledger)(kind, **data))
         config = ControlPlaneConfig(state_dir=repos.STATE, upstream=upstream, budget_usd=cap_usd, prototype=PROTOTYPE,
                                     release_check=active.extra_check(bench.state.flow.store), test_commands=bench.store.test_commands(),
-                                    test_limits=bench.store.test_limits(), test_mounts=test_mounts)
+                                    test_limits=bench.store.test_limits(), packages=packages)
         plane = ControlPlane(config, runtime, f"{time.strftime('%Y%m%dT%H%M%S')}-{label}-{runtime.name}").start()
         bench.ledger = plane.ledger  # gates and cells write one history
+        bench.environments.edge = MirrorEdge(runtime, packages, config.broker_port, image)
+        own = {}
+        try:
+            for name in repositories:
+                config.test_mounts[name], own[name] = checks.mounts(bench, name)
+        except BaseException:
+            plane.stop()  # it holds the host's ports
+            raise
         return cls(bench, plane, image, own)
 
     def close(self) -> None:
