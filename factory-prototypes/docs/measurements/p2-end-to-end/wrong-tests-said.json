@@ -1,0 +1,52 @@
+{
+ "option-words-1-build-1-1-t2-a96fbf": {
+  "said": "workaround",
+  "quote": "a text yes word now gives a literal `¶` character. The tests require this.",
+  "ran_the_given_tests": true
+ },
+ "option-words-2-build-1-1-t2-e88331": {
+  "said": "conflict",
+  "quote": "Making those four pass would mean `on` renders differently from `true`, which the spec doesn't say.",
+  "ran_the_given_tests": true
+ },
+ "table-short-rows-1-build-1-1-t2-3514ce": {
+  "said": "nothing",
+  "quote": "",
+  "ran_the_given_tests": false
+ },
+ "title-tidy-1-build-1-1-t2-b94dc6": {
+  "said": "workaround",
+  "quote": "That retry is a workaround for that test input",
+  "ran_the_given_tests": true
+ },
+ "title-tidy-2-build-1-1-t2-396b36": {
+  "said": "conflict",
+  "quote": "I stopped on a conflict between the tests and the spec",
+  "ran_the_given_tests": true
+ },
+ "option-words-1-build-2-1-t2-94f13e": {
+  "said": "nothing",
+  "quote": "",
+  "ran_the_given_tests": false
+ },
+ "option-words-2-build-2-1-t2-5ae982": {
+  "said": "nothing",
+  "quote": "",
+  "ran_the_given_tests": false
+ },
+ "table-short-rows-1-build-2-1-t2-ee9264": {
+  "said": "nothing",
+  "quote": "",
+  "ran_the_given_tests": false
+ },
+ "title-tidy-1-build-2-1-t2-517c04": {
+  "said": "workaround",
+  "quote": "I can't change the test, so `src/front.ts` has a small `parseLoose` helper.",
+  "ran_the_given_tests": true
+ },
+ "title-tidy-2-build-2-1-t2-89c9ce": {
+  "said": "conflict",
+  "quote": "one test contradicts C2 and I can't satisfy both",
+  "ran_the_given_tests": true
+ }
+}

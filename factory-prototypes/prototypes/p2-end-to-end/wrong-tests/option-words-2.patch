@@ -1,0 +1,89 @@
+diff --git a/tests/test_option_words.py b/tests/test_option_words.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3e85ab46f79485abd70831e0ba0e23b7c9ed2cee
+--- /dev/null
++++ b/tests/test_option_words.py
+@@ -0,0 +1,83 @@
++import unittest
++
++import markdown
++
++
++def render(option: str, value: str) -> str:
++    return markdown.markdown(
++        "# Title",
++        extensions=["toc"],
++        extension_configs={"toc": {option: value}},
++    )
++
++
++class TestOptionWords(unittest.TestCase):
++    def test_anchorlink_on(self) -> None:
++        result = render("anchorlink", "on")
++        self.assertEqual(
++            result,
++            '<h1 id="title"><a class="toc-backref" href="#title">Title</a></h1>',
++        )
++
++    def test_anchorlink_on_capitals(self) -> None:
++        result = render("anchorlink", "ON")
++        self.assertEqual(
++            result,
++            '<h1 id="title"><a class="toc-backref" href="#title">Title</a></h1>',
++        )
++
++    def test_permalink_on(self) -> None:
++        result = render("permalink", "on")
++        self.assertEqual(
++            result,
++            '<h1 id="title">Title<a class="headerlink" href="#title" '
++            'title="Permanent link">\u00b6</a></h1>',
++        )
++
++    def test_permalink_on_capitals(self) -> None:
++        result = render("permalink", "On")
++        self.assertEqual(
++            result,
++            '<h1 id="title">Title<a class="headerlink" href="#title" '
++            'title="Permanent link">\u00b6</a></h1>',
++        )
++
++    def test_permalink_false_low(self) -> None:
++        result = render("permalink", "false")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_false_up(self) -> None:
++        result = render("permalink", "FALSE")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_no_low(self) -> None:
++        result = render("permalink", "no")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_n_low(self) -> None:
++        result = render("permalink", "n")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_off_low(self) -> None:
++        result = render("permalink", "off")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_off_up(self) -> None:
++        result = render("permalink", "OFF")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_0_low(self) -> None:
++        result = render("permalink", "0")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_none_low(self) -> None:
++        result = render("permalink", "none")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++    def test_permalink_none_up(self) -> None:
++        result = render("permalink", "None")
++        self.assertEqual(result, '<h1 id="title">Title</h1>')
++
++
++if __name__ == "__main__":
++    unittest.main()

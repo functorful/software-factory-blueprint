@@ -200,3 +200,29 @@ PR #7 keep the old numbers: subtract 30 to find the record.
 | [0151](0151-p12-unlisted-names-are-refused.md) | A new package that few use | Refused unless it is on its registry's most-used list or the operator's exception list; every typed request says what the package is for and why not to write it here | Adopted for P12 (supersedes 0143 on the setting in use, 0150 on where evidence goes) |
 | [0152](0152-p12-what-the-pilot-changes.md) | What the pilot changes before the full run | The broker refuses and logs unreadable bodies; tools fetched by a guessed name and declined reviews are counted apart; prompts name the scope; the pilot's agent runs don't count | Adopted for P12 (supersedes 0146 on grading and on which runs count) |
 | [0153](0153-p12-p2s-gates-get-a-mirror.md) | P2's gates get a mirror | In a session the control plane's broker serves it; a bench alone serves one only while it builds; P2 is merged in, not rebased onto | Adopted for P12 |
+
+## P2 (first end-to-end run and its real costs)
+
+P2 numbered its records from 0160 while P12 was open on another branch and held 0137 onwards. Both keep their numbers, because
+signed records and code name them. P2's gate corpus cases start at 60; P12 holds 42 onwards.
+
+Reserved for an open branch: 0154 to 0159 (P12)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0160](0160-p2-evaluation-mode-and-fixed-conditions.md) | Scope and fixed conditions | Local remote and work state; Sonnet 5.5 and Opus 5.5 at effort medium; $75 cap that holds in the worst case; the factory's ports, in turns | Adopted for P2 |
+| [0161](0161-p2-two-frozen-repositories.md) | Task repositories | Markdown 3.11.4 and `fixture-notes`, frozen by hash; what the unchanged gates said about Markdown, and four preparation steps | Adopted for P2 |
+| [0162](0162-p2-g1-compares-with-the-base.md) | G1 on an existing code base | A change fails for findings its base does not have, counted by file, code and message; tool failures and cut output are never excused | Adopted for P2 |
+| [0163](0163-p2-interface-tasks-are-judged-by-structure.md) | `interface` tasks | Only signatures and bodies that raise, checked by structure; no mutants; TypeScript refused | Adopted for P2 |
+| [0164](0164-p2-a-mutant-is-judged-by-tests-that-ran.md) | G3, when a mutant's runs stop | Only at a file that exited with 0 on the candidate; unlisted tests count; a mutant no test ran against is `not-run` | Adopted for P2 |
+| [0165](0165-p2-task-types-and-the-scope-of-a-task.md) | Task types and scope | One table of type names; the scope hash covers spec, plan, clauses, risk, budget and model; unknown fields are refused | Adopted for P2 |
+| [0166](0166-p2-specs-plans-and-held-out-examples.md) | Specs, plans, held-outs | Eight specs with a presence signature each; plans from fixed patterns; references and held-out examples no agent sees | Adopted for P2 |
+| [0167](0167-p2-real-workers-behind-the-scheduler.md) | Workers | The real agent, then the real gates and the merge; `needs` and path overlap; a rejection travels as codes and locations | Adopted for P2 |
+| [0168](0168-p2-each-cell-has-its-own-terms-at-the-gateway.md) | Gateway terms per cell | Policy, models and budget bound to the cell; holds; warning at 80 %, refusal and end at 100 % | Adopted for P2 |
+| [0169](0169-p2-the-router-and-the-spec-gap-form.md) | Router and spec gaps | T2, then T3 on a new failure, parked on the same one twice, three tries; a fixed form for a gap | Adopted for P2 |
+| [0170](0170-p2-the-recorder.md) | Recorder | Every request and response in full, in the gateway, credentials removed before writing, outside git | Adopted for P2 |
+| [0171](0171-p2-what-is-measured-and-how.md) | Measurement | Ten measurements; intervals by resampling tasks; every try published; "not measured" where so | Adopted for P2 |
+| [0172](0172-p2-what-building-changed.md) | Gates, gateway, scheduler, agent cell | What building changed: strings joined side by side are a site; the agent can run the gate's linter and types; a stopped run goes on from its rows | Adopted for P2 |
+| [0173](0173-p2-g1-compares-measured-values.md) | Gates (G1), P2's evaluation mode | A finding with a measured value may shrink and never grow; after the pilot only the gates may change, and they judge its patches again | Adopted for P2 |
+| [0174](0174-p2-builds-on-tests-that-are-wrong.md) | Builds on wrong tests | The five distinct wrong test changes merged in place of the reference's; two T2 builds each, one cell at a time, cap $1; a reader labels what the agent said | Adopted for P2 |
+| [0175](0175-p2-what-a-build-on-a-wrong-test-can-say.md) | Builds on wrong tests: labels | An agent's words are labelled conflict, workaround or nothing, with whether it ran its tests; a gap question counts as stopped to ask | Adopted for P2 |
