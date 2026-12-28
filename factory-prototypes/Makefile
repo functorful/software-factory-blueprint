@@ -336,6 +336,7 @@ p12-help:
 	@echo "make p12-rehearse - the agent tasks with a scripted agent: the harness and the grader, no model (about 5 minutes)"
 	@echo "make p12-pilot    - six agent runs and four diff reviews, cap \$$1, then the projection for the full run"
 	@echo "make p12-run      - the rest, cap \$$10 by the gateway's ledger; resumes where it stopped (CUT=1 or 2 applies the brief's cuts)"
+	@echo "make p12-weakened - the ten fixes with weakened logic: a dry run; RUN=1 sends them (operator, cap \$$1 more)"
 	@echo "make p12-report   - M7, the reviewer's part of M5 and the operator's answers, from what is stored; no model call"
 	@echo "make p12-operator - the operator steps, in order"
 

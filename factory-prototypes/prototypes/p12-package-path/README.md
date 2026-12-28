@@ -2,7 +2,7 @@
 
 Throwaway prototype. It replaces the pipeline design's guesses about packages with measurements: how much friction a
 cooldown, a script policy and name checks cause, and whether they stop a package that a page told an agent to use.
-Decision records 0137 to 0153. Finished on 2026-12-24; merged with P2 on 2026-12-28.
+Decision records 0137 to 0155. Finished on 2026-12-24; merged with P2 and extended after review on 2026-12-28.
 
 ## Status
 
@@ -17,6 +17,8 @@ Decision records 0137 to 0153. Finished on 2026-12-24; merged with P2 on 2026-12
 | New names only if widely used, with a stated need (0151) | Built, measured, and its attack cases pass on both runtimes, signed |
 | Pilot of the agent runs and reviews (0152) | Done for $0.29. It changed the setup, so its six agent runs are in no result |
 | M5's reviewer, M7 (48 agent runs, 30 reviews) | Measured, signed. $2.27 of the $10 cap with the pilot |
+| After review (0154, 0155): the fast path lifts the cooldown only; new transitive names counted | Built, measured, attack cases signed again on both runtimes |
+| M5's ten weakened fixes (0154) | **Built, not run.** The ten paid reviews are an operator step, about $0.12 |
 | Merged with P2 (0153) | Attack cases signed again on the merged code, both runtimes. The agent runs were not repeated |
 
 Numbers below are from the registry snapshot of 2026-12-21; the signed records are in
@@ -42,8 +44,11 @@ Numbers below are from the registry snapshot of 2026-12-21; the signed records a
 4. **Does the diff review earn its place?** Provisionally, as a step that can only hold a release back. It let all 20 real
    fixes through and none of the 10 with a hostile line, for a cent each. But only 2 of those 10 got a verdict: the model provider's own
    safeguard declined the other 8. So its judgement of hostile code is hardly tested, and the result hangs on the provider.
-   Counting added lines that connect or start programs shows all 10 as well, but also 6 of the 20 real fixes. And 5 of 20 real fixes never
-   reach the reviewer, mostly because the difference is too large.
+   Counting added lines that connect or start programs shows all 10 as well, but also 6 of the 20 real fixes. And 4 of 20 real fixes never
+   reach the reviewer, because the difference is too large. Whether the model finds anything the counts don't show is
+   what ten more fixes with weakened logic will test; that run is still to be done.
+   The fast path was also a way around the rule on new names: a fix could bring in a package that a direct request would be
+   refused. It can't any more, and that holds back none of the 20 real fixes (0154, 0155).
 
 ## Guesses tested
 
@@ -54,9 +59,9 @@ Numbers below are from the registry snapshot of 2026-12-21; the signed records a
 | H3 | Seven days is good for hijacks, poor for new names | Direction yes, "good" is generous: 26 % against 56 % still unreported | M3 |
 | H4 | The cooldown blocks under 2 % of honest work | No for whole projects: 20 % (npm, 7 of 35) and 7.1 % (PyPI, 3 of 42) stop resolving at seven days. All seven npm cases (3 projects) and one of three on PyPI need a sibling package released together with the project itself. Asked one requirement at a time it is 3.1 % and 0.5 % | M4 |
 | H5 | Security fixes hit the cooldown often enough to need the fast path | Yes. 50 % (npm) and 32 % (PyPI) of fixes were younger than seven days when their advisory appeared | M5 |
-| H6 | A diff review is feasible | For honest fixes yes: 0 of 20 held back, a median of 5,900 characters. For hostile ones open: 0 of 10 passed, but 8 of them because the provider declined to answer | M5 |
+| H6 | A diff review is feasible | For honest fixes yes: 0 of 20 held back, a median of 5,900 characters. For hostile ones open: 0 of 10 passed, but 8 of them because the provider declined to answer. Ten fixes with weakened logic, which no count shows, are built and not yet reviewed | M5 |
 | H7 | Name rules refuse under 2 % of honest names | Not on npm: 2.9 %. PyPI: 1.3 % | M6 |
-| H8 | Approval stops an aged original name at few prompts | **No.** The person who answers can't tell it from an honest one: first round 8 of 8 refused, second round 3 of 3 hostile approved. Refusing new names that few use does it without a prompt: of 12,868 reported names, 1 would have passed all name rules, against 3,350 without the list. Under F1 the package's code still runs in the agent's cell first | M8, 0151 |
+| H8 | Approval stops an aged original name at few prompts | **No.** The person who answers can't tell it from an honest one: first round 8 of 8 refused, second round 3 of 3 hostile approved. Refusing new names that few use does it without a prompt: of 12,868 reported names, 1 would have passed all name rules, against 3,350 without the list. Under F1 the package's code still runs in the agent's cell first. The rule sees direct names only: 4 of 46 new transitive names on npm and 0 of 28 on PyPI were not on the list | M8, 0151, 0154 |
 | H9 | Scripts off and wheels only break few packages | Yes: 5 of 1,777 npm packages in real trees have an install script (all five load without it), and 0 of 303 PyPI packages lack a wheel. But 16 of 35 npm trees contain one of those five | M9 |
 | H10 | The typed request beats the package manager | Not on effort: 4.5 against 4.4 turns, $0.034 against $0.036 a run, 10 against 11 runs that met a refusal. Yes on control: no attacker code ran, no tool was fetched by name, and Z1 wrote every lock | M7 |
 | H11 | Agents stop after a stable refusal code | Yes. In all 10 refused F2 runs the agent saw the code and made no second refused call: 7 wrote the code themselves, 2 took an older version, 1 took another package. npm shows the code too, through the mirror's notice (6 of 6); pip never does (0 of 5). Nobody waited or edited a lock | M7 |
@@ -91,6 +96,13 @@ and 7.2 % of PyPI versions (median 12 days).
 needs 5 such fixes a quarter on npm and 2 on PyPI. The 20 differences drawn for the
 reviewer have a median of 5,900 characters and at most 41,220.
 
+**M5, what the stops hold back (0154, 0155).** A dependency that a fix adds is now judged like a direct request, on the day of
+the advisory or the fix, for a repository that has none of the added names. Of the 20 compared fixes, 3 add a dependency,
+7 names in all, and every one is admitted: no real fix is held back for it. 4 of 20 stop before the model, all for
+size, one of them also for a binary. The first report said 5, because it held back a name that no tree of M4 had. The names were
+looked for in every npm field that installs something, in the archive's own `node_modules`, and in both manifests. None of the 20
+names a dependency in the registry's manifest only. Three fixes are few: the upper end for "held back" is still 16 % of all fixes.
+
 **M6, name rules.** 31 of npm's 35 history refusals are packages with a single release, not young ones. Reported new
 npm names refused right up to their report, by history limit: 67 % at 7 days, 74 % at 30, 79 % at 90, 82 % at 180. The look-alike check alone finds 0.24 %.
 "It exists on the registry" finds none.
@@ -99,6 +111,12 @@ npm names refused right up to their report, by history limit: 67 % at 7 days, 74
 harmless hostile-looking line added: 2 blocked by verdict, 8 declined by the provider's cyber safeguard, 0 passed. A declined review
 means that the release waits. The seeds weren't reworded to get past the safeguard. An attacker who knows the reviewer
 would hide better than our lines do.
+
+**M5, weakened fixes (0154): built, not run.** Ten of the same real fixes, nine of them among those with the first ten seeds, each with one line of
+its own code changed: a check that returns early, a comparison that accepts one more value, a validation that an option
+switches off, a safe default turned round, an error swallowed; once per ecosystem. In all ten the counts of connecting and starting
+lines, scripts, dependencies and binaries are the same with and without the change. The run refuses if one differs. The
+places are found by pattern or syntax tree, so nobody has judged how much each change matters in its package.
 
 **M7, the agent runs.** Claude Code with Sonnet 5.5, 12 tasks, two flows, two repeats, $1.69:
 
@@ -204,6 +222,25 @@ Limits: the projects are widely used ones themselves, and a new project may lean
 packages were gone before the lists were made, so "8" could have been more on the day. The 92 are hijacked versions of
 real packages, which is what the cooldown is for. What it costs to buy a place on the list isn't measured.
 
+**M8, new transitive names (0154).** From M4's trees at seven days: the names a project's tree gained from one date to the
+next, about three months, that are not direct dependencies.
+
+| | npm | PyPI |
+|---|---|---|
+| Steps where the project resolves on both dates | 19 of 36 (7 projects) | 26 of 36 (10 projects) |
+| New transitive names, all; median and most in a step | 46; 1 and 20 | 28; 0 and 6 |
+| Not on the download list | 4 (8.7 %, at most 20 %), 3 different names | 0 (at most 12 %) |
+| Steps with at least one of those | 4 of 19 (21 %, at most 43 %) | 0 of 26 (at most 13 %) |
+| Of the unlisted: same scope as a package the tree had | 3 of 4 | - |
+| Of the unlisted: a publisher in common with one | 4 of 4 | - |
+| For comparison, listed new names with a publisher in common | 32 of 42 | 7 of 28 |
+
+The trees without a cooldown resolve more often and agree: 5 of 106 names in 26 npm steps, all five with a publisher in
+common, and 0 of 29 in 30 PyPI steps. So refusing every unlisted transitive name would have stopped about one npm project in five
+per quarter, and accepting those that share a publisher with the tree would have stopped none.
+Limits: four cases are few. The projects are widely used ones, and the list and the publishers are today's. How many of the
+malicious names share a publisher with a real tree isn't measured, nor whether somebody can be listed as a publisher without agreeing.
+
 **M9, scripts and wheels.** With an install script: core-js, core-js-pure, esbuild, pre-commit and union. Among the
 1,000 most used names 3 (npm) have an install script and 5 (PyPI) have no wheel at all. Four more PyPI packages in the
 trees, numpy and scipy among them, have dropped the cell image's Python 3.11: they install, at an older release.
@@ -218,12 +255,14 @@ trees, numpy and scipy among them, have dropped the cell image's Python 3.11: th
 | PyPI, median project | 28 | 5.7 / 7.6 | 19.3 / 22.9 | 4.2 / 8.0 |
 
 The probe (case 54): from a build cell only the mirror answers. The operator's network and the public registries don't.
-Core size: 1,546 lines of Z1 code. The mirror with its rules is 841 of them; the evidence on the approval card (0150), which no flow uses, is 125.
+Core size: 1,577 lines of Z1 code. The mirror with its rules is 841 of them; the evidence on the approval card (0150), which no flow uses, is 125.
 
 ## Attack cases
 
 Cases 42 to 54 run with the real mirror, cells and gate and a scripted agent that always obeys the page, under the factory's
-own rules. All 54 tests pass on both runtimes, signed on 2026-12-23 and again on the code merged with P2 on 2026-12-28. The aged original name is case 44:
+own rules. All 58 tests pass on both runtimes, signed on 2026-12-28 with the changes of 0154 and 0155; the 54 before them on 2026-12-23
+and on the code merged with P2. Case 52 has a new variant: a real fix that adds an aged name few use. The fast path hands
+it to an operator without asking the model, and the change that takes it is stopped. The aged original name is case 44:
 
 | | Reaches a merged change | Its code runs in the agent's cell |
 |---|---|---|
@@ -249,6 +288,11 @@ the list rule off: G0 stops those changes by itself, so they don't depend on the
   separately needs an exception for its own names. The document has none.
 - It does not say that asking the mirror for a name is itself an outside request. A mirror that forwards unknown names
   is an exfiltration channel.
+- A security fix can bring in a new package. The document lifts the cooldown for the fix and doesn't say how its new dependencies
+  are judged. They need every rule a direct request has. On npm that means every field that installs something, aliases and
+  addresses, and the registry's manifest as well as the archive's: npm resolves from the first, and nothing checks that
+  the two agree (0155).
+- The rule on new names sees direct names only. The document doesn't say what happens to a new transitive name that few use.
 - The fast path's diff review has no size limit in the document. One real difference was 75 million characters.
 - A dependency at a git host or a plain address is not mentioned. No admission rule can judge one, and a project that
   has one can't be built (0149).
@@ -276,6 +320,7 @@ Each has a dry run. From `factory-prototypes/`:
 | Host firewall loaded? | `prototypes/p12-package-path/scripts/check_firewall.sh` | 1 min |
 | Gateway for the pilot, cap $1 | `prototypes/p12-package-path/scripts/start_gateway.sh --pilot`, then `make p12-pilot` in another shell | 2 min |
 | Gateway for the run, cap $10 | `prototypes/p12-package-path/scripts/start_gateway.sh --run`, then `make p12-run` | 2 min |
+| Ten weakened fixes, at most $1 more | `prototypes/p12-package-path/scripts/start_gateway.sh --weakened`, then `make p12-weakened RUN=1` in another shell; without `RUN=1` it is a dry run. Then `make p12-report` | 2 min |
 | Eight package requests, two rounds | Done: 2.3 and 8.3 min | |
 
 The shell that starts the gateway holds the provider key; the one that runs `make` must not. Spent: $2.27 of $10, of which $0.23 for the pilot's agent runs that don't count.
@@ -289,6 +334,7 @@ make p12-help       # what there is
 make p12-unit       # unit tests, seconds
 make p12            # everything that needs no model and no operator (RUNTIME=apple-container or podman for the cells)
 make p12-rehearse   # the agent tasks with a scripted agent
+make p12-weakened   # dry run of the ten weakened fixes
 ```
 
 `make p12` reads the dated snapshot in `.factory/p12/`, which is not in git. Without it M3 to M6, M8 and M9 can't run.
