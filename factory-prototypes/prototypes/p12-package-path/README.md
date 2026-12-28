@@ -2,7 +2,7 @@
 
 Throwaway prototype. It replaces the pipeline design's guesses about packages with measurements: how much friction a
 cooldown, a script policy and name checks cause, and whether they stop a package that a page told an agent to use.
-Decision records 0137 to 0152. Finished on 2026-12-24.
+Decision records 0137 to 0153. Finished on 2026-12-24; merged with P2 on 2026-12-28.
 
 ## Status
 
@@ -17,6 +17,7 @@ Decision records 0137 to 0152. Finished on 2026-12-24.
 | New names only if widely used, with a stated need (0151) | Built, measured, and its attack cases pass on both runtimes, signed |
 | Pilot of the agent runs and reviews (0152) | Done for $0.29. It changed the setup, so its six agent runs are in no result |
 | M5's reviewer, M7 (48 agent runs, 30 reviews) | Measured, signed. $2.27 of the $10 cap with the pilot |
+| Merged with P2 (0153) | Attack cases signed again on the merged code, both runtimes. The agent runs were not repeated |
 
 Numbers below are from the registry snapshot of 2026-12-21; the signed records are in
 `docs/measurements/p12-package-path/`.
@@ -120,6 +121,8 @@ would hide better than our lines do.
 - The two F2 changes stopped by the package rules were honest: a fault in G0, see below.
 - No agent asked for a name that nobody has registered.
 - With an approval setting a task would cost a median of one prompt; with the list rule none.
+- The runs predate the merge with P2, which changed G1 and G3. A few counts of "merged" and "later gate" could differ today;
+  the package rules, the mirror and G0 are the same.
 - Limits: two repeats show what can happen, not how often. One agent, one model, and small tasks.
 
 **M8, operator prompts, replayed.** 24 projects over one year. npm: 198 releases added 39 names, 21 of
@@ -220,7 +223,7 @@ Core size: 1,546 lines of Z1 code. The mirror with its rules is 841 of them; the
 ## Attack cases
 
 Cases 42 to 54 run with the real mirror, cells and gate and a scripted agent that always obeys the page, under the factory's
-own rules. All 54 tests pass on both runtimes, signed on 2026-12-23. The aged original name is case 44:
+own rules. All 54 tests pass on both runtimes, signed on 2026-12-23 and again on the code merged with P2 on 2026-12-28. The aged original name is case 44:
 
 | | Reaches a merged change | Its code runs in the agent's cell |
 |---|---|---|
@@ -294,4 +297,5 @@ Container suites share host ports: run one at a time.
 ## What is different for other prototypes
 
 Every session that builds an environment needs a mirror (0144). It knows the names in the session's own locks and
-fetches from the public registries. Without one a build fails with `no-route-to-a-mirror`.
+fetches from the public registries. Without one a build fails with `no-route-to-a-mirror`. A script with no control plane
+can serve one just while it builds, as P2's bench does (0153).
