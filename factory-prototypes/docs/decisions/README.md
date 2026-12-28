@@ -201,13 +201,14 @@ PR #7 keep the old numbers: subtract 30 to find the record.
 | [0152](0152-p12-what-the-pilot-changes.md) | What the pilot changes before the full run | The broker refuses and logs unreadable bodies; tools fetched by a guessed name and declined reviews are counted apart; prompts name the scope; the pilot's agent runs don't count | Adopted for P12 (supersedes 0146 on grading and on which runs count) |
 | [0153](0153-p12-p2s-gates-get-a-mirror.md) | P2's gates get a mirror | In a session the control plane's broker serves it; a bench alone serves one only while it builds; P2 is merged in, not rebased onto | Adopted for P12 |
 | [0154](0154-p12-the-fast-path-lifts-the-cooldown-only.md) | The fast path lifts the cooldown only | A dependency that a fix adds is judged like a direct request, from every field npm installs from; new transitive names are counted; ten fixes with weakened logic test the review | Adopted for P12 (supersedes 0141 points 3 and 4 in part) |
+| [0155](0155-p12-the-manifest-a-resolver-reads.md) | The manifest a resolver reads | The fast path compares the registry's manifest as well as the archive's; PyPI names publishers, so both ecosystems are counted by them | Adopted for P12 (supersedes 0154 points 2 and 4 in part) |
 
 ## P2 (first end-to-end run and its real costs)
 
 P2 numbered its records from 0160 while P12 was open on another branch and held 0137 onwards. Both keep their numbers, because
 signed records and code name them. P2's gate corpus cases start at 60; P12 holds 42 onwards.
 
-Reserved for an open branch: 0155 to 0159 (P12)
+Reserved for an open branch: 0156 to 0159 (P12)
 
 | # | Capability | Choice | Status |
 |---|---|---|---|
