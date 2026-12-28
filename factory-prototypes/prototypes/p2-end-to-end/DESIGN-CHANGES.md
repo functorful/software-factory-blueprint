@@ -8,7 +8,7 @@ All four are for [Verification gates and self-improvement loop](https://claude.a
 
 | # | Proposal | Sections | Evidence |
 |---|---|---|---|
-| 1 | Review new tests before a build relies on them | The test writer is untrusted too; Session rules; What happens after a block; P17 | Strong that wrong tests pass; none that a reviewer catches them |
+| 1 | Review new tests before a build relies on them | The test writer is untrusted too; Session rules; What happens after a block; P17 | Strong that wrong tests pass, and that a build can bend to fit one; none that a reviewer catches them |
 | 2 | Measure how much right work each gate rule refuses | Testing the gates and the loop; Live health signals | Strong |
 | 3 | Give "could not check" an outcome of its own | Five controls (result integrity); The gate layers (G2, G3) | Strong for the problem; the remedy is untested |
 | 4 | Changed-line coverage informs and does not block | The gate layers (G3) | Weak: one task |
@@ -32,10 +32,15 @@ whether the test is *right*.
   does. What it runs informs its findings and never counts as a gate result."
 - *What happens after a block*, add: "If a build is refused twice for the same protected test, the parked task names that test as a suspect.
   Re-planning looks at the test before it issues the build again."
+- Same section, add: "A gap question that names a protected test goes back to the test, and not to the spec." Three builds asked such a question,
+  and each was right.
+- *Session rules*, add: "The reviewer of a build also gets the builder's last message, as a claim and not as evidence." All three builds that bent
+  the code said so there, and no gate showed it.
 - *P17*, add to its question: "seeded wrong tests as well as seeded wrong code, with and without running code".
 
-**Still open.** What a build does with a wrong test is not measured yet. If it fails, a wrong test costs a parked task; if it bends the behaviour,
-both merge. "At every risk tier" above assumes the second. Ten builds are ready to answer it (0174).
+**The build does not make up for it.** Ten builds ran on five of the wrong test changes (summary, section 10). Three bent the behaviour to fit, and
+one of those was accepted, so a wrong test can merge together with code made for it. No gate saw a bend, and held-out examples saw one of three.
+This is why the text above says "at every risk tier". Ten tries do not say how often it happens.
 
 **For the session to decide.** Running code moves the reviewer away from "acts on text" in the table of judges and adversaries. The cheaper
 choice is to let it read the files around the diff and not run anything. P17 can compare the two. In P2 a person reading diffs alone could not
@@ -97,6 +102,9 @@ calls it advisory.
 
 - *The gate layers*, G3, "coverage of changed lines must not fall" becomes: "changed lines that no test runs are listed for the reviewer and for the
   test writer, and do not block".
+
+**A second look at this rule.** It later refused two builds that had bent the code to fit a wrong test (proposal 1). It did so by accident: the line it
+named is the same kind of guard, and not the bend. Without the rule both would have been accepted. So proposal 1 should be in place first.
 
 **What is lost.** Mutation testing covers this only in part. A mutant on a line no test runs survives and lowers the score, but one such line in
 a larger change stays above the threshold and will merge. With this change only the reviewer would see it.

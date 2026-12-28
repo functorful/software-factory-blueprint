@@ -15,8 +15,8 @@ Done: 158 tries between 22 and 24 Dec 2026 for $14.97 of the $75 cap. **The resu
 [the summary](../../docs/measurements/p2-end-to-end/SUMMARY.md)**: seven of eight specs merged with nobody in between, a merged change cost
 $0.11, and G3 refused more right work than wrong. The pilot found a fault in G1, corrected before the full run (0173).
 
-One part is still to run, asked for in review: ten builds on tests that are wrong (0174). It is built and tested without a model; `make p2-wrong-tests`
-is the operator's to start.
+On 28 Dec, asked for in review: ten builds on tests that are wrong, for $0.52 more. Three bent the code to fit, and one of those was accepted
+(section 10 of the summary; 0174, 0175).
 
 ## How to run
 
