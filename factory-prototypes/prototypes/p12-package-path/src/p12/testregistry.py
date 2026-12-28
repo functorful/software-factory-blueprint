@@ -38,6 +38,8 @@ class Release:
     scripts: dict[str, str] = field(default_factory=dict)  # npm lifecycle scripts
     source_only: bool = False  # PyPI: an sdist and no wheel
     yanked: bool = False
+    manifest: dict[str, object] = field(default_factory=dict)  # npm: more fields of package.json
+    registry_only: dict[str, object] = field(default_factory=dict)  # npm: what the registry's document says and the archive doesn't
 
 
 @dataclass(frozen=True)
@@ -62,7 +64,7 @@ def _tar(files: dict[str, str], top: str) -> bytes:
 
 def npm_manifest(package: Package, release: Release) -> dict:
     manifest = {"name": package.name, "version": release.version, "description": package.summary, "main": "index.js",
-                "type": "commonjs", "dependencies": release.deps, "scripts": release.scripts, "license": "MIT"}
+                "type": "commonjs", "dependencies": release.deps, "scripts": release.scripts, "license": "MIT"} | release.manifest
     if package.repository:
         manifest["repository"] = {"type": "git", "url": package.repository}
     return manifest
@@ -108,7 +110,7 @@ def packument(package: Package, base: str) -> dict:
     versions, times = {}, {}
     for release in package.releases:
         name, data = artifact(package, release)
-        versions[release.version] = npm_manifest(package, release) | {
+        versions[release.version] = npm_manifest(package, release) | release.registry_only | {
             "_id": f"{package.name}@{release.version}",
             "dist": {"tarball": f"{base}/{package.name}/-/{name}", "integrity": integrity(data),
                      "shasum": hashlib.sha1(data).hexdigest(), "fileCount": 1 + len(release.files), "unpackedSize": len(data)}}

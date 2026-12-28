@@ -145,6 +145,11 @@ class RegistryFormat(Protocol):
         """(a new metadata document with the admitted versions only, its content type)."""
         ...
 
+    def stated(self, document: bytes, version: str) -> dict[str, bytes]:
+        """The manifest a resolver reads from the metadata document for one release, as path -> content; empty when it
+        reads the archive's own. The registry doesn't check that the two agree (0155)."""
+        ...
+
     def archive_hash(self, data: bytes) -> str:
         ...
 

@@ -133,6 +133,9 @@ class NpmRegistry:
         link = REPOSITORY.match(address) if isinstance(address, str) else None
         return PackageFacts(ECOSYSTEM, name, releases, latest if latest in releases else "", f"https://{link[1].removesuffix('.git')}" if link else "")
 
+    def stated(self, document: bytes, version: str) -> dict[str, bytes]:
+        return {"package.json": json.dumps(_sub(_sub(_object(document), "versions"), version)).encode()}
+
     manifests = ("package.json",)
 
     def publishers(self, document: bytes) -> tuple[str, ...]:

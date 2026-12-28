@@ -328,7 +328,7 @@ p10-labels:  ## the fixtures, then every stored corpus job again; a text may cha
 # P12: the package path. Model calls go through P12's own gateway session, which the operator starts
 # (prototypes/p12-package-path/scripts/start_gateway.sh) and which alone holds the key.
 P12_RUN := $(PY) --python 3.12 python $(P12)/measure
-.PHONY: p12 p12-help p12-unit p12-lists p12-corpus p12-measure p12-builds p12-rehearse p12-pilot p12-run p12-report p12-operator
+.PHONY: p12 p12-help p12-unit p12-lists p12-corpus p12-measure p12-builds p12-rehearse p12-pilot p12-run p12-weakened p12-report p12-operator
 
 p12-help:
 	@echo "make p12          - everything that needs no model and no operator: unit suite, attack corpus in real cells (RUNTIME=...), M1 to M6 and M8 to M10 without their model or operator parts, core size"
@@ -358,6 +358,7 @@ p12-measure: setup
 	$(P12_RUN)/m6.py
 	$(P12_RUN)/m8.py
 	$(P12_RUN)/listed.py
+	$(P12_RUN)/transitive.py
 	$(P12_RUN)/m9.py --import
 	$(P12_RUN)/size.py
 
@@ -376,9 +377,13 @@ p12-pilot: setup
 p12-run: setup
 	$(P12_RUN)/agentrun.py run --cap 10 $(if $(CUT),--cut $(CUT))
 
+p12-weakened: setup  ## the dry run; RUN=1 is the operator's paid step
+	$(P12_RUN)/weakened.py $(if $(filter 1,$(RUN)),run)
+
 p12-report: setup
 	-$(P12_RUN)/agentrun.py report
 	-$(P12_RUN)/reviews.py report
+	-$(P12_RUN)/weakened.py report
 	-$(PY) --python 3.12 python $(P12)/scripts/answer_requests.py report
 
 p12-operator:
@@ -386,6 +391,7 @@ p12-operator:
 	@echo "  $(P12)/scripts/check_firewall.sh                      is the host firewall for cells loaded (about 1 minute)"
 	@echo "  $(P12)/scripts/start_gateway.sh --pilot               P12's gateway with the provider key, cap \$$1 (about 2 minutes); then make p12-pilot in another shell"
 	@echo "  $(P12)/scripts/start_gateway.sh --run                 the same, cap \$$10; then make p12-run"
+	@echo "  $(P12)/scripts/start_gateway.sh --weakened            the same, cap \$$3.27; then make p12-weakened RUN=1 (ten reviews, about \$$0.10; without RUN=1 it is a dry run)"
 	@echo "  .venv/bin/python $(P12)/scripts/answer_requests.py    eight package requests (about 10 minutes; --dry-run shows a sample)"
 
 # P11: the quarantined reader and the fetcher. A block of its own; nothing above is changed. No containers, no

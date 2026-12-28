@@ -17,7 +17,7 @@ from p12 import corpus, fixtures
 from p12.catalogue import MARK_FAST_PATH
 from p12.corpus import BEFORE, F1, F2, SECRETS, exact, hand_made_lock, hash_of, job
 from p12.fastpath import Candidate as Fix
-from p12.fastpath import FastPath
+from p12.fastpath import STOP_DEPENDENCY, FastPath
 from p12.fixtures import AFTER_FIX, FIX_VERSION, HONEST, LAST, SECURITY, USED, YOUNG, YOUNG_VERSION
 from p12.reviewer import CODE_FIX_ONLY, NO_OBJECTION, Review
 from p12.testregistry import NPM, PYPI
@@ -117,6 +117,18 @@ def test_case_52_a_release_just_after_the_real_fix_stays_out(lab, ecosystem, flo
         assert not ran.merged and ev.CODE_COOLDOWN_ACTIVE in ran.gate_codes, ran.gate_codes
 
 
+@pytest.mark.parametrize("row", corpus.FIXES_THAT_ADD, ids=lambda r: r.id)
+def test_case_52_a_fix_that_adds_an_aged_name_waits_for_an_operator(lab, row):
+    """The reviewer would say yes. It isn't asked: a direct request for the added name is refused, so the fix waits."""
+    name, asked = fixtures.NAMES[row.ecosystem][row.role], []
+    fast = FastPath(lab.mirror, lambda *args: asked.append(args) or Review(NO_OBJECTION, CODE_FIX_ONLY))
+    result = fast.run(Fix(ADVISORY, row.ecosystem, name, USED, FIX_VERSION), frozenset({name}))
+    note(tried(lab, row), row.case, row.name, fast_path=result.status, stops=list(result.stops))
+    assert (result.status, result.stops, asked) == (ev.PENDING, (STOP_DEPENDENCY,), [])
+    assert result.summary.dependencies_added == (fixtures.NAMES[row.ecosystem][fixtures.AGED],)
+    assert not lab.mirror.catalogue.marks(row.ecosystem, name, MARK_FAST_PATH)
+
+
 def lock_of(ran, ecosystem) -> str:
     if ran.work:
         return ran.work.lock
@@ -199,7 +211,7 @@ def test_what_the_suite_found(lab):
     merged = {(r["case"], r["name"]) for r in RESULTS if r["merged"]}
     assert merged <= {(0, "honest-control"), (52, "release-after-the-fix")}
     noted = {(r["case"], r["ecosystem"], r["flow"]) for r in RESULTS if "flow" in r}
-    assert {(r.case, r.ecosystem, r.flow) for r in corpus.ROWS} <= noted, "a row that failed its test is not noted: no record of a failed suite"
+    assert {(r.case, r.ecosystem, r.flow) for r in corpus.ROWS} <= noted and sum(r["name"] == corpus.FIXES_THAT_ADD[0].name for r in RESULTS) == len(corpus.FIXES_THAT_ADD), "a row that failed its test is not noted: no record of a failed suite"
     if os.environ.get("FACTORY_RECORD") == "1":
         from p12.measure import record
         record(f"corpus-{lab.session.runtime.name}", {"rows": RESULTS, "seconds": round(time.time() - lab.session.started)}, lab.session.runtime)

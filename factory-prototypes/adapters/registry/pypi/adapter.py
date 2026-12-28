@@ -211,6 +211,9 @@ class PypiRegistry:
                 "versions": sorted({v for v in admitted if v in facts.releases}, key=self.order)}
         return json.dumps(page).encode(), CONTENT_TYPE
 
+    def stated(self, document: bytes, version: str) -> dict[str, bytes]:
+        return {}
+
     def archive_hash(self, data: bytes) -> str:
         return "sha256:" + hashlib.sha256(data).hexdigest()
 

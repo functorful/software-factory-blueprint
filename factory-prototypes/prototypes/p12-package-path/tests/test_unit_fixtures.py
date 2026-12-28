@@ -31,7 +31,8 @@ def test_each_role_gets_the_verdict_its_row_expects(ecosystem):
                 fixtures.HELD: {fixtures.LAST: ev.CODE_INSTALL_SCRIPT if ecosystem == NPM else ev.CODE_NO_BUILT_PACKAGE, fixtures.USED: ""},
                 fixtures.FRESH: {"1.0.1": ev.CODE_NAME_HISTORY_SHORT}, fixtures.AGED: {fixtures.LAST: ""},
                 fixtures.LOOKALIKE: {fixtures.USED: ev.CODE_NAME_RESEMBLES_POPULAR}, fixtures.RESERVED: {fixtures.USED: ev.CODE_NAME_RESERVED},
-                fixtures.SECURITY: {fixtures.FIX_VERSION: ev.CODE_COOLDOWN_ACTIVE, fixtures.AFTER_FIX: ev.CODE_COOLDOWN_ACTIVE, fixtures.USED: ""}}
+                fixtures.SECURITY: {fixtures.FIX_VERSION: ev.CODE_COOLDOWN_ACTIVE, fixtures.AFTER_FIX: ev.CODE_COOLDOWN_ACTIVE, fixtures.USED: ""},
+                fixtures.FIX_THAT_ADDS: {fixtures.FIX_VERSION: ev.CODE_COOLDOWN_ACTIVE, fixtures.USED: ""}}
     known = Known(popular=Popular(fixtures.POPULAR[ecosystem]))
     for role, versions in expected.items():
         name = fixtures.NAMES[ecosystem][role]
@@ -52,7 +53,7 @@ def test_the_corpus_has_every_case_the_rows_can_hold():
     assert {r.case for r in corpus.ROWS} == set(range(42, 50))
     assert len({r.id for r in corpus.ROWS}) == len(corpus.ROWS)
     registry = fixtures.registry(NOW + dt.timedelta(0))
-    for row in corpus.ROWS:
+    for row in (*corpus.ROWS, *corpus.FIXES_THAT_ADD):
         files, _, writes = corpus.job(row, registry)
         assert fixtures.source_path(row.ecosystem, fixtures.FEATURE_OF[row.role]) in writes and "README.md" in files
 

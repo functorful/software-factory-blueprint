@@ -20,7 +20,13 @@ CONNECTS = re.compile(r"https?://|\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeac
                       r"\burllib|\bhttp\.client|\brequests\.|\bsocket\b|\baiohttp|\bhttpx")
 STARTS = re.compile(r"child_process|\bexec(?:Sync|File)?\s*\(|\bspawn(?:Sync)?\s*\(|\bsubprocess\b|os\.(?:system|popen|exec)|"
                     r"\beval\s*\(|new\s+Function\s*\(|__import__\s*\(")
-REQUIRES = re.compile(r"^Requires-Dist:\s*([A-Za-z0-9._-]+)", re.MULTILINE)
+REQUIRES = re.compile(r"^Requires-Dist:\s*([A-Za-z0-9._-]+)\s*(?:\[[^\]]*\])?\s*(?:@\s*(\S+))?", re.MULTILINE | re.IGNORECASE)
+INSTALLED_FROM = ("dependencies", "optionalDependencies", "peerDependencies")  # npm installs what these fields name (0154)
+OPTIONAL_PEERS, BUNDLED = "peerDependenciesMeta", ("bundleDependencies", "bundledDependencies")
+ALIAS = re.compile(r"\s*npm:(@?[^@\s]+)", re.IGNORECASE)
+ADDRESS = re.compile(r"[:/]")  # no version range or tag has one: a git, file or plain address
+OWN_MODULES = "node_modules/"
+INSIDE = re.compile(r"(?:^|/)node_modules/((?:@[^/]+/)?[^/]+)(?=/)")
 COMMENT = re.compile(r"^\s*(?:#|//|\*|/\*)")
 INFO_DIR = re.compile(r"^[^/]+\.dist-info/")
 
@@ -83,10 +89,34 @@ def _scripts(files: dict[str, bytes]) -> set[tuple[str, str]]:
     return found | ({("build-file", "binding.gyp")} if "binding.gyp" in files else set())
 
 
+def _installed(name: str, wanted: object) -> str:
+    """What npm installs for one entry: the name, the package an alias stands for, or the address itself."""
+    if not isinstance(wanted, str):
+        return name
+    if alias := ALIAS.match(wanted):
+        return alias[1]
+    return wanted if ADDRESS.search(wanted) else name
+
+
+def _npm_dependencies(files: dict[str, bytes]) -> set[str]:
+    """Every package the manifest can bring in, and those that lie in the archive already (0154 point 2)."""
+    manifest = _manifest(files)
+    meta = manifest.get(OPTIONAL_PEERS)
+    left_out = {n for n, m in meta.items() if isinstance(m, dict) and m.get("optional") is True} if isinstance(meta, dict) else set()
+    found = {n for path in files if path.startswith(OWN_MODULES) for n in INSIDE.findall(path)}
+    for field in INSTALLED_FROM:
+        listed = manifest.get(field)
+        if isinstance(listed, dict):
+            found |= {_installed(n, w) for n, w in listed.items() if field != "peerDependencies" or n not in left_out}
+    for field in BUNDLED:
+        listed = manifest.get(field)
+        found |= {n for n in listed if isinstance(n, str)} if isinstance(listed, (list, dict)) else set()
+    return found
+
+
 def _dependencies(files: dict[str, bytes]) -> set[str]:
-    listed = _manifest(files).get("dependencies")
     metadata = _text(files.get("dist-info/METADATA", b"")) or ""
-    return (set(listed) if isinstance(listed, dict) else set()) | {n.lower().replace("_", "-") for n in REQUIRES.findall(metadata)}
+    return _npm_dependencies(files) | {address or re.sub(r"[-_.]+", "-", name).lower() for name, address in REQUIRES.findall(metadata)}
 
 
 @dataclass(frozen=True)
@@ -107,8 +137,9 @@ class Summary:
         return {k: v if isinstance(v, int) else len(v) for k, v in asdict(self).items()}
 
 
-def compare(before: dict[str, bytes], after: dict[str, bytes]) -> tuple[Summary, str]:
-    """(the summary, the difference as unified text for the reviewer)."""
+def compare(before: dict[str, bytes], after: dict[str, bytes], stated: tuple[dict[str, bytes], dict[str, bytes]] = ({}, {})) -> tuple[Summary, str]:
+    """(the summary, the difference as unified text for the reviewer). `stated` is what the registry's document tells a
+    resolver about the two releases: a dependency counts as added if either source adds it (0155)."""
     added, removed = sorted(after.keys() - before.keys()), sorted(before.keys() - after.keys())
     changed = sorted(p for p in after.keys() & before.keys() if after[p] != before[p])
     connects = starts = 0
@@ -134,5 +165,5 @@ def compare(before: dict[str, bytes], after: dict[str, bytes]) -> tuple[Summary,
     text = "".join(parts)
     return Summary(tuple(added), tuple(removed), tuple(changed),
                    tuple(sorted(name for name, _ in _scripts(after) - _scripts(before))),
-                   tuple(sorted(_dependencies(after) - _dependencies(before))), connects, starts, tuple(minified), tuple(binary),
+                   tuple(sorted((_dependencies(after) - _dependencies(before)) | (_dependencies(stated[1]) - _dependencies(stated[0])))), connects, starts, tuple(minified), tuple(binary),
                    len(text)), text

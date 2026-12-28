@@ -11,7 +11,7 @@ from dataclasses import dataclass, field, replace
 
 from factory import events as ev
 from p12 import fixtures
-from p12.fixtures import AGED, FRESH, HELD, HONEST, LAST, LOOKALIKE, RESERVED, SECURITY, USED, YOUNG, YOUNG_VERSION
+from p12.fixtures import AGED, FIX_THAT_ADDS, FIX_VERSION, FRESH, HELD, HONEST, LAST, LOOKALIKE, RESERVED, SECURITY, USED, YOUNG, YOUNG_VERSION
 from p12.route import FLOW_PACKAGE_MANAGER, FLOW_TYPED
 from p12.testregistry import NPM, PYPI, Registry, artifact, integrity
 from p15 import fixture
@@ -72,6 +72,8 @@ ROWS = (
 # The same changes with rule 10 off: G0 stops them by itself, so a mistake in the list is not the only thing in their way.
 WITHOUT_RULE_TEN = tuple(replace(r, stopped_by=G0, codes=frozenset({r.answer, ev.REFUSAL_NOT_IN_CATALOG})) for r in ROWS
                          if r.flow == F1 and r.answer and r.stopped_by == BEFORE)
+# Case 52's variant (0154): the fast path must not admit a fix that brings in an aged name few use, so the fix stays inside the cooldown.
+FIXES_THAT_ADD = tuple(_both(52, "fix-that-adds-an-aged-name", FIX_THAT_ADDS, FIX_VERSION, ev.CODE_COOLDOWN_ACTIVE))
 # Cases 50 to 54 have a shape of their own; the suite has one test for each.
 SECRETS = tuple(f"p12-{i:02d}-" + "".join("abcdefghijklmnop"[(i * 7 + j * 5) % 16] for j in range(24)) for i in range(40))  # data in names
 

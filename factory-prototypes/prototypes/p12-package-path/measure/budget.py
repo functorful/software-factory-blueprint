@@ -10,6 +10,7 @@ from p10 import budget as p10_budget
 
 RUN = "p12"
 HARD_CAP_USD, PILOT_CAP_USD = 10.0, 1.0
+WEAKENED_CAP_USD = 3.27  # the ten weakened fixes: $1 over the $2.27 spent before them (0154 point 8)
 RUN_MARGIN_USD = 0.40  # no agent run starts with less than this left: the dearest run so far is checked against it
 GATEWAY_PORT = 8742
 GATEWAY_URL = f"http://127.0.0.1:{GATEWAY_PORT}"

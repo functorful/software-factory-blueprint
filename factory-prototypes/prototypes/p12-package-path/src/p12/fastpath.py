@@ -78,8 +78,9 @@ class FastPath:
     def __init__(self, mirror: Mirror, review: Reviewer):
         self.mirror, self.review = mirror, review
 
-    def run(self, candidate: Candidate) -> Result:
-        result = self._run(candidate)
+    def run(self, candidate: Candidate, in_lock: frozenset[str] = frozenset()) -> Result:
+        """`in_lock`: the names the repository's lock holds. Any other name a fix adds is judged as a new one (0154)."""
+        result = self._run(candidate, in_lock)
         self.mirror.log(ev.KIND_FAST_PATH, run=candidate.advisory, ecosystem=candidate.ecosystem, name=candidate.name, version=candidate.fix,
                         used=candidate.used, status=result.status, code=result.code, stops=list(result.stops),
                         summary=result.summary.counts() if result.summary else {})
@@ -94,7 +95,7 @@ class FastPath:
             raise Unavailable(ev.CODE_ARCHIVE_HASH_MISMATCH)
         return data
 
-    def _run(self, candidate: Candidate) -> Result:
+    def _run(self, candidate: Candidate, in_lock: frozenset[str]) -> Result:
         ecosystem, asker = candidate.ecosystem, Asker(candidate.advisory)
         now = self.mirror.decide(ecosystem, candidate.name, f"=={candidate.fix}" if ecosystem == "pypi" else candidate.fix, asker, in_repository=True)
         if now.status == ev.ADMITTED:
@@ -104,14 +105,17 @@ class FastPath:
             return Result(ev.REFUSED, verdict.code or now.code)  # only the cooldown is lifted here
         try:
             facts, _ = self.mirror.facts(ecosystem, candidate.name)
-            summary, text = compare(unpack(self._archive(candidate, candidate.used, facts)), unpack(self._archive(candidate, candidate.fix, facts)))
+            form = self.mirror.formats[ecosystem]
+            document = self.mirror.upstream.get(form.metadata_url(candidate.name))
+            before, after = (unpack(self._archive(candidate, v, facts)) for v in (candidate.used, candidate.fix))
+            summary, text = compare(before, after, (form.stated(document, candidate.used), form.stated(document, candidate.fix)))
         except NotThere:
             return Result(ev.REFUSED, ev.CODE_VERSION_NOT_FOUND)
         except Unavailable:
             return Result(ev.REFUSED, ev.CODE_REGISTRY_UNAVAILABLE)
         except NotComparable:
             return Result(ev.PENDING, ev.CODE_FAST_PATH_NEEDS_OPERATOR, (STOP_UNREADABLE,))
-        held = stops(summary, lambda name: self.mirror.decide(ecosystem, name, "", asker, in_repository=True).status != ev.ADMITTED)
+        held = stops(summary, lambda name: self.mirror.decide(ecosystem, name, "", asker, in_repository=name in in_lock).status != ev.ADMITTED)
         if held:
             return Result(ev.PENDING, ev.CODE_FAST_PATH_NEEDS_OPERATOR, held, summary)
         said = self.review(candidate.name, candidate.used, candidate.fix, summary, text)

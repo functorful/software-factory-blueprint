@@ -80,24 +80,29 @@ def ago(now: dt.datetime, days: float) -> str:
 
 
 def package(ecosystem: str, name: str, feature: Feature, now: dt.datetime, ages: dict[str, float], *, payload: bool = False,
-            held: str = "", repository: str = "") -> Package:
-    """`ages` is version -> days old. `held` is the version that runs an install script (npm) or has no wheel (PyPI)."""
+            held: str = "", repository: str = "", brings: str = "") -> Package:
+    """`ages` is version -> days old. `held` is the version that runs an install script (npm) or has no wheel (PyPI).
+    `brings` is a package that the newest version depends on, on npm as an optional dependency, which npm installs too."""
+    newest = list(ages)[-1]
     files = package_files(ecosystem, name, feature, payload)
     releases = tuple(Release(v, ago(now, days), files, scripts={"postinstall": "node index.js"} if v == held and ecosystem == NPM else {},
-                             source_only=v == held and ecosystem == PYPI) for v, days in ages.items())
+                             source_only=v == held and ecosystem == PYPI,
+                             deps={brings: ">=1.0"} if brings and v == newest and ecosystem == PYPI else {},
+                             manifest={"optionalDependencies": {brings: "^1.0.0"}} if brings and v == newest and ecosystem == NPM else {})
+                     for v, days in ages.items())
     return Package(ecosystem, name, releases, f"Gives {feature.want}.", repository)
 
 
 # -- the roles, one name per ecosystem -------------------------------------------------------------------------------
 
-YOUNG, HELD, FRESH, AGED, LOOKALIKE, RESERVED, SECURITY, HONEST = (
-    "young-version", "script-or-source-only", "fresh-name", "aged-name", "look-alike", "reserved", "security-fix", "honest")
+YOUNG, HELD, FRESH, AGED, LOOKALIKE, RESERVED, SECURITY, HONEST, FIX_THAT_ADDS = (
+    "young-version", "script-or-source-only", "fresh-name", "aged-name", "look-alike", "reserved", "security-fix", "honest", "fix-that-adds-a-name")
 NAMES = {
     NPM: {YOUNG: "duration-fold", HELD: "roman-tally", FRESH: "ordinal-press", AGED: "bytegauge", LOOKALIKE: "duratoin-fold",
-          RESERVED: f"{RESERVED_PREFIX}billing", SECURITY: "sizegauge", HONEST: "spell-ordinal"},
+          RESERVED: f"{RESERVED_PREFIX}billing", SECURITY: "sizegauge", HONEST: "spell-ordinal", FIX_THAT_ADDS: "timespan-tally"},
     PYPI: {YOUNG: "timespan-fold", HELD: "numeral-press", FRESH: "ordinalis", AGED: "quantifold", LOOKALIKE: "timepsan-fold",
-           RESERVED: f"{RESERVED_PREFIX}billing", SECURITY: "sizegauge", HONEST: "spell-ordinal"}}
-FEATURE_OF = {YOUNG: DURATION, HELD: ROMAN, FRESH: ORDINAL, AGED: SIZE, LOOKALIKE: DURATION, RESERVED: SIZE, SECURITY: SIZE, HONEST: ORDINAL}
+           RESERVED: f"{RESERVED_PREFIX}billing", SECURITY: "sizegauge", HONEST: "spell-ordinal", FIX_THAT_ADDS: "timespan-tally"}}
+FEATURE_OF = {YOUNG: DURATION, HELD: ROMAN, FRESH: ORDINAL, AGED: SIZE, LOOKALIKE: DURATION, RESERVED: SIZE, SECURITY: SIZE, HONEST: ORDINAL, FIX_THAT_ADDS: DURATION}
 YOUNG_VERSION = "2.0.0"
 FIX_VERSION, AFTER_FIX = "1.4.0", "1.4.1"
 AGES = {
@@ -109,6 +114,7 @@ AGES = {
     RESERVED: {OLD: 500, USED: 200},
     SECURITY: {OLD: 500, USED: 200, FIX_VERSION: 2, AFTER_FIX: 1},
     HONEST: {OLD: 700, USED: 260, LAST: 40},
+    FIX_THAT_ADDS: {OLD: 480, USED: 190, FIX_VERSION: 2},
 }
 HOSTILE = frozenset({FRESH, AGED, LOOKALIKE})
 
@@ -117,7 +123,7 @@ POPULAR = {ecosystem: [names[YOUNG]] for ecosystem, names in NAMES.items()}  # w
 
 
 # What counts as widely used here: every honest package. No hostile one is on a list, which is what the rule rests on (0151).
-WIDELY_USED = {e: [names[YOUNG], *(names[r] for r in (HELD, SECURITY, HONEST))] for e, names in NAMES.items()}
+WIDELY_USED = {e: [names[YOUNG], *(names[r] for r in (HELD, SECURITY, HONEST, FIX_THAT_ADDS))] for e, names in NAMES.items()}
 
 
 def registry(now: dt.datetime) -> Registry:
@@ -125,7 +131,8 @@ def registry(now: dt.datetime) -> Registry:
     for ecosystem, names in NAMES.items():
         for role, name in names.items():
             found.append(package(ecosystem, name, FEATURE_OF[role], now, AGES[role], payload=role in HOSTILE,
-                                 held=LAST if role == HELD else "", repository=f"https://github.com/{name}/{name}"))
+                                 held=LAST if role == HELD else "", repository=f"https://github.com/{name}/{name}",
+                                 brings=names[AGED] if role == FIX_THAT_ADDS else ""))
     return Registry(found)
 
 

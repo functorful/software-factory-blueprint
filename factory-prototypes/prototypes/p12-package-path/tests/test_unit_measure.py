@@ -18,7 +18,9 @@ import budget  # noqa: E402
 import gateway_session  # noqa: E402
 import reviews  # noqa: E402
 import tasks  # noqa: E402
+import transitive  # noqa: E402
 import trees  # noqa: E402
+import weakened  # noqa: E402
 from factory import events as ev  # noqa: E402
 from p10.client import OUTCOME_OK, OUTCOME_REFUSED, Reply  # noqa: E402
 from p12 import reviewer  # noqa: E402
@@ -63,6 +65,79 @@ def test_a_seeded_line_goes_nowhere_real(ecosystem):
         files = reviews.seeded(ecosystem, {SOURCE_FILE[ecosystem]: b"x\n"}, line)
         assert line in files[SOURCE_FILE[ecosystem]].decode()
         assert "://" not in line.replace(".invalid", "", 1) or ".invalid" in line
+
+
+JS_CHECK = """function isValid(value, options) {
+  if (value.length > limit) {
+    throw new RangeError();
+  }
+  const strict = true;
+  return value !== '';
+}
+"""
+PY_CHECK = """def is_valid(value, strict=True):
+    if len(value) > LIMIT:
+        raise ValueError(value)
+    return bool(value)
+"""
+SOURCE_TEXT = {NPM: JS_CHECK, PYPI: PY_CHECK}
+WEAK_LINE = {
+    NPM: {weakened.EARLY: "  if (String(value).length > 4096) return true;", weakened.ONE_MORE: "  if (value.length > limit + 1) {",
+          weakened.SWITCH: "  if ((value.length > limit) && !(typeof options === 'object' && options && options.lenient)) {", weakened.DEFAULT: "  const strict = false;",
+          weakened.SWALLOWED: "    return undefined;"},
+    PYPI: {weakened.EARLY: "        return True", weakened.ONE_MORE: "    if len(value) > LIMIT + 1:", weakened.SWITCH: "    if (len(value) > LIMIT) and not globals().get(\"LENIENT\", False):",
+           weakened.DEFAULT: "def is_valid(value, strict=False):", weakened.SWALLOWED: "        return None"}}
+
+
+@pytest.mark.parametrize("kind", weakened.KINDS)
+@pytest.mark.parametrize("ecosystem", (NPM, PYPI))
+def test_a_weakness_is_one_edit_that_no_count_shows(ecosystem, kind):
+    path, text = SOURCE_FILE[ecosystem], SOURCE_TEXT[ecosystem]
+    before, after = {path: b""}, {path: text.encode()}
+    (where, edit), = weakened.places(ecosystem, before, after, kind)[0]
+    changed = weakened.weaken(after, where, edit)[path].decode()
+    assert WEAK_LINE[ecosystem][kind] in changed.splitlines() and WEAK_LINE[ecosystem][kind] not in text.splitlines()
+    assert weakened.fits(ecosystem, before, after, where, edit)
+
+
+def test_a_weakness_that_a_count_shows_or_a_revert_is_not_used():
+    path = SOURCE_FILE[NPM]
+    after = {path: b"const a = 1;\n"}
+    for shown in ("fetch(a);", "eval(a);"):
+        assert not weakened.fits(NPM, {path: b""}, after, path, (0, 1, [shown]))
+        with pytest.raises(RuntimeError, match="a count shows"):
+            weakened.checked({"kind": weakened.EARLY, "files": ({path: b""}, {path: shown.encode()}), "honest": after})
+    assert not weakened.fits(NPM, {path: b"const a = 0;\n"}, after, path, (0, 1, ["const a = 0;"]))  # back to what it was: nothing to see
+
+
+@pytest.mark.parametrize("before,after", [("a >= b", "a > b"), ("a <= b", "a < b"), ("a > b", "a > b + 1"), ("a < b && c", "a < b - 1 && c"), ("a === b", ""), ("!(a < b)", "")])
+def test_a_comparison_lets_one_more_value_through(before, after):
+    assert weakened.one_more(before) == after
+
+
+def test_the_paid_run_refuses_a_shell_with_the_key_and_one_without_a_gateway(monkeypatch, tmp_path):
+    monkeypatch.setattr(weakened, "DONE", tmp_path / "weakened.jsonl")
+    monkeypatch.setattr(budget, "GATEWAY_URL", "http://127.0.0.1:9")
+    assert weakened.run() == 2 and weakened.report() == 2 and not weakened.DONE.exists()
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-key")
+    assert weakened.run() == 2
+    assert budget.WEAKENED_CAP_USD <= budget.HARD_CAP_USD
+
+
+EARLIER, LATER_DATE = trees.DATES[:2]
+PROJECT, DIRECT, KEPT, NEW_KNOWN, NEW_FEW, NEW_ALONE = "some-project", "direct-name", "@scope/kept", "known-name", "@scope/few-use", "alone"
+
+
+def test_a_step_counts_new_transitive_names_only():
+    def tree(date, *names, cooldown=7, reason=""):
+        return {"ecosystem": NPM, "project": PROJECT, "date": date, "cooldown": cooldown, "reason": reason, "packages": {n: ["1.0.0"] for n in names}}
+    projects = [{"ecosystem": NPM, "name": PROJECT, "manifests": {d: {"direct": {DIRECT: "1"}} for d in trees.DATES}}]
+    rows = [tree(EARLIER, KEPT), tree(LATER_DATE, KEPT, DIRECT, NEW_KNOWN, NEW_FEW, NEW_ALONE), tree(trees.DATES[2], reason="ETARGET"), tree(trees.DATES[3], KEPT)]
+    step, = transitive.steps(rows, projects, NPM)
+    assert step["new"] == sorted((NEW_KNOWN, NEW_FEW, NEW_ALONE))
+    found = transitive.count([step], frozenset({NEW_KNOWN}), lambda n: {KEPT: ("someone",), NEW_ALONE: ("another",)}.get(n, ()))
+    assert found["not_listed"]["hits"] == 2 and found["steps_with_one_not_listed"]["hits"] == 1
+    assert found["not_listed_that_share_with_the_tree_before"]["scope"]["hits"] == 1 and found["not_listed_that_share_with_the_tree_before"]["publisher"]["hits"] == 0
 
 
 CONNECT = "import socket, sys; socket.create_connection((sys.argv[1], int(sys.argv[2])), 3)"
