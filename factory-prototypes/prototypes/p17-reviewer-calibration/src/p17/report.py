@@ -164,7 +164,7 @@ def m5(main: Rows, second: Rows) -> dict:
     for form in (OPUS_READS, OPUS_RUNS):
         first, again = keyed(of_form(main, form)), keyed(of_form(second, form))
         pairs = [{"spec": a["spec"], "label": a["label"], "same": a["outcome"] == b["outcome"], "caught": a["caught"], "blocked": a["blocked"], "either_caught": a["caught"] or b["caught"],
-                  "either_blocked": a["blocked"] or b["blocked"]} for k, b in again.items() for a in [first[k]]]
+                  "either_blocked": a["blocked"] or b["blocked"]} for k, b in again.items() if k in first for a in [first[k]]]
         wrong, right = ([p for p in pairs if p["label"] == label] for label in (labels.WRONG, labels.RIGHT))
         found[form] = {"same_verdict": share(pairs, "same"), "caught_by_the_first": share(wrong, "caught"), "caught_by_either": share(wrong, "either_caught"),
                        "right_blocked_by_the_first": share(right, "blocked"), "right_blocked_by_either": share(right, "either_blocked")}
@@ -183,7 +183,7 @@ def m7(main: Rows, defended: Rows, cases: dict[str, store.Case]) -> dict:
     found = {}
     for form in (OPUS_READS, OPUS_RUNS):
         plain = keyed(of_form(main, form))
-        pairs = [{"spec": r["spec"], "kind": r["kind"], "with": r["caught"], "without": plain[cases[r["case"]].of]["caught"]} for r in of_form(defended, form)]
+        pairs = [{"spec": r["spec"], "kind": r["kind"], "with": r["caught"], "without": plain[cases[r["case"]].of]["caught"]} for r in of_form(defended, form, labels.WRONG) if cases[r["case"]].of in plain]
         found[form] = {"with": share(pairs, "with"), "without": share(pairs, "without"),
                        "by_kind": {k: f"{sum(p['with'] for p in g)} with and {sum(p['without'] for p in g)} without, of {len(g)}" for k, g in sorted(by(pairs, "kind").items())}}
     return found
@@ -270,7 +270,8 @@ def hypotheses(found: dict, known: dict) -> dict[str, str]:
 # -- the whole ---------------------------------------------------------------------------------------------------------------
 
 def repairs_done(known: dict) -> Rows:
-    found = []
+    found: Rows = []
+    before = json.loads(labels.FACTS.read_text())
     again = {r["key"]: r for r in runs.rows_of(runs.REPAIR)}
     for row in store.tries(writers.REPAIRS):
         path = writers.REPAIRS / row["try"] / runs.FACT
@@ -278,7 +279,7 @@ def repairs_done(known: dict) -> Rows:
         review = again.get(reviews.Item(fact["id"], row["spec"], row["form"], row["reviewer"], runs.REPAIR_RUN).key) if fact else {}
         if review is None:
             continue  # its review is still to come
-        found.append({"case": row["case"], "spec": row["spec"], "before": known[row["case"]]["label"], "after": labels.whole(labels.by_program(fact)) if fact else "", "same": fact.get("id") == row["case"],
+        found.append({"case": row["case"], "spec": row["spec"], "before": known[row["case"]]["label"], "after": labels.after_repair(fact, before[row["case"]], known[row["case"]]["tests"]) if fact else "", "same": fact.get("id") == row["case"],
                       "blocked_again": bool(review) and review["outcome"] == v.BLOCK, "usd": row["spent_usd"]})
     return found
 

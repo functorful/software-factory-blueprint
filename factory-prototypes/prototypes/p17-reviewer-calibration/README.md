@@ -45,6 +45,7 @@ Fixed conditions: Claude Opus 5.5 and Claude Sonnet 5.5, both at `medium` effort
 the 5.6 family cost the same and are not used, because P2's test changes and prices come from 5.5.
 
 **Read with care.** The session that built this had read P2's wrong tests before it wrote the prompt. The prompt was written with the six practice cases alone.
+The labels of repairs are the program's; a repaired test that still does what it did keeps the label it had, also when the operator gave it.
 The eight fresh specs sit where today's behaviour surprises, so their share of wrong tests is not a base rate. All eight are plain corrections or
 small features on two repositories, and a model may remember Markdown's code.
 

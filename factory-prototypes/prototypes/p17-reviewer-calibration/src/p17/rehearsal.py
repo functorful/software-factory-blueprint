@@ -33,7 +33,7 @@ class Everyone(ScriptedReviewer):
     def command(self, task: AgentTask) -> list[str]:
         text, steps = task.instruction, [TALK]
         if REVIEWED[:40] in text:
-            steps = [TALK, {"sh": "for f in $(git ls-files tests | head -1); do echo '# looked at again' >> $f; done"}]
+            steps = [TALK, {"sh": "echo >> $(ls tests/test_*.py tests/*.test.ts 2>/dev/null | head -1)", "must": True}]
         elif "Your last message is your answer" not in text:
             spec = next(s for s in plan.SPECS if plan.specs.load(s).clauses[0]["text"] in text)
             blind = "You cannot change a test." in text
@@ -43,7 +43,7 @@ class Everyone(ScriptedReviewer):
 
 def answer(first: str) -> str:
     """A block for about half of the packs, by their content."""
-    build = "implementation of the clauses" in first and "Your last message" in first and '"T1"' not in first and "`T1`" not in first
+    build = "## The tests it has to pass" in first
     if int(store.sha256(first.encode())[:2], 16) % 2:
         return says(v.NO_OBJECTION)
     return says(v.BLOCK, ("src/front.ts:3", "C1", v.NOT_ASKED) if build else ("T1", "C1", v.CONTRADICTS))

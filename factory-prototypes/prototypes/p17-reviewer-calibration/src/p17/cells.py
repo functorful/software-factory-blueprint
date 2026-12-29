@@ -98,7 +98,7 @@ class Cells:
                 seed=lambda folder: repos.write_files(folder, files), stop_when=over, repository=repository, terms=CellTerms(policy, models, budget, record),
                 extra_mounts=[*self.session.own_mounts[repository], *mounts])
         except Exception as exc:  # noqa: BLE001 - nothing ran, or Z1 failed: not a result
-            error = f"{type(exc).__name__}: {exc}"[:300]
+            error = f"{type(exc).__name__}: ...{str(exc)[-300:]}"  # what went wrong stands at the end
         seconds, until = time.monotonic() - began, time.monotonic() + w.SETTLE_S
         while time.monotonic() < until and (budget.held_usd > 0 or record.open_calls()):  # an answer still coming in is paid for
             time.sleep(0.5)

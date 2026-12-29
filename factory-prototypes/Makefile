@@ -562,7 +562,7 @@ p17-cells: setup  ## free check 5: every ending of a review in a real cell, and 
 	FACTORY_RECORD=1 $(PYTEST) $(P17)/tests/test_p17_endings.py
 
 p17-rehearsal: setup  ## pilot, run, labels, repairs and report in small, with scripted agents
-	rm -rf $(P17_REHEARSAL)
+	@if [ -d $(P17_REHEARSAL) ]; then chmod -R u+w $(P17_REHEARSAL) && rm -rf $(P17_REHEARSAL); fi
 	FACTORY_P17_STATE=$(CURDIR)/$(P17_REHEARSAL) $(P17_PY) -m p17.rehearsal
 
 p17: p17-unit p17-cases p17-cells p17-rehearsal

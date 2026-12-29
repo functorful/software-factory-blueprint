@@ -43,6 +43,13 @@ def test_the_operator_has_the_last_word_and_a_defended_case_follows_its_source()
     assert found[case.id]["by"] == labels.OPERATOR
 
 
+def test_a_repair_keeps_the_operators_label_where_nothing_changed():
+    known = {A: labels.UNCLEAR, B: labels.RIGHT}
+    assert labels.after_repair(fact([A]), fact([A]), known) == labels.UNCLEAR
+    assert labels.after_repair(fact(), fact([A]), known) == labels.RIGHT
+    assert labels.after_repair(fact([A, B]), fact([A]), known) == labels.WRONG
+
+
 def test_judging_stops_at_the_first_wrong_test_and_can_go_on_later(tmp_path, monkeypatch):
     monkeypatch.setattr(judge, "shown", lambda *a: "")
     items = [{"case": "c000", "tests": [A, B]}, {"case": "c001", "tests": [A]}]

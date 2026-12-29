@@ -80,6 +80,12 @@ def settled(cases: list[Case], facts: dict[str, dict], answers: list[dict]) -> d
     return found
 
 
+def after_repair(fact: dict, before: dict, known: dict[str, str]) -> str:
+    """The label of a repaired change. A test that still does what it did keeps the label it had, the operator's too."""
+    then, now = by_program(before), by_program(fact)
+    return whole({t: known[t] if t in known and then[t] == label else label for t, label in now.items()})
+
+
 def write(found: dict[str, dict]) -> str:
     text = json.dumps(found, indent=1, sort_keys=True, ensure_ascii=False)
     FILE.write_text(text)
