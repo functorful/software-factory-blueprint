@@ -47,7 +47,8 @@ def test_the_pilot_the_run_and_the_report(session, quick, monkeypatch):
     table = found["m3"]["per_check_and_fault"]
     assert table[f"{run.READ}/{checks.MODEL}"][broken.AGAINST_PRODUCT] == "not shown"
     assert table[run.CRITIC][broken.AGAINST_PRODUCT] == {"caught": 4, "of": 4, "only_differs_from_the_example": 0}
-    assert found["m7"]["pattern_at_least_as_good"] == 8
+    assert found["m7"][report.AS_RUN]["pattern_at_least_as_good"] == 8
+    assert found["m7"][report.REPAIRED]["refused"] == 0
 
 
 def test_the_run_refuses_without_a_pilot(session):

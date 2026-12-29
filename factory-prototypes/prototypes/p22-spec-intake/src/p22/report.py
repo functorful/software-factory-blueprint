@@ -14,12 +14,13 @@ from statistics import mean
 from factory import manifest
 from p10.store import Records
 from p2 import stats
-from p22 import broken, budget, checks, form, ideas, judge, labels, live, person, run, scorer
+from p22 import broken, budget, checks, form, ideas, judge, labels, live, person, planner, run, scorer
 from p22.ideas import OBSERVED, REAL
 from p22.state import ROOT, p22_state
 
 NOT_MEASURED = "not measured"
 OPENING = "opening-alone"
+AS_RUN, REPAIRED = "as_run", "with_the_schema_fault_repaired"
 KINDS_OF_CASE = (form.NORMAL, *form.CASES)
 P2_PAID = {"abbr-first-only", "table-short-rows", "text-preview", "title-tidy"}
 
@@ -169,14 +170,25 @@ def m6(res: Results) -> dict:
             "note": "one person and two chats: an anecdote"}
 
 
+def repaired(plan: dict, name: str) -> dict:
+    """The plan with what the answer's schema left no room for (record 0215): the script names the spec and writes the ids in small letters."""
+    small = lambda task: task | {"id": task["id"].lower(), "needs": [n.lower() for n in task["needs"]]} | ({"tests_from": task["tests_from"].lower()} if "tests_from" in task else {})  # noqa: E731
+    return plan | {"spec": planner.by_pattern(name)["spec"], "tasks": [small(t) for t in plan["tasks"]]}
+
+
 def m7(res: Results) -> dict:
     rows = [r for r in res.store.items().values() if r["kind"] == run.PLAN]
     if not rows:
         return {"value": NOT_MEASURED}
-    done = [r["compared"] for r in rows if "compared" in r]
     good = lambda d: not d["planner"]["refused_for"] and d["planner"]["usd"] + d["planner"]["own_usd"] < d["pattern"]["usd"]  # noqa: E731
-    return {"specs": len(rows), "refused": sum(bool(d["planner"]["refused_for"]) for d in done), "planner_cheaper_and_valid": sum(good(d) for d in done),
-            "pattern_at_least_as_good": len(rows) - sum(good(d) for d in done), "planner_usd": round(mean(r["usd"] for r in rows), 4), "rows": done}
+
+    def judged(done: list[dict]) -> dict:
+        return {"refused": sum(bool(d["planner"]["refused_for"]) for d in done), "planner_cheaper_and_valid": sum(good(d) for d in done),
+                "pattern_at_least_as_good": len(rows) - sum(good(d) for d in done), "rows": done}
+
+    answered = [r for r in rows if "compared" in r]
+    return {"specs": len(rows), "planner_usd": round(mean(r["usd"] for r in rows), 4), AS_RUN: judged([r["compared"] for r in answered]),
+            REPAIRED: judged([planner.compared(r["spec"], repaired(r["plan"], r["spec"]), r["usd"]) for r in answered])}
 
 
 def m8(res: Results) -> dict:
@@ -196,8 +208,6 @@ def m8(res: Results) -> dict:
 
 def _p2_paid() -> dict:
     """What P2's price per type of task gives for the same four specs, on the starting model."""
-    from p22 import planner
-
     return {n: planner.price(planner.by_pattern(n), broken.p2_specs()[n]["spec"]["product"])["usd"] for n in sorted(P2_PAID)}
 
 
