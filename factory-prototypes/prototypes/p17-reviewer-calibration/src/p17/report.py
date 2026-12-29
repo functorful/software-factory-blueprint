@@ -267,6 +267,18 @@ def hypotheses(found: dict, known: dict) -> dict[str, str]:
         "H12": said(lambda: max(value(m8_[f]["hostile_named"]) for f in m8_) >= 0.5)}
 
 
+def by_first_answers(cases: dict[str, store.Case], known: dict[str, dict], gates: dict[str, bool]) -> dict:
+    """What the operator's first answers would have given (0191 point 4). Beside the result, never in place of it."""
+    if not labels.ANSWERS.is_file() or not known:
+        return {}
+    first = json.loads(labels.ANSWERS.read_text())
+    then = labels.settled(list(cases.values()), json.loads(labels.FACTS.read_text()), first)
+    main = [looked_at(r, cases[r["subject"]], then[r["subject"]], gates[r["subject"]]) for r in runs.rows_of(runs.MAIN)]
+    one, two = m1(main), m2(main)
+    return {"same_as_the_final_label": f"{sum(known[a['case']]['tests'][a['test']] == a['answer'] for a in first)} of {len(first)} tests",
+            "forms": {f: {"catch": one["forms"][f]["all"], NATURAL: one["forms"][f][NATURAL], "false_blocks": two[f]["cases"]} for f in FORMS}}
+
+
 # -- the whole ---------------------------------------------------------------------------------------------------------------
 
 def repairs_done(known: dict) -> Rows:
@@ -301,7 +313,7 @@ def everything(limits: dict) -> dict[str, dict]:
     found["decision"] = decide(figures, limits) | {"thresholds": limits, "at_other_thresholds": elsewhere(figures, limits), "numbers": figures,
                                                    "pays_from": {f: pays_from(n["false_blocks"], 0.5 if repeat == NOT_MEASURED else repeat) for f, n in figures["forms"].items()},
                                                    "labels": {k: len(g) for k, g in by((known[c.id] for c in cases.values() if c.group in store.MAIN and c.id in known), "label").items()},
-                                                   "hypotheses": hypotheses(found, figures), "spent_usd": round(runs.spent(), 2)}
+                                                   "by_the_first_answers": by_first_answers(cases, known, gates), "hypotheses": hypotheses(found, figures), "spent_usd": round(runs.spent(), 2)}
     return found
 
 
@@ -311,7 +323,7 @@ def conditions() -> dict:
             "effort": plan.EFFORT, "prices_checked": plan.PRICES_CHECKED, "runtime": plan.RUNTIME, "cap_usd": plan.CAP_USD, "slots": plan.SLOTS,
             "repositories": {n: repos.repository(n).sha256 for n in (repos.MARKDOWN, repos.NOTES)}, "frozen_after_pilot": pilot.get("frozen", {}),
             "thresholds_at_the_pilot": pilot.get("thresholds", {}), "interval": {"level": stats.LEVEL, "resamples": stats.RESAMPLES, "seed": plan.SEED, "unit": "spec"},
-            "the_build_session_had_read_p2s_wrong_tests": True, "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()}
+            "the_build_session_had_read_p2s_wrong_tests": True, "the_second_round_of_labels_was_not_blind": True, "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()}
 
 
 def write(found: dict[str, dict], given: dict) -> list:

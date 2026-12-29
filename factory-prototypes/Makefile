@@ -546,7 +546,7 @@ p17-help:
 	@echo "make p17-approve KEY=<handle> OPERATOR=<id> - read and approve eight short specs, one touch each (about 25 minutes)"
 	@echo "make p17-pilot KEY=<handle> - 24 reviews of practice cases, cap \$$4, then the projection (ANTHROPIC_API_KEY in this shell only)"
 	@echo "make p17-run KEY=<handle>   - first the test changes and blind builds, then stops for the labels; again: the reviews and repairs (CUT=1..3)"
-	@echo "make p17-judge   - label 20 test changes without the program's label (about 25 minutes), between the two runs"
+	@echo "make p17-judge   - label 20 test changes without the program's label, then the plain questions no check settles, between the two runs"
 	@echo "make p17-report  - P17-M1 to M8 and the decision, signed from a clean tree (no model call); CATCH=40 BLOCKS=15 DROP=20 for a what-if"
 
 p17-unit: setup

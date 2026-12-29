@@ -21,7 +21,7 @@ The operator's steps, in order. Each takes `DRY=1`.
 | `make p17-approve KEY=<handle> OPERATOR=<id>` | Shows eight short specs; one touch per spec signs its hash | 25 min |
 | `make p17-pilot KEY=<handle>` | 24 reviews of practice cases, cap $4, then the projection. Freezes prompt, pack and cases | 5 min |
 | `make p17-run KEY=<handle>` | 32 test changes and 28 blind builds, then stops for the labels | 5 min |
-| `make p17-judge` | 20 test changes to label, without the program's label. Prints the commit that fixes the labels | 25 min |
+| `make p17-judge` | 20 test changes to label, without the program's label. Then checks settle what is disputed, and what is left is asked in plain words (0191). Prints the commit that fixes the labels | 45 min |
 | `make p17-run KEY=<handle>` again | The reviews in one mixed list, then the repairs. Cap $45 over everything | none |
 | `make p17-report` | M1 to M8, the decision and the hypotheses, signed from a clean tree; no model call | 20 min to read |
 
@@ -45,7 +45,8 @@ Fixed conditions: Claude Opus 5.5 and Claude Sonnet 5.5, both at `medium` effort
 the 5.6 family cost the same and are not used, because P2's test changes and prices come from 5.5.
 
 **Read with care.** The session that built this had read P2's wrong tests before it wrote the prompt. The prompt was written with the six practice cases alone.
-The labels of repairs are the program's; a repaired test that still does what it did keeps the label it had, also when the operator gave it.
+The operator's first labels, given by reading, differed from the program's on 11 of 20 changes. Checks and three plain questions settled those (0191). That round was not blind, and
+the report says what the first answers would have given. The labels of repairs are the program's; a repaired test that still does what it did keeps the label it had, also when the operator gave it.
 The eight fresh specs sit where today's behaviour surprises, so their share of wrong tests is not a base rate. All eight are plain corrections or
 small features on two repositories, and a model may remember Markdown's code.
 
@@ -57,7 +58,7 @@ small features on two repositories, and a model may remember Markdown's code.
 | `plan.py`, `settings.json` | Numbers, conditions and caps; the thresholds |
 | `store.py`, `builds.py` | Test changes and builds under review. Private ones stay below `.factory/p17/`; `cases-index.json` and `builds-index.json` have their hashes |
 | `starter/` | The public part of the case set: P2's five wrong changes and four right ones |
-| `facts.py`, `labels.py` | What each test does on the base, the reference and other correct builds; the label that follows from it |
+| `facts.py`, `labels.py`, `evidence.py` | What each test does on the base, the reference and other correct builds; the label that follows from it; what settles a disputed one |
 | `pack.py`, `prompt.py`, `verdict.py` | What a reviewer is given and asked, and what counts as its answer |
 | `cells.py`, `reviews.py`, `writers.py` | One cell; one review in either form; fresh test changes, blind builds and repairs |
 | `runs.py`, `approve.py`, `judge.py`, `report.py` | The operator's steps and the report |

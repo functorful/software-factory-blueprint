@@ -1,4 +1,5 @@
-"""OPERATOR STEP: label twenty test changes without seeing the program's label (0181 point 4). Then the labels are fixed.
+"""OPERATOR STEP: label twenty test changes without seeing the program's label (0181 point 4). Then checks settle what is
+disputed, and what no check settles is asked again in plain words (0191). Then the labels are fixed.
 
     python -m p17.judge      python -m p17.judge --dry-run
 """
@@ -62,6 +63,36 @@ def run(cases: dict[str, Case], items: list[dict], ask=input, path=labels.ANSWER
     return kept
 
 
+def second(rows: list[dict], asked: list[dict], ask=input, path=labels.SECOND) -> list[dict]:
+    """The second round (0191): what a check settled, and the operator's answers to the plain questions. Kept after each."""
+    kept = [k for k in json.loads(path.read_text()) if k["by"] == labels.OPERATOR] if path.is_file() else []
+    settled = [{"case": r["case"], "test": r["test"], "answer": r["label"], "why": r["because"], "by": labels.CHECK} for r in rows if r["label"]]
+    print(f"{len(rows)} tests looked at again: {len(settled)} settled by a check, {len(asked)} for you.")
+    for n, question in enumerate(asked, 1):
+        if any((k["case"], k["test"]) == (question["case"], question["test"]) for k in kept):
+            continue
+        options = question["options"]
+        print(f"\n{'=' * 100}\nQuestion {n} of {len(asked)}\n\n{question['ask']}\n\n" + "\n".join(f"  {key}. {text}" for key, (text, _) in options.items()) + "\n")
+        while (answer := ask(f"Your answer [{'/'.join(options)}]: ").strip().lower()) not in options:
+            pass
+        kept.append({"case": question["case"], "test": question["test"], "answer": options[answer][1], "why": options[answer][0], "by": labels.OPERATOR})
+        path.write_text(json.dumps(settled + kept, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(settled + kept, indent=1, ensure_ascii=False))
+    return settled + kept
+
+
+def looked_up(cases: dict[str, Case], items: list[dict], known: dict[str, dict], first: list[dict]) -> list[dict]:
+    """The checks' answers, from the file if they have run on these first answers. Repository code runs in gate cells alone."""
+    from adapters.sandbox.apple_container.adapter import AppleContainerRuntime
+    from p17 import evidence, facts
+    given = store.sha256(json.dumps(first, sort_keys=True).encode())
+    kept = json.loads(evidence.FILE.read_text()) if evidence.FILE.is_file() else {}
+    if kept.get("first") != given:
+        kept = {"first": given, "rows": evidence.gather(facts.bed(AppleContainerRuntime(), "evidence"), cases, items, known, first)}
+        evidence.FILE.write_text(json.dumps(kept, indent=1, ensure_ascii=False))
+    return kept["rows"]
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="p17-judge")
     parser.add_argument("--dry-run", action="store_true")
@@ -73,9 +104,12 @@ def main(argv: list[str]) -> int:
     if args.dry_run:
         print(f"dry run: {len(items)} test changes would be shown. Nothing was asked.")
         return 0
-    answers = run(cases, items)
-    digest = labels.write(labels.settled(list(cases.values()), json.loads(labels.FACTS.read_text()), answers))
-    print(f"{len(items)} test changes judged. The labels hash to {digest}.\nCommit the hash before a review starts, then go on:\n"
+    from p17 import evidence
+    known = json.loads(labels.FACTS.read_text())
+    rows = looked_up(cases, items, known, run(cases, items))
+    answers = second(rows, evidence.questions(rows))
+    digest = labels.write(labels.settled(list(cases.values()), known, answers))
+    print(f"\n{len(items)} test changes judged. The labels hash to {digest}.\nCommit the hash before a review starts, then go on:\n"
           "  git add prototypes/p17-reviewer-calibration && git commit -m 'P17: labels fixed'\n  make p17-run")
     return 0
 

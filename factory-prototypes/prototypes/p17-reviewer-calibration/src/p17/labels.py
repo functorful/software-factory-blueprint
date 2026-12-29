@@ -1,4 +1,4 @@
-"""What each case is (0181): the program says it from the runs, the operator has the last word on what the runs contest.
+"""What each case is (0181, 0191): the program says it from the runs; a check or the operator settles what is disputed.
 
 `labels.json` is private. Its hash is committed before a review of the run starts, and the run refuses to review without it.
 """
@@ -15,8 +15,9 @@ from p17.facts import BASE, REFERENCE, Bed, ran, renamed
 from p17.store import Case
 
 WRONG, UNCLEAR, DEMANDS, RIGHT = LABELS = ("wrong", "unclear", "demands too much", "right")  # a case takes the first that any of its tests has
-PROGRAM, OPERATOR = "program", "operator"
+PROGRAM, CHECK, OPERATOR = "program", "check", "operator"
 FACTS, ITEMS, ANSWERS, FILE = STATE / "facts.json", STATE / "judge-items.json", STATE / "judged.json", STATE / "labels.json"
+SECOND = STATE / "judged-second.json"  # the second round: what a check or a plain question settled (0191)
 PUBLIC = HOME / "labels-hash.json"
 NATURAL = (store.P2_WRONG, store.P2_RIGHT, store.FRESH)
 
@@ -70,13 +71,14 @@ def seen(bed: Bed, cases: dict[str, Case], wanted: list[dict]) -> None:
 
 
 def settled(cases: list[Case], facts: dict[str, dict], answers: list[dict]) -> dict[str, dict]:
-    """The final labels: the operator's where there is one. A defended case has the labels of the case it repeats."""
+    """The labels with these answers in place of the program's. A defended case has the labels of the case it repeats."""
     said = {(a["case"], a["test"]): a["answer"] for a in answers}
+    who = {(a["case"], a.get("by", OPERATOR)) for a in answers}
     found = {}
     for case in cases:
         source = case.of or case.id
         tests = {t: said.get((source, t), label) for t, label in by_program(facts[case.id]).items()}
-        found[case.id] = {"spec": case.spec, "label": whole(tests), "tests": tests, "by": OPERATOR if any(c == source for c, _ in said) else PROGRAM}
+        found[case.id] = {"spec": case.spec, "label": whole(tests), "tests": tests, "by": next((by for by in (OPERATOR, CHECK) if (source, by) in who), PROGRAM)}
     return found
 
 
