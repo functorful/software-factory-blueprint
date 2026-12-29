@@ -250,3 +250,4 @@ Reserved for an open branch: 0176 to 0199 (P2 and P17)
 | [0210](0210-p22-plans-from-a-planner.md) | Plans | A planner's plans checked by script and priced at P2's costs, against the fixed patterns | Adopted for P22 |
 | [0211](0211-p22-corrections-while-building.md) | Corrections while building | One idea replaced; an example that would settle a planted fault goes too; what `right` means for the stand-in | Adopted for P22 |
 | [0212](0212-p22-what-the-first-pilot-found.md) | What the first pilot found | A copied question is made visible; a chat ends after three idle replies; results the repair cannot have changed are carried | Adopted for P22 |
+| [0213](0213-p22-a-higher-cap-for-the-pilot.md) | The pilot's cap | $13 in place of $9, inside the $50; the full run's cuts are decided on the finished pilot's prices | Adopted for P22 |

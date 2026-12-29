@@ -1,6 +1,6 @@
 """The gateway session for P22 (operator step; record 0200). The only P22 process that holds the provider key.
 
-    ANTHROPIC_API_KEY=... python -m p22.gateway_session --cap 9       # the pilot
+    ANTHROPIC_API_KEY=... python -m p22.gateway_session --cap 13      # the pilot
     ANTHROPIC_API_KEY=... python -m p22.gateway_session --cap 50      # the run
 
 The cap is on the running total of P22's own ledger, so it holds across restarts.

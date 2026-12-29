@@ -8,7 +8,7 @@ from p10.budget import PER_CALL_CEILING_USD, LedgerSpend, soft_margin
 from p22.state import RUN, p22_state
 
 HARD_CAP_USD = 50.0
-PILOT_CAP_USD = 9.0
+PILOT_CAP_USD = 13.0  # 9 until the first pilot (record 0213)
 GO_ON_USD = 48.0  # the run may start at a projection of this or less
 RUN_IN_FLIGHT, PILOT_IN_FLIGHT = 4, 2
 GATEWAY_PORT = 8743

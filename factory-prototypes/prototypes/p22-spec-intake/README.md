@@ -6,7 +6,7 @@ Throwaway prototype. Work in the factory starts with a chat that turns two sente
 2. Do the critic and the independent readers find what is unclear in a finished spec?
 3. Does the person see a clause they never asked for, on the page they sign?
 
-The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0212.
+The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0213.
 
 **Status: the first pilot stopped at its cap** ($8.09 of $9, 23 of 30 units). It found a fault in the build, now repaired ([0212](../../docs/decisions/0212-p22-what-the-first-pilot-found.md)). No hypothesis has an answer yet, and the full run does not fit under $48 as planned.
 
@@ -44,7 +44,7 @@ make p22-help
 ```
 
 1. **Free, no operator:** `make p22-source` once, then `make p22`. The held-out ideas and the six pages are only on the build machine; elsewhere their tests are skipped.
-2. **Operator, paid.** In a shell of its own that holds `ANTHROPIC_API_KEY`: `make p22-gateway CAP=9`. In another shell without the key: `make p22-pilot`.
+2. **Operator, paid.** In a shell of its own that holds `ANTHROPIC_API_KEY`: `make p22-gateway CAP=13`. In another shell without the key: `make p22-pilot`.
    - It stops before the expensive part if an idea is not admitted, and ends with a projection.
    - Exit codes: 3 means calls were limited, start it again; 4 means it needs a look; 5 means it stopped at the cap.
 3. Restart the gateway with `make p22-gateway`, then `make p22-run`. It goes on where it stopped.
