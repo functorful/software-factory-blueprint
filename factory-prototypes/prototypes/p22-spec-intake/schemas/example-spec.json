@@ -1,0 +1,118 @@
+{
+ "schema": "spec/1",
+ "id": "short-slugs",
+ "title": "Limit the length of a post's slug",
+ "product": "blog",
+ "kind": "feature",
+ "goal": {
+  "problem": "Long titles make post addresses that mail clients break across lines.",
+  "outcome": "A caller can ask for a slug of a given length and gets one that still reads as words.",
+  "for": "Editors who share links to posts"
+ },
+ "components": {
+  "touches": [
+   "text",
+   "guide"
+  ],
+  "new": []
+ },
+ "non_goals": [
+  "Changing the slugs of posts that are already published"
+ ],
+ "clauses": [
+  {
+   "id": "TEXT-4",
+   "op": "add",
+   "text": "WHEN a caller gives a maximum length, the slug helper SHALL return a slug of at most that many characters.",
+   "examples": [
+    {
+     "id": "a",
+     "case": "normal",
+     "given": "title 'Hello brave new world'",
+     "when": "maximum length is 11",
+     "then": "'hello-brave'"
+    },
+    {
+     "id": "b",
+     "case": "boundary",
+     "given": "title 'Hello'",
+     "when": "maximum length is 5",
+     "then": "'hello'"
+    }
+   ],
+   "verify": "property",
+   "origin": {
+    "how": "said",
+    "ref": "turn-2",
+    "quote": "at most the length I ask for"
+   }
+  },
+  {
+   "id": "TEXT-5",
+   "op": "add",
+   "text": "WHEN a slug is shortened, the slug helper SHALL end it at a word boundary if the first word fits.",
+   "examples": [
+    {
+     "id": "a",
+     "case": "normal",
+     "given": "title 'Hello brave new world'",
+     "when": "maximum length is 13",
+     "then": "'hello-brave'"
+    },
+    {
+     "id": "b",
+     "case": "boundary",
+     "given": "title 'Incomprehensible'",
+     "when": "maximum length is 6",
+     "then": "'incomp'"
+    }
+   ],
+   "verify": "example",
+   "origin": {
+    "how": "proposed",
+    "ref": "turn-3"
+   }
+  },
+  {
+   "id": "TEXT-6",
+   "op": "add",
+   "text": "IF the maximum length is below 1, THEN the slug helper SHALL raise ValueError.",
+   "examples": [
+    {
+     "id": "a",
+     "case": "invalid",
+     "given": "title 'Hello'",
+     "when": "maximum length is 0",
+     "then": "ValueError"
+    }
+   ],
+   "verify": "example",
+   "origin": {
+    "how": "proposed",
+    "ref": "turn-4"
+   }
+  }
+ ],
+ "contracts": [],
+ "decisions": [
+  {
+   "question": "What happens when the first word alone is too long?",
+   "answer": "Cut it at the maximum length.",
+   "how": "answered"
+  },
+  {
+   "question": "What does a call without a maximum length do?",
+   "answer": "The same as today.",
+   "how": "accepted-recommendation"
+  }
+ ],
+ "open_questions": [],
+ "sources": [],
+ "risk": {
+  "irreversible": false
+ },
+ "size": "S",
+ "budget_cents": 1200,
+ "priority": "normal",
+ "version": 1
+}

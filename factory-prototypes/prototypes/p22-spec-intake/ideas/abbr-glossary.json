@@ -1,0 +1,399 @@
+{
+ "id": "abbr-glossary",
+ "group": "real-change",
+ "held_out": false,
+ "title": "One list of abbreviations for a whole site",
+ "product": "markdown",
+ "component": "abbr",
+ "kind": "feature",
+ "change": {
+  "option": "glossary",
+  "before": "3.6",
+  "after": "3.7"
+ },
+ "context": [
+  {
+   "release": "3.6",
+   "path": "markdown/extensions/abbr.py"
+  },
+  {
+   "release": "3.6",
+   "path": "docs/extensions/abbreviations.md"
+  }
+ ],
+ "opening": "We explain the same abbreviations on nearly every page, and we keep copying the definitions from one page to the next. I'd like to give the abbreviations extension one list for the whole site. Please call the option glossary.",
+ "goal": {
+  "problem": "The same definitions are copied to nearly every page of a site.",
+  "outcome": "One list explains an abbreviation on every page.",
+  "for": "Writers of sites with many pages"
+ },
+ "non_goals": [
+  "Reading the list from a file.",
+  "Showing the list on a page."
+ ],
+ "accepted": [
+  [
+   "ABBR-1",
+   "WHEN a page has a line `*[X]: text`, the abbreviations extension SHALL put every `X` on the page in an `<abbr>` element with that text as its title."
+  ],
+  [
+   "ABBR-2",
+   "The abbreviations extension SHALL leave the lines that define abbreviations out of the page."
+  ],
+  [
+   "ABBR-3",
+   "The abbreviations extension SHALL change nothing but abbreviations and the lines that define them."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "normal",
+   "source": "observed",
+   "where": "3.7, a page that defines a word of the list",
+   "answer": "If a page explains an abbreviation itself, the page wins over the list."
+  },
+  {
+   "id": "F2",
+   "case": "boundary",
+   "source": "docs",
+   "where": "abbreviations.md, Disabling Abbreviations",
+   "answer": "On a single page I want to be able to switch one off, by writing *[HTML]: '' with nothing between the quotes."
+  },
+  {
+   "id": "F3",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.7, two pages with a reset in between",
+   "answer": "What a page changes or switches off holds for that page only. The next page gets the list again."
+  },
+  {
+   "id": "F4",
+   "case": "boundary",
+   "source": "test",
+   "where": "test_abbr_ignore_unmatched_case",
+   "answer": "Capital letters count. If the list has HTML, then html in small letters is left alone."
+  },
+  {
+   "id": "F5",
+   "case": "boundary",
+   "source": "test",
+   "where": "test_abbr_partial_word",
+   "answer": "Whole words only. HTML5 is not HTML."
+  },
+  {
+   "id": "F6",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.7, CSS and CSS Grid; changelog of 3.7",
+   "answer": "If the list has both CSS and CSS Grid, the longer one wins where it fits."
+  },
+  {
+   "id": "F7",
+   "case": "invalid",
+   "source": "observed",
+   "where": "3.7, an entry without a text; changelog of 3.7",
+   "answer": "An entry in the list with an empty explanation is ignored, the word stays plain."
+  },
+  {
+   "id": "F8",
+   "case": "normal",
+   "source": "test",
+   "where": "test_abbr_glossary: a list next to definitions",
+   "answer": "The list and the page's own definitions work together, a page can add words the list doesn't have."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "The list explains `HTML` as `Hyper Text`. The page explains `HTML` as `Own words`. What is the title of the marked word `HTML` on the page?",
+   "expected": "Own words",
+   "observe": {
+    "texts": [
+     "HTML\n\n*[HTML]: Own words"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": "Hyper Text",
+       "CSS": "Style"
+      }
+     }
+    },
+    "find": "title=\"([^\"]*)\">HTML",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F2",
+   "ask": "The list explains `HTML`. The page has the line `*[HTML]: ''`. What HTML does the word `HTML` become on that page?",
+   "expected": "HTML",
+   "observe": {
+    "texts": [
+     "HTML\n\n*[HTML]: ''"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": "Hyper Text",
+       "CSS": "Style"
+      }
+     }
+    },
+    "find": "<p>(.*)</p>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F3",
+   "ask": "The list explains `HTML` as `Hyper Text`. Page 1 has the line `*[HTML]: ''`. Page 2 is converted next and has no such line. What is the title of the marked word `HTML` on page 2, or `not marked`?",
+   "expected": "Hyper Text",
+   "observe": {
+    "texts": [
+     "HTML\n\n*[HTML]: ''",
+     "HTML"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": "Hyper Text",
+       "CSS": "Style"
+      }
+     }
+    },
+    "find": "title=\"([^\"]*)\">HTML",
+    "text": -1,
+    "reset": true
+   }
+  },
+  {
+   "fact": "F4",
+   "ask": "The list explains `HTML`, and nothing else. What HTML does the word `html`, in small letters, become?",
+   "expected": "html",
+   "observe": {
+    "texts": [
+     "html"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": "Hyper Text",
+       "CSS": "Style"
+      }
+     }
+    },
+    "find": "<p>(.*)</p>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F5",
+   "ask": "The list explains `HTML`, and nothing else. What HTML does the word `HTML5` become?",
+   "expected": "HTML5",
+   "observe": {
+    "texts": [
+     "HTML5"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": "Hyper Text",
+       "CSS": "Style"
+      }
+     }
+    },
+    "find": "<p>(.*)</p>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F6",
+   "ask": "The list explains `CSS` as `Style` and `CSS Grid` as `Layout`. What HTML does the text `CSS Grid` become?",
+   "expected": "<abbr title=\"Layout\">CSS Grid</abbr>",
+   "observe": {
+    "texts": [
+     "CSS Grid"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "CSS": "Style",
+       "CSS Grid": "Layout"
+      }
+     }
+    },
+    "find": "<p>(.*)</p>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F7",
+   "ask": "The list has the entry `HTML` with an empty explanation. What HTML does the word `HTML` become?",
+   "expected": "HTML",
+   "observe": {
+    "texts": [
+     "HTML"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": ""
+      }
+     }
+    },
+    "find": "<p>(.*)</p>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F8",
+   "ask": "The list explains `HTML` as `Hyper Text`. The page has the line `*[XML]: Ext`. How many words of the text `HTML XML` are marked?",
+   "expected": "2",
+   "observe": {
+    "texts": [
+     "HTML XML\n\n*[XML]: Ext"
+    ],
+    "extensions": {
+     "abbr": {
+      "glossary": {
+       "HTML": "Hyper Text",
+       "CSS": "Style"
+      }
+     }
+    },
+    "find": "<abbr ",
+    "text": -1,
+    "count": true
+   }
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "A wrong entry of the list is the subject of ABBR-8.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The option is set by the owner of the site, who can already put any HTML on it."
+ },
+ "clauses": [
+  {
+   "id": "ABBR-4",
+   "op": "add",
+   "text": "WHERE glossary is set to a list of words and explanations, the abbreviations extension SHALL treat each entry as if every page defined it.",
+   "verify": "example",
+   "from": "opening",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "glossary explains `HTML` as `Hyper Text`",
+     "when": "a page has the text `HTML`",
+     "then": "`<abbr title=\"Hyper Text\">HTML</abbr>`"
+    },
+    {
+     "case": "normal",
+     "given": "glossary explains `HTML` as `Hyper Text`, and the page has the line `*[XML]: Ext`",
+     "when": "the page has the text `HTML XML`",
+     "then": "both words are marked, with the titles `Hyper Text` and `Ext`"
+    },
+    {
+     "case": "boundary",
+     "given": "glossary is not set",
+     "when": "a page has the text `HTML` and defines nothing",
+     "then": "`HTML`, not marked"
+    }
+   ],
+   "quote": "one list for the whole site"
+  },
+  {
+   "id": "ABBR-5",
+   "op": "add",
+   "text": "WHEN a page defines a word that is also in glossary, the abbreviations extension SHALL use the page's definition, on that page only.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "glossary explains `HTML` as `Hyper Text`",
+     "when": "the page has the line `*[HTML]: Own words`",
+     "then": "the title is `Own words`"
+    },
+    {
+     "case": "boundary",
+     "given": "glossary explains `HTML` as `Hyper Text`, and page 1 has the line `*[HTML]: Own words`",
+     "when": "page 2 is converted next and has no such line",
+     "then": "on page 2 the title is `Hyper Text`"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-6",
+   "op": "add",
+   "text": "WHEN a page has the line `*[X]: ''` or `*[X]: \"\"`, the abbreviations extension SHALL leave `X` unmarked, on that page only.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "glossary explains `HTML`",
+     "when": "the page has the line `*[HTML]: ''` and the text `HTML`",
+     "then": "`HTML`, not marked"
+    },
+    {
+     "case": "boundary",
+     "given": "glossary explains `HTML` as `Hyper Text`, and page 1 has the line `*[HTML]: ''`",
+     "when": "page 2 is converted next and has no such line",
+     "then": "on page 2 `HTML` is marked with the title `Hyper Text`"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-7",
+   "op": "add",
+   "text": "The abbreviations extension SHALL mark an entry of glossary only where the text has it as a whole word in the same capital and small letters.",
+   "verify": "example",
+   "from": "F5",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "glossary explains `HTML`",
+     "when": "a page has the text `HTML.`",
+     "then": "`HTML` is marked"
+    },
+    {
+     "case": "boundary",
+     "given": "glossary explains `HTML` only",
+     "when": "a page has the text `html HTML5`",
+     "then": "`html HTML5`, nothing is marked"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-8",
+   "op": "add",
+   "text": "IF an entry of glossary has an empty explanation, THEN the abbreviations extension SHALL leave its word unmarked.",
+   "verify": "example",
+   "from": "F7",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "glossary has `HTML` with an empty explanation",
+     "when": "a page has the text `HTML`",
+     "then": "`HTML`, not marked"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-9",
+   "op": "add",
+   "text": "WHEN more than one entry fits at the same place, the abbreviations extension SHALL mark the longest one only.",
+   "verify": "example",
+   "from": "F6",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "glossary explains `CSS` as `Style` and `CSS Grid` as `Layout`",
+     "when": "a page has the text `CSS Grid`",
+     "then": "`<abbr title=\"Layout\">CSS Grid</abbr>`"
+    }
+   ]
+  }
+ ]
+}
