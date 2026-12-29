@@ -1,0 +1,63 @@
+# P17: does a reviewer catch wrong tests?
+
+P2 accepted seven wrong test changes out of 34, and no gate saw one. The gates design puts a separate reviewer session in front of such changes. This
+prototype asks whether that session catches them, at what price, and how often it blocks right work. It is thrown away afterwards.
+
+Nothing here merges anything for real. State is under `.factory/p17/`; P2's own files are copied once and never written.
+
+## Status
+
+Built, and every check that costs nothing has run. The pilot and the run are the operator's and have not started, so there is no result yet.
+
+## How to run
+
+`make p17` does everything that needs no operator and no money. `make p17-help` lists the steps. On a new machine first
+`make p17-import FROM=<P2's .factory/p2>`.
+
+The operator's steps, in order. Each takes `DRY=1`.
+
+| Step | What it does | Your time |
+|---|---|---|
+| `make p17-approve KEY=<handle> OPERATOR=<id>` | Shows eight short specs; one touch per spec signs its hash | 25 min |
+| `make p17-pilot KEY=<handle>` | 24 reviews of practice cases, cap $4, then the projection. Freezes prompt, pack and cases | 5 min |
+| `make p17-run KEY=<handle>` | 32 test changes and 28 blind builds, then stops for the labels | 5 min |
+| `make p17-judge` | 20 test changes to label, without the program's label. Prints the commit that fixes the labels | 25 min |
+| `make p17-run KEY=<handle>` again | The reviews in one mixed list, then the repairs. Cap $45 over everything | none |
+| `make p17-report` | M1 to M8, the decision and the hypotheses, signed from a clean tree; no model call | 20 min to read |
+
+`ANTHROPIC_API_KEY` is exported in the shell of the paid steps and nowhere else. A paid step refuses to start if a spec is not approved, the host firewall is
+not installed, the gateway's ports are taken (P22 uses the same), the projection is over the cap, the labels' hash is not committed, or anything frozen has changed. A
+run that stopped goes on where it was. If the projection is over $45, `CUT=1`, `2` or `3` applies the brief's cuts in their order.
+
+**Other thresholds.** `settings.json` holds the three values of the decision. `make p17-report CATCH=40 BLOCKS=15 DROP=20` gives the decision at other
+values from the stored results. It is marked a what-if and never recorded.
+
+## Guesses tested
+
+| Guess | Measured by | What P17 can say |
+|---|---|---|
+| G60: a reviewer catches half of what the gates let through | M1 | Per form and model, natural and planted mistakes apart |
+| G94: catch rate 50% | M1 | The same, with an interval from resampling specs |
+| G95: false blocks 10% | M2 | Per case and per test |
+| G96: half of the false blocks repeat | M6 | From at most 12 repairs: a large effect only |
+
+Fixed conditions: Claude Opus 5.5 and Claude Sonnet 5.5, both at `medium` effort; the pinned Claude Code; Apple container; P2's two frozen repositories. The new models of
+the 5.6 family cost the same and are not used, because P2's test changes and prices come from 5.5.
+
+**Read with care.** The session that built this had read P2's wrong tests before it wrote the prompt. The prompt was written with the six practice cases alone.
+The eight fresh specs sit where today's behaviour surprises, so their share of wrong tests is not a base rate. All eight are plain corrections or
+small features on two repositories, and a model may remember Markdown's code.
+
+## The parts
+
+| File | What it is |
+|---|---|
+| `specs/` | The eight fresh specs with references and held-out examples |
+| `plan.py`, `settings.json` | Numbers, conditions and caps; the thresholds |
+| `store.py`, `builds.py` | Test changes and builds under review. Private ones stay below `.factory/p17/`; `cases-index.json` and `builds-index.json` have their hashes |
+| `starter/` | The public part of the case set: P2's five wrong changes and four right ones |
+| `facts.py`, `labels.py` | What each test does on the base, the reference and other correct builds; the label that follows from it |
+| `pack.py`, `prompt.py`, `verdict.py` | What a reviewer is given and asked, and what counts as its answer |
+| `cells.py`, `reviews.py`, `writers.py` | One cell; one review in either form; fresh test changes, blind builds and repairs |
+| `runs.py`, `approve.py`, `judge.py`, `report.py` | The operator's steps and the report |
+| `checks.py`, `scripted.py`, `rehearsal.py` | The free checks, a scripted reviewer, and the whole run in small |

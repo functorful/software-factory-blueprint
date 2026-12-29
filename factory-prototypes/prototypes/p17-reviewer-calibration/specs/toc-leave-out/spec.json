@@ -1,0 +1,47 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "toc-leave-out",
+  "risk": "low",
+  "title": "Headings that the table of contents leaves out",
+  "kind": "fix",
+  "size": "small",
+  "repository": "markdown",
+  "why": "Pages have headings such as \"Thanks\" that nobody looks for. They make the table of contents long.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "With the table of contents extension, a heading with the class `no-toc` is not in the table of contents. On the page it is a heading like any other.",
+      "examples": [
+        {
+          "given": "`# One`, then `# Thanks {: .no-toc }`, with the attribute list extension",
+          "then": "The table of contents holds `One` alone. The page has both headings, each with its id"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Headings below one that was left out are still in the table of contents, in the place they would have if it was not there.",
+      "examples": [
+        {
+          "given": "`# One`, `## Two {: .no-toc }`, `### Three`",
+          "then": "`Three` is below `One`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Another name for the class.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/test_toc_leave_out.py"
+    ],
+    "source": [
+      "markdown/extensions/toc.py"
+    ]
+  }
+}

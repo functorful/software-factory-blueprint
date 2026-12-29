@@ -1,0 +1,47 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "term-ids",
+  "risk": "low",
+  "title": "Links to the terms of a definition list",
+  "kind": "fix",
+  "size": "medium",
+  "repository": "markdown",
+  "why": "A glossary is a definition list. Other pages want to link to one term of it, and a term has no `id` to link to.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "The definition list extension has an option `term_ids`. When it is true, every term has an `id` made from its text in the way the table of contents extension makes one from a heading. It is false unless it is set.",
+      "examples": [
+        {
+          "given": "A term `Apple pie` with a definition, and `term_ids` true",
+          "then": "The term is `<dt id=\"apple-pie\">Apple pie</dt>`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "No two terms have the same `id`. Terms with the same text get different ones in the way headings with the same text do.",
+      "examples": [
+        {
+          "given": "Two terms `Apple` in one document",
+          "then": "The first has the id `apple`, the second one that is made from it"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Options for how an id is made.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/test_term_ids.py"
+    ],
+    "source": [
+      "markdown/extensions/def_list.py"
+    ]
+  }
+}

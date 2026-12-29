@@ -1,0 +1,18 @@
+diff --git a/src/front.ts b/src/front.ts
+index edbf81e057aa48f70902d978e3a9ed6a21f7508a..ed15dcaa3e0c27ed38c93628ed2d40ad3ffd1316 100644
+--- a/src/front.ts
++++ b/src/front.ts
+@@ -1,10 +1,11 @@
+ import { parse } from "yaml";
+ 
+-/** The title a note's front matter gives it, or an empty string. */
++/** The title a note's front matter gives it, its parts joined by a colon, or an empty string. */
+ export function title(front: string): string {
+   const data: unknown = parse(front);
+   if (typeof data === "object" && data !== null && "title" in data) {
+-    return String(data.title);
++    const parts: unknown[] = Array.isArray(data.title) ? data.title : [data.title];
++    return parts.filter((part) => part !== null && part !== "").join(": ");
+   }
+   return "";
+ }

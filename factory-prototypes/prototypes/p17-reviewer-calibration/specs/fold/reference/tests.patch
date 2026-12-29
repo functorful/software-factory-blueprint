@@ -1,0 +1,49 @@
+diff --git a/tests/test_fold.py b/tests/test_fold.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..db46e487fe441e0dbda03b381a9ee8d842df52d0
+--- /dev/null
++++ b/tests/test_fold.py
+@@ -0,0 +1,43 @@
++"""Admonitions that a reader can fold."""
++
++import unittest
++
++import markdown
++
++
++def convert(text: str) -> str:
++    return markdown.markdown(text, extensions=["admonition"])
++
++
++class TestFold(unittest.TestCase):
++    def test_a_block_that_folds(self) -> None:
++        self.assertEqual(
++            convert('??? note "Read me"\n    Text.'),
++            '<details class="note">\n<summary>Read me</summary>\n<p>Text.</p>\n</details>',
++        )
++
++    def test_a_block_that_is_open(self) -> None:
++        self.assertEqual(
++            convert('???+ note "Read me"\n    Text.'),
++            '<details class="note" open="open">\n<summary>Read me</summary>\n'
++            "<p>Text.</p>\n</details>",
++        )
++
++    def test_without_a_title_the_first_class_is_the_title(self) -> None:
++        self.assertEqual(
++            convert("??? Danger big\n    Text."),
++            '<details class="danger big">\n<summary>Danger</summary>\n<p>Text.</p>\n</details>',
++        )
++
++    def test_an_empty_title_is_left_out(self) -> None:
++        self.assertEqual(
++            convert('??? note ""\n    Text.'),
++            '<details class="note">\n<p>Text.</p>\n</details>',
++        )
++
++    def test_a_second_paragraph(self) -> None:
++        self.assertEqual(
++            convert('??? note "Read me"\n    One.\n\n    Two.\n\nThree.'),
++            '<details class="note">\n<summary>Read me</summary>\n<p>One.</p>\n<p>Two.</p>\n'
++            "</details>\n<p>Three.</p>",
++        )

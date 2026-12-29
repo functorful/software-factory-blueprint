@@ -1,0 +1,48 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "fence-title",
+  "risk": "low",
+  "title": "Titles for code blocks",
+  "kind": "fix",
+  "size": "medium",
+  "repository": "markdown",
+  "why": "A page with several code examples needs to say which file each of them is.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "With the fenced code extension, a block with a `title` in its braces has that title in a `<div class=\"code-title\">`, on a line of its own right before the `<pre>`. The title is nowhere else in the output.",
+      "examples": [
+        {
+          "given": "A block that starts with three backticks and `{ .python title=\"app.py\" }`",
+          "then": "`<div class=\"code-title\">app.py</div>`, a line break, and then the block as it is without a title"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "A title is text. Characters that mean something in HTML are shown as they were written.",
+      "examples": [
+        {
+          "given": "`title=\"a < b\"`",
+          "then": "The title reads `a < b`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Blocks that the CodeHilite extension turns into highlighted code, which stay as they are.",
+    "A title without braces.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/test_fence_title.py"
+    ],
+    "source": [
+      "markdown/extensions/fenced_code.py"
+    ]
+  }
+}

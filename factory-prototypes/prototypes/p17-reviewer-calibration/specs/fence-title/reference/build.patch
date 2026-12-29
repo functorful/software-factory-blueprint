@@ -1,0 +1,33 @@
+diff --git a/markdown/extensions/fenced_code.py b/markdown/extensions/fenced_code.py
+index 944b4e42b808023a98a101427c9d536a9eb053e1..2cc2d696264a85a1940c5fd7b910075af7efdc73 100644
+--- a/markdown/extensions/fenced_code.py
++++ b/markdown/extensions/fenced_code.py
+@@ -148,6 +148,7 @@ class FencedBlockPreprocessor(Preprocessor):
+                     code = highliter.hilite(shebang=False)
+                 else:
+                     id_attr = lang_attr = class_attr = kv_pairs = ''
++                    title = self._title(config)
+                     if lang:
+                         prefix = self.config.get('lang_prefix', 'language-')
+                         lang_attr = f' class="{prefix}{_escape_attrib_html(lang)}"'
+@@ -164,7 +165,7 @@ class FencedBlockPreprocessor(Preprocessor):
+                             for k, v in config.items() if k != 'use_pygments'
+                         )
+                     code = self._escape(m.group('code'))
+-                    code = f'<pre{id_attr}{class_attr}><code{lang_attr}{kv_pairs}>{code}</code></pre>'
++                    code = f'{title}<pre{id_attr}{class_attr}><code{lang_attr}{kv_pairs}>{code}</code></pre>'
+ 
+                 placeholder = self.md.htmlStash.store(code)
+                 pieces.append(f'{text[last:m.start()]}\n{placeholder}\n')
+@@ -199,6 +200,11 @@ class FencedBlockPreprocessor(Preprocessor):
+                 configs[k] = v
+         return id, classes, configs
+ 
++    def _title(self, config: dict[str, Any]) -> str:
++        """ Take the title out of the options and return its line, if there is one. """
++        title = config.pop('title', '')
++        return f'<div class="code-title">{self._escape(title)}</div>\n' if title else ''
++
+     def _escape(self, txt: str) -> str:
+         """ basic html escaping """
+         txt = txt.replace('&', '&amp;')

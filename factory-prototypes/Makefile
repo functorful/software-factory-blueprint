@@ -530,3 +530,54 @@ p2-wrong-tests: setup  ## OPERATOR STEP, paid: cap $$1, inside the $$75
 
 p2-wrong-tests-report: setup  ## what the builds did; no model call
 	FACTORY_RECORD=1 $(P2_PY) -m p2.wrong_tests report $(RUNTIME)
+
+# P17: does a reviewer catch wrong tests? (records 0180 to 0190). `make p17` needs no operator and spends nothing. The paid steps
+# hold the key in the operator's shell alone. Cells reach one gateway port, so P17 and P22 take turns.
+P17 := prototypes/p17-reviewer-calibration
+P17_PATH := $(P2_PATH):prototypes/p10-token-economics/src:$(P17)/src
+P17_PY := PYTHONPATH=$(P17_PATH) $(PY) python
+P17_REHEARSAL := .factory/p17-rehearsal
+.PHONY: p17 p17-help p17-unit p17-import p17-cases p17-cells p17-rehearsal p17-approve p17-pilot p17-run p17-judge p17-report
+
+p17-help:
+	@echo "make p17         - P17 with no operator and no money: unit suite, cases and free checks, the scripted reviewer in real cells, the run in small"
+	@echo "make p17-import FROM=<P2's .factory/p2> - copy what P17 uses of P2's tries (reads there, writes nothing there); once per machine"
+	@echo "OPERATOR STEPS, in order; each takes DRY=1:"
+	@echo "make p17-approve KEY=<handle> OPERATOR=<id> - read and approve eight short specs, one touch each (about 25 minutes)"
+	@echo "make p17-pilot KEY=<handle> - 24 reviews of practice cases, cap \$$4, then the projection (ANTHROPIC_API_KEY in this shell only)"
+	@echo "make p17-run KEY=<handle>   - first the test changes and blind builds, then stops for the labels; again: the reviews and repairs (CUT=1..3)"
+	@echo "make p17-judge   - label 20 test changes without the program's label (about 25 minutes), between the two runs"
+	@echo "make p17-report  - P17-M1 to M8 and the decision, signed from a clean tree (no model call); CATCH=40 BLOCKS=15 DROP=20 for a what-if"
+
+p17-unit: setup
+	$(PYTEST) -m unit $(P17)
+
+p17-import: setup
+	$(P17_PY) -m p17.store import $(FROM)
+
+p17-cases: setup  ## free checks 1 to 4 and 6; makes cases, facts and packs where they are missing (about 20 minutes the first time)
+	$(P17_PY) -m p17.checks
+
+p17-cells: setup  ## free check 5: every ending of a review in a real cell, and answers that something else in the cell gives
+	FACTORY_RECORD=1 $(PYTEST) $(P17)/tests/test_p17_endings.py
+
+p17-rehearsal: setup  ## pilot, run, labels, repairs and report in small, with scripted agents
+	rm -rf $(P17_REHEARSAL)
+	FACTORY_P17_STATE=$(CURDIR)/$(P17_REHEARSAL) $(P17_PY) -m p17.rehearsal
+
+p17: p17-unit p17-cases p17-cells p17-rehearsal
+
+p17-approve: setup  ## OPERATOR STEP
+	$(P17_PY) -m p17.approve $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY)) $(if $(OPERATOR),--operator $(OPERATOR))
+
+p17-pilot: setup  ## OPERATOR STEP, paid: cap $$4
+	$(if $(DRY),,$(P2_AWAKE)) env $(P17_PY) -m p17.runs pilot $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY))
+
+p17-run: setup  ## OPERATOR STEP, paid: cap $$45 over all of P17
+	$(if $(DRY),,$(P2_AWAKE)) env $(P17_PY) -m p17.runs run $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY)) $(if $(CUT),--cut $(CUT))
+
+p17-judge: setup  ## OPERATOR STEP
+	$(P17_PY) -m p17.judge $(if $(DRY),--dry-run)
+
+p17-report: setup
+	FACTORY_RECORD=1 $(P17_PY) -m p17.report $(if $(CATCH),--catch $(CATCH)) $(if $(BLOCKS),--blocks $(BLOCKS)) $(if $(DROP),--drop $(DROP))

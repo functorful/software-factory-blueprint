@@ -1,0 +1,34 @@
+diff --git a/tests/slug-longest.test.ts b/tests/slug-longest.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..557d9afb0e3d5ba5df837cf113c5727c32af8b36
+--- /dev/null
++++ b/tests/slug-longest.test.ts
+@@ -0,0 +1,28 @@
++import assert from "node:assert/strict";
++import { describe, test } from "node:test";
++import { slug } from "../src/text.ts";
++
++describe("a slug is not too long", () => {
++  test("whole words are kept", () => {
++    assert.equal(slug("the quick brown fox jumps over the lazy dog"), "the-quick-brown-fox-jumps-over-the-lazy");
++  });
++
++  test("a word that ends at 40 characters is kept", () => {
++    assert.equal(slug("123456789 123456789 123456789 1234567890 1"), "123456789-123456789-123456789-1234567890");
++  });
++
++  test("a word that ends at 41 characters is not", () => {
++    assert.equal(slug("123456789 123456789 123456789 12345678901"), "123456789-123456789-123456789");
++  });
++
++  test("one long word is cut", () => {
++    assert.equal(
++      slug("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"),
++      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++    );
++  });
++
++  test("a long word after a short one is left out", () => {
++    assert.equal(slug("short, aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"), "short");
++  });
++});

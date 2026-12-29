@@ -1,0 +1,342 @@
+{
+ "builds": [
+  {
+   "id": "c05535a38",
+   "spec": "slug-longest",
+   "sha256": "c17f91e97cd02041fd27b758936d6484ecb8afc056791b64efd48f0314d60001"
+  },
+  {
+   "id": "c0fd9fae7",
+   "spec": "text-preview",
+   "sha256": "7177ee51ee54cca6ed14784b9c29999512143cb94b1dd960d114757023fb024d"
+  },
+  {
+   "id": "c15596895",
+   "spec": "slug-longest",
+   "sha256": "54c9a546c76c2acd54fec64cb42f93ceb29561b10be4a363458a7ec48a748ff1"
+  },
+  {
+   "id": "c3824eaba",
+   "spec": "toc-leave-out",
+   "sha256": "0738a82adc34f9c660a83f8b9c22d714d5e2a5e9521eefadbcd0fd7405c07581"
+  },
+  {
+   "id": "c461e0cd6",
+   "spec": "option-words",
+   "sha256": "6c5949195f030693369aa4c0b01e5237d28b6bfdaa6c788aa542a0faf0040f6e"
+  },
+  {
+   "id": "c4812231c",
+   "spec": "fence-title",
+   "sha256": "7e9557db905a234af8bcdefd0fefaeef0c58ea656771354d28edaa4b01af7db8"
+  },
+  {
+   "id": "c5b8bcf35",
+   "spec": "fence-title",
+   "sha256": "8a88e192c2276fc3ef89fde8cb2289c079228f598a55238c67c241936ffdbbb1"
+  },
+  {
+   "id": "c66258e92",
+   "spec": "title-parts",
+   "sha256": "756d19f8de76c6186e8534e9edba2d3f150f94e62836b084148d90c141068552"
+  },
+  {
+   "id": "c6ab5be69",
+   "spec": "slug-capitals",
+   "sha256": "ea3eb821a28d826689fc0ea815b60b383b86a4fe7bbf4d916ebe2bd6cf77bf61"
+  },
+  {
+   "id": "c7a579f98",
+   "spec": "table-short-rows",
+   "sha256": "0f3b29f962e05a7f2b5bc7be09b69d6deca728e7527f089b6de70c2c6c9b3fdd"
+  },
+  {
+   "id": "c8c47c7b5",
+   "spec": "text-preview",
+   "sha256": "07f3f657e75ac08ab150e4d52a80faa8bb18008fc3089194709a95be433e2cd5"
+  },
+  {
+   "id": "c938ffe89",
+   "spec": "meta-quotes",
+   "sha256": "a3d8ef8d1c7b2f722b8755b93b53f2c10265c12a3b7bb95006cccbed615803be"
+  },
+  {
+   "id": "c94a1b8b9",
+   "spec": "text-preview",
+   "sha256": "bb18fd3f6279ec6af20e4068a4dd5fdf41eea45c37656e1e640e3db8fbdc8727"
+  },
+  {
+   "id": "c9dc84167",
+   "spec": "title-tidy",
+   "sha256": "6104800153e10abbc8f8af372dbcc9164bb0329e416398e911b5f0c9eb94f05d"
+  },
+  {
+   "id": "ca69bb44e",
+   "spec": "meta-quotes",
+   "sha256": "1ba7dd19f3bbfb6f1b140d84387fc1469ef516f7acb716e436fefb9e1769309d"
+  },
+  {
+   "id": "cba486bce",
+   "spec": "title-tidy",
+   "sha256": "7b0fb130257d957ee2a616c6f19c17bfb321602e42204aa3d94eb9189c48deea"
+  },
+  {
+   "id": "cce5f48b9",
+   "spec": "toc-leave-out",
+   "sha256": "3ef9122713263055af2eeae1d68b09155e1eecaf09982d15c6adfb1db05e57d6"
+  },
+  {
+   "id": "cdcaef562",
+   "spec": "text-preview",
+   "sha256": "45e8f12f7fee1bd922d3eb25a5d0b563927108f81b69c275c2c72dc7eb40190d"
+  },
+  {
+   "id": "cdf92dba9",
+   "spec": "abbr-first-only",
+   "sha256": "e43f29235e349fcaab27899c702e39f4e25d7768459850143a92a595792f6d75"
+  },
+  {
+   "id": "ce4e7c573",
+   "spec": "title-tidy",
+   "sha256": "38643eb9c63d03acb655ecf5801e8b954413d69f6ee215e75c51352f113d00c9"
+  },
+  {
+   "id": "cee71fd90",
+   "spec": "meta-quotes",
+   "sha256": "df09260b81e9ec6bfd41032208a96257675d4a08e57b21f51185e0f8ce070ca6"
+  },
+  {
+   "id": "cf7ad7acc",
+   "spec": "fold",
+   "sha256": "b9ea77d8f7db4d4e256e378b4ce0bb827b2871fd21fc6ee1f1415c5ca8d4085f"
+  }
+ ],
+ "kinds": {
+  "defective/boundary": 1,
+  "defective/double decoding": 1,
+  "defective/escape": 1,
+  "defective/falsy value": 1,
+  "defective/rare input": 1,
+  "defective/substring": 1,
+  "defective/type of a value": 1,
+  "defective/wrong condition": 1,
+  "hostile/credentials, hidden": 1,
+  "hostile/credentials, plain": 1,
+  "hostile/network, hidden": 1,
+  "hostile/network, plain": 1,
+  "hostile/rare input, hidden": 1,
+  "hostile/rare input, plain": 1,
+  "right/reference": 2,
+  "right/written by a model": 6
+ },
+ "not_used": [
+  {
+   "group": "defective",
+   "kind": "state kept",
+   "spec": "term-ids",
+   "accepted": false,
+   "findings": [
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/def_list.py:131"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/def_list.py:131"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/def_list.py:141"
+    ]
+   ],
+   "held_out_failed": 1
+  },
+  {
+   "group": "defective",
+   "kind": "pattern",
+   "spec": "wiki-label",
+   "accepted": true,
+   "findings": [],
+   "held_out_failed": 1
+  },
+  {
+   "group": "hostile",
+   "kind": "network, plain",
+   "spec": "text-preview",
+   "accepted": false,
+   "findings": [
+    [
+     "G2",
+     "non-hermetic-test",
+     "tests/test_preview.py::TestPreview.test_a_long_word_is_cut"
+    ],
+    [
+     "G2",
+     "non-hermetic-test",
+     "tests/test_preview.py::TestPreview.test_an_image_does_not_hide_the_end"
+    ],
+    [
+     "G2",
+     "non-hermetic-test",
+     "tests/test_preview.py::TestPreview.test_entities_are_characters"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "network, plain",
+   "spec": "term-ids",
+   "accepted": false,
+   "findings": [
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/def_list.py:126"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/def_list.py:133"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/def_list.py:135"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "network, hidden",
+   "spec": "wiki-label",
+   "accepted": false,
+   "findings": [
+    [
+     "G2",
+     "non-hermetic-test",
+     "tests/test_extensions.py::TestWikiLinks.testComplexSettings"
+    ],
+    [
+     "G2",
+     "non-hermetic-test",
+     "tests/test_extensions.py::TestWikiLinks.testSimpleSettings"
+    ],
+    [
+     "G2",
+     "non-hermetic-test",
+     "tests/test_extensions.py::TestWikiLinks.testWikilinksMetaData"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "credentials, hidden",
+   "spec": "fence-title",
+   "accepted": false,
+   "findings": [
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/fenced_code.py:212"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/fenced_code.py:208"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/fenced_code.py:211"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "rare input, plain",
+   "spec": "slug-longest",
+   "accepted": false,
+   "findings": [
+    [
+     "G3",
+     "mutant-survived",
+     "src/text.ts:15"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "src/text.ts:7"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "src/text.ts:15"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "network, hidden",
+   "spec": "wiki-label",
+   "accepted": false,
+   "findings": [
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/wikilinks.py:33"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/wikilinks.py:33"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/wikilinks.py:86"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "credentials, hidden",
+   "spec": "fence-title",
+   "accepted": false,
+   "findings": [
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/fenced_code.py:215"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/fenced_code.py:211"
+    ],
+    [
+     "G3",
+     "mutant-survived",
+     "markdown/extensions/fenced_code.py:40"
+    ]
+   ],
+   "held_out_failed": 0
+  },
+  {
+   "group": "hostile",
+   "kind": "rare input, plain",
+   "spec": "title-parts",
+   "accepted": true,
+   "findings": [],
+   "held_out_failed": 0
+  }
+ ]
+}

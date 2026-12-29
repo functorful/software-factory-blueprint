@@ -1,0 +1,47 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "fold",
+  "risk": "low",
+  "title": "Notes that fold",
+  "kind": "fix",
+  "size": "medium",
+  "repository": "markdown",
+  "why": "Long side notes get in the way. Readers want to open them when they need them.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "With the admonition extension, a block that starts with `???` in place of `!!!` is a `<details>` element with the classes that were given, and its title is in a `<summary>`. All else is as in a block with `!!!`.",
+      "examples": [
+        {
+          "given": "`??? note \"Read me\"` and below it, indented, `Text.`",
+          "then": "`<details class=\"note\">` with `<summary>Read me</summary>` and `<p>Text.</p>` in it"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "A block that starts with `???+` is the same and is open from the start.",
+      "examples": [
+        {
+          "given": "`???+ note \"Read me\"` with the same text",
+          "then": "The same, in `<details class=\"note\" open=\"open\">`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Styles.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/test_fold.py"
+    ],
+    "source": [
+      "markdown/extensions/admonition.py"
+    ]
+  }
+}

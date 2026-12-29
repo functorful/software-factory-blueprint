@@ -247,3 +247,4 @@ Reserved for an open branch: 0176 to 0179 (kept free for P2)
 | [0187](0187-p17-builds-under-review.md) | Builds under review | Eight right, eight defective, six hostile and harmless; every one passes today's gates | Adopted for P17 |
 | [0188](0188-p17-the-order-of-the-runs.md) | Order of the runs | Pilot and freeze; writers and blind builds; judge and commit the labels; reviews in one mixed list; repairs | Adopted for P17 |
 | [0189](0189-p17-measurement-and-the-decision.md) | Measurement and decision | M1 to M8; thresholds in a settings file, signed with the result; other values are a what-if; intervals resample specs | Adopted for P17 |
+| [0190](0190-p17-corrections-while-building.md) | Corrections, hypotheses | `title-parts` for `note-tags`; constants in the pack; all defects planted; what the gates stop of hostile code; one rule per hypothesis | Adopted for P17 |
