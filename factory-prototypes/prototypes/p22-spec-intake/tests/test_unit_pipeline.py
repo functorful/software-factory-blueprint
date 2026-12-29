@@ -7,7 +7,7 @@ import pytest
 from conftest import needs_private, needs_releases
 from p2 import stats
 from p10.client import OUTCOME_REFUSED
-from p22 import broken, calls, chat, checks, ideas, labels, person, report, run, scorer, scripted
+from p22 import broken, budget, calls, chat, checks, ideas, labels, person, report, run, scorer, scripted
 from p22.calls import Meter, Models, NotAResult
 
 pytestmark = [pytest.mark.unit, needs_private, needs_releases]
@@ -57,7 +57,7 @@ def test_the_run_refuses_without_a_pilot(session):
 
 def test_the_run_refuses_over_the_limit_and_the_cuts_bring_it_down(session):
     run.pilot(session, nothing_spent)
-    whole, cut = run.projection(session.store, 40.0), run.projection(session.store, 40.0, run.CUTS)
+    whole, cut = run.projection(session.store, budget.GO_ON_USD), run.projection(session.store, budget.GO_ON_USD, run.CUTS)
     assert not whole["may_run"]
     assert cut["total_usd"] < whole["total_usd"]
 

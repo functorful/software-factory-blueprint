@@ -68,7 +68,7 @@ def test_a_right_match_is_one_that_sends_the_right_answer():
     assert not run.right_match(idea, label, person.Match([], person.KIND))
 
 
-def test_no_cap_above_fifty(tmp_path):
+def test_no_cap_above_the_hard_cap(tmp_path):
     with pytest.raises(ValueError):
         budget.SoftStop(budget.HARD_CAP_USD + 1, 1)
     with pytest.raises(ValueError):

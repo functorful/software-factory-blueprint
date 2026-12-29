@@ -543,9 +543,9 @@ p22-help:
 	@echo "make p22         - P22 with no operator and no money: unit suite with corpus cases 100-107 and the pipeline on scripted models, the twelve hidden specs through the form script, observed facts against the pinned releases, core size"
 	@echo "make p22-source  - fetch the pinned Markdown releases once (the two above need them)"
 	@echo "OPERATOR STEPS, in order; each takes DRY=1:"
-	@echo "make p22-gateway - in a shell of its own with ANTHROPIC_API_KEY: the gateway on 8743, cap \$$50 on the running total (CAP=13 for the pilot)"
+	@echo "make p22-gateway - in a shell of its own with ANTHROPIC_API_KEY: the gateway on 8743, cap \$$60 on the running total (CAP=13 for the pilot)"
 	@echo "make p22-pilot   - cap \$$13, about 45 minutes: controls first, then two ideas and three broken specs, then the projection"
-	@echo "make p22-run     - cap \$$50 over everything; refuses if the projection is over \$$48; goes on where it stopped (CUT='planner repeats code' cuts)"
+	@echo "make p22-run     - cap \$$60 over everything; refuses if the projection is over \$$58; goes on where it stopped (CUT='planner repeats code' cuts)"
 	@echo "make p22-chat N=1 - your chat about footnotes, with the card (about 20 minutes)"
 	@echo "make p22-chat N=2 FILES='path path' - your chat about a change you want yourself (about 20 minutes)"
 	@echo "make p22-judge   - six signing pages; you type approve or a clause id (about 15 minutes, no model call)"
@@ -569,12 +569,12 @@ p22-size: setup
 p22: p22-unit p22-material p22-observe p22-size
 
 p22-gateway: setup  ## OPERATOR STEP: the only process with the provider key
-	$(P22_PY) -m p22.gateway_session --cap $(or $(CAP),50) $(P22_DRY)
+	$(P22_PY) -m p22.gateway_session --cap $(or $(CAP),60) $(P22_DRY)
 
 p22-pilot: setup  ## OPERATOR STEP, paid: cap $$13
 	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run --pilot $(P22_DRY)
 
-p22-run: setup  ## OPERATOR STEP, paid: cap $$50 over all of P22
+p22-run: setup  ## OPERATOR STEP, paid: cap $$60 over all of P22
 	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run $(foreach c,$(CUT),--cut $(c)) $(P22_DRY)
 
 p22-chat: setup  ## OPERATOR STEP, paid: about $$0.50 a chat

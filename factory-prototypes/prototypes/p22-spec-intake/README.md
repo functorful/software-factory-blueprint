@@ -6,9 +6,9 @@ Throwaway prototype. Work in the factory starts with a chat that turns two sente
 2. Do the critic and the independent readers find what is unclear in a finished spec?
 3. Does the person see a clause they never asked for, on the page they sign?
 
-The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0213.
+The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0214.
 
-**Status: the pilot is finished, the full run is not.** All 30 units are done, at $10.63 spent. The first attempt found a fault in the build, now repaired ([0212](../../docs/decisions/0212-p22-what-the-first-pilot-found.md)). The full run projects to $54.03, over the limit of $48, so it waits for a decision on what to cut. No hypothesis has an answer yet.
+**Status: the pilot is finished, the full run is not.** All 30 units are done, at $10.63 spent. The first attempt found a fault in the build, now repaired ([0212](../../docs/decisions/0212-p22-what-the-first-pilot-found.md)). The full run projects to $54.03. Miguel raised the cap to $60 for it ([0214](../../docs/decisions/0214-p22-a-cap-of-60-and-nothing-cut.md)), and it can start. No hypothesis has an answer yet.
 
 ## Guesses tested
 

@@ -7,9 +7,9 @@ from pathlib import Path
 from p10.budget import PER_CALL_CEILING_USD, LedgerSpend, soft_margin
 from p22.state import RUN, p22_state
 
-HARD_CAP_USD = 50.0
+HARD_CAP_USD = 60.0  # 50 until the pilot (record 0214)
 PILOT_CAP_USD = 13.0  # 9 until the first pilot (record 0213)
-GO_ON_USD = 48.0  # the run may start at a projection of this or less
+GO_ON_USD = 58.0  # the run may start at a projection of this or less
 RUN_IN_FLIGHT, PILOT_IN_FLIGHT = 4, 2
 GATEWAY_PORT = 8743
 GATEWAY_URL = f"http://127.0.0.1:{GATEWAY_PORT}"
