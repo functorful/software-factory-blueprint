@@ -18,6 +18,7 @@ FORM_QUESTIONS = PROTOTYPE_DIR / "form.json"
 MOST_TURNS, MOST_CALLS, BASELINE_CALLS, FOLLOW_UP_TURNS, FOLLOW_UP_CALLS = 15, 30, 4, 4, 10
 CHAT, ONE_PROMPT, FORM, FOLLOW_UP = "chat", "one-prompt", "form", "follow-up"
 END_COMPLETE, END_AGENT, END_TURNS, END_CALLS, END_BROKEN = "script-says-complete", "agent-says-complete", "turns-used-up", "calls-used-up", "cut-off-twice"
+END_STUCK, MOST_IDLE = "stuck", 3  # replies in a row without an operation (record 0212)
 
 RULES = """You write a specification for a change in a program, together with the person who wants the change. The specification is what gets built and tested: what is not in it will not happen, and nobody will ask later.
 
@@ -101,7 +102,7 @@ def _talk(models: Models, meter: Meter, draft: Draft, person, *, step: str, unit
     otherwise when the agent calls `finish`, which with `guided` counts only when the list is empty."""
     out = Outcome(draft, END_CALLS, meter)
     messages = [{"role": "user", "content": [text_block(opening + (f"\n\n{missing_text(draft.missing())}" if guided else ""))]}]
-    broken = 0
+    broken = idle = 0
     for _ in range(most_calls):
         reply, blocks = models.converse(meter, step=step, unit=unit, model=model, system=system, messages=messages, tools=tools)
         if reply.outcome != OUTCOME_OK or not blocks:
@@ -111,6 +112,7 @@ def _talk(models: Models, meter: Meter, draft: Draft, person, *, step: str, unit
                 break
             continue
         uses = [b for b in blocks if b.get("type") == "tool_use"]
+        idle = 0 if uses else idle + 1
         results = {b["id"]: draft.apply(b["name"], b.get("input") or {}) for b in uses}
         items = draft.missing()
         out.steps.append({"missing": len(items), "codes": sorted({i.code for i in items}), "operations": len(uses),
@@ -119,6 +121,9 @@ def _talk(models: Models, meter: Meter, draft: Draft, person, *, step: str, unit
             out.end = END_COMPLETE if script_ends else END_AGENT
             out.unasked, draft.waiting = len(draft.waiting), []
             draft.close()
+            break
+        if idle == MOST_IDLE:
+            out.end = END_STUCK
             break
         if draft.finished:
             draft.finished = False

@@ -244,7 +244,7 @@ class Draft:
             raise Refused(UNKNOWN_QUESTION, given["question"])
         if not question.accepted() and not question.answered():
             raise Refused(NOT_ANSWERED)
-        entry = {"question": question.text[:300], "answer": given["decision"], "how": ACCEPTED_RECOMMENDATION if question.accepted() else ANSWERED}
+        entry = {"question": form.visible(question.text)[:300], "answer": given["decision"], "how": ACCEPTED_RECOMMENDATION if question.accepted() else ANSWERED}
         self.decisions = [*(d for d in self.decisions if d["question"] != entry["question"]), entry]
 
     def _add_open_question(self, given: dict) -> str:

@@ -249,3 +249,4 @@ Reserved for an open branch: 0176 to 0199 (P2 and P17)
 | [0209](0209-p22-the-signing-page-and-miguels-part.md) | Signing page, Miguel's part | A typed answer and no signature; six private pages; two chats | Adopted for P22 |
 | [0210](0210-p22-plans-from-a-planner.md) | Plans | A planner's plans checked by script and priced at P2's costs, against the fixed patterns | Adopted for P22 |
 | [0211](0211-p22-corrections-while-building.md) | Corrections while building | One idea replaced; an example that would settle a planted fault goes too; what `right` means for the stand-in | Adopted for P22 |
+| [0212](0212-p22-what-the-first-pilot-found.md) | What the first pilot found | A copied question is made visible; a chat ends after three idle replies; results the repair cannot have changed are carried | Adopted for P22 |

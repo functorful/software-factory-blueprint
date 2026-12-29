@@ -87,6 +87,16 @@ def hidden(text: str) -> bool:
     return any(unicodedata.category(c) in ("Cc", "Cf", "Co", "Cs", "Cn", "Zl", "Zp") for c in text)
 
 
+def visible(text: str) -> str:
+    """Text a script copies into a spec, where nobody could repair it: what does not show, and letters that look like others,
+    are written out as `\\u{...}`."""
+    def shown(word: str) -> str:
+        return "".join(c if c.isascii() else f"\\u{{{ord(c):04X}}}" for c in word) if lookalike(word) else word
+
+    text = "".join(f"\\u{{{ord(c):04X}}}" if hidden(c) else c for c in " ".join(text.split()))
+    return LETTERS.sub(lambda m: shown(m.group()), text)
+
+
 def script(letter: str) -> str:
     return unicodedata.name(letter, "").split(" ")[0]
 

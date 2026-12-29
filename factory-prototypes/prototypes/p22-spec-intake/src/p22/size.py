@@ -9,7 +9,7 @@ from p22.state import SRC
 
 CORE = {"form script": ("form.py", "schema.py", "transcript.py"), "draft operations": ("draft.py",), "chat and baselines": ("chat.py",),
         "critic and readers": ("checks.py",), "signing page": ("page.py",)}
-HARNESS = ("budget.py", "broken.py", "calls.py", "gateway_session.py", "ideas.py", "judge.py", "labels.py", "live.py", "measure.py", "person.py", "planner.py",
+HARNESS = ("budget.py", "broken.py", "calls.py", "carry.py", "gateway_session.py", "ideas.py", "judge.py", "labels.py", "live.py", "measure.py", "person.py", "planner.py",
            "releases.py", "render_worker.py", "report.py", "run.py", "scorer.py", "scripted.py", "size.py", "state.py")
 
 

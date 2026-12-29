@@ -6,9 +6,9 @@ Throwaway prototype. Work in the factory starts with a chat that turns two sente
 2. Do the critic and the independent readers find what is unclear in a finished spec?
 3. Does the person see a clause they never asked for, on the page they sign?
 
-The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0211.
+The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0212.
 
-**Status: built, not run.** Everything that costs nothing passes. No model has been called, so no hypothesis has an answer.
+**Status: the first pilot stopped at its cap** ($8.09 of $9, 23 of 30 units). It found a fault in the build, now repaired ([0212](../../docs/decisions/0212-p22-what-the-first-pilot-found.md)). No hypothesis has an answer yet, and the full run does not fit under $48 as planned.
 
 ## Guesses tested
 
