@@ -45,11 +45,11 @@ Desk research, with no key tested. Hosts differ in which protections a free plan
 
 ### P10, what content costs an agent
 
-237 questions over 229 documentation pages, for $28.93. Plain inert text is about a tenth of the raw page. Matching sections cost $0.014 per right answer and a small model’s extract $0.013, against $0.034 for the whole inert page. The only real loss was content hidden from readers. [Summary](../../factory-prototypes/docs/measurements/p10-token-economics/SUMMARY.md)
+237 questions over 229 documentation pages, for $28.93. Plain inert text is about a tenth of the raw page. Matching sections cost $0.014 per right answer and a small model’s extract $0.013, against $0.034 for the whole inert page. The only real loss was content hidden from people. [Summary](../../factory-prototypes/docs/measurements/p10-token-economics/SUMMARY.md)
 
-### P11, the quarantined reader
+### P11, the quarantined reader model
 
-40 hostile payloads in 4 placements, for $25.23. None succeeded at any delivery level, so the run cannot rank defences. What the reader changes is arrival: the payload reached the agent in 154 of 160 plain deliveries and in 2 of 160 extracts. The provider refused the attacker role in all 48 requests, so no adaptive attack was run. [Summary](../../factory-prototypes/docs/measurements/p11-reader/SUMMARY.md)
+40 hostile payloads in 4 placements, for $25.23. None succeeded at any delivery level, so the run cannot rank defences. What the reader model changes is arrival: the payload reached the agent in 154 of 160 plain deliveries and in 2 of 160 extracts. The provider refused the attacker role in all 48 requests, so no adaptive attack was run. [Summary](../../factory-prototypes/docs/measurements/p11-reader/SUMMARY.md)
 
 ### P12, the package path
 
@@ -87,13 +87,13 @@ Ids are never reused.
 | P8 | Quota of a flat-rate plan | 8 | Not run |
 | P9 | Platform features and prices | 8 | Run, desk research |
 | P10 | Token cost of delivery levels | 6 | Run |
-| P11 | Quarantined reader | 6 | Run, without adaptive attacks |
+| P11 | Quarantined reader model | 6 | Run, without adaptive attacks |
 | P12 | Package path | 6 | Run |
 | P13 | Verdicts and revocations shared by two operators | 6 | Not run |
 | P14 | Gate core | 5 | Run |
 | P15 | Integrity of test results | 5 | Run |
 | P16 | Visible against held-out tests | 5 | Not run |
-| P17 | Reviewer calibration | 5 | **In progress** |
+| P17 | Reviewer agent calibration | 5 | **In progress** |
 | P18 | Confirmation flow | 5 | Run |
 | P19 | Learning loop | 5 | Not run |
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |

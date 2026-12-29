@@ -32,7 +32,7 @@ Seven scope decisions shape everything that follows.
 | D3 | Delivery scope | The factory designs, builds, ships and operates software. When the customer ships or operates it, the factory still produces the operational material that goes with it, in tool-agnostic form |
 | D4 | Several operators at L1 | Each operator runs the whole factory. The factory setup and state are shared between them through git. The blueprint says which records must be kept apart; each factory chooses repositories or branches to do it. Only the golden tasks always need a private repository of their own, which normal work cannot read |
 | D5 | Intake | At L1, intent specs are files in a git repository. A spec follows a schema and is written in an interactive chat between a person and a capable agent. Issue trackers connect through an intake adapter, so the core stays tool-agnostic |
-| D6 | Reviewer independence | The reviewer always runs in a separate session. It uses a stronger model when one exists; when the author already used the best available model, the reviewer uses the same model |
+| D6 | Reviewer agent independence | The reviewer agent always runs in a separate session. It uses a stronger model when one exists; when the author agent already used the best available model, the reviewer agent uses the same model |
 | D7 | Operator machine | Trusted. Operators keep their machines clean and secure. Agents running on them are still untrusted and sandboxed. The factory gets its own account on each machine if prototype P23 shows that it works. Until then, no coding agent runs outside a cell in the account that holds factory keys |
 
 **How operators avoid doing the same work twice (D4).** A factory claims a task by pushing a claim commit to the shared work state. A rejected push means another operator's factory got there first, so the task is skipped. Claims expire, so a crashed factory does not hold work forever. When intake comes through a tracker adapter, the claim can use the tracker's own assignment instead.
@@ -43,9 +43,9 @@ The factory's main capabilities sit in the trusted, deterministic control plane;
 
 ```mermaid
 flowchart TB
-  Z0["<b>Z0 Policy root</b> · trusted<br/>Operators, shared factory setup in git,<br/>confirmation keys, budgets"]
+  Z0["<b>Z0 Policy root</b> · trusted<br/>Operators (people), shared factory setup in git,<br/>confirmation keys, budgets"]
   Z1["<b>Z1 Control plane</b> · trusted, deterministic, no model decides<br/>Intake validator · Scheduler and task state · Context assembler<br/>Workspace provisioner · Agent adapter · Gate runner<br/>Integrator and delivery · Model gateway · Tool gateway<br/>Resource broker · Budget meter · Evidence ledger"]
-  Z2["<b>Z2 Agent cells</b> · untrusted, six role classes<br/>Scouts · Intent authors · Builders · Judges · Adversaries · Operators<br/>No keys, no write access to gates,<br/>network only to the model gateway and the broker"]
+  Z2["<b>Z2 Agent cells</b> · untrusted, six classes of agents:<br/>scouts, intent authors, builders,<br/>judges, adversaries, operations<br/>No keys, no write access to gates,<br/>network only to the model gateway and the broker"]
   Z3["<b>Z3 Quarantine</b> · isolated<br/>Fetch, scan, transform, validate, label<br/>Holds the only general egress"]
   Z4["<b>Z4 Outside world</b> · hostile<br/>Web, package registries, model APIs,<br/>vendor agents, production traffic"]
   Z0 -->|policy, budgets, Red Zone confirmations| Z1
@@ -59,11 +59,13 @@ Read it bottom up for content and top down for authority: raw bytes become vette
 
 ## Trust model
 
+[Who is who](../README.md#who-is-who) lists which roles are people, which are agents and which are scripts.
+
 The factory has five trust zones, and data crosses a zone boundary only through a broker that enforces policy and writes evidence. The book already treats the agent as "an untrusted input vector" and asks for a harness that assumes compromise (Ch. 8). This blueprint goes further: no language model sits on a path that grants authority, including the Orchestrator and the Validator.
 
 | Zone | Contains | Trust | Can |
 | --- | --- | --- | --- |
-| Z0 Policy root | Operators, the confirmed policy, signing keys, budgets | Trusted | Change policy, confirm Red Zone changes |
+| Z0 Policy root | Operators (people), the confirmed policy, signing keys, budgets | Trusted | Change policy, confirm Red Zone changes |
 | Z1 Control plane | Scheduler, state store, gate runner, brokers, evidence ledger, budget meter | Trusted, deterministic, no LLM in its decision path | Merge, release, spend, fetch, kill |
 | Z2 Agent cells | Agents of every role, each in its own ephemeral sandbox | Untrusted | Read a context pack, call allow-listed tools via the gateway, emit a proposal |
 | Z3 Quarantine | Fetchers, scanners, transformers, tool-less classifier models | Hostile content inside, isolated | Process raw remote content into labelled, inert content |
@@ -74,9 +76,9 @@ The factory has five trust zones, and data crosses a zone boundary only through 
 1. **Agents emit proposals, never effects.** A cell's only outputs are a patch, a plan or a report, in a fixed schema. Z1 decides what happens to them.
 2. **No ambient authority in a cell.** No credentials, no network route except the model gateway and the resource broker, no shared filesystem, no write access to gates, policy, factory memory or other cells. Gate files are mounted read-only or not at all.
 3. **Taint follows data.** Content carries two labels, both set by the control plane: who could have written it (policy, intent, record, repository, vetted, raw) and who may see it (public, private, restricted, secret). An agent's output inherits the lowest label it read. Low-label output cannot flow into policy, gates or factory memory without a deterministic check and, per D1, possibly a human. The threat model defines both labels.
-4. **Rule of Two per cell.** Following Meta's [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/), no cell combines all three of: reading untrusted input, reaching sensitive data or systems, and changing state or communicating outward. Worker cells read low-label content and touch the repository, so they never get outward effects. Scouts are two roles for the same reason: a web scout reaches the open web and gets no repository, telemetry or spec text, and a code scout reads those and makes no open web requests.
-5. **Plans are data, not code.** The planner's output is checked against a schema and policy before the scheduler runs it, so injected text cannot change the control flow. This follows the idea behind [CaMeL](https://arxiv.org/abs/2503.18813) (Debenedetti et al., 2025): untrusted data never steers program flow.
-6. **Cells die after one task.** Fresh sandbox, fresh context, nothing persists except what Z1 accepts. The workspace passes to the next step only as a copy, with agent configuration files (agent settings folders, tool server configs, instruction files such as AGENTS.md) moved to quarantine, because a file one agent writes there would otherwise configure the next agent, the reviewer included.
+4. **Rule of Two per cell.** Following Meta's [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/), no cell combines all three of: reading untrusted input, reaching sensitive data or systems, and changing state or communicating outward. Worker cells read low-label content and touch the repository, so they never get outward effects. Scout agents are two roles for the same reason: a web scout agent reaches the open web and gets no repository, telemetry or spec text, and a code scout agent reads those and makes no open web requests.
+5. **Plans are data, not code.** The planner agent’s output is checked against a schema and policy before the scheduler runs it, so injected text cannot change the control flow. This follows the idea behind [CaMeL](https://arxiv.org/abs/2503.18813) (Debenedetti et al., 2025): untrusted data never steers program flow.
+6. **Cells die after one task.** Fresh sandbox, fresh context, nothing persists except what Z1 accepts. The workspace passes to the next step only as a copy, with agent configuration files (agent settings folders, tool server configs, instruction files such as AGENTS.md) moved to quarantine, because a file one agent writes there would otherwise configure the next agent, the reviewer agent included.
 
 **Red Zones**
 
@@ -98,7 +100,7 @@ How a confirmation works:
 
 This replaces the book's Red Zone approval gates for routine work: outside Red Zones nobody approves anything. The list should stay short and only shrink when evals and incident history show a class of change is safe.
 
-**Threats this model is built against:** prompt injection through fetched pages, dependencies, issues, logs and repository text; a compromised or malicious agent binary or vendor service; a worker editing tests or CI to pass its own gate; exfiltration through allowed channels (commit text, package names, DNS); supply chain attacks through packages, skills and tool servers; poisoning of factory memory through the self-improvement loop; runaway spend; and correlated failure when author and reviewer share a model's blind spots.
+**Threats this model is built against:** prompt injection through fetched pages, dependencies, issues, logs and repository text; a compromised or malicious agent binary or vendor service; a worker agent editing tests or CI to pass its own gate; exfiltration through allowed channels (commit text, package names, DNS); supply chain attacks through packages, skills and tool servers; poisoning of factory memory through the self-improvement loop; runaway spend; and correlated failure when author and reviewer agents share a model's blind spots.
 
 ## Components and the life of a change
 
@@ -107,7 +109,7 @@ A change passes through nine steps, and only steps 2, 4 and 6 involve an agent. 
 | Component | Zone | Kind | Responsibility |
 | --- | --- | --- | --- |
 | Intake validator | Z1 | Deterministic | Checks a spec against its schema (numbered clauses with examples, components, budget ceiling), lists what is missing during the spec chat, and renders the page the operator signs |
-| Planner | Z2 | Agent | Proposes a task graph: atomic tasks, dependencies, and the clauses each task covers. It sets no budget, model or gate. Small work with a fixed pattern skips it |
+| Planner agent | Z2 | Agent | Proposes a task graph: atomic tasks, dependencies, and the clauses each task covers. It sets no budget, model or gate. Small work with a fixed pattern skips it |
 | Scheduler | Z1 | Deterministic | Validates the plan against schema, policy and budget; sets each task’s risk level and prices it from history; partitions work so tasks sharing state run in series; owns all task state |
 | Context assembler | Z1 | Deterministic | Builds a size-budgeted context pack per task from the repository and the vetted content store, with labels |
 | Workspace provisioner | Z1 | Deterministic | Creates an ephemeral sandbox with a repository snapshot, no network route beyond the gateway and the broker, gate files absent or read-only; agent instruction and config files in the snapshot (such as AGENTS.md or agent settings folders) are taken out and given to the context assembler as labelled repository content, because some agents load them as instructions and cannot be told not to |
@@ -116,7 +118,7 @@ A change passes through nine steps, and only steps 2, 4 and 6 involve an agent. 
 | Tool gateway | Z1 | Deterministic | Exposes allow-listed tools to a cell; logs every call |
 | Resource broker | Z1 to Z3 | Deterministic plus quarantine | Serves remote content only after the remote resource pipeline |
 | Gate runner | Z1 | Deterministic | Runs protected tests, contracts, scanners, architecture and diff policy on the proposal |
-| Reviewer | Z2 | Agent | Independent review in a separate session, on the strongest available model; can block or flag, never approve alone |
+| Reviewer agent | Z2 | Agent | Independent review in a separate session, on the strongest available model; can block or flag, never approve alone |
 | Integrator | Z1 | Deterministic | Merges under the factory's identity, starts the release build in a cell with no network and no keys, signs only the digest of its output, attaches provenance |
 | Delivery controller | Z1 | Deterministic | Ships and operates the software using only the actions in its operations kit: rollout by traffic, automatic rollback, incidents back to intake. Policy sets, per product and environment, which releases and actions run without a person (automatic by default). When the customer ships or operates it, the customer gets the same kit |
 | Evidence ledger | Z1 | Deterministic | Append-only, tamper-evident record of every step |
@@ -124,16 +126,16 @@ A change passes through nine steps, and only steps 2, 4 and 6 involve an agent. 
 
 Two capabilities sit outside the per-change flow:
 
-- **Scheduled routines** (Z1, remote at every level): factory-wide jobs that say what is due, such as an expired task claim, a new advisory, or a self-test or eval that should run. They run on the git host's native workflow service and write only notes, kept apart from every other record. They never call a model, and they cannot refresh mirrors or the vetted content store, which are local to each machine; a factory reads the note and does the work. A note takes effect only where each reader’s own records agree with it, and routines never write the confirmation state. A routine’s code comes from the confirmed release, pinned by hash, never from a place its own credential can write. Their definitions and credentials are a Red Zone.
+- **Scheduled routines** (Z1, remote at every level): factory-wide jobs that say what is due, such as an expired task claim, a new advisory, or a self-test or eval that should run. They run on the git host's native workflow service and write only notes, kept apart from every other record. They never call a model, and they cannot refresh mirrors or the vetted content store, which are local to each machine; a factory reads the note and does the work. A note takes effect only where each factory’s own records agree with it, and routines never write the confirmation state. A routine’s code comes from the confirmed release, pinned by hash, never from a place its own credential can write. Their definitions and credentials are a Red Zone.
 - **Operations kit generator** (Z1, with agent help): produces the operational material that ships with every release, whoever operates it: deployment descriptors, configuration reference, runbooks, monitoring and alert definitions, backup, upgrade and rollback procedures. It is written against capabilities, not a specific platform, and it passes through the same gates as code. It is then rehearsed: the factory installs, upgrades, rolls back and breaks the product by following it (chapter 9, [operations kit](09-operations-kit.md)).
 
 **The life of a change**
 
 1. **Intake.** A person and an agent write a spec in a chat, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their presence key, and no work starts before that.
-2. **Plan.** A planner cell reads the spec and the relevant repository context, and proposes a task graph. For a large spec or a new product it plans only the next milestone. For small work with a fixed pattern, a script writes the graph instead.
-3. **Schedule.** The scheduler checks the graph against schema, policy and budget, and that every clause is covered. It sets each task’s risk level and prices it from measured history. A plan that fails goes back to the planner, at most three times (the book's bound), then it parks.
-4. **Build.** For each ready task, the context assembler builds a pack, the provisioner creates a sandbox, and the adapter starts a worker. The worker can ask the resource broker for remote content; the request is answered asynchronously with vetted content or a refusal. The worker runs cheap local checks (format, lint, type check, affected unit tests) inside its sandbox. If the spec leaves a gap, the task parks, a factory agent asks the operator in a chat, and the signed answer amends the spec. Other work continues.
-5. **Propose.** The worker emits a patch and a structured report. The sandbox is destroyed.
+2. **Plan.** The planner agent, in its own cell, reads the spec and the relevant repository context, and proposes a task graph. For a large spec or a new product it plans only the next milestone. For small work with a fixed pattern, a script writes the graph instead.
+3. **Schedule.** The scheduler checks the graph against schema, policy and budget, and that every clause is covered. It sets each task’s risk level and prices it from measured history. A plan that fails goes back to the planner agent, at most three times (the book's bound), then it parks.
+4. **Build.** For each ready task, the context assembler builds a pack, the provisioner creates a sandbox, and the adapter starts a worker agent. The worker agent can ask the resource broker for remote content; the request is answered asynchronously with vetted content or a refusal. The worker agent runs cheap local checks (format, lint, type check, affected unit tests) inside its sandbox. If the spec leaves a gap, the task parks, a factory agent asks the operator in a chat, and the signed answer amends the spec. Other work continues.
+5. **Propose.** The worker agent emits a patch and a structured report. The sandbox is destroyed.
 6. **Verify.** The gate runner applies the patch in a clean environment and runs protected gates, cheapest first. Only if they pass does a reviewer cell, in a fresh session with only the spec, the diff and the gate results, look at the change. A failure produces a rejection report and the task returns to step 4, at most two times, then parks for re-planning.
 7. **Integrate.** The integrator merges. For a release, the artifact is built once in a cell with no network and no keys, and its operations kit is rehearsed with it. Only then does the integrator sign both and record provenance.
 8. **Deliver and operate**. Every release carries its operations kit. Where the factory operates the software, the delivery controller picks the rollout from the expected traffic and rolls back on signals; where the customer operates it, delivery ends with the signed artifact and the kit. Incidents become new intake, labelled as raw external content because logs carry attacker-controlled input.
@@ -141,7 +143,7 @@ Two capabilities sit outside the per-change flow:
 
 ## Agent abstraction
 
-The factory sees every coding agent through an adapter contract, and grades each agent by how much isolation the factory can enforce on it. This section is the outline. The full contract and its conformance kit are in chapter 3, [L1 setup and agent contract](03-setup-and-agent-contract.md). A role (planner, worker, reviewer) is a harness configuration plus an adapter plus a model, so a role is never tied to one vendor.
+The factory sees every coding agent through an adapter contract, and grades each agent by how much isolation the factory can enforce on it. This section is the outline. The full contract and its conformance kit are in chapter 3, [L1 setup and agent contract](03-setup-and-agent-contract.md). An agent’s role (planner, worker, reviewer) is a harness configuration plus an adapter plus a model, so a role is never tied to one vendor.
 
 **Adapter contract**
 
@@ -162,29 +164,29 @@ The factory sees every coding agent through an adapter contract, and grades each
 | Kind | Example shape | Isolation the factory controls | Allowed roles |
 | --- | --- | --- | --- |
 | Factory-owned loop | The factory's own agent loop calling a model through the model gateway | Full: sandbox, tools, network, keys, budget | Any |
-| Local agent product | A command-line coding agent run headless inside a factory sandbox | Sandbox, network and keys; the agent's internal loop is opaque | Worker, reviewer, planner |
-| Vendor-hosted agent | A cloud agent service that runs in the vendor's own sandbox | Only what goes in and what comes out | Worker on low-sensitivity code only; never holds credentials or pushes |
+| Local agent product | A command-line coding agent run headless inside a factory sandbox | Sandbox, network and keys; the agent's internal loop is opaque | Worker, reviewer and planner agents |
+| Vendor-hosted agent | A cloud agent service that runs in the vendor's own sandbox | Only what goes in and what comes out | Worker agent on low-sensitivity code only; never holds credentials or pushes |
 
 A vendor-hosted agent receives a sanitized repository snapshot with no secrets, and its output is treated like raw external content until the gates pass. It has no contract at L1, because the factory cannot check the sandbox it runs in; it needs its own contract at L2. Every other agent must pass a conformance kit before use: it runs headless, works with the network off, dies when killed, delivers its changes whole, and has every model call metered.
 
 **Role classes and the role catalog**
 
-Agents are grouped into six role classes by trust profile: what they may read, what they may produce, and where they may run. A specific role, such as a scout, a vulnerability hunter or a backlog writer, is a harness configuration inside a class, so the catalog can grow without changing the architecture. The class fixes the sandbox, the Rule of Two position, the model tier and the budget. Watching telemetry is not an agent job: alert rules, service level objectives and anomaly detection come from the operations kit and run deterministically, and agents are woken only when they fire.
+Agents are grouped into six role classes by trust profile: what they may read, what they may produce, and where they may run. A specific role, such as a scout agent, a vulnerability hunter agent or a backlog writer agent, is a harness configuration inside a class, so the catalog can grow without changing the architecture. The class fixes the sandbox, the Rule of Two position, the model tier and the budget. Watching telemetry is not an agent job: alert rules, service level objectives and anomaly detection come from the operations kit and run deterministically, and agents are woken only when they fire.
 
-| Class | Example roles | Reads | Produces | Constraints |
+| Class of agents | Example roles, all agents | Reads | Produces | Constraints |
 | --- | --- | --- | --- | --- |
-| Scouts | Web scout (answers a question from the open web), code scout (maps a large codebase or traces one code path in depth), improvement analyst (trends in error budgets, performance, cost) | Web scout: vetted web content and one short question. Code scout and analyst: repository, vetted content, telemetry bundles. All read-only | Maps, summaries, answers in fixed fields | No scout has both private data and the open web. Output inherits the lowest label it read; cheap large-context models; results cached in the vetted content store for reuse |
-| Intent authors | Planner, backlog writer, triage | Specs, scout output, incident bundles | Task graphs, backlog items, draft intent specs | Output is data checked against a schema; it enters intake or the scheduler and never executes |
-| Builders | Code writer, test writer (from the spec, before implementation), documentation and operations kit writer | Context pack | Patches | No network, no write access to gates; test writer and code writer are separate cells |
-| Judges | Reviewer, spec conformance checker | Spec, diff, gate results | Block, or pass with notes | Separate session; can block, never approve alone |
-| Adversaries | Breaker (fuzzing, fault injection, load), vulnerability hunter, red-teamer that attacks the factory's own controls, blind operator that tries to run a release with only its operations kit | Code plus a disposable deployment of the change | Findings with reproductions | Only against disposable environments, never production or shared state; reproductions are confirmed deterministically before a finding counts |
-| Operators | Remediation planner | Incident report, runbooks from the operations kit | Proposed runbook actions (roll back, switch a feature flag off, scale) | Run only if policy allows; irreversible actions are a Red Zone |
+| Scout agents | Web scout (answers a question from the open web), code scout (maps a large codebase or traces one code path in depth), improvement analyst (trends in error budgets, performance, cost) | Web scout: vetted web content and one short question. Code scout and analyst: repository, vetted content, telemetry bundles. All read-only | Maps, summaries, answers in fixed fields | No scout has both private data and the open web. Output inherits the lowest label it read; cheap large-context models; results cached in the vetted content store for reuse |
+| Intent author agents | Planner, backlog writer, triage | Specs, scout output, incident bundles | Task graphs, backlog items, draft intent specs | Output is data checked against a schema; it enters intake or the scheduler and never executes |
+| Builder agents | Code writer, test writer (from the spec, before implementation), documentation and operations kit writer | Context pack | Patches | No network, no write access to gates; test writer and code writer are separate cells |
+| Judge agents | Reviewer, spec conformance checker | Spec, diff, gate results | Block, or pass with notes | Separate session; can block, never approve alone |
+| Adversary agents | Breaker (fuzzing, fault injection, load), vulnerability hunter, red-teamer that attacks the factory's own controls, blind rehearsal agent that tries to run a release with only its operations kit | Code plus a disposable deployment of the change | Findings with reproductions | Only against disposable environments, never production or shared state; reproductions are confirmed deterministically before a finding counts |
+| Operations agents | Remediation planner | Incident report, runbooks from the operations kit | Proposed runbook actions (roll back, switch a feature flag off, scale) | Run only if policy allows; irreversible actions are a Red Zone |
 
 The two deterministic additions are a **telemetry broker** (Z1), which gives operate roles read-only, size-budgeted bundles with secrets and personal data redacted and user-controlled fields replaced by a placeholder, and a **runbook executor** inside the delivery controller, which carries out only actions named in the operations kit and allowed by policy.
 
-Feedback closes through intake: a triage report or an analyst's draft becomes an intent spec, which an operator approves and which then goes through planning, building and the gates like any other change. The same loop watches the factory itself: its own telemetry (rejection rates, cost, stuck tasks) feeds an analyst whose proposals change factory setup, which is a Red Zone. When the customer operates the software, there is no telemetry; their bug reports arrive through the intake adapter instead.
+Feedback closes through intake: a triage agent’s report or an analyst agent’s draft becomes an intent spec, which an operator approves and which then goes through planning, building and the gates like any other change. The same loop watches the factory itself: its own telemetry (rejection rates, cost, stuck tasks) feeds an analyst agent whose proposals change factory setup, which is a Red Zone. When the customer operates the software, there is no telemetry; their bug reports arrive through the intake adapter instead.
 
-**Independent review rule.** A reviewer always runs in a separate session that never saw the author's context. It uses a stronger model than the author when one exists, and the same model when the author already used the best available. The book prefers a different model (Ch. 5). Same-model review can share blind spots and fall for the same injected text, which is why the binding protection stays with the deterministic gates and the reviewer can only block.
+**Independent review rule.** A reviewer agent always runs in a separate session that never saw the author's context. It uses a stronger model than the author when one exists, and the same model when the author agent already used the best available. The book prefers a different model (Ch. 5). Same-model review can share blind spots and fall for the same injected text, which is why the binding protection stays with the deterministic gates and the reviewer agent can only block.
 
 ## Remote resource pipeline
 
@@ -206,7 +208,7 @@ Agents never fetch anything; they ask, and the resource broker answers with cont
 | Ingestion filter (book) | Pattern scan of content before it enters context | Cheap | Bypassed by rephrasing; no containment | A stage inside the pipeline, not the control |
 | Curated mirror only | Operators pre-approve packages and documents; no on-demand fetching | Strongest isolation, predictable cost | Slow to add sources; stale docs | Default for packages and toolchains |
 | On-demand pipeline | The steps above | Flexible, cacheable, auditable | Natural language is never made safe by scanning | Default for documentation and web content |
-| Quarantined reader | A tool-less model reads raw content and emits only fixed fields (an answer, a code snippet, a score) | Raw text never reaches the worker | Extra tokens; the fixed fields can still carry injected text | Default for the open web; optional elsewhere |
+| Quarantined reader model | A tool-less model reads raw content and emits only fixed fields (an answer, a code snippet, a score) | Raw text never reaches the worker agent | Extra tokens; the fixed fields can still carry injected text | Default for the open web; optional elsewhere |
 
 ## Cost architecture
 
@@ -214,7 +216,7 @@ Cost is budgeted on five money meters, not just tokens, and every limit is enfor
 
 | Meter | What drives it | Main controls |
 | --- | --- | --- |
-| Model tokens | Context size, retries, reviewer and planner calls, evals | Context packs with a token budget; prompt caching of stable harness content; model tiers with a cheap-first cascade; no-progress detection that kills a loop |
+| Model tokens | Context size, retries, reviewer and planner agent calls, evals | Context packs with a token budget; prompt caching of stable harness content; model tiers with a cheap-first cascade; no-progress detection that kills a loop |
 | CI and gate compute | Full test suites, builds, scans per attempt | Cheap checks inside the sandbox first; only candidates that pass reach the gate runner; affected-test selection; content-addressed build and test caches; one build per merge, promoted not rebuilt |
 | Sandbox runtime | Cells left running, heavy isolation | One task per cell, hard wall-clock limit, isolation level chosen per risk class |
 | Remote content | Fetching and scanning | Vetted cache shared across tasks and agents on one machine; mirrors for packages |
@@ -222,7 +224,7 @@ Cost is budgeted on five money meters, not just tokens, and every limit is enfor
 
 **Budget hierarchy.** Factory per month, then per intent, per task, per attempt. A child cannot spend past its parent. Exceeding a budget parks the work; it never silently continues.
 
-**Gate ordering by cost.** Gates run cheapest and most likely to fail first: formatting, types, unit tests on affected code, contracts, scanners, the full suite, then the reviewer model. A model reviewer that only sees changes that already passed every deterministic gate costs a fraction of one that sees everything.
+**Gate ordering by cost.** Gates run cheapest and most likely to fail first: formatting, types, unit tests on affected code, contracts, scanners, the full suite, then the reviewer model. A model reviewer agent that only sees changes that already passed every deterministic gate costs a fraction of one that sees everything.
 
 **Headline metric.** Cost per accepted change, split by meter, plus the cost of rejected attempts. The second number shows where specs or harnesses are wasting money.
 
@@ -269,7 +271,7 @@ The factory is software and is tested like the software it builds: every change 
 | Containment tests | A hostile scripted agent cannot edit tests, reach the network, read secrets, leave its sandbox or outspend its budget | Hostile scripted agent | Every factory setup change |
 | Pipeline tests | A corpus of known injection and malware samples is caught, transformed or labelled by the remote resource pipeline | Sample corpus | Every candidate release |
 | End-to-end runs | An intent goes from spec to signed artifact and operations kit in a test instance | Scripted agent | Every factory setup change |
-| Harness evals | Planner, worker and reviewer configurations still reach their acceptance rate and cost per accepted change on the golden task set, read as rates with error bars | Real models | Before confirming a harness or model change, and when due. A routine only notes that they are due; one operator’s factory runs them |
+| Harness evals | Planner, worker and reviewer agent configurations still reach their acceptance rate and cost per accepted change on the golden task set, read as rates with error bars | Real models | Before confirming a harness or model change, and when due. A routine only notes that they are due; one operator’s factory runs them |
 | Recovery tests | A factory killed mid-task, an expired claim, two operators claiming one task and a broken ledger entry are all handled correctly | Scripted agent | Every candidate release |
 
 Three more levels complete the list. **Honest work** judges stored right changes, to show how much right work the gates refuse. **Control removal** switches off one control at a time and expects an attack to notice. **The host check** tries what the real git host must refuse, at setup and each quarter. Real-model evals are the only expensive level, so they run when due and on changes to harnesses or models, with their own budget. A failing containment or policy test blocks a factory change outright; an eval regression blocks it unless the operator confirms the trade.
@@ -282,10 +284,10 @@ The blueprint keeps the book's harness unit, its Orchestrator, Worker and Valida
 
 | Area | Book | Blueprint | Why | Other alternatives considered |
 | --- | --- | --- | --- | --- |
-| Orchestrator | An LLM harness that plans and owns state in the issue tracker | Planner agent proposes; deterministic scheduler validates and owns state | An injected planner could reorder or drop work; a plan checked as data cannot change control flow | Fixed workflow templates with no planner for routine work types (bug fix, dependency bump); worth adopting for those |
-| Validator | An LLM harness treated as "the immune system"; workers can edit tests in their worktree | Deterministic gate core that no agent can write to, plus a reviewer in a separate session, on the strongest available model, that can block but never approve alone | An LLM reading attacker-reachable output is not a gate; "Do not modify the test file" is a prompt, not a control | Tests written from the spec by a separate cell before implementation; mutation testing to grade test strength; several reviewers voting |
+| Orchestrator | An LLM harness that plans and owns state in the issue tracker | Planner agent proposes; deterministic scheduler validates and owns state | An injected planner agent could reorder or drop work; a plan checked as data cannot change control flow | Fixed workflow templates with no planner agent for routine work types (bug fix, dependency bump); worth adopting for those |
+| Validator | An LLM harness treated as "the immune system"; worker agents can edit tests in their worktree | Deterministic gate core that no agent can write to, plus a reviewer agent in a separate session, on the strongest available model, that can block but never approve alone | An LLM reading attacker-reachable output is not a gate; "Do not modify the test file" is a prompt, not a control | Tests written from the spec by a separate cell before implementation; mutation testing to grade test strength; several reviewer agents voting |
 | Remote content | Pattern filter plus egress allow-list | Quarantine pipeline, trust labels, Rule of Two | The book admits filters can be rephrased around | Curated mirrors only; quarantined reader model (see pipeline section) |
-| Self-improvement | Agents update rules, ADRs and context from retros and log mining, reloaded into every worker | Factory changes are proposals to the factory setup, evaluated and released like product code; factory setup is a Red Zone, so every change needs operator confirmation | Production logs carry attacker input, and rules load before any sandbox, so the book's loop is a persistent injection path | Freeze factory memory between operator-approved releases (simpler, slower learning) |
+| Self-improvement | Agents update rules, ADRs and context from retros and log mining, reloaded into every worker agent | Factory changes are proposals to the factory setup, evaluated and released like product code; factory setup is a Red Zone, so every change needs operator confirmation | Production logs carry attacker input, and rules load before any sandbox, so the book's loop is a persistent injection path | Freeze factory memory between operator-approved releases (simpler, slower learning) |
 | Human role | Operator on the loop; dark factory rejected | No human in routine cycles, except to approve specs and answer gaps in them; humans set policy and confirm every Red Zone change (D1) | The goal says fully autonomous | Book's model; dark factory |
 | Binding gate | Server-side CI | A trusted gate runner in Z1; CI is one implementation | At L1 there may be no CI server; what matters is that agents cannot reach it | None |
 | Cost | Tokens only | Five money meters with budgets and cost-ordered gates | CI and verification are large costs the book never prices | None |

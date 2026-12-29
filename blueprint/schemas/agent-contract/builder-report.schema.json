@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "Builder report, draft 1",
- "description": "Written by the agent, so untrusted. It never changes a decision by itself, and the reviewer never sees it.",
+ "description": "Written by the agent, so untrusted. It never changes a decision by itself, and the reviewer agent never sees it.",
  "type": "object",
  "additionalProperties": false,
  "properties": {

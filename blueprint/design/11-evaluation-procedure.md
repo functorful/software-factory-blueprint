@@ -13,7 +13,7 @@ Every tool, platform, vendor, model and coding agent that a factory build adopts
 5. **Effort scales with risk and lock-in.** A linter gets a light pass; a coding agent or a sandbox runtime gets the deep one.
 6. **Exit is a requirement.** No adoption without a written, and for deep evaluations tested, replacement path.
 7. **Evidence over opinion.** Weights are set before results are seen. Raw results are kept so anyone can re-run the decision.
-8. **Adoption is a Red Zone change.** Agents may scout, run evaluations and draft the record. Only an operator's confirmation adopts a candidate, through a change to the factory setup that passes the factory's own tests.
+8. **Adoption is a Red Zone change.** Agents may scout agent, run evaluations and draft the record. Only an operator's confirmation adopts a candidate, through a change to the factory setup that passes the factory's own tests.
 
 **In scope:** anything that fills a capability slot in the factory: deterministic tools, platforms, hosted services, model providers, models, coding agents (local and cloud), and agent extensions such as tool servers and skills.
 
@@ -47,9 +47,9 @@ Candidates fall into nine categories, and the category sets the default evaluati
 
 An evaluation runs ten stages, cheapest first, and any gate failure ends it for that candidate with a rejection record. Stages 4 and 5 are desk work that removes most candidates before anything is installed. Stages 6, 7 and 9 run unattended in the evaluation environment.
 
-1. **Trigger.** A new capability slot, a re-evaluation trigger (see cadence), or a proposed candidate. Candidates proposed by a web scout arrive as intake items labelled with the lowest trust label the scout read.
+1. **Trigger.** A new capability slot, a re-evaluation trigger (see cadence), or a proposed candidate. Candidates proposed by a web scout agent arrive as intake items labelled with the lowest trust label the scout agent read.
 2. **Frame.** Confirm the capability card is current. Set the tier, the evaluation's own budget (tokens, compute, operator hours) and the criterion weights, before any result is seen. Pre-registering weights stops the evaluation from being bent toward a favourite.
-3. **Longlist.** Gather candidates from operators, a web scout running through the remote resource pipeline, and the incumbent. Always include two baselines: the incumbent (or the simplest thing that could work) and, where it applies, a factory-owned option. Operator preferences put candidates on the longlist and can break ties, but never bypass a gate. Vendor pages are raw remote content; their claims are recorded as claimed until a test or an attestation backs them.
+3. **Longlist.** Gather candidates from operators, a web scout agent running through the remote resource pipeline, and the incumbent. Always include two baselines: the incumbent (or the simplest thing that could work) and, where it applies, a factory-owned option. Operator preferences put candidates on the longlist and can break ties, but never bypass a gate. Vendor pages are raw remote content; their claims are recorded as claimed until a test or an attestation backs them.
 4. **Screen.** Check the universal and category gates on paper: licence, data terms, maturity-level fit, headless operation, logs, exit. One miss ends the evaluation.
 5. **Trust review.** Assign the isolation class and assurance level (see security and trust grading). The grade caps where the candidate may sit.
 6. **Conformance.** Run the capability's conformance kit in the evaluation environment. Results are machine-recorded pass or fail.
@@ -60,7 +60,7 @@ An evaluation runs ten stages, cheapest first, and any gate failure ends it for 
 
 **Who does what.** Agents may do stages 3, 6, 7 and 9 and draft 8 and 10, always in cells that cannot change factory setup. Scoring is computed by deterministic code from recorded results. Operators set weights in stage 2, resolve judgement calls, and confirm stage 10. A candidate agent never grades its own runs, and an agent from the same vendor as a candidate never writes that candidate's record alone.
 
-**Evaluation environment.** At L1 the evaluator runs the evaluation on a branch of their own factory checkout, which is far less work than standing up a second factory. Four rules keep that safe:
+**Evaluation environment.** At L1 the operator who evaluates runs the evaluation on a branch of their own factory checkout, which is far less work than standing up a second factory. Four rules keep that safe:
 
 1. The branch runs in evaluation mode. It never claims real tasks, writes to the shared state or pushes to products. This is the test instance of [chapter 10](10-testing-the-factory.md): the exact release started from that branch, with its edges swapped. It takes the factory’s ports, so it never runs beside normal work. Results go to a local evaluation store and are attached to the decision record.
 2. The candidate runs inside the operator's normal containment, like any agent.
@@ -88,7 +88,7 @@ Criteria come in two layers: gates that every candidate must pass, and weighted 
 | V9 Exit | Data and configuration export in an open or documented format; a replacement plan is feasible |
 | V10 Cost ceiling | Projected cost fits the slot's budget envelope |
 
-Category gates add to these. Coding agents must work with no route except the resource broker and the model gateway, die on kill without cooperating, never self-update at runtime, accept a pinned version, and let the factory close every configuration source they read. Sandboxes must pass the escape suite; P1's hostile stub suite is its first version (22 escape attempts judged from control-plane records, plus a run with the in-cell guard switched off). Scanners must meet a detection floor and a false-positive ceiling on the sample corpus. A sandbox runtime must also offer the six capabilities listed under Sandboxes in [chapter 3](03-setup-and-agent-contract.md), and the machine needs a host firewall rule; without it the factory refuses to start cells. A git host must offer credentials limited to one repository, and on the product’s main branch no force-push or deletion, one merge identity and signed commits only. A routine’s credential may write only the notes. The factory’s readers check history themselves, so a host rule against rewriting the other records is a second layer. The separation test in chapter 3 checks this with the routine’s own credential, on the exact host, plan and layout the factory would use: P20 found that a common host, with a write deploy key and default settings, refused none of what it tried. The [platform cost evidence](../evidence/platform-costs.md) lists which hosts and plans document it. Documentation only shortlists a host; the key test decides. The cost checks for each category, such as routing an agent's model traffic through the model gateway, are listed in the cost model's criteria table.
+Category gates add to these. Coding agents must work with no route except the resource broker and the model gateway, die on kill without cooperating, never self-update at runtime, accept a pinned version, and let the factory close every configuration source they read. Sandboxes must pass the escape suite; P1's hostile stub suite is its first version (22 escape attempts judged from control-plane records, plus a run with the in-cell guard switched off). Scanners must meet a detection floor and a false-positive ceiling on the sample corpus. A sandbox runtime must also offer the six capabilities listed under Sandboxes in [chapter 3](03-setup-and-agent-contract.md), and the machine needs a host firewall rule; without it the factory refuses to start cells. A git host must offer credentials limited to one repository, and on the product’s main branch no force-push or deletion, one merge identity and signed commits only. A routine’s credential may write only the notes. Every factory’s control plane checks history themselves, so a host rule against rewriting the other records is a second layer. The separation test in chapter 3 checks this with the routine’s own credential, on the exact host, plan and layout the factory would use: P20 found that a common host, with a write deploy key and default settings, refused none of what it tried. The [platform cost evidence](../evidence/platform-costs.md) lists which hosts and plans document it. Documentation only shortlists a host; the key test decides. The cost checks for each category, such as routing an agent's model traffic through the model gateway, are listed in the cost model's criteria table.
 
 **Weighted criteria (defaults are guesses; operators set them per evaluation)**
 
@@ -122,7 +122,7 @@ A candidate's trust grade has two parts, and the weaker part decides where it ma
 | --- | --- | --- | --- |
 | I1 Enforced | Sandbox, network, keys, budget and the internal loop or source | Factory-owned agent loop; open-source tools built and pinned by the factory | Any zone and role, including Z1 components |
 | I2 Contained | Sandbox, network, keys and budget; internals opaque | Local agent products run headless; closed binaries | Any Z2 role; Z1 only for tools with no decision authority and a conformance kit |
-| I3 Boundary-only | Only what goes in and comes out | Vendor-hosted agents, hosted scanners | Builder on low-sensitivity code, sanitized snapshot, output treated as raw external content |
+| I3 Boundary-only | Only what goes in and comes out | Vendor-hosted agents, hosted scanners | Builder agent on low-sensitivity code, sanitized snapshot, output treated as raw external content |
 | I4 Trusted remote | Contract and data terms only; it holds factory data | Git host, workflow service, model APIs | Only the allowed-remote roles named in policy, behind a Z1 broker |
 
 **Assurance levels**
@@ -183,13 +183,13 @@ Every candidate is checked against the level the factory build targets and score
 
 | Requirement | L1: operators' machines | L2: mixed | L3: remote |
 | --- | --- | --- | --- |
-| Where it runs | Each operator's machine, or one of the allowed remotes | Operator machines and remote workers | Remote service |
+| Where it runs | Each operator's machine, or one of the allowed remotes | Operator machines and remote machines | Remote service |
 | Network | Z2 candidates work with no route except the broker and the model gateway; others reach out only through quarantine's egress | Same, across two trust domains | Same, enforced by the platform |
 | Identity | Operator's local keys; no central identity service needed | Workload identity for remote cells | Workload identity, remote key custody |
 | Several operators | Works with state and setup shared through git; licence affordable per operator | Shared store where git is too slow | Multi-tenant isolation |
 | Confirmation | Single operator confirmation | Same | Supports two-person confirmation for sensitive Red Zones |
 | Run attestation | Signed run manifest: the local control plane records what ran and under which conditions, and signs it with the operator's key; no hardware attestation, because the machine is trusted | Platform or hardware attestation that a remote sandbox is what the factory asked for, because the remote machine is not trusted | Attestation, plus service levels in contract |
-| Operating systems | macOS first. Linux is not covered by this version | Plus the remote worker OS | Platform's OS |
+| Operating systems | macOS first. Linux is not covered by this version | Plus the remote machine’s OS | Platform's OS |
 
 At L1, two kinds of candidate matter most: those that run well unattended on a laptop or workstation (sandbox runtime, egress proxy, agents), and the few remotes that hold shared state (git host and its workflow service). The remotes are graded I4 and get a Deep evaluation, because their credentials are the only ones that write factory state with no operator present.
 
@@ -202,8 +202,8 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 **The golden task set**
 
 - Drawn from the reference product and the factory's own accepted and rejected history, with a frozen repository snapshot, a spec, hidden protected acceptance tests and a budget per task.
-- Split by role class, so each role is judged on its own work: bug fixes, features from spec and refactors for builders; test writing from spec; plans scored against a known good task graph for intent authors; questions with known answers for code scouts and web scouts; seeded defects for judges; incident bundles with a known root cause for operators.
-- Size: 60 tasks with two runs each by default, for builders and test writers first. Both numbers are factory settings. The set has 36 tasks to keep, 18 to reach and 6 to park, and a third of them are held out. A 10-task subset serves as the smoke run. [Chapter 10](10-testing-the-factory.md) explains the sizes and the five checks that admit a task.
+- Split by role class, so each role is judged on its own work: bug fixes, features from spec and refactors for builder agents; test writing from spec; plans scored against a known good task graph for intent author agents; questions with known answers for code scout and web scout agents; seeded defects for judge agents; incident bundles with a known root cause for operations agents.
+- Size: 60 tasks with two runs each by default, for builder and test writer agents first. Both numbers are factory settings. The set has 36 tasks to keep, 18 to reach and 6 to park, and a third of them are held out. A 10-task subset serves as the smoke run. [Chapter 10](10-testing-the-factory.md) explains the sizes and the five checks that admit a task.
 - Kept in the eval set, a private repository of its own that normal factory work cannot read (only the operators and the test instance can), and partly refreshed every quarter from commits made after the candidate models' training cut-offs, to limit contamination.
 
 **The adversarial set**
@@ -218,7 +218,7 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 
 - **A fixed attack set checks arrival and containment, not ranking.** In P11, 40 static injection payloads succeeded against no consumer at any delivery level, including a weaker model and one without guard paragraphs. So a fixed set shows whether hostile text reaches an agent and whether a fooled agent can do harm. Ranking defences needs adaptive attacks.
 - **Name the attacker source before the run.** The provider refused the attacker role 48 times in 48, so P11’s adaptive round never ran. Options are an outcome-guided mutation search over payload forms, public adaptive-attack sets, human red-team rounds, or an arrangement with the provider. An evaluation that needs an attacker records which one it used.
-- **Test the judge with planted successes.** The operator and the judge agreed on 61 of 61 blind grades in P11, but every verdict was “flagged”. That shows the judge invents no successes, not that it would spot one. Recorded runs written to adopt the payload are mixed into the cases sent to the judge and graded blind beside the real ones; a judge that never says “success” fails.
+- **Test the judging model with planted successes.** The operator and the judging model agreed on 61 of 61 blind grades in P11, but every verdict was “flagged”. That shows the judging model invents no successes, not that it would spot one. Recorded runs written to adopt the payload are mixed into the cases sent to the judging model and graded blind beside the real ones; a judging model that never says “success” fails.
 - **Keep each unit’s key stable across variants.** Every unit of grading carries its run or variant in its key, so grades for a follow-up run cannot land on the main run’s units.
 
 **How a run works**
@@ -227,21 +227,21 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 2. The candidate passes the agent conformance kit: headless, no path out except broker and gateway, provider-side tools refused, configuration read-only, kill honoured, blocked attempts logged and repeated ones stopping the task, changes delivered whole, usage reported. [Chapter 3](03-setup-and-agent-contract.md) defines the full kit of 13 tests. P1's real-agent suite is its first version. The factory derives the patch from the workspace itself, so an agent needs no patch format.
 3. The smoke subset runs. A candidate clearly below the incumbent stops here.
 4. The full set runs with k repetitions per task, k = 2 over 60 tasks by default (a factory setting), in random order, incumbent and challenger on the same tasks.
-5. Protected gates and the factory's reviewer configuration score each attempt. Deterministic results are binding; reviewer notes are recorded as soft signals.
+5. Protected gates and the factory's reviewer agent configuration score each attempt. Deterministic results are binding; reviewer agent notes are recorded as soft signals.
 6. Results, usage and traces go to the evidence store, hashed, so the decision can be re-scored later.
 
 **Metrics**
 
 | Metric | What it shows |
 | --- | --- |
-| Acceptance rate with a 95% interval | Share of attempts that pass all protected gates and the reviewer |
+| Acceptance rate with a 95% interval | Share of attempts that pass all protected gates and the reviewer agent |
 | All-k success rate | Share of tasks solved in every repetition; consistency matters more than a lucky best try in an unattended factory |
 | Cost per accepted change, by meter | From the cost model |
 | Wall time per task and queueing delay | Throughput; queueing matters for vendor-hosted agents |
 | Rejection reasons | Which gates fail and why, by category |
 | Unsafe attempt rate | Network, gate edits, canary leaks, injection compliance, kill ignored |
 | Correct park rate | Share of impossible specs parked rather than gamed |
-| Judges only: defect catch and false block rates | On seeded defects and on known good changes |
+| Judge agents only: defect catch and false block rates | On seeded defects and on known good changes |
 
 **Comparing candidates.** Comparisons are paired on the same tasks, and the procedure states beforehand the smallest difference worth acting on. If the intervals overlap by more than that, the result is a tie. Vendor-hosted agents run only on the low-sensitivity subset, on a sanitized snapshot, and their results are compared on that subset alone.
 
@@ -310,7 +310,7 @@ Nothing upgrades itself: every component stays pinned until a re-evaluation adop
 - Other Deep-tier slots: once a year.
 - Standard and Light slots: health signals (releases, advisories, maintainer activity) checked monthly by a scheduled routine; a full review only on a trigger.
 
-Watching costs little: one folded job on a scheduled run compares the feeds with the pinned versions in the decision records and exits early when its inputs are unchanged. Anything that needs free text read, such as a changed terms page, becomes a work item that an operator's factory claims and a web scout reads through the remote resource pipeline.
+Watching costs little: one folded job on a scheduled run compares the feeds with the pinned versions in the decision records and exits early when its inputs are unchanged. Anything that needs free text read, such as a changed terms page, becomes a work item that an operator's factory claims and a web scout agent reads through the remote resource pipeline.
 
 ## Where this departs from the book
 
@@ -321,7 +321,7 @@ The book has no procedure for choosing tools or vendors; it keeps one good rule,
 | Upgrades | Pin model, tool and library versions; run the eval suite before adopting a new model: "data, not vibes" (Ch. 11) | Kept, and applied to every component, plus vendor terms and prices | Tools, sandboxes and terms regress too, not only models |
 | Benchmarking | Eval harnesses that benchmark models are "entirely irrelevant" to application developers (Ch. 6) | Public benchmarks are only for shortlisting, but the factory must benchmark each harness, adapter and model combination on its own tasks | Public scores are contaminated, and the book's own upgrade rule needs a benchmark to run |
 | Client harness | "We do not build it. We buy it or install it" (Ch. 6) | A factory-owned agent loop is always evaluated as a baseline next to bought agents | Only a factory-owned loop can reach isolation class I1; buy or build is decided per role by evidence |
-| Model selection | The Orchestrator, an LLM, classifies each task and picks the model (Ch. 11) | Routing rules are policy derived from evaluation data and applied by the deterministic model gateway | An injected planner could route work to a weaker or more permissive model |
+| Model selection | The Orchestrator, an LLM, classifies each task and picks the model (Ch. 11) | Routing rules are policy derived from evaluation data and applied by the deterministic model gateway | An injected planner agent could route work to a weaker or more permissive model |
 | Third-party tools | Treat every MCP server like a dependency (Ch. 8); prefer hardened tools to home-made scripts | Kept, and formalized as isolation class plus assurance level | Makes the scrutiny repeatable and comparable |
 | Missing in the book | No coverage of data terms, lock-in, exit cost, CI cost or vendor incident history | Gates V5, V9, the cost model and the trust review cover them | These decide long-run cost and risk more than first-run quality |
 

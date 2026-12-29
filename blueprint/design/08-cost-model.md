@@ -7,7 +7,7 @@ The main points:
 - **Five money meters, one capacity budget.** Model tokens, CI and gate compute, sandbox runtime, remote content and platform subscriptions are priced. The context window is budgeted separately, because it limits quality before it limits money.
 - **Platform feature choices carry their price.** Seats by tier, telemetry volume and organisational units are recorded per factory capability, so a design decision shows its platform cost and next price step before it is taken.
 - **Flat-rate plans are a first-class pricing model.** This chapter says plainly what can and cannot be measured with them, and the model gateway measures quota per rate-limit window.
-- **Model choice is policy, not the planner's call.** A deterministic router sets a floor tier per role class and escalates on failure. The book lets the orchestrator pick the model; here the planner can only hint.
+- **Model choice is policy, not the planner agent’s call.** A deterministic router sets a floor tier per role class and escalates on failure. The book lets the orchestrator pick the model; here the planner agent can only hint.
 - **The git remote is the merge gate.** Claims and merges are enforced by the remote; verification runs on the operator's machine. Remote scheduled routines stay deterministic and never call models. Together this keeps CI minutes to the routines alone at L1.
 - **Runaway detection is progress-based and works at several scales:** a single call, an attempt, a task across attempts, an intent, the whole factory, and workflows that trigger each other through commits.
 - **Budgets are reserved before work starts,** like a hold on a card. Agents can ask once per attempt for a small, evidence-backed extension.
@@ -27,8 +27,8 @@ The book treats cost as token spend and answers it with three controls: a time b
 | Book's position | Challenge | Blueprint position |
 | --- | --- | --- |
 | Cost means LLM tokens | CI minutes, sandboxes and fetching are real bills at L2 and L3, and CI minutes are already billed at L1 for remote routines | Five money meters, including platform subscriptions, plus a context budget |
-| Orchestrator classifies complexity and picks the model | The planner is untrusted and is paid in the same tokens it allocates; it has an incentive problem and no data | Deterministic router: floor tier per role class, escalation on failure, thresholds tuned from evals |
-| Runaway = budget or time exceeded without progress, escalated to a human | Detects late, after the budget is gone; humans are not in routine cycles here | Progress signals kill early; the task goes back to the planner with a failure signature; humans only see policy breaches |
+| Orchestrator classifies complexity and picks the model | The planner agent is untrusted and is paid in the same tokens it allocates; it has an incentive problem and no data | Deterministic router: floor tier per role class, escalation on failure, thresholds tuned from evals |
+| Runaway = budget or time exceeded without progress, escalated to a human | Detects late, after the budget is gone; humans are not in routine cycles here | Progress signals kill early; the task goes back to the planner agent with a failure signature; humans only see policy breaches |
 | Warm prompt cache for harness, ADRs, schemas | Right, but cache hits depend on scheduling and prompt layout, which the book does not address | Cache-aware prompt layout and scheduler batching by harness |
 | Spend per merged PR | Hides waste from rejected attempts | Cost per accepted change plus waste ratio |
 | Agentic search (agent greps the repo with its own tool calls) | Accurate but spends tokens on navigation | Hybrid: a budgeted context pack first, agentic search within budget; settle by A/B test |
@@ -39,7 +39,7 @@ Every meter reading is a record in the evidence ledger with a quantity, a unit, 
 
 | Meter | Unit measured | Measured at (Z1) | Billed as | Main driver |
 | --- | --- | --- | --- | --- |
-| Model tokens | Input, cached-input, cache-write and output tokens per call; quota units for flat-rate plans | Model gateway | Per token, per seat with rate-limit windows, or batch and flex discounts | Context size, attempts, reviewer and planner calls, evals |
+| Model tokens | Input, cached-input, cache-write and output tokens per call; quota units for flat-rate plans | Model gateway | Per token, per seat with rate-limit windows, or batch and flex discounts | Context size, attempts, reviewer and planner agent calls, evals |
 | CI and gate compute | Runner minutes as billed (after rounding), plus local gate CPU-seconds | Gate runner; git host usage reports for remote routines | Per minute per runner size; free tiers; local machine time | Full suites per attempt, routine cadence, per-job rounding |
 | Sandbox runtime | vCPU-seconds, GB-seconds, wall-clock seconds per cell | Workspace provisioner | Local capacity at L1; per-second billing at L2 and L3 | Cells left idle, cold starts, heavy isolation |
 | Remote content | Fetches, bytes, scan seconds, cache hits | Resource broker and quarantine pipeline | Egress, scanner licences or compute, mirror storage | Repeated fetches, package installs |
@@ -70,22 +70,22 @@ Every meter reading is a record in the evidence ledger with a quantity, a unit, 
 - Cache hit rate: cached-input tokens divided by all input tokens
 - Escalation rate: share of tasks that climbed the tier ladder
 - Cost per intent, and its variance against the forecast from history
-- Overhead share: planner, reviewer, routines and evals as a share of total
+- Overhead share: planner agent, reviewer agent, routines and evals as a share of total
 
 ## Model tiering per role class
 
 The router is a deterministic Z1 component. It picks a tier from the role class floor, the task's risk class, and the task's history, then escalates one tier at a time on failure. Tiers are capability bands, not products: **T0** no model (deterministic tool), **T1** small and fast, **T2** mid-range, **T3** best available. Which product fills each band is decided when a factory is built, by the [evaluation procedure](11-evaluation-procedure.md).
 
-| Role class | Typical catalog roles | Default tier | Escalation | Why | Batch eligible |
+| Class of agents | Typical roles, all agents | Default tier | Escalation | Why | Batch eligible |
 | --- | --- | --- | --- | --- | --- |
-| Scouts | Scout, explorer, dependency mapper | T1, long context | T2 when output fails schema or is too vague for the planner | High volume, read-only, output is tainted and checked anyway | Yes, for background mapping |
-| Intent authors | Planner, backlog writer, spec writer | T3 | None; already top | Errors here multiply across every task downstream; volume is low | No |
-| Builders | Worker, test writer, refactorer | T0 when a tool covers it, else T2 | T2 to T3 after a failed attempt with a new failure signature | Most tokens are spent here, so the tier choice matters most | No (interactive loop) |
-| Judges | Reviewer, spec-conformance checker | T3 (best model, separate session) | None | Only sees changes that already passed every deterministic gate, on a diff-sized context | No |
-| Adversaries | Vuln hunter, red team, fuzz-case writer | T2 | T3 to confirm a finding before it becomes a blocking issue | Scheduled and periodic, so a period budget caps them | Yes |
-| Operators | Triage, incident diagnoser, runbook drafter | T1 to classify | T3 to diagnose when severity is high | Triage is classification; diagnosis is reasoning | Triage only |
+| Scout agents | Scout, explorer, dependency mapper | T1, long context | T2 when output fails schema or is too vague for the planner | High volume, read-only, output is tainted and checked anyway | Yes, for background mapping |
+| Intent author agents | Planner, backlog writer, spec writer | T3 | None; already top | Errors here multiply across every task downstream; volume is low | No |
+| Builder agents | Worker, test writer, refactorer | T0 when a tool covers it, else T2 | T2 to T3 after a failed attempt with a new failure signature | Most tokens are spent here, so the tier choice matters most | No (interactive loop) |
+| Judge agents | Reviewer, spec-conformance checker | T3 (best model, separate session) | None | Only sees changes that already passed every deterministic gate, on a diff-sized context | No |
+| Adversary agents | Vuln hunter, red team, fuzz-case writer | T2 | T3 to confirm a finding before it becomes a blocking issue | Scheduled and periodic, so a period budget caps them | Yes |
+| Operations agents | Triage, incident diagnoser, runbook drafter | T1 to classify | T3 to diagnose when severity is high | Triage is classification; diagnosis is reasoning | Triage only |
 
-**Escalation ladder.** A failed attempt gets one more try at the same tier, with the gate’s report, when the report names a fault of form that can be fixed exactly. In P2 the mid tier repaired 6 of 8 such refusals at half the price of the top tier, which repaired 8 of 8. This is provisional: those refusals were nearly all about form, and the sample is eight. Any other failure does not retry at the same tier with the same spec. The router compares the failure signature (gate, test, error class) with earlier attempts. A new signature means the next tier. The same signature twice means the task is wrong, not the model, so it goes back to the planner to be split or clarified.
+**Escalation ladder.** A failed attempt gets one more try at the same tier, with the gate’s report, when the report names a fault of form that can be fixed exactly. In P2 the mid tier repaired 6 of 8 such refusals at half the price of the top tier, which repaired 8 of 8. This is provisional: those refusals were nearly all about form, and the sample is eight. Any other failure does not retry at the same tier with the same spec. The router compares the failure signature (gate, test, error class) with earlier attempts. A new signature means the next tier. The same signature twice means the task is wrong, not the model, so it goes back to the planner agent to be split or clarified.
 
 **When a cascade pays off.** Starting cheap and escalating beats starting at the top only when the cheap tier fails rarely enough. With the cost of a full attempt including gates at each tier, and the cheap tier's failure rate:
 
@@ -99,11 +99,11 @@ P2 measured a T3 attempt at 2.6 times a T2 attempt (90% interval 2.4 to 2.9), wh
 
 | Approach | Pros | Cons | Verdict |
 | --- | --- | --- | --- |
-| Orchestrator picks the model (book) | Uses the planner's understanding of the task | Untrusted, unmeasured, and the planner can talk itself into the expensive tier | Planner may hint; router decides |
+| Orchestrator picks the model (book) | Uses the planner agent’s understanding of the task | Untrusted, unmeasured, and the planner agent can talk itself into the expensive tier | Planner agent may hint; router decides |
 | Static tier per role | Simple, predictable | Overpays on easy tasks, underpowers hard ones | Used as the floor |
-| Cascade on failure | Pays for capability only when needed | Wastes the cheap attempt when it fails often | Default for builders |
+| Cascade on failure | Pays for capability only when needed | Wastes the cheap attempt when it fails often | Default for builder agents |
 | Learned router from eval and production data | Best fit once data exists | Needs volume; a model in the routing path is another untrusted input | Later: thresholds tuned from data, router stays deterministic |
-| Best model everywhere | Fewest attempts, least tuning | Highest spend on scouts and triage, where it buys little | Fallback for intent authors and judges only |
+| Best model everywhere | Fewest attempts, least tuning | Highest spend on scout and triage agents, where it buys little | Fallback for intent author and judge agents only |
 
 **Model upgrades** follow the book: pin versions and run the eval suite before adopting a new model. Cost per accepted change is one of the gates of that eval, so a new model that is better but triples cost is a visible policy choice, not an accident.
 
@@ -115,7 +115,7 @@ The context assembler in Z1 builds each cell's starting context as layers with a
 | --- | --- | --- | --- |
 | 1. Stable prefix | Factory rules, role harness, tool definitions, house style | Fixed per harness version; reviewed when it grows | Cached; identical bytes across all cells of that harness |
 | 2. Product prefix | Canonical ADRs, schemas, repo map | Fixed per product revision | Cached; changes only when the product's main branch moves |
-| 3. Task pack | Spec, plan step, likely files, failing tests | Per role budget (guess: builders 20 to 40k tokens, reviewers the diff plus 10k) | Not cached |
+| 3. Task pack | Spec, plan step, likely files, failing tests | Per role budget (guess: builder agents 20 to 40k tokens, reviewer agents the diff plus 10k) | Not cached |
 | 4. Working memory | Tool calls and results during the session | Grows until the ceiling | Not cached |
 
 **Rules the gateway and tool layer enforce.**
@@ -151,11 +151,11 @@ The target is **no billed CI minutes per accepted change at L1**, plus a fixed, 
 
 **Two separate states.** The factory’s shared state is two records with separate histories, not one. Each factory chooses repositories or branches for them, as long as the separation requirements in [chapter 3](03-setup-and-agent-contract.md) hold. The confirmation state holds releases, confirmations, revocations and rollback targets, has a closed layout and one writer, and is checked by the verifier on every commit. The work state holds claims, budget holds, work items, the operators’ inbox, the pause file and a short evidence record of each merge. Routine notes are a third record. A routine’s credential can write only the notes, so it cannot confirm, apply, roll back or revoke.
 
-**Readers hold the work state’s rules.** Most git hosts run no server-side hook, so every reader applies the rules itself. A reader never moves back to an older work-state tip than one it has accepted, and its next write restores a rewound branch with a plain fast-forward. A routine commit counts only if its date sits between the scheduler commits around it, within the allowed clock skew; otherwise it is ignored whole. Readers that have seen the state keep a pause, a live claim and a settled request through a rewind. They cannot help a machine that joins after a rewind, and anyone with push access can still stop every factory reading the state. The host’s ban on force-pushes and deletion helps with both, as a second layer (see Platform and vendor feature tiers). Without it an operator restores the record from any machine’s copy.
+**Every factory’s control plane holds the work state’s rules when it reads.** Most git hosts run no server-side hook, so every factory applies the rules itself. A factory never moves back to an older work-state tip than one it has accepted, and its next write restores a rewound branch with a plain fast-forward. A routine commit counts only if its date sits between the scheduler commits around it, within the allowed clock skew; otherwise it is ignored whole. Factories that have seen the state keep a pause, a live claim and a settled request through a rewind. They cannot help a machine that joins after a rewind, and anyone with push access can still stop every factory reading the state. The host’s ban on force-pushes and deletion helps with both, as a second layer (see Platform and vendor feature tiers). Without it an operator restores the record from any machine’s copy.
 
 Whether a given git host can restrict a branch to one identity and to signed commits without a premium tier is a platform feature dependency to check per host. The two can sit on different plans: P9 found hosts that restrict a branch to one identity for free but charge for the signed-commit rule, or do not document one ([P9 results](../evidence/platform-costs.md)).
 
-**Scheduled routines are deterministic.** A remote routine never calls a model. Claim expiry sweeps, budget roll-ups, dependency and advisory checks, stale-task reaping and telemetry polls are plain scripts. When a routine finds work that needs an agent, it writes a routine note and an operator's factory claims the work. All routines run as one scheduled job, because hosts bill each job as a full minute at least. Routines write only notes: a note takes effect only where the readers’ own records agree with it, and routines never write the confirmation state. A routine’s code comes from the confirmed release, pinned by hash, never from a branch its own key can push: P20 showed that a deploy key on a common host can push changed routine code and workflow files, force-push the work branch and delete it. This keeps remote minutes small and predictable, keeps model keys off the git host, and keeps untrusted agents off a runner that holds repo write access.
+**Scheduled routines are deterministic.** A remote routine never calls a model. Claim expiry sweeps, budget roll-ups, dependency and advisory checks, stale-task reaping and telemetry polls are plain scripts. When a routine finds work that needs an agent, it writes a routine note and an operator's factory claims the work. All routines run as one scheduled job, because hosts bill each job as a full minute at least. Routines write only notes: a note takes effect only where the factories’ own records agree with it, and routines never write the confirmation state. A routine’s code comes from the confirmed release, pinned by hash, never from a branch its own key can push: P20 showed that a deploy key on a common host can push changed routine code and workflow files, force-push the work branch and delete it. This keeps remote minutes small and predictable, keeps model keys off the git host, and keeps untrusted agents off a runner that holds repo write access.
 
 **Levers for routine minutes.**
 
@@ -174,11 +174,11 @@ Whether a given git host can restrict a branch to one identity and to signed com
 At L1 sandbox cost is capacity, not money: the operator's machine fits a limited number of concurrent cells (the lower of the policy’s limit and the sandbox runtime’s), and every idle cell takes a slot from useful work. At L2 and L3 the same waste turns into a per-second bill. One set of rules covers both.
 
 - **One task per cell, destroyed at the end.** No long-lived cells; this is a security rule that also caps cost.
-- **Three clocks per cell.** A hard wall-clock limit per role (guess: builders 30 to 45 minutes), an idle limit (no tool call or model call for a few minutes), and a model-wait limit for calls stuck on a provider.
+- **Three clocks per cell.** A hard wall-clock limit per role (guess: builder agents 30 to 45 minutes), an idle limit (no tool call or model call for a few minutes), and a model-wait limit for calls stuck on a provider.
 - **Isolation by risk class.** Low-risk tasks with untainted inputs use lighter isolation; tasks that touch tainted content or run untrusted code get the heavier kind. The heavier kind costs start-up time and memory, so it is spent where it buys safety.
 - **Warm images, not warm cells.** Pre-built images per product with dependencies already installed, fed from the vetted package mirror. Cells start from an image; they are never reused between tasks.
 - **Concurrency is scheduled, not discovered.** The scheduler knows each operator's cell slots and the model quota headroom, and stops dispatching when either is full. Overcommitting a laptop slows every cell and inflates wall-clock kills.
-- **At L2 and L3:** scale to zero, per-second billing, interruptible capacity for evals and adversary runs that can restart, and a concurrency cap per product so one large intent cannot starve the rest.
+- **At L2 and L3:** scale to zero, per-second billing, interruptible capacity for evals and adversary agent runs that can restart, and a concurrency cap per product so one large intent cannot starve the rest.
 
 **Remote content** has the same pattern. The quarantine pipeline is expensive per item (fetch, scan, filter, validate), so its output is cached and shared across tasks and agents, keyed by content hash and policy version. At L1 each operator has a local cache. Vetted content is not shared between operators in the first version, because a shared cache is also a shared injection path; P13 measures sharing.
 
@@ -188,7 +188,7 @@ Factory features are often bought as platform features, and platforms price them
 
 | Pricing shape | Typical examples | What drives cost | Where the factory makes it worse |
 | --- | --- | --- | --- |
-| Seat × feature tier | Git host plans, issue trackers, chat | Number of accounts times the tier the most demanding feature needs | One feature (merge rules, required reviewers, audit log, single sign-on) moves every seat to a higher tier |
+| Seat × feature tier | Git host plans, issue trackers, chat | Number of accounts times the tier the most demanding feature needs | One feature (merge rules, required approvals by people, audit log, single sign-on) moves every seat to a higher tier |
 | Telemetry volume | Observability and log platforms | Ingested and indexed volume, custom metric count, retention | Agents and runaway loops produce telemetry fast; a task id as a metric label multiplies the metric count |
 | Organisational units | Teams, projects or workspaces in a tracker; private registries | The structure the factory imposes, such as one team per product | Factory topology pushes into a tier with more teams |
 | Accounts for agents | Platforms that bill bot or service accounts as seats | One identity per agent role, which security wants | Least privilege multiplies paid seats |
@@ -202,7 +202,7 @@ Factory features are often bought as platform features, and platforms price them
 - **Integration identities before seats.** Where a platform offers app or integration identities billed by usage or not at all, agents' identities use those rather than user seats. Whether a platform offers this is an evaluation criterion.
 - **Shape telemetry before it leaves.** The telemetry broker in Z1 filters, samples and aggregates before export. Metrics carry low-cardinality labels (role class, tier, product); task and attempt ids go in logs and traces only. Agent session logs belong in the evidence ledger, not in a volume-priced platform. The ledger stays on the machine that wrote it. Only a short evidence record of each merge goes to git, which keeps the storage billed by the git host small.
 - **Watch the thresholds.** A scheduled routine compares the drivers (account count, ingested volume, team count) with tier thresholds from the price table and opens a work item before one is crossed. Changing a platform tier is platform setup, which is a Red Zone, so a human confirms it; the cost model gives that confirmation its price.
-- **Price the git host’s protections for the work state.** The routine code needs a place that the routine’s credential cannot write (a separate repository, or a branch the host protects). A host that also refuses force-pushes and deletions on the work state adds a second layer behind the readers’ own checks. On a common host with a write deploy key and default settings, P20’s routine key was refused none of these. P9 found that hosts differ: some include this protection for private repositories in the free plan, others sell it per user. A separate repository for routine code needs no paid feature. Branches need fewer repositories but may need a paid plan, so each factory chooses. Workflows stay off wherever agent proposals land. Prices and plans are in the [P9 results](../evidence/platform-costs.md).
+- **Price the git host’s protections for the work state.** The routine code needs a place that the routine’s credential cannot write (a separate repository, or a branch the host protects). A host that also refuses force-pushes and deletions on the work state adds a second layer behind the factories’ own checks. On a common host with a write deploy key and default settings, P20’s routine key was refused none of these. P9 found that hosts differ: some include this protection for private repositories in the free plan, others sell it per user. A separate repository for routine code needs no paid feature. Branches need fewer repositories but may need a paid plan, so each factory chooses. Workflows stay off wherever agent proposals land. Prices and plans are in the [P9 results](../evidence/platform-costs.md).
 
 Platform subscription cost is mostly read from vendor usage pages and invoices (trust grade C), with grade B where a usage API exists. The telemetry broker's own volume count is grade A and serves as the leading indicator.
 
@@ -219,7 +219,7 @@ Budgets nest, are reserved before work starts, and are enforced at four points i
             1. Attempt budget (one cell, one try)
                1. Call budget (max output tokens set from what is left)
    2. Routine budget (remote CI minutes per routine per period)
-   3. Eval and adversary budget (per period, so they never compete with delivery)
+   3. Eval and adversary agent budget (per period, so they never compete with delivery)
 
 **Intake budget.** The spec chat, its checks and drafts written by agents are paid from their own period budget, because no intent budget exists until a spec is signed.
 
@@ -256,7 +256,7 @@ Every request, its evidence and the outcome go to the evidence ledger. Two rates
 | --- | --- | --- |
 | Call | Output hits max tokens repeatedly; the same tool call with the same arguments k times in a row | Refuse the repeat; nudge, then end the attempt |
 | Attempt | N turns with no new passing test and no diff change; the diff returns to an earlier state (oscillation); token rate above the role's p99 | End the attempt early, record the failure signature |
-| Task | The same failure signature on two attempts; the escalation ladder exhausted | Back to the planner to split or clarify; no further retries |
+| Task | The same failure signature on two attempts; the escalation ladder exhausted | Back to the planner agent to split or clarify; no further retries |
 | Intent | Spend so far plus the forecast for the remaining tasks passes the signed ceiling. With no history yet, the ceiling alone | Pause the intent; replan with the cost data. If it still does not fit, the operator raises the ceiling or drops clauses |
 | Factory | Spend rate per hour above three times the trailing baseline; acceptance rate collapses | Circuit breaker: stop dispatching new attempts, let running ones finish, notify |
 | Routines | Run count per routine above its expected rate; a routine triggered by its own commit | Disable the routine through the pause file; notify |
@@ -265,7 +265,7 @@ For a product the factory operates there is one more stop: when the product has 
 
 All thresholds are guesses, to be tuned by replaying recorded sessions with induced loops (prototype P5). The intent rule is unproven too. In P2’s replay over eight specs it stopped five of them when the ceiling equalled the forecast. At 1.5 and 2 times the forecast it stopped one spec in time to save money, and fired on another only after its last cent was spent. A test of this rule must report the money still unspent when it fires. The target is a low false-kill rate on good sessions, because killing a session that was about to pass is also waste.
 
-**Who is told.** Task-level and intent-level events stay inside the factory: the planner gets the data and replans. For budgets, humans are notified only for policy events: a period budget near its limit, a spec that still passes its signed ceiling after replanning, the circuit breaker tripping, or a disabled routine. Operators are also asked to approve each spec before work starts and to answer gaps in a spec. While a gap waits, its task holds no budget and no cell. This keeps humans out of routine cycles, while budgets stay a human decision.
+**Who is told.** Task-level and intent-level events stay inside the factory: the planner agent gets the data and replans. For budgets, humans are notified only for policy events: a period budget near its limit, a spec that still passes its signed ceiling after replanning, the circuit breaker tripping, or a disabled routine. Operators are also asked to approve each spec before work starts and to answer gaps in a spec. While a gap waits, its task holds no budget and no cell. This keeps humans out of routine cycles, while budgets stay a human decision.
 
 **Global stop.** A pause file in the work state that every operator's scheduler and every routine checks before dispatching. Setting it is a single commit any operator or the circuit breaker can make; clearing it takes one operator’s presence signature over that specific pause, not a confirmation request with a diff, since clearing changes no setup. A second signature would leave the factory stuck whenever other operators are away. Agents and routines cannot clear it. The signing prompt shows who or what set the pause and why, so nobody clears it blindly (not tested). If the pause was caused by a bad setup, fixing the setup still goes through a full confirmation.
 

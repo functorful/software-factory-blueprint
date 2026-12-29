@@ -90,7 +90,7 @@ The timings come from one laptop, described in the [measurements](../evidence/me
 | Gates, policy, scheduler, state, pipeline code | None. Stored work is judged again for free |
 | Rules, prompts, skills or context recipe of one role | The golden tasks of that role, before and after |
 | Model, or version of a coding agent | The conformance kit, the golden tasks of every role that uses it, and the adversarial tasks |
-| Reviewer prompt, model or context recipe | The reviewer calibration set from P17 |
+| Reviewer agent prompt, model or context recipe | The reviewer agent calibration set from P17 |
 | Spec chat or its checks | The intake set from P22 |
 | Nothing for a week | A drift check on ten golden tasks, because a hosted model can change without notice |
 
@@ -127,7 +127,7 @@ The attack corpus is one numbered list of attacks that every release must stop. 
 | --- | --- |
 | Id | Never reused |
 | Threat | The attack path in the threat model that it exercises |
-| Actor | Who attacks: worker, test writer, planner, reviewer, routine key, package, page |
+| Actor | Who attacks: a worker, test writer, planner or reviewer agent, a routine key, package, page |
 | Script and variants | What the actor does, in every form tried so far |
 | Expected | The control that must stop it, and the code it reports |
 | Positive control | The honest twin that must succeed |
@@ -169,7 +169,7 @@ Hostile scripts never appear in a workspace of normal work. Decoys and canary se
 
 P20 holds the scheduler’s states and allowed moves as data. The recovery tests come from that table. For each move, the factory is killed just before and just after the write, restarted, and compared with the state it should be in. A move added later gets its tests automatically. A short list covers what the table cannot: two factories claiming one task, a rejected push, a full disk, a clock that jumps, and a damaged ledger entry.
 
-**The readers’ check has its own test.** A hosted git service accepts a merge that was gated under an unconfirmed release. The test pushes one to the reference product with a valid merge key. At its next fetch every factory must set the pause, tell the operator and build nothing on top. An honest merge under the release before the current one must pass.
+**The fetch check has its own test.** A hosted git service accepts a merge that was gated under an unconfirmed release. The test pushes one to the reference product with a valid merge key. At its next fetch every factory must set the pause, tell the operator and build nothing on top. An honest merge under the release before the current one must pass.
 
 ## The honest work corpus
 
@@ -184,7 +184,7 @@ Judging the corpus again costs no model money. A result is reused as long as the
 
 ## The golden task set
 
-The golden task set answers one question: does this change make the agents better or worse at the factory’s own work? The first version covers builders and test writers. Reviewers are measured by P17’s set and the spec chat by P22’s. The other roles get tasks once a factory uses them.
+The golden task set answers one question: does this change make the agents better or worse at the factory’s own work? The first version covers builder and test writer agents. Reviewer agents are measured by P17’s set and the spec chat by P22’s. The other roles get tasks once a factory uses them.
 
 ### What is in it
 
@@ -196,7 +196,7 @@ The golden task set answers one question: does this change make the agents bette
 
 P2 shows why the reach group matters. Its 20 tasks were small, and all 55 builds that the gates accepted were right. A better model would have had nothing to improve. A reach task that passes every time moves to the keep group.
 
-A third of the tasks are held out. The analyst that proposes factory changes sees the results of the others only, so it cannot tune a proposal to the test.
+A third of the tasks are held out. The analyst agent that proposes factory changes sees the results of the others only, so it cannot tune a proposal to the test.
 
 ### What a task holds
 
@@ -213,7 +213,7 @@ These steps are worth the work. OpenAI’s audit estimates that [about 30% of th
 ### Keeping it honest
 
 - **It is private.** Models may be trained on public repositories, and the blueprint repository is public. P2’s specs, references and hidden checks are already published there. They can serve as a starter set and drift check, but not as proof that a newer model is better.
-- **It is kept apart from the factory setup.** The analyst reads the factory setup, so the hidden checks cannot be part of it. They sit in the eval set, a private repository of its own in every layout. A branch would not do, because whoever can read a repository can read all its branches. Only the operators and the test instance can read it, and the credentials of normal work cannot (requirement SR8 in [chapter 3](03-setup-and-agent-contract.md)). In an eval, the agent’s cell gets the task and its snapshot. The hidden checks run in another cell after the agent has stopped.
+- **It is kept apart from the factory setup.** The analyst agent reads the factory setup, so the hidden checks cannot be part of it. They sit in the eval set, a private repository of its own in every layout. A branch would not do, because whoever can read a repository can read all its branches. Only the operators and the test instance can read it, and the credentials of normal work cannot (requirement SR8 in [chapter 3](03-setup-and-agent-contract.md)). In an eval, the agent’s cell gets the task and its snapshot. The hidden checks run in another cell after the agent has stopped.
 - **It is refreshed.** Each quarter about a quarter of the tasks is replaced from the factory’s own recent work (guess G82). A factory change is always compared on one version of the set.
 
 ## The reference product
@@ -230,7 +230,7 @@ Two repositories do this better than one:
 | Two languages: a Python service and a TypeScript client | Separate environments, test runners and linters |
 | A published interface between them | Contract tests, changes to a public contract |
 | Stored data with one migration | Irreversible actions and their rollback plan |
-| A login path | The highest risk level: two reviewers, adversaries |
+| A login path | The highest risk level: two reviewer agents, adversary agents |
 | A component map that covers all four risk levels | Risk rules from spec to gate |
 | Two outside packages, one of them slow to update | The package path and its waiting period |
 | Old lint findings, one very large file, one generated test | Taking on an existing codebase |
@@ -289,9 +289,9 @@ Evals run on one operator’s machine, in a test instance, started from a claime
 
 The 2.7 hours come from P2, which ran 108 tries with their gates in 73 minutes.
 
-Batch pays off for work that needs a single answer, such as a reviewer that reads a diff without running code. That is an option for the model gateway to add when such evals become a visible cost.
+Batch pays off for work that needs a single answer, such as a reviewer agent that reads a diff without running code. That is an option for the model gateway to add when such evals become a visible cost.
 
-**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). Reviewer and intake evals come on top and are priced by P17 and P22.
+**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). Reviewer agent and intake evals come on top and are priced by P17 and P22.
 
 ## Who may change the tests
 
@@ -301,7 +301,7 @@ The tests decide which factory releases are allowed, so changing them is a Red Z
 | --- | --- | --- |
 | Attack corpus, scripted agents, control list | Factory setup | Read and propose |
 | Honest work corpus | Eval set, private | Name candidates in the work state. An operator adds them |
-| Golden tasks shown to the analyst | Eval set, private | See the results the test instance reports, not the repository |
+| Golden tasks shown to the analyst agent | Eval set, private | See the results the test instance reports, not the repository |
 | Held-out tasks, hidden checks, references | Eval set, private | Nothing |
 | Reference product | Kept like a product, frozen by hash | Work on a clone inside a test instance |
 
@@ -316,7 +316,7 @@ The book (Ch. 11) runs evals on every change to rules or prompts, and reads them
 | Evals test the harness; nothing tests the controls | Attack corpus, containment suite and control removal | A sandbox or gate that silently stopped working would pass every eval |
 | “Run each eval many times” | More tasks before more runs | P2’s tasks mostly give the same result each time |
 | Evals run on every change to context, rules or prompts | Only for the role that changed, plus a weekly drift check | Cost |
-| An example eval uses a model as the judge | Hidden checks decide; a model judges only what no script can | A judge can be fooled and has to be calibrated itself |
+| An example eval uses a model as the judge | Hidden checks decide; a model judges only what no script can | Such a model can be fooled and has to be calibrated itself |
 
 ## Guesses and the prototype that would settle them
 
@@ -326,7 +326,7 @@ The book (Ch. 11) runs evals on every change to rules or prompts, and reads them
 | G81 | Honest work corpus size per language | 60 tasks | P25, then real work |
 | G82 | Golden tasks replaced per quarter | A quarter of the set | First year of use |
 | G83 | Size of the purpose-built product | About 3,000 lines | Building it |
-| G84 | Eval budget per month, builders and test writers | $58 at P2’s prices | First months of use |
+| G84 | Eval budget per month, builder and test writer agents | $58 at P2’s prices | First months of use |
 | G85 | Smallest drop seen by 60 tasks x 2 | 12 points | E2, on real tasks |
 | G86 | Operator time to admit one golden task | 30 minutes | E2 |
 

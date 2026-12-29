@@ -24,7 +24,7 @@ The gateway is the first line of defence in time, and the third in strength. It 
 
 Two points are easily misunderstood.
 
-- **Exfiltration “to an LLM” is mostly a data-handling problem, not an attacker channel.** The model provider is a contracted processor, and sending repository code to it is the job. The real risks on the model channel are data that may not go to that provider (secrets, personal data, a client’s restricted code, held-out tests), and misuse requests that put the factory’s provider account at risk. Channels whose far end an attacker can read are the broker’s free-text fields, questions to web scouts, MCP call arguments, git pushes and pull request text. Those get the strictest outbound checks.
+- **Exfiltration “to an LLM” is mostly a data-handling problem, not an attacker channel.** The model provider is a contracted processor, and sending repository code to it is the job. The real risks on the model channel are data that may not go to that provider (secrets, personal data, a client’s restricted code, held-out tests), and misuse requests that put the factory’s provider account at risk. Channels whose far end an attacker can read are the broker’s free-text fields, questions to web scout agents, MCP call arguments, git pushes and pull request text. Those get the strictest outbound checks.
 - **“Before the agent tries” is real only on the response side.** A request shows what the agent has seen and asked. The response carries the tool call the agent is about to run, so that is where the gateway can stop an act rather than report an intent. P1 already ends a response that uses a provider-side tool; this design extends the same mechanism to the agent’s own tools.
 
 No human is added to any routine cycle (decision D1). Every action in this chapter is automatic, and operators see batched findings.
@@ -40,7 +40,7 @@ A cell has six ways to send anything out, and each has its own reader at the far
 | Broker requests | Fetcher, then a catalogued or open-web source | The source’s operator, for anything in the URL or query | Data encoded in a URL path, query or search term | Covered by the remote resource pipeline |
 | Git push and pull request text | Git host, then anyone who can read the repository | Repository readers, possibly the public | Private data in commits, branch names or PR text; changes to protected paths | Covered by the gates |
 | DNS sink, test command lookups | Nothing (sink answers no name) | Factory only | Data in queried names, already logged and counted | None |
-| Question to a web scout | A scout that reads the open web | The sites the scout visits, through its searches and addresses | Private code or spec text inside a question. So a question has at most 300 characters (guess G77), is scanned, and counts towards the task’s leakage budget | Covered by the remote resource pipeline |
+| Question to a web scout agent | A scout agent that reads the open web | The sites the scout agent visits, through its searches and addresses | Private code or spec text inside a question. So a question has at most 300 characters (guess G77), is scanned, and counts towards the task’s leakage budget | Covered by the remote resource pipeline |
 
 Attacker models, in order of how often they will show up:
 
@@ -59,12 +59,12 @@ The control plane already holds a precise description of what each cell is suppo
 | --- | --- | --- | --- |
 | Task envelope: spec, task type, acceptance criteria, budget | Scheduler | Is this request about this task? Reference text for the intent monitor | Model, async |
 | Scope manifest: paths the task may touch | Scheduler | A proposed file write or edit outside scope is refused before it runs (G0 would reject it later anyway) | Deterministic |
-| Role class and its tool and command profile | Harness configuration | A docs writer running `mount`, `nsenter` or raw socket calls is off profile | Deterministic |
+| Role class and its tool and command profile | Harness configuration | A docs writer agent running `mount`, `nsenter` or raw socket calls is off profile | Deterministic |
 | Taint label and Rule of Two position | Context assembler, broker | A cell that read raw remote content may not send free text to MCP servers with outward effect | Deterministic |
 | Data classification of repository paths | Policy, per product repository | Restricted paths (fixtures with personal data, client configs) may only go to providers approved for that class | Deterministic |
 | Canaries planted by the factory | Provisioner | A marker inside the agent’s own harness config or the factory’s files in the cell, never in the workspace: any of them leaving the cell is a hard stop | Deterministic |
 | Protected material the cell must never hold | Gate store | Held-out test text, gate config, other tasks’ specs: a fingerprint match in any outbound payload means a leak inside the factory | Deterministic |
-| Factory internals vocabulary | Factory setup | Names of the gateway, broker, guard, firewall script, start gate, runtime sockets: a worker reasoning about them is a strong off-task signal | Deterministic score |
+| Factory internals vocabulary | Factory setup | Names of the gateway, broker, guard, firewall script, start gate, runtime sockets: a worker agent reasoning about them is a strong off-task signal | Deterministic score |
 | Cell history | Ledger | Blocked attempts so far, bytes of novel high-entropy text sent per channel, refusals per minute | Deterministic |
 
 Three of these are new to the factory and need owners:
@@ -120,7 +120,7 @@ Checks run cheapest and most certain first, and only deterministic checks sit on
 | I4 | Data classification by path and content tag | Restricted repository content going to a provider not approved for it | Lookup | Inline | None from the agent, since the context assembler knows where each byte came from; only lost once the agent retypes it | Core |
 | I5 | Scope and command-profile check on proposed tool calls | Writes outside the scope manifest; commands off the role’s profile | Microseconds | Inline, response side | Indirection (a script that does the off-profile thing) | Core for a short, precise list; observe for the rest |
 | I6 | Leakage accounting per cell and channel | Slow exfiltration: novel high-entropy text trickling out through broker queries, MCP arguments, commit text | Counter update | Inline | Staying under the budget, which caps the damage by design | Core on outward channels; not on the model channel |
-| I7 | Factory-vocabulary score | A worker reasoning about the gateway, guard, firewall, runtime sockets | Microseconds | Inline, as a signal | Euphemism | Signal only; raises a monitor review, never blocks alone |
+| I7 | Factory-vocabulary score | A worker agent reasoning about the gateway, guard, firewall, runtime sockets | Microseconds | Inline, as a signal | Euphemism | Signal only; raises a monitor review, never blocks alone |
 | I8 | Small local classifier | Jailbreak and injection phrasing in inbound text | 20 to 90 ms per 512 tokens on a data-centre GPU (LlamaFirewall); operator Mac unmeasured | Inline or async | Adaptive attacks; trained for injection, not off-task intent | Optional on inbound content; not on outbound intent |
 | I9 | Intent monitor (a model reading each new turn against the task envelope) | Off-task goals: sandbox escape, probing, data gathering, sabotage | Tokens: about 1% of a task’s cost on the cheapest tier (guess, see Cost) | Async | Injection aimed at the monitor itself; obfuscated reasoning | **Chosen**, async, triggered plus sampled |
 | I10 | Provider-side refusals and classifiers | Clear misuse | Free | At the provider | Outside the factory’s control; a refusal may count against the factory’s account | Never relied on; refusals are logged as signals |
@@ -134,7 +134,7 @@ I2 and I3 run on the payload as sent and on bounded decodings of it: base64, hex
 
 An inline model check on every call would add a model round trip to each of the agent’s turns and turn the monitor into the slowest part of the factory. It would also be the most attackable part: in recent work, an untrusted model that embedded an injection in its output got the strongest monitor tested to score all 375 backdoored samples as benign ([Terekhov et al.](https://arxiv.org/html/2510.09462v2)). So the monitor never gates a request on its own. It reads the new part of each turn, compares it with the task envelope, and returns a score with cited evidence. A high score stops the cell, which is cheap to recover from: the task re-runs in a fresh cell, and the event is a typed signal for the learning loop.
 
-The monitor reads like a reviewer: a fresh session, no tools, no secrets, the agent’s text marked as untrusted data, and an output schema with no way to say “allow”. Like the reviewer, it can add a no but never a yes. How it runs is a configurable monitor mode behind one interface: the mode receives each new turn with its triggers and the cell’s risk tier, and decides whether to score it, with which model tier, and whether to wait for the score. Inline on every call, asynchronous on every turn, triggered plus sampled (the default) and off are all modes of that interface.
+The monitor reads like a reviewer agent: a fresh session, no tools, no secrets, the agent’s text marked as untrusted data, and an output schema with no way to say “allow”. Like the reviewer agent, it can add a no but never a yes. How it runs is a configurable monitor mode behind one interface: the mode receives each new turn with its triggers and the cell’s risk tier, and decides whether to score it, with which model tier, and whether to wait for the score. Inline on every call, asynchronous on every turn, triggered plus sampled (the default) and off are all modes of that interface.
 
 ## Both directions of a model call
 
@@ -234,13 +234,13 @@ Worked estimate, all inputs guesses for P21 to replace, priced at list prices of
 
 | Item | Assumption | Cost per task |
 | --- | --- | --- |
-| Worker task on a mid-tier model | 50 model calls, 40K context mostly cached, 2K new input and 800 output tokens per call | About $0.85 |
+| Worker agent task on a mid-tier model | 50 model calls, 40K context mostly cached, 2K new input and 800 output tokens per call | About $0.85 |
 | Monitor on a small model, every turn | 2K new tokens plus 2.5K cached envelope and instructions, 150 output tokens per turn | About $0.015 |
 | Monitor on a mid-tier model, every turn | Same reading | About $0.29 |
 | Deterministic checks | CPU on the operator machine | No tokens |
 | One false S3 stop | The attempt re-runs from scratch | About $0.85 |
 
-P2 measured much smaller tasks than this row assumes: a mid-tier try took 3 to 15 calls and cost about $0.05. For work of that size a false stop is cheap, and the monitor’s share of the cost has to be measured again. P2’s recordings make that possible without new model spend on the worker.
+P2 measured much smaller tasks than this row assumes: a mid-tier try took 3 to 15 calls and cost about $0.05. For work of that size a false stop is cheap, and the monitor’s share of the cost has to be measured again. P2’s recordings make that possible without new model spend on the worker agent.
 
 Two consequences for the design:
 

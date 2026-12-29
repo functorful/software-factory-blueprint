@@ -21,11 +21,11 @@ Product names appear here because a measurement is only true for the products it
 | --- | --- | --- | --- | --- |
 | G3 | Cost per attempt, T2 versus T3, gates included | 1 to 2.6 (90% interval 2.4 to 2.9) in model spend; gates run locally and add none | Measured (P2, 24 Dec 2026), small tasks, Sonnet 5.5 and Opus 5.5 at medium effort, Claude Code 2.1.346 | Model in each tier, agent, task set |
 | G4 | Cascade break-even failure rate | Start on T2 while it fails less than about 62% of first tries. P2 measured 17% failures on T2 and 27% on T3 | Derived from the measured G3 (P2) | As G3 |
-| G11 | Builder wall clock | 15 minutes for small tasks | Set from P2: cells took 0.3 minutes at the median and 1.5 at most | Machine class, repository |
+| G11 | Builder agent wall clock | 15 minutes for small tasks | Set from P2: cells took 0.3 minutes at the median and 1.5 at most | Machine class, repository |
 | G51 | Clauses per task, and per spec size (XS, S, M, L) | At most 3 clauses per task | Workable (P2): right work in 43 of 48 tries with three clauses and 57 of 60 with two | Model, agent, repository size class |
 | G53 | Budget for one try | 6 times the median of comparable tries. Replaces what 80% of comparable tries needed, which would have cut 30% of good tries in P2 | Set from P2: the dearest accepted try cost 5.5 times the median of the other tasks of its type and tier | Task type, size, risk level, model tier |
 | G55 | Spread of costs between tasks, on the log scale | About 0.55 (0.53 on T2, 0.59 on T3). Was 0.9 | Measured (P2). 20 small tasks on T2 and 16 on T3, so a real product will spread more | Model, agent, task set version |
-| G58 | Cost of a merged change, refused tries included | $0.11 (90% interval $0.07 to $0.17) for small changes | Measured (P2). Holds for 3 to 15 model calls per try, with no planner or reviewer in the price. Larger tasks are not measured | Model per tier, effort, agent, task size |
+| G58 | Cost of a merged change, refused tries included | $0.11 (90% interval $0.07 to $0.17) for small changes | Measured (P2). Holds for 3 to 15 model calls per try, with no planner or reviewer agent in the price. Larger tasks are not measured | Model per tier, effort, agent, task size |
 | G59 | Spread of costs between tries of one task, on the log scale | 0.19 (90% interval 0.15 to 0.24) | Measured (P2), three tries per task. Not to be confused with G55 | Model, agent, task size |
 
 ## Remote content

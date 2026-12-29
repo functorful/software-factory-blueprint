@@ -39,7 +39,7 @@ Everything that touches agent output or outside content runs in a disposable cel
 | Gate cell | Static checks and protected tests | The exact tree that was hashed, and the gate files | None | The gate returns |
 | Dependency build cell | The package installer, building a repository’s dependency environment | A checked lock file and an empty output folder. No agent, no repository code | The package mirror only | The environment is built |
 | Fetcher | Downloads for the resource pipeline | One address to fetch | Public addresses only, never the operator’s own network | The file is stored |
-| Transformer and reader | Turns pages into plain text. The optional reader is a model with no tools | One quarantined file | None. The reader’s model call goes through the gateway | The result is stored |
+| Transformer and reader model | Turns pages into plain text. The transformer is a script. The optional reader is a model with no tools | One quarantined file | None. The reader model’s call goes through the gateway | The result is stored |
 | Release build cell | The build of a product release | The merged tree and its dependency environment. No keys. The integrator signs only the digest of the output | None | The artifact is built |
 
 **Inside an agent cell**
@@ -90,11 +90,11 @@ The blueprint says which records must be kept apart and what the separation has 
 | Record | Holds | Who writes | What makes an entry count |
 | --- | --- | --- | --- |
 | Factory setup | Source of policy, gates, harnesses, adapters, routine scripts, capability cards and decision records | Operators. The control plane, for proposals | Nothing. It is source, and a change takes effect only as a confirmed release |
-| Confirmation state | Operator list, Red Zone list, full copies of releases, requests, signatures, revocations | Each operator’s control plane, with its own writer key | An operator’s presence signature, checked by every reader from the first commit on |
-| Work state | Work items, claims, budget holds, inbox, pause file, the short evidence record of each merge | Each operator’s control plane, with its own writer key | The readers’ rules, below |
+| Confirmation state | Operator list, Red Zone list, full copies of releases, requests, signatures, revocations | Each operator’s control plane, with its own writer key | An operator’s presence signature, checked by every factory from the first commit on |
+| Work state | Work items, claims, budget holds, inbox, pause file, the short evidence record of each merge | Each operator’s control plane, with its own writer key | The rules for reading, below |
 | Specs | Draft and signed specs, amendments, plans | Each operator’s control plane, with its own writer key | An operator’s presence signature on the exact spec |
 | Routine code | The workflow file and a pinned copy of the release’s routine scripts | An operator, by hand, after a confirmed release | Its hash matches the release in force |
-| Routine notes | What the routines report | The routine’s credential | The reader’s own records agree with it |
+| Routine notes | What the routines report | The routine’s credential | The records of the factory that reads it agree with it |
 | Product, one or more | The software being built | The merge identity only | A signed merge that names its gate results |
 | Eval set | Golden tasks, hidden checks, reference solutions and the honest work corpus | Operators only. Normal work names candidates for the honest work corpus in the work state, and an operator adds them | Its hash is named in the release in force |
 
@@ -104,13 +104,13 @@ A layout is acceptable when all eight hold. The last column says what the requir
 
 | Id | Requirement | Why | Rests on |
 | --- | --- | --- | --- |
-| SR1 | Write access grants no authority. Confirmations and specs count only with a presence signature | Whoever can push must not be able to approve | Every reader’s check. Nothing from the host |
+| SR1 | Write access grants no authority. Confirmations and specs count only with a presence signature | Whoever can push must not be able to approve | Every factory’s own check. Nothing from the host |
 | SR2 | The routine’s credential can write notes and nothing else | It is used with no person present, on a machine the operators do not own | The reach of the credential: one repository, or one branch if the host can limit it |
 | SR3 | A change proposed by an agent can never start a job on the git host | Such a job would run outside every cell | Workflows switched off wherever proposals land |
-| SR4 | The confirmation state has a commit history of its own | Every reader checks every commit from the first one, so foreign commits would stop or slow it | The layout |
+| SR4 | The confirmation state has a commit history of its own | Every factory checks every commit from the first one, so foreign commits would stop or slow it | The layout |
 | SR5 | A bad entry in one record does not stop the reading of another | A false note must not block claims or the pause | A separate history for the notes and for the confirmation state |
-| SR6 | Nobody can quietly remove history from the confirmation state, work state, specs or product | A rewind could clear a pause or hide a revocation | Readers refuse to go back. The host’s ban on force-pushes is a second layer |
-| SR7 | Only the merge identity gets code into a product | This is where unchecked code would do the damage | The host’s rules on the product branch, with the readers’ check behind them |
+| SR6 | Nobody can quietly remove history from the confirmation state, work state, specs or product | A rewind could clear a pause or hide a revocation | Every factory refuses to go back. The host’s ban on force-pushes is a second layer |
+| SR7 | Only the merge identity gets code into a product | This is where unchecked code would do the damage | The host’s rules on the product branch, with the fetch check behind them |
 | SR8 | The eval set is a private repository of its own in every layout. Normal factory work cannot read it: not its agents, its control plane, its git credentials or its routines. Only the operators and the test instance can | An agent that has seen the answers makes every score worthless | The host’s access control per repository, and a read-only credential that only the test instance is given. Inside an eval, the test instance gives an agent’s cell the task and its snapshot, and runs the hidden checks in another cell after the agent has stopped |
 
 The work state and the specs have no requirement between them, because they have the same writers and each entry is judged alone. Both examples keep them together.
@@ -133,11 +133,11 @@ A mix is fine, for example separate repositories for the routines and branches f
 
 **What the git host must hold in every layout.** Credentials limited to one repository, and on the product branch no force-push, no deletion, one merge identity and signed commits only. The [platform cost evidence](../evidence/platform-costs.md) lists which hosts document this. A ban on force-pushes and deletion is worth switching on for the other records wherever the host offers it. Without it nothing false is believed, but someone with a push credential can block a record until an operator restores it from any machine’s copy.
 
-**What readers must hold, because most hosts run no custom checks on a push:**
+**What every factory’s control plane must hold when it reads the shared records, because most hosts run no custom checks on a push:**
 
-- A reader never moves back to an older tip than one it has accepted.
-- A routine’s note counts only if the reader’s own records agree with it.
-- Every factory checks each new merge it fetches from a product branch, after fetching the latest confirmation state. The merge must name a gate set from the release in force or the one before it. If it does not, the factory builds nothing on top, sets the pause and tells the operator.
+- It never moves back to an older tip than one it has accepted.
+- A routine’s note counts only if the factory’s own records agree with it.
+- **The fetch check:** a script in every factory checks each new merge it fetches from a product branch, after fetching the latest confirmation state. The merge must name a gate set from the release in force or the one before it. If it does not, the factory builds nothing on top, sets the pause and tells the operator.
 
 The third rule is not built yet. In the prototypes a check on the local stand-in host refused such a merge, and a hosted git service cannot run that check. The host proves only that the right key signed. This rule catches a bad merge at the next fetch, not before it lands.
 
@@ -151,21 +151,21 @@ Only the presence key grants authority, and it is the only key that software on 
 | --- | --- | --- | --- | --- |
 | Presence key | Operator, two enrolled | Hardware that needs a touch | Confirming releases, approving specs, clearing a pause | Useless without the person. Marked compromised through a request |
 | Writer key | Machine | Control plane | Signing commits to the confirmation state, work state and specs | Can add claims and pauses, or roll back one release. Cannot confirm anything |
-| Merge key | Machine | Integrator | Signing merges to a product branch | Can merge code that no gate saw, until a reader notices at its next fetch |
+| Merge key | Machine | Integrator | Signing merges to a product branch | Can merge code that no gate saw, until another factory’s fetch check notices it |
 | Evidence key | Machine | Evidence ledger | Signing run records | Can forge a record of what ran |
 | Git push credentials | Machine and repository | Control plane | Reaching the git host | Same reach as the writer and merge keys, without their signatures |
 | Model keys | Operator and role class | Model gateway | Calling providers | Spend up to the cap set at the provider |
 | Routine credential | Factory, or run of the job | Git host’s secret store. Nowhere, if the host issues it for one run | Writing the routine notes | False or deleted notes, which cost the factory only a delay |
 | Host administrator login | Operator | Not on the control plane | Repository protections and plans | Can remove every protection on the host |
-| Host rule reader | Machine | Control plane | Reading the git host’s protection settings, at start and once a day. Read-only | Shows how the host is set up. Changes nothing |
+| Host rule credential | Machine | Control plane | Reading the git host’s protection settings, at start and once a day. Read-only | Shows how the host is set up. Changes nothing |
 | Production credentials | Environment, for a product the factory operates, one each for reading, releasing and operating | Delivery controller | Running the actions of the operations kit. Short-lived where the platform allows it | Can release or restart in that environment. None can delete data; a signed one-way step gets its own credential, once |
 | Eval set credential | Machine that runs evals | Test instance, never the control plane of normal work | Reading the eval set during an eval. Read-only | The golden tasks are no longer secret and have to be replaced. Changes nothing |
 
-**The merge key is the weakest point.** An agent that escaped its cell, or a coding agent the operator runs outside the factory, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. The answers at L1 are containment, the readers’ check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
+**The merge key is the weakest point.** An agent that escaped its cell, or a coding agent the operator runs outside the factory, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. The answers at L1 are containment, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
 
 **A merge key per machine.** P14 used one merge key, which was enough for one machine. With several operators a shared key would have to be copied, and removing one person would mean replacing it everywhere. P18 already lists writer keys per operator in the confirmation state, so merge keys can sit beside them. On the host, every machine’s push credential belongs to the same merge identity.
 
-**Losing a key.** With a second presence key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every presence key lost, the state is seeded again by hand from the printed first commit, and each reader is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the presence key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
+**Losing a key.** With a second presence key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every presence key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the presence key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
 
 **A separate account for the factory, once a test shows it works.** The factory gets its own account on each operator’s machine if a test shows that it works. The factory’s programs and keys then sit out of reach of anything the operator runs in their normal account, at the cost of a harder installation. The test is P23, described in the [threat model](02-threat-model.md), and has not run. Until it passes, one rule applies: no coding agent runs outside a cell in the account that holds the factory’s keys.
 
@@ -228,7 +228,7 @@ Each machine fetches the work state every 60 seconds, claims last 10 minutes, an
 
 Setup is thirteen steps, and each ends with a check that must pass before the next begins. They are in the [build guide](../build-guide.md), with what has to be built before them.
 
-**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential, until the factory has its own account (P23). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
+**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential, until the factory has its own account (P23). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
 
 ## Agent adapter contract
 
@@ -263,15 +263,15 @@ An adapter decides nothing. It never sees a real key, never talks to a model, an
 
 ### What goes in and what comes out
 
-| Role | In | Out |
+| Agent role | In | Out |
 | --- | --- | --- |
 | Every role | The signed-off task (clauses, allowed paths, risk, budget), labelled context, read-only harness | Exit and logs, all untrusted |
-| Builder | A writable copy of the repository | The changed files, and a short report: outcome, clauses, conflicting tests, or one spec gap |
-| Planner | A read-only copy | A task graph in the plan schema |
-| Reviewer | Spec, diff and gate results. Never the builder’s report | Block, or no objection, with findings |
-| Scout | Read-only copy, vetted content | Answers in fixed fields |
+| Builder agent | A writable copy of the repository | The changed files, and a short report: outcome, clauses, conflicting tests, or one spec gap |
+| Planner agent | A read-only copy | A task graph in the plan schema |
+| Reviewer agent | Spec, diff and gate results. Never the builder agent’s report | Block, or no objection, with findings |
+| Scout agent | Read-only copy, vetted content | Answers in fixed fields |
 
-A file that is missing, too large or off schema counts as no output, and for a reviewer that means block.
+A file that is missing, too large or off schema counts as no output, and for a reviewer agent that means block.
 
 **The factory makes the patch, not the agent.** The control plane compares the workspace with its base after the agent stops, as P14 and P2 did. This works for any agent, and an agent cannot describe one change and make another.
 

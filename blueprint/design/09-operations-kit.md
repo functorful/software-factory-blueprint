@@ -65,7 +65,7 @@ The book (chapter 11) covers shipping and operating in about three pages, always
 | Canary | 5 to 10% of traffic for every release | Rollout chosen by traffic volume | On a small product, 5% is too little traffic to show anything |
 | Rollback | Automatic when a metric passes its limit | Kept, but only between versions whose rollback was rehearsed | A rollback after a data change can do more harm than the fault |
 | Incident fix | Operator reviews the patch before production | Operator approves the spec before the work, then gates and rollout decide | A person approves intent, and no person sits in routine cycles |
-| Lessons from incidents | Written into decision records that every worker loads | Become a fix spec and a new rehearsal case | Logs carry attackers’ text, so they must not reach shared instructions |
+| Lessons from incidents | Written into decision records that every worker agent loads | Become a fix spec and a new rehearsal case | Logs carry attackers’ text, so they must not reach shared instructions |
 
 The book is right that monitoring should not depend on a person watching, that known faults deserve a rollback before a patch, and that unknown ones go to a person. All three are kept.
 
@@ -132,7 +132,7 @@ A command-line tool does not need a pager. The product kind sets which parts are
 
 ### Keeping it in step with the code
 
-Most changes do not affect operation, so most changes should not touch the kit. A script compares each change with the kit and looks for a new setting, port, outside service, log field, metric, scheduled job or data migration. If one appears without a kit entry, the change is refused. The planner’s fixed patterns then add a kit task, next to the docs task, only when the spec touches one of these.
+Most changes do not affect operation, so most changes should not touch the kit. A script compares each change with the kit and looks for a new setting, port, outside service, log field, metric, scheduled job or data migration. If one appears without a kit entry, the change is refused. The planner agent’s fixed patterns then add a kit task, next to the docs task, only when the spec touches one of these.
 
 This check sees only what is declared in code. A new setting read in an unusual way slips past it, and the rehearsal is what should catch that.
 
@@ -146,7 +146,7 @@ The kit is tested by using it. Each level proves something the one before cannot
 | K1 Install | Install on an empty environment from the kit alone, then run the health check and a few user journeys | The release can start somewhere else | Every release |
 | K2 Life cycle | Upgrade from each supported version with data in it, roll back, upgrade again. Back up, destroy, restore, compare the data | Rollback and restore work, and how long they take | Releases that touch data, settings or actions, and at least monthly *(guess)* |
 | K3 Faults | Cause each fault an alert watches for. The alert must fire, its runbook must clear it, and health must return | Alerts and runbooks are real | When signals, alerts or runbooks change |
-| K4 Blind operator | A fresh agent with only the kit installs the product and clears a fault | The kit is enough for someone who was not there | First release, and when install steps or runbooks change |
+| K4 Blind rehearsal | A fresh agent with only the kit installs the product and clears a fault | The kit is enough for someone who was not there | First release, and when install steps or runbooks change |
 | K5 Second platform | K1 and K2 again on a different kind of platform | The kit really is platform-neutral | First release for a customer, and when platform needs change |
 
 Scripts judge every level from the end state: data compared, health measured, versions read back. No agent’s report counts as evidence.
@@ -161,13 +161,13 @@ Scripts judge every level from the end state: data compared, health measured, ve
 
 ### Why a blind agent
 
-A reviewer that reads the kit can say it looks complete. Only someone who follows it finds the step that is missing.
+A reviewer agent that reads the kit can say it looks complete. Only an agent or a person who follows it finds the step that is missing.
 
-The weak point is that a capable agent fills gaps from general knowledge, where a tired person would be stuck. So the blind operator may run only actions from the kit, and every time it tries something else, that is recorded as a gap. Its result is a list of gaps for the kit writer. A gap blocks the release only when a script confirms that the end state was not reached.
+The weak point is that a capable agent fills gaps from general knowledge, where a tired person would be stuck. So the blind rehearsal agent may run only actions from the kit, and every time it tries something else, that is recorded as a gap. Its result is a list of gaps for the kit writer agent. A gap blocks the release only when a script confirms that the end state was not reached.
 
 | Alternative | Verdict |
 | --- | --- |
-| A judge agent reads the kit | Cheaper, and finds unclear text only. Kept as the normal reviewer |
+| A judge agent reads the kit | Cheaper, and finds unclear text only. Kept as the normal review |
 | A person tries it | Best evidence. Asked of the customer at acceptance, not of the operator on every release |
 | No test, rely on review | Free, and leaves the first real test to the first real incident |
 
@@ -253,7 +253,7 @@ A rollback is safe only if the old version can live with the new data. So a chan
 1. One release adds the new form beside the old one and fills it. This release can be rolled back.
 2. A later release removes the old form, once no supported rollback version needs it. This one cannot be undone, so an operator signs it, with a fresh backup and a restore time from K2.
 
-The planner’s fixed patterns gain this split. A migration that removes or rewrites data in the same release that introduces the new form is refused by a script where the migration is declared, and caught by the old-code-new-data test where it is not.
+The planner agent’s fixed patterns gain this split. A migration that removes or rewrites data in the same release that introduces the new form is refused by a script where the migration is declared, and caught by the old-code-new-data test where it is not.
 
 ## When the factory operates
 
@@ -262,7 +262,7 @@ Scripts watch and take the first step, an agent may propose the next one, and a 
 ### The response ladder
 
 1. **Reflex, by script.** The alert’s first action runs if policy allows it: restart, roll back, or switch a feature off. No model is involved.
-2. **Proposal, by an agent.** If the reflex did not help, the remediation planner reads a cleaned bundle and picks an action from the kit with its parameters. The runbook executor checks it against policy and runs it.
+2. **Proposal, by an agent.** If the reflex did not help, the remediation planner agent reads a cleaned bundle and picks an action from the kit with its parameters. The runbook executor checks it against policy and runs it.
 3. **Check, by script.** The action’s own “done when” decides whether it worked. The agent’s opinion does not count.
 4. **Person.** After two failed actions *(guess)*, for an unknown symptom, or for anything that cannot be undone, the person in the profile is called.
 5. **Record.** A script writes the incident record. It becomes a draft fix spec and a new K3 fault case, so the same fault is rehearsed from then on.
@@ -313,7 +313,7 @@ Small products need one change. At 10 requests an hour and that target, a single
 
 Logs carry text that strangers wrote. A [2025 study](https://arxiv.org/html/2508.06394v2) steered operations agents by sending faulty requests to public pages, so that false explanations ended up in the logs. It worked in about 90% of tries, and one result was an agent installing an attacker’s package.
 
-The kit makes this easier to stop, because it lists every log field and who controls its content. The telemetry broker passes counts, codes, versions and timings to the agent, and replaces user-controlled fields with a placeholder. The study’s authors propose the same kind of cleaning. If the raw text is needed, it goes through the quarantined reader of [chapter 6](06-remote-resources.md).
+The kit makes this easier to stop, because it lists every log field and who controls its content. The telemetry broker passes counts, codes, versions and timings to the agent, and replaces user-controlled fields with a placeholder. The study’s authors propose the same kind of cleaning. If the raw text is needed, it goes through the quarantined reader model of [chapter 6](06-remote-resources.md).
 
 The labels are tested, not trusted. During rehearsal a script sends marked text into every input and looks for it in every log field and metric label. A field that shows a mark but is labelled safe fails the kit.
 
@@ -324,9 +324,9 @@ The kit is a new path from agent-written files to production, so it gets the sam
 | Attack or failure | Answer |
 | --- | --- |
 | An agent hides a harmful step in an action | Actions are code: gates, review, and a sandboxed rehearsal. The permission is tied to the definition’s hash |
-| An agent widens a limit or silences an alert | Alert limits come from the signed service targets by script. A removed alert or runbook is shown to the reviewer first |
+| An agent widens a limit or silences an alert | Alert limits come from the signed service targets by script. A removed alert or runbook is shown to the reviewer agent first |
 | The kit claims a rehearsal that never ran | The report is written by the gate runner and tied to the release’s hashes |
-| False text in logs steers the remediation planner | User-controlled fields are replaced, and the planner can only pick listed actions |
+| False text in logs steers the remediation planner agent | User-controlled fields are replaced, and the planner agent can only pick listed actions |
 | An attacker causes errors to force a rollback to a weak version | A version with a known weakness leaves the rollback list. One automatic rollback per release, then a person |
 | Repeated faults run up cost or restarts | A limit on automatic actions per hour, and incident drafts have their own budget |
 | Production credentials leak from the factory | Only the delivery controller holds them, per environment and with separate roles for reading, releasing and operating. None of them can delete data; a signed one-way step gets its own credential, once |

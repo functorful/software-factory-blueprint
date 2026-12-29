@@ -50,15 +50,15 @@ Build in this order. Containment comes first because everything after it runs un
 | 2.8 | **Check of new merges at each fetch** | [3](design/03-setup-and-agent-contract.md) | A merge made under an unconfirmed release sets the pause |
 | 2.9 | **Package path:** mirror, name and age rules, lock check at the gate | [6](design/06-remote-resources.md) | A package with an install script and an unknown name are refused, and a normal one installs |
 | 2.10 | **Intake:** schemas, form check, signing page, plans from fixed patterns | [4](design/04-intake-and-planning.md) | A broken spec is refused with a list of what is missing. A signed one becomes tasks |
-| 2.11 | **Reviewer session** for changes to protected tests, and for builds from risk level R1 up | [5](design/05-gates-and-learning.md) | A crash or timeout of the reviewer blocks the merge. Record every verdict: whether it helps is [open](guesses.md#open-until-p17-does-a-reviewer-catch-wrong-tests) |
+| 2.11 | **Reviewer agent session** for changes to protected tests, and for builds from risk level R1 up | [5](design/05-gates-and-learning.md) | A crash or timeout of the reviewer agent blocks the merge. Record every verdict: whether it helps is [open](guesses.md#open-until-p17-does-a-reviewer-agent-catch-wrong-tests) |
 | 2.12 | **Test configuration:** the same release with outside connections swapped | [10](design/10-testing-the-factory.md) | One command runs all attacks and all honest changes. It refuses to start if any repository is a real one |
 
 **What can wait.** The factory can merge its first change without these. Add them in the order your work asks for them.
 
 | Later | Until then | Read |
 | --- | --- | --- |
-| Spec chat, critic and independent readers | Write specs by hand and have a second person read them | [4](design/04-intake-and-planning.md) |
-| Planner | Use only work that fits a fixed pattern | [4](design/04-intake-and-planning.md) |
+| Spec chat, critic agent and independent reader agents | Write specs by hand and have a second person read them | [4](design/04-intake-and-planning.md) |
+| Planner agent | Use only work that fits a fixed pattern | [4](design/04-intake-and-planning.md) |
 | Web and documentation pipeline | Agents work without the web. They get packages only | [6](design/06-remote-resources.md) |
 | Capability check | Keep the first product low in risk. Read the changed lines yourself now and then | [5](design/05-gates-and-learning.md) |
 | Inspection at the gateway | Containment holds without it | [7](design/07-egress-gateway.md) |
@@ -67,7 +67,7 @@ Build in this order. Containment comes first because everything after it runs un
 | Golden tasks | Keep every try from the first day. They become the honest work corpus | [10](design/10-testing-the-factory.md) |
 | Learning loop | Change the factory by hand, through a confirmed release | [5](design/05-gates-and-learning.md) |
 
-Adversary agents, held-out tests and a second reviewer belong to the high risk levels. So do not send work of level R2 or R3 through the factory before they exist.
+Adversary agents, held-out tests and a second reviewer agent belong to the high risk levels. So do not send work of level R2 or R3 through the factory before they exist.
 
 ## Part 3: set up the factory
 

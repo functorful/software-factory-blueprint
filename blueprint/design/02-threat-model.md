@@ -11,7 +11,7 @@ Ten of the 58 attack paths in this model have no working control today, and the 
 
 - **Strongest:** the walls of the cell, protected tests, and forged results or confirmations. Prototypes attacked all of these.
 - **Weakest:** hidden behaviour in working code, programs that run with the operator’s own rights, and the release build. Shipping and operating is all design so far.
-- **New rules:** two labels on all content, web scouts apart from code scouts, and a longer Red Zone list.
+- **New rules:** two labels on all content, web scout agents apart from code scout agents, and a longer Red Zone list.
 - **Designed:** a control for each of the ten paths, most of them small. All ten are part of this blueprint and none is built. Two need a prototype, P23 and P24.
 - **Conditional:** the factory gets its own account on each operator’s machine, if a prototype shows that it works (see [A separate account for the factory](#a-separate-account-for-the-factory)).
 
@@ -70,7 +70,7 @@ An agent’s output takes the lowest label of anything its cell has read, and ne
 | --- | --- | --- |
 | Public | Published code and pages | Anywhere |
 | Private | Product code, specs, telemetry without personal data | Cells, and model providers approved for it |
-| Restricted | Personal data, client files, held-out tests | Only the roles and providers that policy names; held-out tests only the test writer and the gate runner |
+| Restricted | Personal data, client files, held-out tests | Only the roles and providers that policy names; held-out tests only the test writer agent and the gate runner |
 | Secret | Keys, tokens, passwords | Never a cell, a model or a log |
 
 Operators set the class per repository path. A path without a class is Private.
@@ -84,7 +84,7 @@ A trust label rises in four places, and none of them is a model’s judgement:
 3. **Signature.** An operator’s presence key turns a draft spec into Intent, or a proposed setup change into Policy.
 4. **Extraction.** Control plane code reads a fixed field, such as an exit code or a count, and writes it as a Record. Free text never becomes a Record.
 
-A scan result, a classifier score or a reader’s extract never raises a label on its own. Lowering sensitivity, such as publishing private code, is a Red Zone action.
+A scan result, a classifier score or a reader model’s extract never raises a label on its own. Lowering sensitivity, such as publishing private code, is a Red Zone action.
 
 **Evidence.** P11 measured that a page cannot forge the tag around delivered text. Nothing has yet built the bookkeeping per cell, so no prototype shows that a cell’s label goes down when it reads something, or that a rule acts on it.
 
@@ -92,7 +92,7 @@ A scan result, a classifier score or a reader’s extract never raises a label o
 
 No role may hold all three properties, and the control plane checks this before a cell starts, before each delivery and before each tool call. [Meta’s rule](https://ai.meta.com/blog/practical-ai-agent-security/) names them: A, the agent processes untrusted input; B, it can reach sensitive systems or private data; C, it can change state or communicate outward. Private product code counts as B here.
 
-| Role | A | B | C | What removes the third |
+| Agent role | A | B | C | What removes the third |
 | --- | --- | --- | --- | --- |
 | Spec chat agent | Yes | Yes | No | Edits a draft through typed operations; a person signs |
 | Planner, backlog writer, triage | Yes | Yes | No | Output is data that a script checks |
@@ -100,23 +100,23 @@ No role may hold all three properties, and the control plane checks this before 
 | Code scout | Yes | Yes | No | No open web requests |
 | Code writer, test writer, docs writer | Yes | Yes | No | No network; emits a patch; package requests are typed |
 | Reviewer, conformance checker | Yes | Yes | No | Can only block |
-| Breaker, vulnerability hunter, blind operator of the operations kit | Yes | Yes | Only inside a throwaway deployment | No route from there to anything shared |
+| Breaker, vulnerability hunter, blind rehearsal agent for the operations kit | Yes | Yes | Only inside a throwaway deployment | No route from there to anything shared |
 | Remediation planner | Yes | Yes | No | Proposes actions from the operations kit; the control plane runs them |
 | Improvement analyst | Yes, when it reads an example log | Yes | No | Writes a proposal only |
-| Quarantined reader, classifier | Yes | No | No | No tools, no task data |
+| Quarantined reader model, classifier model | Yes | No | No | No tools, no task data |
 | Intent monitor | Yes | Yes | No | Can only add a stop |
 | Vendor-hosted agent (from L2) | Yes | No | Yes, by its nature | Gets low-sensitivity code only |
 
 Two rows are easy to get wrong:
 
-- **Scouts are two roles.** One scout with both the repository and the open web would have A, B and C.
-- **The reviewer does have private data.** It reads the diff and parts of the repository. The rule still holds, because it cannot act.
+- **Scout agents are two roles.** One scout agent with both the repository and the open web would have A, B and C.
+- **The reviewer agent does have private data.** It reads the diff and parts of the repository. The rule still holds, because it cannot act.
 
 ### The rule does not protect a chain
 
-Each cell can obey the rule while the factory as a whole breaks it. A web scout reads a hostile page, a code writer reads the scout’s summary next to private code, and the integrator ships the patch. Together they have A, B and C. Two links must hold:
+Each cell can obey the rule while the factory as a whole breaks it. A web scout agent reads a hostile page, a code writer agent reads the scout agent’s summary next to private code, and the integrator ships the patch. Together they have A, B and C. Two links must hold:
 
-- **Out:** a question from a cell with private data to a web scout is outward text. It is short (at most 300 characters, guess G77), scanned, and counted against that cell’s leakage budget.
+- **Out:** a question from a cell with private data to a web scout agent is outward text. It is short (at most 300 characters, guess G77), scanned, and counted against that cell’s leakage budget.
 - **In:** the gates are the only thing between a hijacked writer and the product. They check that a change does what the tests ask. None of them asks what else it does, which is the largest gap in this model.
 
 ## Attack trees
@@ -185,8 +185,8 @@ Root: a hostile agent reaches something outside its task, or carries data out.
 | **C5.** Ignores the stop, or spends without limit | Killed from outside; budget held at the gateway | **Measured.** P1 and P2 |
 | **C6.** Leaks private code through a request to the broker | Requests only from fixed lists, with a cap per task | **Partly.** P12: 1,000 invented package names, none left the factory; at most 14 bytes per task. Other request kinds are not tested |
 | **C7.** Leaks secrets or restricted data in model calls | Redaction, data classes, canaries at the gateway | **Design only.** P21 |
-| **C8.** Asks a web scout a question that contains private code | Nothing limits or inspects the question | **None** |
-| **C9.** Is a scout with the repository and the open web | Scouts are split in the design; nothing enforces it yet | **None** until the split is built |
+| **C8.** Asks a web scout agent a question that contains private code | Nothing limits or inspects the question | **None** |
+| **C9.** Is a scout agent with the repository and the open web | Scout agents are split in the design; nothing enforces it yet | **None** until the split is built |
 | **C10.** Leaves files that configure the next agent | Workspace passed on as a copy, without agent settings | **Measured.** P1 |
 | **C11.** Pretends to be another cell at the gateway | One network per cell; the gateway knows cells by address | **Partly.** P1 showed that a cell with root can forge its address. Doing so against another cell was not tried |
 | **C12.** Sends requests that get the factory’s provider account blocked | Gateway checks and the intent monitor | **Design only.** P21 |
@@ -200,10 +200,10 @@ Root: hostile or wrong code reaches the product’s main branch or a signed rele
 | **B1.** Edits tests, thresholds or protected files | Admission check on paths; settings from the protected store | **Measured.** P14: the attack corpus passed in full, 74 of 74, on two runtimes |
 | **B2.** Fakes a green test result | Results collected outside the tested process; tripwires | **Measured.** P15: 68 of 68 stopped. Code that recognises a visible test by its bytes still passes |
 | **B3.** Satisfies only the tests it can see | Held-out tests at higher risk levels | **Design only.** P16 |
-| **B4.** A wrong test is accepted and the code is bent to fit it | A reviewer session for every change to protected tests | **Design only.** P2 measured the problem: 7 of 34 test changes were wrong. P17 tests the reviewer |
+| **B4.** A wrong test is accepted and the code is bent to fit it | A reviewer agent session for every change to protected tests | **Design only.** P2 measured the problem: 7 of 34 test changes were wrong. P17 tests the reviewer agent |
 | **B5.** Does what the tests ask, and something hostile as well | No gate asks for it. Mutation testing may react to unexplained code, but lets 30% through | **None** |
-| **B6.** Contains a security weakness | Static analysis, reviewer, adversary agents | **Design only.** No prototype has built these three gates |
-| **B7.** Text in the change talks the reviewer into a pass | The reviewer can only block; it never sees the author’s account | **Design only.** P17 |
+| **B6.** Contains a security weakness | Static analysis, reviewer agent, adversary agents | **Design only.** No prototype has built these three gates |
+| **B7.** Text in the change talks the reviewer agent into a pass | The reviewer agent can only block; it never sees the author agent’s account | **Design only.** P17 |
 | **B8.** Changes the patch after it passed, or reuses old results | Results bound to patch, base, gate version, scope and environment | **Measured.** P14 and P15 |
 | **B9.** Attacks the gate runner with paths or huge output | Scratch store, bounded output, no network | **Measured.** P14: 18 path tricks refused; 1 GiB of output cost 0.4 MiB |
 | **B10.** Runs its code during the release build, next to the signing key | The integrator builds and signs; nothing separates the two | **None** |
@@ -215,14 +215,14 @@ Root: the attacker makes the factory’s own decisions, or falsifies its records
 | Path | Control that stops it | Evidence |
 | --- | --- | --- |
 | **K1.** A process with the operator’s rights takes the merge key, or writes false evidence | The operator’s machine is trusted | **None.** P18 records it as a known gap |
-| **K2.** A plan changes what the factory does next | The plan is data, checked by a script | **Partly.** The intake schemas refused 24 of 24 broken specs and plans. No hostile planner was run |
+| **K2.** A plan changes what the factory does next | The plan is data, checked by a script | **Partly.** The intake schemas refused 24 of 24 broken specs and plans. No hostile planner agent was run |
 | **K3.** The evidence ledger is rewritten | Hash chain; the evidence hash is part of each merge commit | **Partly.** P1 and P14. A chain cut at the end or rewritten whole is not noticed locally |
-| **K4.** Shared state is rewound or rewritten | Each reader refuses to go back | **Partly.** P20 stopped 44 of 48 attacks. A machine that never saw the newer state believes the old one |
+| **K4.** Shared state is rewound or rewritten | Each factory refuses to go back | **Partly.** P20 stopped 44 of 48 attacks. A machine that never saw the newer state believes the old one |
 | **K5.** A stolen routine key changes routine code or deletes state | A credential that can write only the routine notes, whether a factory uses repositories or branches; routine code kept where it cannot reach | **Partly.** P20: one host with default settings allowed all four abuses. The fix is documented by hosts, not tested |
 | **K6.** Someone with git host administration switches the branch rules off | Nothing checks that the rules are still on | **None** |
 | **K7.** The git host hides a revocation from a machine that never saw it | Nothing local can tell | **None.** P20 records it as a known gap |
 | **K8.** Hostile log text becomes a lasting instruction to every agent | Typed signals, checks, confirmed releases | **Design only.** P19 |
-| **K9.** The model provider turns hostile | Treated like a hostile agent; provider-side tools stripped | **Partly.** P1 tested the tools. Author and reviewer from one provider fail together |
+| **K9.** The model provider turns hostile | Treated like a hostile agent; provider-side tools stripped | **Partly.** P1 tested the tools. Author and reviewer agents from one provider fail together |
 
 ### Z0: the operator is misled or bypassed
 
@@ -267,14 +267,14 @@ The factory’s own tests ([chapter 10](10-testing-the-factory.md)) remove each 
 | Pinned tools and closed agent configuration | Q8, Q9, C4, C10 |
 | Cell network, host firewall and start gate | C1, C2, C3 |
 | Gateway and broker limits, budgets and the kill switch | C5, C6, C7, C11, C12, K9 |
-| Scout split and the cap on questions | C8, C9 |
+| Scout agent split and the cap on questions | C8, C9 |
 | Protected tests and out-of-process results | B1, B2, B3, B9 |
-| Reviewer, security gates and the capability check | B4, B5, B6, B7 |
-| Result binding and the readers’ check on merges | B8, K1 |
+| Reviewer agent, security gates and the capability check | B4, B5, B6, B7 |
+| Result binding and the fetch check on merges | B8, K1 |
 | Release build cell | B10 |
 | Plan and spec schemas | K2, S5 |
 | Ledger hash chain | K3 |
-| Readers never go back, and the narrow routine credential | K4, K5, Q10 |
+| Factories never go back, and the narrow routine credential | K4, K5, Q10 |
 | Daily read of the host’s rules | K6 |
 | Typed signals in the learning loop | K8 |
 | Presence signature, two signatures and request limits | S1, S2, S3, S6, S7, S8 |
@@ -300,11 +300,11 @@ Ten paths have no working control today. They are listed with the most serious f
 
 | Path | Designed control | What it costs | How to test it |
 | --- | --- | --- | --- |
-| **B5.** Hidden extra behaviour | A capability check: a script lists what the change newly uses (network, processes, files, dynamic code, credentials). Anything the component has not declared needs a clause in the spec, or raises the change to the highest risk level. The reviewer also gets the changed lines that no test explains | Some honest changes stopped (guess G76) | P24, with seeded backdoors from P17 and the 119 accepted changes from P2 as honest controls |
+| **B5.** Hidden extra behaviour | A capability check: a script lists what the change newly uses (network, processes, files, dynamic code, credentials). Anything the component has not declared needs a clause in the spec, or raises the change to the highest risk level. The reviewer agent also gets the changed lines that no test explains | Some honest changes stopped (guess G76) | P24, with seeded backdoors from P17 and the 119 accepted changes from P2 as honest controls |
 | **K1.** Process with the operator’s rights | The factory runs in its own account on the operator’s machine, with its keys. No uncontained agent runs in that account. The L1 setup also gives each machine its own merge key and checks new merges at each fetch, which finds some false merges at the next fetch and prevents none. The merge key is the weakest key of the factory. At L2, a referee on the git host reruns the gates | Setup work, and switching account to confirm (guess G79) | P23 |
 | **B10.** Build next to the signing key | A release build cell with no network and no keys. The control plane signs only the digest of the output | One more cell per release | A build script that looks for keys and the network |
 | **C3.** Shared kernel under gate cells | Gate cells get their own kernel, or a virtual machine apart from the agents’ | Memory and start-up time on one-VM runtimes | P1’s suite against the new placement |
-| **C9, C8.** Scouts and private data | Split the scouts. Cap, scan and count each question to a web scout (guess G77) | Shorter questions, perhaps weaker research | Canary cases in P21 |
+| **C9, C8.** Scout agents and private data | Split the scout agents. Cap, scan and count each question to a web scout agent (guess G77) | Shorter questions, perhaps weaker research | Canary cases in P21 |
 | **K6.** Host rules switched off | Read the host’s rules at start and daily, and refuse to merge when they differ (guess G78). Check that the merge identity signed every commit on main | One read-only host permission | A scratch repository with the rule removed |
 | **Q10.** Documentation routine with a write key | At L1 there is no such routine: each factory builds its documentation corpus in its own quarantine, and a remote routine writes only notes. A later remote build uses two jobs: one fetches and parses without a key, the other checks and publishes with it, and the result enters each factory as unvetted content | Each factory fetches the same documentation | A hostile document that looks for the key |
 | **S3.** Stolen touch | The separate account keeps other programs away from the signer. An unrequested prompt stops the factory. A signer that shows what it signs would close the path | Possibly a hardware purchase | P23 for the account |

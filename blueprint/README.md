@@ -24,11 +24,24 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 ## How far to trust it
 
 - **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, and one end-to-end run with real agents on small tasks.
-- **Designed and never run:** the spec chat, the reviewer, adversary agents, inspection at the gateway, the operations kit, the learning loop.
+- **Designed and never run:** the spec chat, the reviewer agent, adversary agents, inspection at the gateway, the operations kit, the learning loop.
 - **Known holes:** ten attack paths have no working control. The most serious is a change that passes every gate and also does something hostile.
 - **Never done:** building a whole factory from this text.
 
-This is a release candidate. Version 1.0.0 follows when two prototypes have reported: P17, whether a reviewer catches wrong tests, and P22, whether the spec chat finds what a person left out. Everything that depends on them is [marked as open](guesses.md).
+This is a release candidate. Version 1.0.0 follows when two prototypes have reported: P17, whether a reviewer agent catches wrong tests, and P22, whether the spec chat finds what a person left out. Everything that depends on them is [marked as open](guesses.md).
+
+## Who is who
+
+Four kinds of actor appear in every chapter. When a text says that something is reviewed, planned, attacked or judged, the name of the role says who does it.
+
+| Kind | Who | Trust | How the text names them |
+| --- | --- | --- | --- |
+| **People** | The **operator**, who runs a factory: signs specs, confirms changes to the factory, answers questions. The **customer**, who receives the product and may operate it. Contributors to outside packages and pages | Operators are trusted with their own machine. Outsiders are not | By these names, or “a person”. An operator is never an agent |
+| **Agents** | Every role that does the thinking work: spec chat, critic, independent reader, planner, scout, builder (also called worker or code writer), test writer, reviewer, spec conformance, adversary, blind rehearsal, remediation planner, improvement analyst | Untrusted. They propose, or block, and never approve | With the word “agent”: “the reviewer agent”. Tables of agent roles say so in the heading instead |
+| **Models without tools** | The quarantined reader model, the injection classifier, the intent monitor | Untrusted, like agents. Their output is a fixed form that a script checks | As “model”, or by these names |
+| **Scripts** | The control plane: scheduler, router, context assembler, gate runner, brokers, gateways, integrator, delivery controller, evidence ledger, budget meter. Also the routines | Trusted, and no model decides in them. Routines may only write notes | By component name, never with “agent”. The agent adapter is a script too, in spite of its name |
+
+So the reviewer that looks for wrong tests is an agent, and the operator who signs a spec is a person. No person reviews code in the routine work.
 
 ## Contents
 
