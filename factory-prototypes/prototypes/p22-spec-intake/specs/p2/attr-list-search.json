@@ -1,0 +1,44 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/attr-list-search/spec.json",
+ "does_not_fit": [
+  "A refactor has no clauses. Both clauses moved to the outcome, where no script and no test looks.",
+  "The example `# Head { #top .big }` gives `<h1 class=\"big\" id=\"top\">Head</h1>` has no place at all.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "attr-list-search",
+  "title": "One place that takes an attribute list off a text",
+  "product": "markdown",
+  "kind": "refactor",
+  "goal": {
+   "problem": "`AttrListTreeprocessor.run` finds an attribute list, assigns it and cuts it off the text in five places with the same lines. The next fix has to be made five times.",
+   "outcome": "In `markdown/extensions/attr_list.py`, the lines that search the end of a block's text for an attribute list, assign it and cut it off exist once, in a method of their own. `run` only decides which text to look at. The HTML of every document stays the same.",
+   "for": "People who maintain the package"
+  },
+  "components": {
+   "touches": [
+    "attr-list"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Attribute lists of inline elements, which are found at the start of a text.",
+   "Any change of behaviour, also where today's is odd.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "M",
+  "budget_cents": 1500,
+  "priority": "normal",
+  "version": 1
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/option-words/spec.json",
+ "does_not_fit": [
+  "Kind `fix`: a fix may only restore an accepted clause, and this codebase has none. Written as a feature.",
+  "No clause has a SHALL; each was put into the sentence form.",
+  "Examples have `given` and `then` and no `when`; each was split.",
+  "No kind of case but the ones shown was considered, so the form script lists the others as missing.",
+  "An example describes its result instead of quoting it: all three.",
+  "C1 has two rules in two sentences; they became one sentence.",
+  "What happens today has no field and stands in `then`.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "option-words",
+  "title": "Words for yes and no in extension options",
+  "product": "markdown",
+  "kind": "feature",
+  "goal": {
+   "problem": "Options often come from a configuration file as text. Two of the words people write there do the wrong thing in the table of contents.",
+   "outcome": "The words people write for yes and no do what they say.",
+   "for": "Owners of sites with a configuration file"
+  },
+  "components": {
+   "touches": [
+    "options",
+    "toc"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Any other text for `permalink`, which stays the text of the link.",
+   "New words for yes or no beyond `on`.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [
+   {
+    "id": "OPT-1",
+    "op": "add",
+    "text": "WHERE an extension option that is a yes or a no is set to the text `on`, in small or capital letters, the package SHALL take it as yes, just as `true`, `yes`, `y` and `1`; for the `permalink` option of the table of contents it gives the usual `¶` link.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "The `toc` extension",
+      "when": "`anchorlink` is set to the text `on`",
+      "then": "Headings link to themselves. Today this raises an error"
+     },
+     {
+      "id": "b",
+      "case": "normal",
+      "given": "The `toc` extension",
+      "when": "`permalink` is set to the text `on`",
+      "then": "A link that reads `¶`. Today it reads `on`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "OPT-2",
+    "op": "add",
+    "text": "WHERE `permalink` is set to a text that means no (`false`, `no`, `n`, `off`, `0` or `none`, in small or capital letters), the toc extension SHALL turn the option off, as the value `False` does.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "The `toc` extension",
+      "when": "`permalink` is set to the text `false`",
+      "then": "No permalink. Today every heading gets a link that reads `false`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   }
+  ],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

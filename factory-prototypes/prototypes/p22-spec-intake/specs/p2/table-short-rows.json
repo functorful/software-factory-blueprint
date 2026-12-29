@@ -1,0 +1,85 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/table-short-rows/spec.json",
+ "does_not_fit": [
+  "Kind `fix`: a fix may only restore an accepted clause, and this codebase has none. Written as a feature.",
+  "No clause has a SHALL; each was put into the sentence form.",
+  "Examples have `given` and `then` and no `when`; each was split.",
+  "No kind of case but the ones shown was considered, so the form script lists the others as missing.",
+  "An example describes its result instead of quoting it: C1.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "table-short-rows",
+  "title": "Table rows with missing cells",
+  "product": "markdown",
+  "kind": "feature",
+  "goal": {
+   "problem": "A row with fewer cells than the header is short in the HTML too, and borders and backgrounds break.",
+   "outcome": "Every row is as wide as the header.",
+   "for": "Readers of pages with tables"
+  },
+  "components": {
+   "touches": [
+    "tables"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Rows with more cells than the header, which stay as they are today.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [
+   {
+    "id": "TBL-5",
+    "op": "add",
+    "text": "The tables extension SHALL give every row as many cells as the header, with an empty cell for each that the row leaves out at its end.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "A table with header `a | b | c` and a row `1 | 2`",
+      "when": "it is converted",
+      "then": "The row has three `<td>` elements, the last one empty"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "TBL-6",
+    "op": "add",
+    "text": "WHEN the tables extension adds a cell, it SHALL give the cell the alignment of its column, like every other cell of that column.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "The same table with its last column aligned right",
+      "when": "it is converted",
+      "then": "The added cell is `<td style=\"text-align: right;\"></td>`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   }
+  ],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

@@ -1,1 +1,0 @@
-export PYTHONPATH=.:shared:prototypes/p10-token-economics/src:prototypes/p11-reader/src:prototypes/p18-confirmation-flow/src:prototypes/p14-gate-core/src:prototypes/p15-test-integrity/src:prototypes/p20-scheduler/src:prototypes/p2-end-to-end/src:prototypes/p22-spec-intake/src

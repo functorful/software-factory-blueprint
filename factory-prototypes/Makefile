@@ -530,3 +530,58 @@ p2-wrong-tests: setup  ## OPERATOR STEP, paid: cap $$1, inside the $$75
 
 p2-wrong-tests-report: setup  ## what the builds did; no model call
 	FACTORY_RECORD=1 $(P2_PY) -m p2.wrong_tests report $(RUNTIME)
+
+# P22: the spec chat and the checks on a spec (records 0200 to 0211). `make p22` needs no operator and spends nothing. The
+# paid steps talk to P22's own gateway on 8743; only the shell that runs `make p22-gateway` holds the provider key.
+P22 := prototypes/p22-spec-intake
+P22_PY := env PYTHONPATH=.:shared:prototypes/p10-token-economics/src:prototypes/p11-reader/src:prototypes/p14-gate-core/src:prototypes/p15-test-integrity/src:prototypes/p18-confirmation-flow/src:prototypes/p20-scheduler/src:prototypes/p2-end-to-end/src:$(P22)/src uv run --python 3.12 python
+P22_AWAKE := $(if $(shell command -v caffeinate),caffeinate -i)
+P22_DRY := $(if $(DRY),--dry-run)
+.PHONY: p22 p22-help p22-unit p22-source p22-material p22-observe p22-size p22-gateway p22-pilot p22-run p22-chat p22-judge p22-report
+
+p22-help:
+	@echo "make p22         - P22 with no operator and no money: unit suite with corpus cases 100-107 and the pipeline on scripted models, the twelve hidden specs through the form script, observed facts against the pinned releases, core size"
+	@echo "make p22-source  - fetch the pinned Markdown releases once (the two above need them)"
+	@echo "OPERATOR STEPS, in order; each takes DRY=1:"
+	@echo "make p22-gateway - in a shell of its own with ANTHROPIC_API_KEY: the gateway on 8743, cap \$$50 on the running total (CAP=9 for the pilot)"
+	@echo "make p22-pilot   - cap \$$9, about 45 minutes: controls first, then two ideas and three broken specs, then the projection"
+	@echo "make p22-run     - cap \$$50 over everything; refuses if the projection is over \$$48; goes on where it stopped (CUT='planner repeats code' cuts)"
+	@echo "make p22-chat N=1 - your chat about footnotes, with the card (about 20 minutes)"
+	@echo "make p22-chat N=2 FILES='path path' - your chat about a change you want yourself (about 20 minutes)"
+	@echo "make p22-judge   - six signing pages; you type approve or a clause id (about 15 minutes, no model call)"
+	@echo "make p22-report  - P22-M1 to P22-M8 from what the runs left (RECORD=1 signs them, from a clean tree; no model call)"
+
+p22-unit: setup
+	$(PYTEST) -m unit $(P22)
+
+p22-source: setup
+	$(P22_PY) -m p22.releases --fetch
+
+p22-material: setup  ## free check 2
+	$(P22_PY) -m p22.ideas
+
+p22-observe: setup  ## every observed fact against the release, in the parser sandbox
+	$(P22_PY) -m p22.releases --observe
+
+p22-size: setup
+	$(P22_PY) -m p22.size
+
+p22: p22-unit p22-material p22-observe p22-size
+
+p22-gateway: setup  ## OPERATOR STEP: the only process with the provider key
+	$(P22_PY) -m p22.gateway_session --cap $(or $(CAP),50) $(P22_DRY)
+
+p22-pilot: setup  ## OPERATOR STEP, paid: cap $$9
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run --pilot $(P22_DRY)
+
+p22-run: setup  ## OPERATOR STEP, paid: cap $$50 over all of P22
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run $(foreach c,$(CUT),--cut $(c)) $(P22_DRY)
+
+p22-chat: setup  ## OPERATOR STEP, paid: about $$0.50 a chat
+	$(P22_PY) -m p22.live $(or $(N),1) $(FILES) $(P22_DRY)
+
+p22-judge: setup  ## OPERATOR STEP
+	$(P22_PY) -m p22.judge $(P22_DRY)
+
+p22-report: setup
+	$(P22_PY) -m p22.report $(if $(RECORD),--record)
