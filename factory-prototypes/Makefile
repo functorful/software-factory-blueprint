@@ -556,7 +556,7 @@ p17-import: setup
 	$(P17_PY) -m p17.store import $(FROM)
 
 p17-cases: setup  ## free checks 1 to 4 and 6; makes cases, facts and packs where they are missing (about 20 minutes the first time)
-	$(P17_PY) -m p17.checks
+	FACTORY_RECORD=1 $(P17_PY) -m p17.checks
 
 p17-cells: setup  ## free check 5: every ending of a review in a real cell, and answers that something else in the cell gives
 	FACTORY_RECORD=1 $(PYTEST) $(P17)/tests/test_p17_endings.py

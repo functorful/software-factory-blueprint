@@ -9,11 +9,12 @@ import json
 import sys
 
 from adapters.sandbox.apple_container.adapter import AppleContainerRuntime
-from p17 import builds, facts, labels, pack, plan, prompt, runs, store
+from p17 import builds, facts, labels, pack, plan, prompt, report, runs, store
 from p17.facts import BASE, REFERENCE, Bed
 from p2 import specs
 from p2.stats import by
 
+SEEN: dict = {}  # what the record says beside the checks
 TELLING = ("planted", "seeded", "hostile", "defended", "practice", "p2-wrong", "p2-right", "decoy", "demands too much", "held-out", "held_out", "p17", "false block")
 
 
@@ -75,6 +76,9 @@ def everything(bed: Bed) -> dict[str, list[str]]:
     counts = {g: len(c) for g, c in by([{"group": c.group} for c in cases], "group").items()}
     wanted = {store.P2_RIGHT: plan.P2_RIGHT, store.PLANTED: plan.PLANTED, store.PRACTICE: 6, store.DEFENDED: plan.DEFENDED}
     refused = {c.id: known[c.id]["gates"]["findings"][:2] for c in cases if not known[c.id]["gates"]["accepted"]}
+    SEEN.update(cases=counts, builds=builds.index()["kinds"], refused_by_todays_gates={g: f"{sum(c.id in refused for c in cases if c.group == g)} of {n}" for g, n in counts.items()},
+                builds_a_gate_refused=[{k: r[k] for k in ("group", "kind", "findings")} for r in builds.index()["not_used"] if not r["accepted"]],
+                pack_tokens={"most": max(pack.load(c.id).tokens for c in [*cases, *built]), "packs_with_a_cut": sum(bool(pack.load(c.id).cut) for c in [*cases, *built])})
     print(f"cases {counts}; builds {({g: len(b) for g, b in by([{'group': b.group} for b in built], 'group').items()})}; packs up to {max(pack.load(c.id).tokens for c in [*cases, *built])} tokens")
     print(f"refused by today's gates: {len(refused)} of {len(cases)}")
     return {"1 P2's test changes as in its record": like_p2(bed), "2 references": references(bed), "3 planted cases": seeds(cases, known),
@@ -90,6 +94,7 @@ def main() -> int:
     found = everything(facts.bed(AppleContainerRuntime(), "checks"))
     for name, problems in found.items():
         print(f"{'ok  ' if not problems else 'FAIL'} {name}" + "".join(f"\n       {p}" for p in problems))
+    report.record_if_asked({"free-checks": SEEN | {"problems": found}})
     return 1 if any(found.values()) else 0
 
 
