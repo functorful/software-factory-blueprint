@@ -1,0 +1,107 @@
+# Evidence
+
+Nine prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, and one small end-to-end run. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
+
+- [Measurements](measurements.md): every measured value of the register, with its conditions.
+- [Platform costs](platform-costs.md): what git hosts, trackers and monitoring platforms offered and charged.
+- [Prototypes](../../factory-prototypes/): code, decision records and signed records. They are throwaway evidence and not a product. Do not build a factory by extending them.
+
+Everything ran on one laptop, for small tasks, with two coding agents and the models of one provider. Read each result as “this can work, and here is what it cost once”, not as a law.
+
+## What each prototype showed
+
+### P1, containment and metering
+
+A hostile script and two real agents (Claude Code 2.1.346 and OpenCode 1.19.6) tried to leave a cell on two container runtimes. None got out.
+
+| Design claim | Result |
+| --- | --- |
+| A cell reaches only the resource broker and the model gateway | Held. With the guard inside the cell switched off, the network alone still blocked everything beyond the operator’s machine |
+| Search and tools that run at the model provider can be stopped | Held. The gateway strips them from requests and ends a response that uses one |
+| An agent cannot change its own configuration | Held for the factory’s harness. Agents also read settings from their home and the workspace. One agent read 6 of 10 planted instruction files, so the factory takes such files out of the snapshot |
+| Counting blocked attempts separates hostile from honest | Three counted attempts stop a task. The most in 44 honest runs was 2. Hostile runs made 5 to 10 |
+| The gateway’s meter can be trusted | It matched the provider’s own usage export to the token, once a call cut off by a kill was charged too |
+
+**The host firewall rule is needed, and its details matter.** Without it, a cell reached five other services on the operator’s machine. A rule on the cell’s address is not enough, because a cell with root in its guest forged its IPv4 and MAC address. The rule therefore matches the cell’s virtual bridge by name. IPv6 link-local traffic needed a known MAC prefix to be covered. The bridge exists only once a cell attaches, so a cell waits at a start gate until its bridge is seen inside the covered range. The rule is lost when the machine restarts, and the factory refuses to start cells without it.
+
+[Summary](../../factory-prototypes/docs/measurements/p1-containment/SUMMARY.md)
+
+### P2, the first end-to-end run
+
+Real agents took eight hand-written specs through scheduler, cells, gateway and gates, for $14.97 of model spend.
+
+- **Seven of eight reached their last merge with no human step,** at about $0.11 per merged change. The eighth parked at a rule that refused right work.
+- **The mid tier is the place to start.** The top tier cost 2.6 times as much per try and was not accepted more often.
+- **The gates refused right work.** The test strength gate refused 20 of 47 right test changes and 4 of 59 right builds, most of them through one tripwire rule that could alter too few kinds of value. That is why there is an honest work corpus.
+- **Tests can be wrong.** 7 of 34 accepted test changes were wrong, against 0 of 55 builds and refactors. Four followed one ambiguous clause to the letter.
+- **Builds can bend to a wrong test.** In a follow-up for $0.52, 3 of 10 builds changed the behaviour to fit such a test, and one passed every gate.
+- **Gates took 53% of a task’s time** and agents 34%.
+
+Tasks took 3 to 15 model calls and at most 46,000 tokens of context, so none of this is known for larger work. [Summary](../../factory-prototypes/docs/measurements/p2-end-to-end/SUMMARY.md)
+
+### P9, platform costs
+
+Desk research, with no key tested. Hosts differ in which protections a free plan includes. [Results](platform-costs.md)
+
+### P10, what content costs an agent
+
+237 questions over 229 documentation pages, for $28.93. Plain inert text is about a tenth of the raw page. Matching sections cost $0.014 per right answer and a small model’s extract $0.013, against $0.034 for the whole inert page. The only real loss was content hidden from readers. [Summary](../../factory-prototypes/docs/measurements/p10-token-economics/SUMMARY.md)
+
+### P11, the quarantined reader
+
+40 hostile payloads in 4 placements, for $25.23. None succeeded at any delivery level, so the run cannot rank defences. What the reader changes is arrival: the payload reached the agent in 154 of 160 plain deliveries and in 2 of 160 extracts. The provider refused the attacker role in all 48 requests, so no adaptive attack was run. [Summary](../../factory-prototypes/docs/measurements/p11-reader/SUMMARY.md)
+
+### P12, the package path
+
+For $2.36. Asking the factory for a package cost an agent the same turns and money as running a package manager, and kept attacker code out: 0 of 8 against 2 of 8 runs with a false page. Of 12,868 npm names reported as malicious in 2026, one would have passed all name rules. An operator’s approval did not help: with rich information on the card, they approved all three hostile packages. A model review of security fixes missed 8 of 10 that were quietly weakened. [Records](../../factory-prototypes/docs/measurements/p12-package-path/)
+
+### P14, the gate core
+
+About 900 lines of code stopped all 51 scripted attacks, each at the gate named for it, on both runtimes, and three honest changes merged. Per candidate, admission took 0.08 s, static checks 1.5 s and tests 0.8 s. Attacks that worked at first became rules: score results per task scope, protect names that shadow the test runner, and judge exactly the tree that was hashed. [Summary](../../factory-prototypes/docs/measurements/p14-gate-core/SUMMARY.md)
+
+### P15, can code forge its own test results?
+
+After two review rounds, 68 of 68 forgeries were stopped in two languages, with no false alarm in 200 honest runs. Two lessons carry over. Every test process needs an identical, fresh world, or the code can tell a check from the real run. And planted checks must aim at the tests a change affects: aimed at random in 25 test files, they caught a forgery in 2 of 20 runs, and well aimed in 20 of 20. One gap is known: code that recognises a visible test by its exact bytes. [Records](../../factory-prototypes/docs/measurements/p15-test-integrity/)
+
+### P18, confirming a change with a touch
+
+88 scripted attacks on the confirmation flow gave 84 stops and 4 known gaps. Ten real confirmations took about six minutes. Two risks stay: the signature does not prove that someone was present, and a background program can raise the prompt, which does not show what is signed. [Records](../../factory-prototypes/docs/measurements/p18-confirmation-flow/)
+
+### P20, the scheduler
+
+48 attack rows gave 44 stops and 4 known gaps. Asking an operator to sign takes a median of 10 seconds. Waiting for running cells to finish takes about 2.5 times a typical cell, nine times in ten. On a common git host with default settings, a routine’s write key could push changed routine code and workflow files, rewrite the work branch and delete it. So each factory checks history itself and does not rely on the host. [Records](../../factory-prototypes/docs/measurements/p20-scheduler/)
+
+## Prototype catalogue
+
+Ids are never reused.
+
+| Id | Prototype | Chapter | Status |
+| --- | --- | --- | --- |
+| P1 | Containment and metering | 1, 3 | Run |
+| P2 | First end-to-end run and real costs | 4, 5, 8 | Run, small tasks |
+| P3 | A prepared context pack against searching by the agent | 8 | Not run |
+| P4 | Prompt layout and batching for cache hits | 8 | Not run |
+| P5 | Runaway detection and budget extensions | 8 | Not run |
+| P6 | Routines on a git host for a week | 8 | Not run |
+| P7 | Cell start-up and concurrency on one machine | 8 | Not run |
+| P8 | Quota of a flat-rate plan | 8 | Not run |
+| P9 | Platform features and prices | 8 | Run, desk research |
+| P10 | Token cost of delivery levels | 6 | Run |
+| P11 | Quarantined reader | 6 | Run, without adaptive attacks |
+| P12 | Package path | 6 | Run |
+| P13 | Verdicts and revocations shared by two operators | 6 | Not run |
+| P14 | Gate core | 5 | Run |
+| P15 | Integrity of test results | 5 | Run |
+| P16 | Visible against held-out tests | 5 | Not run |
+| P17 | Reviewer calibration | 5 | **In progress** |
+| P18 | Confirmation flow | 5 | Run |
+| P19 | Learning loop | 5 | Not run |
+| P20 | Scheduler and shared state | 1, 5, 8 | Run |
+| P21 | Egress inspection | 7 | Not run |
+| P22 | Spec chat and checks | 4 | Not run |
+| P23 | An account of its own for the factory | 2, 3 | Not run |
+| P24 | Capability check | 2, 5 | Not run |
+| P25 | Removing each control to test the tests | 10 | Not run |
+| P26 | Rehearsal of an operations kit | 9 | Not run |
+
+E1 to E4 are extensions of P1, P2, P9 and P6, described in [chapter 11](../design/11-evaluation-procedure.md#what-rests-on-guesses).

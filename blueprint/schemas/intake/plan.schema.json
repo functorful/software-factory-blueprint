@@ -1,0 +1,182 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Factory plan, draft 1",
+ "description": "What a planner cell proposes. It holds no budget, model or gate choice: the scheduler computes those.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "plan/1"
+  },
+  "spec": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+     "maxLength": 60
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "id",
+    "sha256"
+   ]
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "base": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{40,64}$"
+  },
+  "tasks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "type": {
+      "enum": [
+       "interface",
+       "test-writer",
+       "characterisation",
+       "feature",
+       "refactor",
+       "dependency",
+       "docs",
+       "kit",
+       "prepare"
+      ]
+     },
+     "component": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "allowed": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "minItems": 1,
+      "maxItems": 25
+     },
+     "clauses": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+      },
+      "uniqueItems": true,
+      "maxItems": 3
+     },
+     "needs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+       "maxLength": 60
+      },
+      "uniqueItems": true
+     },
+     "tests_from": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "size": {
+      "enum": [
+       "XS",
+       "S",
+       "M"
+      ]
+     },
+     "read_first": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "maxItems": 20
+     },
+     "requests": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "maxItems": 10
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600,
+      "description": "Low-label text for the worker. No gate reads it"
+     }
+    },
+    "required": [
+     "id",
+     "type",
+     "component",
+     "allowed",
+     "clauses",
+     "needs",
+     "size",
+     "note"
+    ]
+   },
+   "minItems": 1,
+   "maxItems": 30
+  },
+  "later": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "milestone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "clauses": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+      },
+      "minItems": 1
+     }
+    },
+    "required": [
+     "milestone",
+     "clauses"
+    ]
+   },
+   "maxItems": 20
+  }
+ },
+ "required": [
+  "schema",
+  "spec",
+  "version",
+  "base",
+  "tasks",
+  "later"
+ ]
+}

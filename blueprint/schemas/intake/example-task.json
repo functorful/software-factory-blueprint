@@ -1,0 +1,24 @@
+{
+ "schema": "task/1",
+ "task": "slug-build",
+ "task_type": "feature",
+ "repository": "blog",
+ "allowed": [
+  "blog/text.py"
+ ],
+ "tests_from": "slug-tests",
+ "spec_sha256": "84642bbaf0ef22e13417757f3c6c780d83a366cc718cc61b58313d60552f1f52",
+ "plan_sha256": "6a58f281a5eb7d56542ed2bbc4740248a91d64fc930c29e3338084e3c0ba97f3",
+ "clauses": [
+  "TEXT-4",
+  "TEXT-5",
+  "TEXT-6"
+ ],
+ "risk": "R1",
+ "attempts": 3,
+ "budget": {
+  "task_cents": 450,
+  "attempt_cents": 150,
+  "attempt_seconds": 2400
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Factory task, draft 1",
+ "description": "What the scheduler issues. The first five fields are the prototypes' scope manifest; every field is covered by the scope hash.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "task": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 60
+  },
+  "task_type": {
+   "enum": [
+    "interface",
+    "test-writer",
+    "characterisation",
+    "feature",
+    "refactor",
+    "dependency",
+    "docs",
+    "kit",
+    "prepare"
+   ]
+  },
+  "repository": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 60
+  },
+  "allowed": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200
+   },
+   "minItems": 1,
+   "maxItems": 25
+  },
+  "tests_from": {
+   "type": "string",
+   "maxLength": 60
+  },
+  "schema": {
+   "const": "task/1"
+  },
+  "spec_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "plan_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "clauses": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+   },
+   "maxItems": 3
+  },
+  "risk": {
+   "enum": [
+    "R0",
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  "attempts": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 3
+  },
+  "budget": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "task_cents": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "attempt_cents": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "attempt_seconds": {
+     "type": "integer",
+     "minimum": 60
+    }
+   },
+   "required": [
+    "task_cents",
+    "attempt_cents",
+    "attempt_seconds"
+   ]
+  }
+ },
+ "required": [
+  "task",
+  "task_type",
+  "repository",
+  "allowed",
+  "tests_from",
+  "schema",
+  "spec_sha256",
+  "plan_sha256",
+  "clauses",
+  "risk",
+  "attempts",
+  "budget"
+ ]
+}
