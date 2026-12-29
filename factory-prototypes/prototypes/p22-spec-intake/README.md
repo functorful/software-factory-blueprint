@@ -8,7 +8,7 @@ Throwaway prototype. Work in the factory starts with a chat that turns two sente
 
 The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0213.
 
-**Status: the first pilot stopped at its cap** ($8.09 of $9, 23 of 30 units). It found a fault in the build, now repaired ([0212](../../docs/decisions/0212-p22-what-the-first-pilot-found.md)). No hypothesis has an answer yet, and the full run does not fit under $48 as planned.
+**Status: the pilot is finished, the full run is not.** All 30 units are done, at $10.63 spent. The first attempt found a fault in the build, now repaired ([0212](../../docs/decisions/0212-p22-what-the-first-pilot-found.md)). The full run projects to $54.03, over the limit of $48, so it waits for a decision on what to cut. No hypothesis has an answer yet.
 
 ## Guesses tested
 
