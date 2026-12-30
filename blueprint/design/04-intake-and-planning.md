@@ -277,7 +277,7 @@ Policy computes a risk level for each task before it starts, because the test wr
 | R2 | Public interfaces, personal data | Some held out | 1 | Independent reader agents on the spec, conformance check |
 | R3 | Sign-in, payments, deleting data | Some held out | 2, with different focus | Adversary agents, independent reader agents on the spec, conformance check |
 
-The reviewer agent sessions in the table are for the build. A change to protected tests gets a session of its own at every level, because P2 showed that a build can bend the behaviour to fit a wrong test.
+The reviewer agent sessions in the table are for the build. A change to protected tests gets a session of its own at every level, because P2 showed that a build can bend the behaviour to fit a wrong test. Where a clause leans on what the code does today, its example quotes today’s exact output: half of the natural mistakes in P17 were a wrong guess about that output.
 
 The level before work starts is the highest of three: the component’s level in the map, a change to a public contract or an irreversible flag in the spec, and any level the person raised it to. No agent supplies an input that can lower it. The planner agent may add a note that something looks risky, and the scheduler ignores it.
 

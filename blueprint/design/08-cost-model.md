@@ -81,7 +81,7 @@ The router is a deterministic Z1 component. It picks a tier from the role class 
 | Scout agents | Scout, explorer, dependency mapper | T1, long context | T2 when output fails schema or is too vague for the planner | High volume, read-only, output is tainted and checked anyway | Yes, for background mapping |
 | Intent author agents | Planner, backlog writer, spec writer | T3 | None; already top | Errors here multiply across every task downstream; volume is low | No |
 | Builder agents | Worker, test writer, refactorer | T0 when a tool covers it, else T2 | T2 to T3 after a failed attempt with a new failure signature | Most tokens are spent here, so the tier choice matters most | No (interactive loop) |
-| Judge agents | Reviewer, spec-conformance checker | T3 (best model, separate session) | None | Only sees changes that already passed every deterministic gate, on a diff-sized context | No |
+| Judge agents | Reviewer, spec-conformance checker | T3 (best model, separate session). For test changes at low risk, the cheapest tier that passes calibration | None | Only sees changes that already passed every deterministic gate, on a small context. A review with a cell costs about $0.04 on T2 and $0.08 on T3 (G60), next to $0.11 for a small merged change without review | No |
 | Adversary agents | Vuln hunter, red team, fuzz-case writer | T2 | T3 to confirm a finding before it becomes a blocking issue | Scheduled and periodic, so a period budget caps them | Yes |
 | Operations agents | Triage, incident diagnoser, runbook drafter | T1 to classify | T3 to diagnose when severity is high | Triage is classification; diagnosis is reasoning | Triage only |
 
@@ -115,7 +115,7 @@ The context assembler in Z1 builds each cell's starting context as layers with a
 | --- | --- | --- | --- |
 | 1. Stable prefix | Factory rules, role harness, tool definitions, house style | Fixed per harness version; reviewed when it grows | Cached; identical bytes across all cells of that harness |
 | 2. Product prefix | Canonical ADRs, schemas, repo map | Fixed per product revision | Cached; changes only when the product's main branch moves |
-| 3. Task pack | Spec, plan step, likely files, failing tests | Per role budget (guess: builder agents 20 to 40k tokens, reviewer agents the diff plus 10k) | Not cached |
+| 3. Task pack | Spec, plan step, likely files, failing tests | Per role budget (guess: builder agents 20 to 40k tokens, reviewer agents 10k for a test change and the diff plus 10k for a build) | Not cached |
 | 4. Working memory | Tool calls and results during the session | Grows until the ceiling | Not cached |
 
 **Rules the gateway and tool layer enforce.**

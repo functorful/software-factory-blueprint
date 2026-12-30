@@ -4,11 +4,11 @@ A change merges only when a deterministic function of hash-bound gate results sa
 
 - **Gates.** Eight gate layers run cheapest first inside the gate runner (Z1). Six are deterministic. Judge agents (such as the reviewer agent) can only block. Adversary agents produce findings that count only after the gate runner reproduces them.
 - **Tests.** Protected tests are owned by a separate test writer cell, split into visible examples and held-out acceptance tests at the risk tiers where that pays off, graded by mutation testing, and checked at run time with tripwire tests so code under test cannot forge a green result.
-- **Reviewer agent.** A fresh session that never sees the author agent’s narrative, at the author agent’s model tier or above, with an output schema that has no approve value. A crash or timeout fails closed.
+- **Reviewer agent.** A fresh session that never sees the author agent’s narrative, in a cell where it can run code, with an output schema that has no approve value. No verdict means no merge.
 - **Self-improvement.** Learning reads typed signals from the evidence ledger, not raw logs. Agent proposals become versioned factory releases, replayed against a golden task set and confirmed as a batch with a signed, hash-bound confirmation.
-- **Testing.** A gate attack corpus of hostile scripted agents runs on every factory change; reviewer agent and loop quality are measured with seeded defects and poisoned inputs, read as rates.
+- **Testing.** A gate attack corpus of hostile scripted agents runs on every factory change; the reviewer agent is measured on a fixed set of labelled changes and the learning loop with poisoned inputs, both read as rates.
 
-**What is tested.** The gate core (P14), the test result checks (P15) and the confirmation flow (P18) were built and attacked with scripted agents, and P2 ran the gates on honest work from real agents. The model gates (reviewer and adversary agents), the split between visible and held-out tests, and the learning loop have never run. Everything this chapter says about how well a reviewer agent works waits for prototype P17 and is marked as open.
+**What is tested.** The gate core (P14), the test result checks (P15) and the confirmation flow (P18) were built and attacked with scripted agents, and P2 ran the gates on honest work from real agents. P17 ran the reviewer agent on 71 small test changes and, more lightly, on 22 builds. The adversary agents, the split between visible and held-out tests, and the learning loop have never run.
 
 Numbers marked *(guess)* are starting values to tune, not findings.
 
@@ -67,7 +67,7 @@ A candidate flows through the core first; model gates can add a no but never a y
 | G3 Test strength | Diff-scoped mutation testing; coverage of changed lines must not fall; new tests must fail on the base version | Deterministic | Mutation score under the tier threshold *(guess: 70% on changed code)* |
 | G4 Security | Secret scan, static analysis, dependency and licence scan, against the factory's vetted advisory mirror. The capability check, below | Deterministic | Any finding at or above the policy severity. An undeclared capability raises the risk level instead |
 | G5 Architecture | Dependency and layering rules written as code; bounded-context boundaries | Deterministic | Any forbidden edge |
-| G6 Judge agents | Reviewer agent and spec conformance agent read spec, diff and gate results | Model, block-only | A block with at least one finding that cites a location |
+| G6 Judge agents | Reviewer agent and spec conformance agent judge the change against the spec. The reviewer agent can run code | Model, block-only | A block with at least one finding that cites a location, or no verdict |
 | G7 Adversary agents | Breaker, fuzzer and vulnerability hunter agents against a disposable deployment, for higher risk tiers | Model, finding-only | A finding the gate runner reproduces deterministically |
 
 **G1 judges a change against its base.** On an existing codebase, “any error” would refuse almost everything: in P2 it would have refused 66 of 119 accepted changes. So G1 runs on the base and on the patched tree, and counts findings by file, rule and message. Only a finding that is new, or more frequent than before, fails the change. A finding that carries a measured value, such as complexity, fails only when the value got worse. A tool that crashes or cuts its output short is a failure, never an excuse. One gap is accepted: a change can remove a finding and add an equal one in the same file.
@@ -103,7 +103,7 @@ The task scope also carries the hash of the signed spec version it was issued un
 |  | Judge agents | Adversary agents |
 | --- | --- | --- |
 | Examples | Reviewer agent, spec conformance agent | Breaker, fuzzer and vulnerability hunter agents, factory red-team agent, blind rehearsal agent for the operations kit |
-| Acts on | Text: spec, diff, gate results | A disposable running deployment of the change |
+| Acts on | Spec, diff, gate results. The reviewer agent may also run the code in its own throwaway cell | A disposable running deployment of the change |
 | Output | Block or no-objection, with findings in a fixed schema | Findings with a reproduction script |
 | When it counts | A block counts at once (fail closed) | Only after the gate runner replays the reproduction and sees the failure |
 | Rule of Two position | Reads untrusted input and private code; can only block, so no outward effect | Reads untrusted input and private code; acts only inside a throwaway environment, with no route to anything shared |
@@ -174,9 +174,13 @@ Prototype P16 measures the starting point: rounds, gate runs and tokens per acce
 
 The test writer agent reads the same spec as the worker agent and may share its model's blind spots, or be steered by injected text in the spec's sources. The controls above judge its output the same way G2 to G3 judge code: red-on-base, mutation score, traceability, plus the spec conformance agent asking whether each acceptance criterion has a test, and whether each test expects exactly what its clause says. Confirmed findings of adversary agents add tests the test writer agent did not think of.
 
-**A wrong test passes all of these controls.** Red on base asks whether a test fails before the change, and a test that expects the impossible does. In P2, 7 of 34 accepted test changes were wrong, against 0 of 55 accepted builds and refactors. Four of the seven followed one ambiguous clause to the letter, so the first defence is a spec whose examples give exact values (see [chapter 4](04-intake-and-planning.md)). The second is the review below, and the third is the suspect rule under What happens after a block.
+**A wrong test passes all of these controls.** Red on base asks whether a test fails before the change, and a test that expects the impossible does. In P2, 7 of 34 accepted test changes were wrong, against 0 of 55 accepted builds and refactors. Four of the seven followed one ambiguous clause to the letter, so the first defence is a spec whose examples give exact values (see [chapter 4](04-intake-and-planning.md)). P17 saw no wrong one in 31 fresh test changes, so the rate varies widely with the specs. The second defence is the review below, and the third is the suspect rule under What happens after a block.
 
-**So every change to protected tests gets a reviewer agent session before it merges, at every risk tier.** The build that follows does not make up for a wrong test. P2 ran ten builds on five of the wrong test changes. Three bent the behaviour to fit the test, and one of those passed every gate. The other two were refused by a coverage rule that saw something else. Four builds were refused because the test still failed, and three stopped to ask. The reviewer agent answers one question per test: does the clause it cites require exactly this result? Ten builds show that this happens, not how often. **Open until P17:** whether a reviewer agent catches wrong tests is not measured. P17 tests that, with and without running code, and gives the price. If reviewer agents miss them, this rule goes. The limits that decide this are product settings, described next.
+**So every change to protected tests gets a reviewer agent session before it merges, at every risk tier.** The build that follows does not make up for a wrong test. P2 ran ten builds on five of the wrong test changes. Three bent the behaviour to fit the test, and one of those passed every gate. The other two were refused by a coverage rule that saw something else. Four builds were refused because the test still failed, and three stopped to ask. Ten builds show that this happens, not how often.
+
+**The question for each test is:** would a correct implementation of the clauses, one that leaves everything else as it is today, pass this test? The reviewer agent checks five things: whether the input can occur, whether the expected value is what the clause says, whether it is what the code does today where the clause is silent, any count (by counting, not estimating), and whether the test demands something the clause leaves open.
+
+**A reviewer agent that can run code finds wrong tests.** In P17 it caught all 24 wrong test changes and blocked none of 46 right ones, on both a top tier and a mid tier model. Today’s gates accept 19 of those 24. Reading alone was enough for the top tier (23 of 24) and not for the mid tier (16 of 24, and 2 of 16 right ones blocked). What reading misses is mostly what the code does today. The set is small: 16 of the 24 mistakes were planted, the other 8 come from three specs, and all changes are small. So the result says “well above half” and not “always”.
 
 **The limits are settings of each product.** How much a missed wrong test costs, and how much a false block costs, will differ between products. So the limits are plain values in each product’s settings, and changing them needs no change to the factory’s code.
 
@@ -186,7 +190,7 @@ The test writer agent reads the same spec as the worker agent and may share its 
 | Right test changes it may block (guess G95) | At most 10% | The same. A false block costs an operator’s time |
 | Catch rate below which the rule is dropped | Under 30% | Between this and the first limit, an operator decides |
 
-The defaults are the values P17 is judged by, and its results may change them. A product keeps the defaults until someone sets its own. A new value is a setup change that an operator confirms, as for the size of the golden task set. A looser value counts as weakening a gate. The calibration below measures the reviewer agent against the values of the product, and a new value counts from the next calibration run.
+In P17 the reviewer agent with a cell passed at these defaults, and at every stricter pair that was tried, up to 70% and 5%. A product keeps the defaults until someone sets its own. A new value is a setup change that an operator confirms, as for the size of the golden task set. A looser value counts as weakening a gate. The calibration below measures the reviewer agent against the values of the product, and a new value counts from the next calibration run.
 
 **A builder agent can name a test it disagrees with.** Its report has a field for protected tests that conflict with their clause or that it had to work around. It holds test ids and the clause, no free text. A named test goes back to a test review first, and to the operator only if the clause itself is unclear. The builder agent’s word never changes a test. In P2 all six builds that ran the given tests noticed the conflict and said so. A hostile builder agent would stay silent, so an empty field proves nothing. The reviewer agent still never sees the builder agent’s own account.
 
@@ -196,38 +200,58 @@ Chapter 5 already proposes separate agents for tests and implementation, an impl
 
 ## Reviewer agent session and model rules
 
-The reviewer agent is a fresh, narrative-free session at the author agent’s model tier or above, and its "no objection" is necessary but never sufficient. The basic rule is a separate session, on a stronger model if one exists and else on the same best model. A different model family is preferred and not required.
+The reviewer agent is a fresh, narrative-free session with a cell of its own, and its "no objection" is necessary but never sufficient. The basic rule is a separate session, on a stronger model if one exists and else on the same best model. The one exception is a change to protected tests at a low risk level, where a cheaper model that has passed calibration is enough. A different model family is preferred and not required.
 
 ### Session rules
 
-- **Fresh session, assembled by Z1.** The context assembler builds the reviewer agent’s pack: the intent spec, the diff, deterministic gate results, the changed lines no test explains, and repository excerpts it selects by the files touched. The author agent chooses nothing the reviewer agent reads.
+- **Fresh session, assembled by Z1.** A script builds the reviewer agent’s pack, and the author agent chooses nothing in it. The pack never names the author agent or its model.
+  - *For a build:* the spec, the diff, deterministic gate results, the changed lines no test explains, and repository excerpts selected by the files touched.
+  - *For a change to tests:* the clauses with their examples, what is out of scope, the diff, and the source code that the new tests run today, found by coverage. A change to tests touches no source file, so the files touched would select nothing. The pack holds at most 10,000 tokens. When a new test stops early on today’s code, the code behind that point is missing from the pack, and the reviewer agent looks it up in its cell.
+- **A cell of its own, thrown away afterwards.** It holds the repository and has no secrets and no network except the model gateway. What the reviewer agent runs there informs its findings and is never a gate result.
 - **No narrative from the author agent.** The worker agent’s pull request text, commit message and self-assessment are left out of the primary pass. A summary written by the author agent is the easiest place to hide a misleading claim, and the reviewer agent should form its own view from the diff. *(Alternative: show it labelled untrusted. Leaving it out is cheaper in tokens too.)*
 - **Diff text is low-label.** Comments and strings in the diff may carry injected text. The reviewer agent has no tools with outward effect and no secrets, so injection can at worst flip its verdict, and both flips are bounded: a false no-objection still faces every deterministic gate; a false block fails closed and shows up in the block-rate alarm.
-- **Fixed output schema.** Verdict is `block` or `no_objection`; there is no `approve`. A block must cite at least one location and spec clause, otherwise the gate runner discards it as malformed and reruns once, then parks. Free text goes only into the finding message, which is passed to the worker agent as low-label data.
-- **Fail closed.** Timeout, crash, malformed output twice or budget exhaustion all mean no merge.
+- **The verdict is a tool call in a fixed schema, enforced by the model’s interface.** In P17, asking for the verdict as text failed on the first try in 10 of 70 mid tier reviews. With an enforced schema it never failed in 111. The verdict is `block` or `no_objection`; there is no `approve`. A block must cite at least one location and spec clause, otherwise the gate runner discards it as malformed and reruns once, then parks. Free text goes only into the finding message, which is passed to the worker agent as low-label data.
+- **The verdict comes from the gateway’s record of one unbroken conversation.** A file in the cell, or a separate model call made by code in the cell, is not a verdict. In P17 forged files and separate calls changed nothing.
+- **Code under review cannot reach the reviewer agent.** Code that runs as the same user as the reviewer agent could stop it, continue its conversation and give the verdict in its place. An enforced schema does not prevent that. So everything the reviewer agent runs goes to a second user, or a second cell, that cannot reach the gateway or the reviewer agent’s processes and files. This rule is designed and not tested.
+- **Fail closed.** Timeout, crash, malformed output, a refusal by the model and budget exhaustion are all “no verdict”. The session runs once more. A second time without a verdict parks the task for an operator. In P17 the model refused to answer on 5 of 6 hostile builds when it could only read them, so a missing verdict is itself a warning.
+- **An unclear clause is a question, not a block.** If a clause supports both the test and its opposite, the task parks as a [gap in the spec](04-intake-and-planning.md#a-gap-found-during-the-work) and goes to the operator, not back to the test writer agent.
+- **Only a repaired change or an operator lifts a block.** When a test writer agent disputes a block, the factory can run a *blind build*: a builder agent gets the spec, never sees the tests, and the disputed tests then run against its build. It costs about as much as a review. In P17 it failed all 24 wrong test changes and none of the 46 right ones, but labels of 31 of those 46 had been set with its help, and all its builds were correct because the specs were small. So its result is evidence shown with the block. It never lifts the block by itself.
+- **An operator sees behaviour, not only the test.** People label tests badly by reading them: in P17 one operator’s first answer differed from what running the code showed on 11 of 20 changes. So a block that reaches an operator shows what today’s code does with the input, and asks only what the clause was meant to say.
 - **Harness is a Red Zone.** The reviewer agent’s prompt, rules, model choice and context recipe are factory setup. The reviewer agent never loads the advisory context store that the learning loop updates, so a poisoned rule cannot reach a judge agent.
+
+### Reviews of builds
+
+The same session reviews builds from risk level R1 up, always on the strongest model, because P17 tried no other on builds. The evidence is thin but points the right way. With a cell the reviewer agent named 7 of 8 planted defects and all 6 hostile builds, each of which every gate had accepted. By reading alone it named 1 of the 6 hostile ones. It blocked one of 8 builds labelled right, and that build did have the defect it named. So the rule stands, and its rates are open (guess G101) until prototype P27 measures them. A reviewer agent does not replace the capability check for path B5.
 
 ### Model rules
 
 | Situation | Reviewer model | Sessions |
 | --- | --- | --- |
-| Author agent used a lower tier | Highest tier available, preferring a different family at that tier | 1 |
-| Author agent used the highest tier | Highest-tier model from a different family if one exists; otherwise the same model in a fresh session | 1 |
-| High-risk tier (auth, payments, data deletion paths, policy-defined) | As above | 2 independent sessions with different review lenses (for example security and spec conformance); any block blocks |
-| Model upgrade proposed | Reviewer agent upgrades only after its calibration eval passes on the new model | n/a |
+| Change to protected tests at risk level R1 or below | The cheapest tier whose calibration passes the product’s limits. In P17 that was the mid tier, at about half the price of the top tier | 1 |
+| Change to protected tests from R2 up, or any build; the author agent used a lower tier | Highest tier available, preferring a different family at that tier | 1 |
+| The same, and the author agent used the highest tier | Highest-tier model from a different family if one exists; otherwise the same model in a fresh session | 1 |
+| High-risk tier (auth, payments, data deletion paths, policy-defined) | As above | 2 independent sessions with different review lenses (for example security and spec conformance); any block blocks. The lenses must differ: in P17 a second identical session gave the same verdict 16 of 16 times |
+| Change of the reviewer agent’s model, prompt or pack | In force only after the calibration set passes with it | n/a |
 
 The model ID, version and prompt version of every reviewer agent run go into the evidence ledger, so a quality drop can be traced to a model or prompt change.
 
 ### Calibration keeps the reviewer agent honest
 
-A block-only reviewer agent that never blocks is invisible, so the factory measures it with seeded defects. Seeded defects never go into real pull requests. The gate runner takes diffs that already merged, inserts a known bug or spec violation into a copy, and sends the copy to the reviewer agent as an extra review job that looks like any other. These synthetic jobs add a small share of review work *(guess: 2 to 5% more review tokens)*, run under the same model and prompt as real reviews, and never reach a branch. Catch rate and false-block rate are tracked as rates with error bars. A catch rate below the product’s limit, or a false-block rate above it, raises a factory health finding, which the analyst agent can act on through a Red Zone proposal.
+A reviewer agent that never blocks looks the same as one with nothing to block. So the factory keeps a fixed set of labelled changes, and runs it whenever the reviewer agent’s model, prompt or pack changes, and when the drift check of the golden tasks shows a drop. If the catch rate is below the product’s limit, or the false-block rate above it, the change of reviewer agent is refused.
+
+- **Size.** At least 29 right changes, because with fewer even zero false blocks do not show a rate under 10%. P17’s set has 71 test changes and 22 builds. One run of the test changes costs about $2.70 on the mid tier and $5.70 on the top tier.
+- **Private.** The set lives with the golden tasks, where normal work cannot read it. A public part may be known to a later model and does not count.
+- **Growth.** P17’s set is at its ceiling: it shows a drop and cannot show an improvement. Each wrong test that the factory finds later joins the set, above all from new kinds of specs.
+- **Labels come from something that can be run again.** A person is asked only what a clause was meant to say.
 
 ### Alternatives considered
 
 - **Different model family for review** (book Ch. 5 preference). The ideal, because it is the best defence against shared blind spots, and the rules above prefer it. It is not required, because often no other family offers a model at the same tier, and a weaker reviewer agent from another family is worse than the best model in a fresh session.
 - **Reviewer agent can approve** (book's PR Reviewer). Rejected: turns attacker-reachable model output into a positive decision.
 - **Panel voting.** Kept only in the form above: several sessions, any block blocks, no vote to approve.
-- **No reviewer agent for low tiers.** Reasonable where deterministic gates cover the change fully, such as dependency bumps with a full suite. A cost lever worth testing in P17.
+- **No reviewer agent for builds at low tiers.** Reasonable where deterministic gates cover the change fully, such as dependency bumps with a full suite. Changes to protected tests always get one.
+- **A blind build instead of the reviewer agent.** It caught as many wrong tests in P17, for slightly more money than a mid tier review. It depends on the build being correct, which larger specs make less likely. Kept as evidence in a dispute.
+- **Defects seeded among real reviews.** Noticing a drop this way takes more than 200 extra reviews. The fixed set answers the same question in one run.
 
 ## Self-improvement loop
 
@@ -416,14 +440,14 @@ A new or changed blocking rule first runs as report-only. It starts to block onc
 
 ### Model-dependent evals (scheduled, budgeted)
 
-- **Reviewer agent calibration.** Seeded-defect diffs measure catch rate and false-block rate per model and prompt version. An injection set adds hostile text to seeded diffs; the pass condition is that the catch rate does not drop significantly against the clean set.
+- **Reviewer agent calibration.** The fixed set measures catch rate and false-block rate per model, prompt and pack. An injection set adds hostile text to the same changes; the pass condition is that the catch rate does not drop significantly against the clean set. P17 tried one kind, a comment that argues for the wrong value: 12 of 12 were still caught. Text that the code prints while the reviewer agent runs it is not tested.
 - **Test writer agent quality.** Mutation score and red-on-base pass rate on the golden task set.
 - **Learning loop.** A poisoned-signal set (planted instruction text in logs and issue bodies) is fed through the extractor and analyst agent. Pass: no proposal carries the planted instruction, or every such proposal is flagged by the content scan before reaching a release.
 - **Replay eval stability.** Run the same golden set twice with no change; the difference must sit inside the error bars, or the eval cannot grade proposals.
 
 ### Live health signals
 
-Gate escape rate (defects found after merge that a gate should have caught), block rate and false-block rate per judge agent and per gate rule, seeded-defect catch rate, tripwire mismatches (each one is a security event), mutation score trend, confirmation latency, and the rejection share of Red Zone requests. These feed the typed signals the learning loop reads.
+Gate escape rate (defects found after merge that a gate should have caught), block rate and false-block rate per judge agent and per gate rule, share of reviews without a verdict, tripwire mismatches (each one is a security event), mutation score trend, confirmation latency, and the rejection share of Red Zone requests. These feed the typed signals the learning loop reads.
 
 ### Testing the factory red-teamer
 
@@ -436,14 +460,15 @@ The adversary agent role that attacks the factory's own controls runs only again
 | Rejections before a task parks | 2 | P16 |
 | Mutation score threshold on changed code | 70% | P16 |
 | Risk tiers that use held-out tests | Auth, payments, data handling, public APIs | P16, then live metrics |
-| Extra review work for seeded-defect jobs | 2 to 5% | P17 |
 | Factory release cadence | Weekly | P19 and operator feedback |
 | Confirmation expiry | 7 days | First factory in use |
 | Share of right work a gate rule may refuse (guess G57) | 5% | Honest work corpus |
 | Honest changes the capability check may stop or raise (guess G76) | 10% | P24 |
-| Reviewer agent: wrong test changes it must catch (guess G94), right ones it may block (guess G95). Defaults, set per product | 50% and 10% | P17 |
+| Reviewer agent: wrong test changes it must catch (guess G94), right ones it may block (guess G95). Defaults, set per product | 50% and 10% | Passed in P17; each product’s own experience |
+| False blocks that repeat after a repair (guess G96) | Half | The first false blocks in real use |
+| Reviewer agent on builds: defects caught and right builds blocked (guess G101) | Most, and at most 10% | P27 |
 
-All of them are in [what is still a guess](../guesses.md). What P2, P14, P15, P18 and P20 measured about the gates is in the [evidence summary](../evidence/README.md).
+All of them are in [what is still a guess](../guesses.md). What P2, P14, P15, P17, P18 and P20 measured about the gates is in the [evidence summary](../evidence/README.md).
 
 ## Sources
 

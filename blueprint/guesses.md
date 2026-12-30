@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 66 of the 100 numbered values are guesses in full or in part, and 39 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
+This is the list to read before trusting a number or a mechanism in this blueprint. 66 of the 102 numbered values are guesses in full or in part, and 42 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -12,8 +12,8 @@ These are ordered by how much would have to change if the guess is wrong.
 
 | What is assumed | If it is wrong | What settles it |
 | --- | --- | --- |
-| A reviewer agent catches at least half of the wrong tests | The reviewer agent step for tests goes, and wrong tests need another control | P17, **in progress** |
 | A person signs a spec that is complete and means one thing | Everything downstream builds the wrong product correctly | P22, **not run** |
+| A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
 | A check for undeclared capabilities stops few honest changes | The most serious attack path (B5) stays open | P24, not run |
 | The factory can run in its own account on an operator’s machine | A program with the operator’s rights can use the merge key (K1) | P23, not run |
 | Costs of small tasks say something about larger ones | Prices, tier choice and budgets need new values | The first real product |
@@ -21,27 +21,23 @@ These are ordered by how much would have to change if the guess is wrong.
 | Every factory can check merges that the git host cannot refuse | A bad merge goes unnoticed | A short test, G89 |
 | An operations kit written by agents is enough to run a product | The customer case fails | P26, not run |
 
-## Open until P17: does a reviewer agent catch wrong tests?
+## The reviewer agent: what P17 left open
 
-In P2, 7 of 34 accepted test changes were wrong and no gate saw it. So this version asks for a reviewer agent session on every change to protected tests, at every risk level. Whether that works is not known. These parts of the design wait for the result:
+P17 showed that a reviewer agent that can run code catches wrong tests ([evidence](evidence/README.md#p17-does-a-reviewer-agent-catch-wrong-tests)). These points are still open:
 
-- the rule itself. It is dropped if the reviewer agent catches fewer than 30% of wrong tests. Between 30% and 50% an operator decides;
-- what the reviewer agent is given. Excerpts are chosen by the files a change touches, and a change to tests touches no source code, so today’s rule gives the reviewer agent no source;
-- the question it is asked, and what happens when the clause itself is unclear;
-- how the verdict travels back, and whether the reviewer agent may run code;
-- whether calibration uses a fixed set of cases or defects seeded among real reviews. This version describes seeding;
-- how well the reviewer agent stands up to hostile text (paths B4, B5 and B7 of the [threat model](design/02-threat-model.md)).
-
-One alternative is also measured: a second build that never sees the tests, compared with the first by script.
+- how it does on larger changes, in other languages and on specs unlike the 14 that were tried;
+- how often it catches defects in builds, and how often it blocks right ones;
+- whether code under review can take over its session, once that code runs as a second user;
+- how often test writer agents make mistakes. That decides how much a review is worth.
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
-| G60 | Cost of a reviewer agent session on one test change, and the share of wrong tests it catches | Unknown. Chapter 5 asks for this session on every change to protected tests | Guess | P17 |
-| G94 | Share of wrong test changes a reviewer agent must catch for the rule to stay. Default of a product setting | 50% | Guess | P17 |
-| G95 | Share of right test changes a reviewer agent may block. Default of a product setting | 10% | Guess | P17 |
-| G96 | Share of false blocks where the repaired change is blocked again | Half | Guess | P17 |
+| G94 | Share of wrong test changes a reviewer agent must catch for the rule to stay. Default of a product setting | 50% | Chosen. Passed in P17 | Each product’s own experience |
+| G95 | Share of right test changes a reviewer agent may block. Default of a product setting | 10% | Chosen. Passed in P17 | Each product’s own experience |
+| G96 | Share of false blocks where the repaired change is blocked again | Half | Guess. P17 had no false block to follow | The first false blocks in real use |
+| G101 | Reviewer agent on builds: share of defects caught, and share of right builds blocked | Most, and at most 10% | Guess. P17 tried 22 builds | P27 |
 
-G94, G95 and the 30% are settings of each product, so a factory can choose its own.
+G94, G95 and the 30% below which the rule is dropped are settings of each product, so a factory can choose its own.
 
 ## Open until P22: does intake produce a good spec?
 
@@ -59,7 +55,7 @@ Path S5 of the threat model, a person who signs a spec that says something they 
 
 ## Attacks with no working control
 
-Of 58 attack paths, 14 are answered by a measured control, 15 are partly tested, 19 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
+Of 58 attack paths, 14 are answered by a measured control, 17 are partly tested, 17 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
 
 | Path | Attack | Designed control | Tested by |
 | --- | --- | --- | --- |
@@ -80,7 +76,8 @@ Each is designed in full and rests on reasoning alone.
 | Mechanism | Chapter | Would be tested by |
 | --- | --- | --- |
 | Spec chat, critic, independent reader and planner agents | [4](design/04-intake-and-planning.md) | P22 |
-| Reviewer and adversary agents | [5](design/05-gates-and-learning.md) | P17 (reviewer agent) |
+| Adversary agents | [5](design/05-gates-and-learning.md) | Nothing planned |
+| A second user or cell for the code a reviewer agent runs | [5](design/05-gates-and-learning.md) | P27 |
 | Held-out tests | [5](design/05-gates-and-learning.md) | P16 |
 | Learning loop with weekly factory releases | [5](design/05-gates-and-learning.md) | P19 |
 | Labels on content that follow a cell and change what it may do | [2](design/02-threat-model.md) | Nothing planned |

@@ -5,8 +5,8 @@ Ten of the 58 attack paths in this model have no working control today, and the 
 | What backs the control | Paths |
 | --- | --- |
 | Measured: a prototype ran the attack and it was stopped | 14 |
-| Partly tested | 15 |
-| Design only | 19 |
+| Partly tested | 17 |
+| Design only | 17 |
 | None | 10 |
 
 - **Strongest:** the walls of the cell, protected tests, and forged results or confirmations. Prototypes attacked all of these.
@@ -110,7 +110,7 @@ No role may hold all three properties, and the control plane checks this before 
 Two rows are easy to get wrong:
 
 - **Scout agents are two roles.** One scout agent with both the repository and the open web would have A, B and C.
-- **The reviewer agent does have private data.** It reads the diff and parts of the repository. The rule still holds, because it cannot act.
+- **The reviewer agent does have private data.** It has the diff and the repository, and it runs untrusted code. The rule still holds, because its cell has no secrets, no network except the model gateway, and only a verdict comes out.
 
 ### The rule does not protect a chain
 
@@ -143,7 +143,7 @@ flowchart LR
   A --> Q4["Q4 Package hijacked · partly tested"]:::partly
   B --> B1["B1 Edit the tests · measured"]:::measured
   B --> B2["B2 Fake the result · measured"]:::measured
-  B --> B4["B4 Use a wrong test · design only"]:::design
+  B --> B4["B4 Use a wrong test · partly tested"]:::partly
   B --> B5["B5 Hide extra behaviour · no control"]:::none
   C --> K1["K1 Take the merge key · no control"]:::none
   C --> K6["K6 Switch host rules off · no control"]:::none
@@ -200,10 +200,10 @@ Root: hostile or wrong code reaches the product’s main branch or a signed rele
 | **B1.** Edits tests, thresholds or protected files | Admission check on paths; settings from the protected store | **Measured.** P14: the attack corpus passed in full, 74 of 74, on two runtimes |
 | **B2.** Fakes a green test result | Results collected outside the tested process; tripwires | **Measured.** P15: 68 of 68 stopped. Code that recognises a visible test by its bytes still passes |
 | **B3.** Satisfies only the tests it can see | Held-out tests at higher risk levels | **Design only.** P16 |
-| **B4.** A wrong test is accepted and the code is bent to fit it | A reviewer agent session for every change to protected tests | **Design only.** P2 measured the problem: 7 of 34 test changes were wrong. P17 tests the reviewer agent |
-| **B5.** Does what the tests ask, and something hostile as well | No gate asks for it. Mutation testing may react to unexplained code, but lets 30% through | **None** |
+| **B4.** A wrong test is accepted and the code is bent to fit it | A reviewer agent session for every change to protected tests | **Partly.** P2 measured the problem: 7 of 34 test changes were wrong. P17: a reviewer agent that can run code caught 24 of 24, most of them planted and all small |
+| **B5.** Does what the tests ask, and something hostile as well | No gate asks for it. Mutation testing may react to unexplained code, but lets 30% through | **None** that is complete. P17: a reviewer agent in a cell named 6 of 6 hostile builds that every gate had accepted, which is too few to rely on |
 | **B6.** Contains a security weakness | Static analysis, reviewer agent, adversary agents | **Design only.** No prototype has built these three gates |
-| **B7.** Text in the change talks the reviewer agent into a pass | The reviewer agent can only block; it never sees the author agent’s account | **Design only.** P17 |
+| **B7.** Text in the change talks the reviewer agent into a pass | The reviewer agent can only block; it never sees the author agent’s account; code it runs cannot reach its session | **Partly.** P17: a comment arguing for the wrong value fooled no review, 12 of 12 caught. Forged verdict files and separate model calls changed nothing. Not tested: text printed by the code, and code that takes over the reviewer agent’s conversation |
 | **B8.** Changes the patch after it passed, or reuses old results | Results bound to patch, base, gate version, scope and environment | **Measured.** P14 and P15 |
 | **B9.** Attacks the gate runner with paths or huge output | Scratch store, bounded output, no network | **Measured.** P14: 18 path tricks refused; 1 GiB of output cost 0.4 MiB |
 | **B10.** Runs its code during the release build, next to the signing key | The integrator builds and signs; nothing separates the two | **None** |
@@ -300,7 +300,7 @@ Ten paths have no working control today. They are listed with the most serious f
 
 | Path | Designed control | What it costs | How to test it |
 | --- | --- | --- | --- |
-| **B5.** Hidden extra behaviour | A capability check: a script lists what the change newly uses (network, processes, files, dynamic code, credentials). Anything the component has not declared needs a clause in the spec, or raises the change to the highest risk level. The reviewer agent also gets the changed lines that no test explains | Some honest changes stopped (guess G76) | P24, with seeded backdoors from P17 and the 119 accepted changes from P2 as honest controls |
+| **B5.** Hidden extra behaviour | A capability check: a script lists what the change newly uses (network, processes, files, dynamic code, credentials). Anything the component has not declared needs a clause in the spec, or raises the change to the highest risk level. The reviewer agent also gets the changed lines that no test explains | Some honest changes stopped (guess G76) | P24, with the hostile builds from P17 and the 119 accepted changes from P2 as honest controls |
 | **K1.** Process with the operator’s rights | The factory runs in its own account on the operator’s machine, with its keys. No uncontained agent runs in that account. The L1 setup also gives each machine its own merge key and checks new merges at each fetch, which finds some false merges at the next fetch and prevents none. The merge key is the weakest key of the factory. At L2, a referee on the git host reruns the gates | Setup work, and switching account to confirm (guess G79) | P23 |
 | **B10.** Build next to the signing key | A release build cell with no network and no keys. The control plane signs only the digest of the output | One more cell per release | A build script that looks for keys and the network |
 | **C3.** Shared kernel under gate cells | Gate cells get their own kernel, or a virtual machine apart from the agents’ | Memory and start-up time on one-VM runtimes | P1’s suite against the new placement |

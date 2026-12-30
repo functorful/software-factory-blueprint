@@ -46,6 +46,7 @@ Everything that touches agent output or outside content runs in a disposable cel
 
 - The agent runs as an ordinary user with no privileges and no way to gain any. The root file system is read-only.
 - The repository’s own test command runs as a second user, started by the control plane and not by the agent. That user runs code the agent wrote, so it gets the same limits, and nothing it starts outlives the run.
+- In a reviewer agent’s cell, everything the agent runs goes to such a second user, or to a second cell. That user cannot reach the model gateway or the agent’s processes and files, so the code under review cannot give the verdict itself. This is designed and not tested.
 - Agent instruction and settings files are taken out of the repository copy before the agent starts, and given back as labelled content.
 - The cell waits at a start gate. The control plane checks the guard, the harness and the network from outside, then lets the agent start.
 
@@ -268,10 +269,10 @@ An adapter decides nothing. It never sees a real key, never talks to a model, an
 | Every role | The signed-off task (clauses, allowed paths, risk, budget), labelled context, read-only harness | Exit and logs, all untrusted |
 | Builder agent | A writable copy of the repository | The changed files, and a short report: outcome, clauses, conflicting tests, or one spec gap |
 | Planner agent | A read-only copy | A task graph in the plan schema |
-| Reviewer agent | Spec, diff and gate results. Never the builder agent’s report | Block, or no objection, with findings |
+| Reviewer agent | Its pack and a throwaway copy of the repository. Never the author agent’s report | Block, or no objection, with findings, as a tool call in an enforced schema |
 | Scout agent | Read-only copy, vetted content | Answers in fixed fields |
 
-A file that is missing, too large or off schema counts as no output, and for a reviewer agent that means block.
+A file that is missing, too large or off schema counts as no output, and for a reviewer agent that means the change does not merge.
 
 **The factory makes the patch, not the agent.** The control plane compares the workspace with its base after the agent stops, as P14 and P2 did. This works for any agent, and an agent cannot describe one change and make another.
 

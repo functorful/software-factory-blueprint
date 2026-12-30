@@ -1,6 +1,6 @@
 # Software factory blueprint
 
-**Version 1.0.0-rc.1**, 29 December 2026 · [changes](CHANGELOG.md)
+**Version 1.0.0-rc.2**, 30 December 2026 · [changes](CHANGELOG.md)
 
 This is a design for a software factory: a system in which coding agents turn signed specs into merged changes, with no person in the routine work. A person says what is wanted and signs it, and a person confirms every change to the factory itself. Scripts decide everything in between.
 
@@ -23,12 +23,12 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 
 ## How far to trust it
 
-- **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, and one end-to-end run with real agents on small tasks.
-- **Designed and never run:** the spec chat, the reviewer agent, adversary agents, inspection at the gateway, the operations kit, the learning loop.
+- **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, and the reviewer agent on small test changes.
+- **Designed and never run:** the spec chat, adversary agents, inspection at the gateway, the operations kit, the learning loop.
 - **Known holes:** ten attack paths have no working control. The most serious is a change that passes every gate and also does something hostile.
 - **Never done:** building a whole factory from this text.
 
-This is a release candidate. Version 1.0.0 follows when two prototypes have reported: P17, whether a reviewer agent catches wrong tests, and P22, whether the spec chat finds what a person left out. Everything that depends on them is [marked as open](guesses.md).
+This is a release candidate. Version 1.0.0 follows when the results of prototype P22, whether the spec chat finds what a person left out, are included. Everything that depends on it is [marked as open](guesses.md).
 
 ## Who is who
 
@@ -78,7 +78,7 @@ Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks and ag
 | I1 to I11, S0 to S3 | Gateway checks and severities | [7](design/07-egress-gateway.md) |
 | K0 to K5 | Rehearsal levels of the operations kit | [9](design/09-operations-kit.md) |
 | V1 to V10, I1 to I4, A0 to A3 | Evaluation gates, isolation classes, assurance levels | [11](design/11-evaluation-procedure.md) |
-| P1 to P26, E1 to E4 | Prototypes | [Catalogue](evidence/README.md#prototype-catalogue) |
+| P1 to P27, E1 to E4 | Prototypes | [Catalogue](evidence/README.md#prototype-catalogue) |
 
 Some letters repeat between chapters, so read a short id in the sense of its own chapter.
 

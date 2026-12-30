@@ -50,7 +50,7 @@ Build in this order. Containment comes first because everything after it runs un
 | 2.8 | **Check of new merges at each fetch** | [3](design/03-setup-and-agent-contract.md) | A merge made under an unconfirmed release sets the pause |
 | 2.9 | **Package path:** mirror, name and age rules, lock check at the gate | [6](design/06-remote-resources.md) | A package with an install script and an unknown name are refused, and a normal one installs |
 | 2.10 | **Intake:** schemas, form check, signing page, plans from fixed patterns | [4](design/04-intake-and-planning.md) | A broken spec is refused with a list of what is missing. A signed one becomes tasks |
-| 2.11 | **Reviewer agent session** for changes to protected tests, and for builds from risk level R1 up | [5](design/05-gates-and-learning.md) | A crash or timeout of the reviewer agent blocks the merge. Record every verdict: whether it helps is [open](guesses.md#open-until-p17-does-a-reviewer-agent-catch-wrong-tests) |
+| 2.11 | **Reviewer agent session** for changes to protected tests, and for builds from risk level R1 up | [5](design/05-gates-and-learning.md) | No verdict (crash, timeout, refusal or broken form) blocks the merge. Code in its cell cannot reach the gateway or give a verdict. The calibration set passes the product’s limits. Record every verdict |
 | 2.12 | **Test configuration:** the same release with outside connections swapped | [10](design/10-testing-the-factory.md) | One command runs all attacks and all honest changes. It refuses to start if any repository is a real one |
 
 **What can wait.** The factory can merge its first change without these. Add them in the order your work asks for them.

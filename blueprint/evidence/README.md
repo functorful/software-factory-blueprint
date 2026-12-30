@@ -1,6 +1,6 @@
 # Evidence
 
-Nine prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, and one small end-to-end run. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
+Ten prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run and the reviewer agent. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
 
 - [Measurements](measurements.md): every measured value of the register, with its conditions.
 - [Platform costs](platform-costs.md): what git hosts, trackers and monitoring platforms offered and charged.
@@ -63,6 +63,25 @@ About 900 lines of code stopped all 51 scripted attacks, each at the gate named 
 
 After two review rounds, 68 of 68 forgeries were stopped in two languages, with no false alarm in 200 honest runs. Two lessons carry over. Every test process needs an identical, fresh world, or the code can tell a check from the real run. And planted checks must aim at the tests a change affects: aimed at random in 25 test files, they caught a forgery in 2 of 20 runs, and well aimed in 20 of 20. One gap is known: code that recognises a visible test by its exact bytes. [Records](../../factory-prototypes/docs/measurements/p15-test-integrity/)
 
+### P17, does a reviewer agent catch wrong tests?
+
+71 test changes (24 wrong, 46 right, 1 unclear) and 22 builds went to reviewer agents on two model tiers, with and without a cell to run code in, for $23.84.
+
+| Reviewer agent | Wrong tests caught | Right tests blocked | Price of a review |
+| --- | --- | --- | --- |
+| Top tier, with a cell | 24 of 24 | 0 of 46 | $0.080 |
+| Top tier, reading only | 23 of 24 | 0 of 46 | $0.041 |
+| Mid tier, with a cell | 24 of 24 | 0 of 46, one review without a verdict | $0.038 |
+| Mid tier, reading only | 16 of 24 | 2 of 16 | $0.018 |
+
+- **Running code matters more than the model tier.** What reading misses is mostly what the code does today.
+- **A builder agent that never sees the tests is an equal witness.** The tests ran against its build, and 24 of 24 wrong changes failed. That holds while its builds are correct, and on these small specs all 28 were.
+- **A second identical review adds nothing:** the same verdict 16 of 16 times.
+- **People label tests badly by reading them.** The operator’s first answers differed from what running the code showed on 11 of 20 changes. By those answers every form would have blocked too many right tests. Checks that can be repeated settled the labels, and that second round was not blind.
+- **On builds** a reviewer agent with a cell named 7 of 8 defects and 6 of 6 hostile builds that every gate had accepted. Reading only, the model refused to answer on 5 of the 6 hostile ones.
+
+Most mistakes were planted, the 8 natural ones come from three specs, and all changes are small. [Summary](../../factory-prototypes/docs/measurements/p17-reviewer-calibration/SUMMARY.md)
+
 ### P18, confirming a change with a touch
 
 88 scripted attacks on the confirmation flow gave 84 stops and 4 known gaps. Ten real confirmations took about six minutes. Two risks stay: the signature does not prove that someone was present, and a background program can raise the prompt, which does not show what is signed. [Records](../../factory-prototypes/docs/measurements/p18-confirmation-flow/)
@@ -93,7 +112,7 @@ Ids are never reused.
 | P14 | Gate core | 5 | Run |
 | P15 | Integrity of test results | 5 | Run |
 | P16 | Visible against held-out tests | 5 | Not run |
-| P17 | Reviewer agent calibration | 5 | **In progress** |
+| P17 | Reviewer agent calibration | 5 | Run, small test changes |
 | P18 | Confirmation flow | 5 | Run |
 | P19 | Learning loop | 5 | Not run |
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
@@ -103,5 +122,6 @@ Ids are never reused.
 | P24 | Capability check | 2, 5 | Not run |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |
+| P27 | Reviewer agent on builds, and code that attacks its session | 5 | Not run |
 
 E1 to E4 are extensions of P1, P2, P9 and P6, described in [chapter 11](../design/11-evaluation-procedure.md#what-rests-on-guesses).

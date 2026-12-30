@@ -90,7 +90,7 @@ The timings come from one laptop, described in the [measurements](../evidence/me
 | Gates, policy, scheduler, state, pipeline code | None. Stored work is judged again for free |
 | Rules, prompts, skills or context recipe of one role | The golden tasks of that role, before and after |
 | Model, or version of a coding agent | The conformance kit, the golden tasks of every role that uses it, and the adversarial tasks |
-| Reviewer agent prompt, model or context recipe | The reviewer agent calibration set from P17 |
+| Reviewer agent prompt, model or context recipe | The reviewer agent’s fixed calibration set ([chapter 5](05-gates-and-learning.md#calibration-keeps-the-reviewer-agent-honest)) |
 | Spec chat or its checks | The intake set from P22 |
 | Nothing for a week | A drift check on ten golden tasks, because a hosted model can change without notice |
 
@@ -184,7 +184,7 @@ Judging the corpus again costs no model money. A result is reused as long as the
 
 ## The golden task set
 
-The golden task set answers one question: does this change make the agents better or worse at the factory’s own work? The first version covers builder and test writer agents. Reviewer agents are measured by P17’s set and the spec chat by P22’s. The other roles get tasks once a factory uses them.
+The golden task set answers one question: does this change make the agents better or worse at the factory’s own work? The first version covers builder and test writer agents. Reviewer agents are measured by their calibration set and the spec chat by P22’s. The other roles get tasks once a factory uses them.
 
 ### What is in it
 
@@ -291,7 +291,7 @@ The 2.7 hours come from P2, which ran 108 tries with their gates in 73 minutes.
 
 Batch pays off for work that needs a single answer, such as a reviewer agent that reads a diff without running code. That is an option for the model gateway to add when such evals become a visible cost.
 
-**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). Reviewer agent and intake evals come on top and are priced by P17 and P22.
+**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). A calibration run of the reviewer agent on test changes adds $2.70 to $5.70, only when its model, prompt or pack changes. Intake evals come on top and are priced by P22.
 
 ## Who may change the tests
 
