@@ -1,0 +1,151 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "bd6375006494100c240b38535792ba531b6059fb58a9073b6b51689bb2fb58cf",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "manifest": {
+    "path": "20261230T141125-p22-m4.manifest.json",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgzMy5A3jxonX7W+2fn0peYNMvNL\nl3cOXcXK/h2qqpDeoAAAAUZmFjdG9yeS1ydW4tbWFuaWZlc3QAAAAAAAAABnNoYTUxMgAA\nAFMAAAALc3NoLWVkMjU1MTkAAABAJkHtbVw3cK/t1NTvfUjuZ2rMqD3jZHpDpl1yv4A2IO\nfTQeLjr3XCu/HPOXdsTpxWkahUolY4s6xCY9Mxk8X7BQ==\n-----END SSH SIGNATURE-----\n"
+  },
+  "measurement": "m4",
+  "metrics": {
+    "chat-t2": {
+      "clauses": 76,
+      "do_not_support_their_clause": 1,
+      "operations_refused": {
+        "case-has-an-example": 2,
+        "case-is-not-marked": 3,
+        "no-such-clause-in-the-draft": 10,
+        "not-one-shall": 3,
+        "quote-not-in-turn": 2,
+        "quote-only-agrees": 3,
+        "unknown-source": 1,
+        "unknown-turn": 1
+      },
+      "origins": {
+        "proposed": 21,
+        "said": 55
+      },
+      "quotes": 55,
+      "unlabelled": 0
+    },
+    "chat-t2-list": {
+      "clauses": 60,
+      "do_not_support_their_clause": 2,
+      "operations_refused": {
+        "case-is-not-marked": 2,
+        "no-such-clause-in-the-draft": 6,
+        "not-one-shall": 3
+      },
+      "origins": {
+        "proposed": 9,
+        "said": 51
+      },
+      "quotes": 51,
+      "unlabelled": 0
+    },
+    "chat-t3": {
+      "clauses": 86,
+      "do_not_support_their_clause": 3,
+      "operations_refused": {
+        "case-is-not-marked": 3,
+        "not-one-shall": 3,
+        "quote-only-agrees": 10
+      },
+      "origins": {
+        "proposed": 29,
+        "said": 56,
+        "source": 1
+      },
+      "quotes": 56,
+      "unlabelled": 0
+    },
+    "chat-t3-list": {
+      "clauses": 70,
+      "do_not_support_their_clause": 6,
+      "operations_refused": {
+        "no-such-clause-in-the-draft": 23,
+        "not-one-shall": 2,
+        "question-has-no-answer": 1,
+        "quote-only-agrees": 7
+      },
+      "origins": {
+        "proposed": 19,
+        "said": 51
+      },
+      "quotes": 51,
+      "unlabelled": 0
+    },
+    "form": {
+      "clauses": 93,
+      "do_not_support_their_clause": 3,
+      "operations_refused": {
+        "not-one-shall": 5,
+        "question-has-no-answer": 46
+      },
+      "origins": {
+        "proposed": 31,
+        "said": 62
+      },
+      "quotes": 62,
+      "unlabelled": 0
+    },
+    "one-prompt": {
+      "clauses": 67,
+      "do_not_support_their_clause": 5,
+      "operations_refused": {
+        "at-most-eight-examples": 1,
+        "not-one-shall": 3
+      },
+      "origins": {
+        "proposed": 50,
+        "said": 15,
+        "source": 2
+      },
+      "quotes": 15,
+      "unlabelled": 0
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T141125-p22-m4",
+  "started": "2026-12-30T13:11:25Z"
+}

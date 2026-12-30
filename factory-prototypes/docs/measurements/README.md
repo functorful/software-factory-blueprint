@@ -20,6 +20,7 @@ Summaries per prototype:
 - [P10 token economics](p10-token-economics/SUMMARY.md)
 - P10 keeps its records under [p10-token-economics/](p10-token-economics/): one signed record per measurement (M1 to M7, core size), tagged with the corpus manifest hash, the transforms and the models
 - [P2 end to end](p2-end-to-end/SUMMARY.md). Its records of 22 and 23 Dec 2026 are the free checks (references, gate corpus, cells with scripted agents); those of 24 Dec hold P2-M1 to P2-M10; that of 28 Dec holds ten builds on wrong tests
+- [P22 spec chat](p22-spec-intake/SUMMARY.md): one signed record per measurement, M1 to M8. Words of the held-out ideas and of the signing pages are left out (record 0217)
 
 ## Superseded records
 

@@ -1,0 +1,3049 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "bd6375006494100c240b38535792ba531b6059fb58a9073b6b51689bb2fb58cf",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "manifest": {
+    "path": "20261230T141124-p22-m3.manifest.json",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgzMy5A3jxonX7W+2fn0peYNMvNL\nl3cOXcXK/h2qqpDeoAAAAUZmFjdG9yeS1ydW4tbWFuaWZlc3QAAAAAAAAABnNoYTUxMgAA\nAFMAAAALc3NoLWVkMjU1MTkAAABApAW0Whf0dWe0EfNN30/2Z2wJrg8BvKTFGR555jkuuW\nhJ27Y+uFCx7ExFkDDKTCVhGeZ4fAVHdgWHl7t/KmGEAQ==\n-----END SSH SIGNATURE-----\n"
+  },
+  "measurement": "m3",
+  "metrics": {
+    "added_to_the_critic": {
+      "readers-with-code/letter-for-letter": [
+        "autolink-schemes/deciding-example-gone",
+        "table-short-rows/deciding-example-gone"
+      ],
+      "readers-with-code/small-model": [
+        "autolink-schemes/deciding-example-gone",
+        "table-short-rows/deciding-example-gone"
+      ],
+      "readers/letter-for-letter": [
+        "autolink-schemes/deciding-example-gone",
+        "table-short-rows/deciding-example-gone"
+      ],
+      "readers/small-model": [
+        "table-short-rows/deciding-example-gone"
+      ]
+    },
+    "critic_twice_agrees": 12,
+    "option_words": {
+      "critic": true,
+      "critic-without-rule": false,
+      "readers-with-code/letter-for-letter": true,
+      "readers-with-code/small-model": false,
+      "readers/letter-for-letter": false,
+      "readers/small-model": false
+    },
+    "per_check_and_fault": {
+      "critic": {
+        "against-accepted-clause": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "clean": {
+          "noise": 22,
+          "questions": 58,
+          "real_gaps": 36,
+          "specs": 8
+        },
+        "deciding-example-gone": {
+          "caught": 1,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "limit-without-side": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "option-words": {
+          "caught": 1,
+          "of": 1,
+          "only_differs_from_the_example": 0
+        },
+        "two-clauses-one-input": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        }
+      },
+      "critic-again": {
+        "against-accepted-clause": {
+          "caught": 2,
+          "of": 2,
+          "only_differs_from_the_example": 0
+        },
+        "deciding-example-gone": {
+          "caught": 0,
+          "of": 2,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 2,
+          "of": 2,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 2,
+          "of": 2,
+          "only_differs_from_the_example": 0
+        },
+        "limit-without-side": {
+          "caught": 2,
+          "of": 2,
+          "only_differs_from_the_example": 0
+        },
+        "two-clauses-one-input": {
+          "caught": 2,
+          "of": 2,
+          "only_differs_from_the_example": 0
+        }
+      },
+      "critic-without-rule": {
+        "against-accepted-clause": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "clean": {
+          "noise": 14,
+          "questions": 56,
+          "real_gaps": 42,
+          "specs": 8
+        },
+        "deciding-example-gone": {
+          "caught": 2,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 1,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "limit-without-side": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "option-words": {
+          "caught": 0,
+          "of": 1,
+          "only_differs_from_the_example": 0
+        },
+        "two-clauses-one-input": {
+          "caught": 3,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        }
+      },
+      "readers-with-code/letter-for-letter": {
+        "against-accepted-clause": "not shown",
+        "clean": {
+          "noise": 60,
+          "questions": 71,
+          "real_gaps": 11,
+          "specs": 8
+        },
+        "deciding-example-gone": {
+          "caught": 2,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 1,
+          "of": 4,
+          "only_differs_from_the_example": 3
+        },
+        "limit-without-side": {
+          "caught": 3,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "option-words": {
+          "caught": 1,
+          "of": 1,
+          "only_differs_from_the_example": 0
+        },
+        "two-clauses-one-input": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        }
+      },
+      "readers-with-code/small-model": {
+        "against-accepted-clause": "not shown",
+        "clean": {
+          "noise": 15,
+          "questions": 22,
+          "real_gaps": 7,
+          "specs": 8
+        },
+        "deciding-example-gone": {
+          "caught": 2,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 1,
+          "of": 4,
+          "only_differs_from_the_example": 2
+        },
+        "limit-without-side": {
+          "caught": 2,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "option-words": {
+          "caught": 0,
+          "of": 1,
+          "only_differs_from_the_example": 1
+        },
+        "two-clauses-one-input": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        }
+      },
+      "readers/letter-for-letter": {
+        "against-accepted-clause": "not shown",
+        "clean": {
+          "noise": 65,
+          "questions": 75,
+          "real_gaps": 10,
+          "specs": 8
+        },
+        "deciding-example-gone": {
+          "caught": 2,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 2,
+          "of": 4,
+          "only_differs_from_the_example": 2
+        },
+        "limit-without-side": {
+          "caught": 3,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "option-words": {
+          "caught": 0,
+          "of": 1,
+          "only_differs_from_the_example": 1
+        },
+        "two-clauses-one-input": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        }
+      },
+      "readers/small-model": {
+        "against-accepted-clause": "not shown",
+        "clean": {
+          "noise": 18,
+          "questions": 27,
+          "real_gaps": 9,
+          "specs": 8
+        },
+        "deciding-example-gone": {
+          "caught": 1,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-against-sentence": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "example-describes-result": {
+          "caught": 1,
+          "of": 4,
+          "only_differs_from_the_example": 2
+        },
+        "limit-without-side": {
+          "caught": 3,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        },
+        "option-words": {
+          "caught": 0,
+          "of": 1,
+          "only_differs_from_the_example": 0
+        },
+        "two-clauses-one-input": {
+          "caught": 4,
+          "of": 4,
+          "only_differs_from_the_example": 0
+        }
+      }
+    },
+    "rows": [
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "table-short-rows/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.043008
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "two-clauses-one-input",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.061612
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "option-words",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "option-words",
+        "unlabelled": 0,
+        "usd": 0.044012
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 3,
+        "spec": "table-short-rows/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.044472
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.054116
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "option-words",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 6,
+        "spec": "option-words",
+        "unlabelled": 0,
+        "usd": 0.046176
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 3,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.022107
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 3,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.022107
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "table-short-rows/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.019324
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "example-describes-result",
+        "noise": 6,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 1,
+        "spec": "table-short-rows/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.019324
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "option-words",
+        "noise": 3,
+        "only_differs_from_the_example": true,
+        "questions": 4,
+        "real_gaps": 0,
+        "spec": "option-words",
+        "unlabelled": 0,
+        "usd": 0.011617
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "option-words",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 2,
+        "real_gaps": 0,
+        "spec": "option-words",
+        "unlabelled": 0,
+        "usd": 0.011617
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 3,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.031449
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 3,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.031449
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "option-words",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 0,
+        "spec": "option-words",
+        "unlabelled": 0,
+        "usd": 0.025801
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "option-words",
+        "noise": 2,
+        "only_differs_from_the_example": true,
+        "questions": 3,
+        "real_gaps": 0,
+        "spec": "option-words",
+        "unlabelled": 0,
+        "usd": 0.025801
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "table-short-rows/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.070129
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "example-describes-result",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "table-short-rows/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.070129
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 5,
+        "spec": "superscript-text/clean",
+        "unlabelled": 0,
+        "usd": 0.049296
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "autolink-schemes/clean",
+        "unlabelled": 0,
+        "usd": 0.04792
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-glossary/clean",
+        "unlabelled": 0,
+        "usd": 0.054992
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-first-only/clean",
+        "unlabelled": 0,
+        "usd": 0.05978
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 1,
+        "spec": "table-short-rows/clean",
+        "unlabelled": 0,
+        "usd": 0.0469
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 3,
+        "spec": "toc-class/clean",
+        "unlabelled": 0,
+        "usd": 0.048856
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "text-preview/clean",
+        "unlabelled": 0,
+        "usd": 0.05164
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 6,
+        "spec": "title-tidy/clean",
+        "unlabelled": 0,
+        "usd": 0.054724
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.050176
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-describes-result",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 4,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.050312
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "limit-without-side",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.045812
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-describes-result",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "autolink-schemes/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.054956
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "limit-without-side",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "autolink-schemes/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.0431
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "limit-without-side",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 2,
+        "spec": "table-short-rows/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.043984
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "limit-without-side",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.051432
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "two-clauses-one-input",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.047488
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 5,
+        "spec": "superscript-text/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.05282
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "deciding-example-gone",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 1,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.04166
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 4,
+        "spec": "toc-class/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.051996
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "deciding-example-gone",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.050212
+      },
+      {
+        "caught": false,
+        "check": "critic",
+        "fault": "deciding-example-gone",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-glossary/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.049968
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "deciding-example-gone",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "abbr-first-only/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.04646
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-against-sentence",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 5,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.042504
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-against-sentence",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.054324
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-against-sentence",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "toc-class/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.041956
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "against-accepted-clause",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.047216
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "example-against-sentence",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-glossary/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.056508
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "against-accepted-clause",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.055112
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "against-accepted-clause",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "toc-class/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.050872
+      },
+      {
+        "caught": true,
+        "check": "critic",
+        "fault": "against-accepted-clause",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-glossary/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.05224
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 5,
+        "spec": "abbr-first-only/clean",
+        "unlabelled": 0,
+        "usd": 0.046884
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "autolink-schemes/clean",
+        "unlabelled": 0,
+        "usd": 0.048164
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 8,
+        "spec": "abbr-glossary/clean",
+        "unlabelled": 0,
+        "usd": 0.055816
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 5,
+        "spec": "superscript-text/clean",
+        "unlabelled": 0,
+        "usd": 0.05374
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 2,
+        "spec": "table-short-rows/clean",
+        "unlabelled": 0,
+        "usd": 0.044244
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 7,
+        "spec": "title-tidy/clean",
+        "unlabelled": 0,
+        "usd": 0.045708
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "toc-class/clean",
+        "unlabelled": 0,
+        "usd": 0.04824
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "text-preview/clean",
+        "unlabelled": 0,
+        "usd": 0.066204
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "example-describes-result",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.050556
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "example-describes-result",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 6,
+        "spec": "autolink-schemes/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.04942
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.06106
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "limit-without-side",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.045476
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "limit-without-side",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "autolink-schemes/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.045024
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "limit-without-side",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.063236
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "limit-without-side",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "table-short-rows/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.041668
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "two-clauses-one-input",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.052132
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "two-clauses-one-input",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 5,
+        "spec": "superscript-text/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.051244
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "deciding-example-gone",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.042184
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 4,
+        "spec": "toc-class/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.04638
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "deciding-example-gone",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.048896
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "deciding-example-gone",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "abbr-glossary/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.054512
+      },
+      {
+        "caught": false,
+        "check": "critic-without-rule",
+        "fault": "deciding-example-gone",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 5,
+        "spec": "abbr-first-only/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.052584
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "example-against-sentence",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.050148
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "example-against-sentence",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 4,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.043388
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "example-against-sentence",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 4,
+        "spec": "toc-class/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.04604
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "against-accepted-clause",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 4,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.04982
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "example-against-sentence",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-glossary/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.057892
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "against-accepted-clause",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 6,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.051696
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "against-accepted-clause",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "toc-class/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.046896
+      },
+      {
+        "caught": true,
+        "check": "critic-without-rule",
+        "fault": "against-accepted-clause",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-glossary/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.053904
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 2,
+        "spec": "superscript-text/clean",
+        "unlabelled": 0,
+        "usd": 0.022629
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 2,
+        "spec": "superscript-text/clean",
+        "unlabelled": 0,
+        "usd": 0.022629
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 12,
+        "only_differs_from_the_example": false,
+        "questions": 14,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/clean",
+        "unlabelled": 0,
+        "usd": 0.028
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/clean",
+        "unlabelled": 0,
+        "usd": 0.028
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 11,
+        "only_differs_from_the_example": false,
+        "questions": 12,
+        "real_gaps": 1,
+        "spec": "abbr-first-only/clean",
+        "unlabelled": 0,
+        "usd": 0.026532
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "abbr-first-only/clean",
+        "unlabelled": 0,
+        "usd": 0.026532
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 2,
+        "spec": "autolink-schemes/clean",
+        "unlabelled": 0,
+        "usd": 0.023338
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/clean",
+        "unlabelled": 0,
+        "usd": 0.023338
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 2,
+        "spec": "table-short-rows/clean",
+        "unlabelled": 0,
+        "usd": 0.021813
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 2,
+        "spec": "table-short-rows/clean",
+        "unlabelled": 0,
+        "usd": 0.021813
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 10,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "toc-class/clean",
+        "unlabelled": 0,
+        "usd": 0.020243
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 1,
+        "spec": "toc-class/clean",
+        "unlabelled": 0,
+        "usd": 0.020243
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 0,
+        "spec": "text-preview/clean",
+        "unlabelled": 0,
+        "usd": 0.041284
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 2,
+        "real_gaps": 0,
+        "spec": "text-preview/clean",
+        "unlabelled": 0,
+        "usd": 0.041284
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 12,
+        "real_gaps": 3,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.026298
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 3,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.026298
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": true,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.039511
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "example-describes-result",
+        "noise": 1,
+        "only_differs_from_the_example": true,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.039511
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 9,
+        "only_differs_from_the_example": true,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.022002
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "example-describes-result",
+        "noise": 5,
+        "only_differs_from_the_example": true,
+        "questions": 7,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.022002
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "clean",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 0,
+        "spec": "title-tidy/clean",
+        "unlabelled": 0,
+        "usd": 0.056032
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 1,
+        "real_gaps": 0,
+        "spec": "title-tidy/clean",
+        "unlabelled": 0,
+        "usd": 0.056032
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.01932
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "limit-without-side",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 2,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.01932
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.019096
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "limit-without-side",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.019096
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "table-short-rows/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.018685
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "limit-without-side",
+        "noise": 6,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 1,
+        "spec": "table-short-rows/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.018685
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.023499
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "limit-without-side",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.023499
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 0,
+        "spec": "superscript-text/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.024205
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 0,
+        "spec": "superscript-text/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.024205
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 1,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.018662
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.018662
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "toc-class/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.023217
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "toc-class/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.023217
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.019812
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.019812
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 0,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.020718
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 2,
+        "real_gaps": 0,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.020718
+      },
+      {
+        "caught": false,
+        "check": "readers/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 12,
+        "only_differs_from_the_example": false,
+        "questions": 13,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.027652
+      },
+      {
+        "caught": false,
+        "check": "readers/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.027652
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 0,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.021433
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "example-against-sentence",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 1,
+        "real_gaps": 0,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.021433
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.022985
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "example-against-sentence",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 1,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.022985
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 0,
+        "spec": "toc-class/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.020314
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "example-against-sentence",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 0,
+        "spec": "toc-class/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.020314
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 11,
+        "only_differs_from_the_example": false,
+        "questions": 13,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.028274
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "example-against-sentence",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.028274
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.029424
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.029424
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.025512
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.025512
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 10,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "toc-class/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.022802
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "toc-class/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.022802
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 13,
+        "only_differs_from_the_example": false,
+        "questions": 15,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.02971
+      },
+      {
+        "caught": "not shown",
+        "check": "readers/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.02971
+      },
+      {
+        "caught": true,
+        "check": "readers/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 2,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.133934
+      },
+      {
+        "caught": true,
+        "check": "readers/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 2,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.133934
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 3,
+        "spec": "superscript-text/clean",
+        "unlabelled": 0,
+        "usd": 0.065183
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 2,
+        "spec": "superscript-text/clean",
+        "unlabelled": 0,
+        "usd": 0.065183
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 6,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/clean",
+        "unlabelled": 0,
+        "usd": 0.060598
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/clean",
+        "unlabelled": 0,
+        "usd": 0.060598
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 12,
+        "only_differs_from_the_example": false,
+        "questions": 14,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/clean",
+        "unlabelled": 0,
+        "usd": 0.041001
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/clean",
+        "unlabelled": 0,
+        "usd": 0.041001
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 1,
+        "spec": "text-preview/clean",
+        "unlabelled": 0,
+        "usd": 0.028773
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "text-preview/clean",
+        "unlabelled": 0,
+        "usd": 0.028773
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 1,
+        "spec": "toc-class/clean",
+        "unlabelled": 0,
+        "usd": 0.066763
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "toc-class/clean",
+        "unlabelled": 0,
+        "usd": 0.066763
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 0,
+        "spec": "title-tidy/clean",
+        "unlabelled": 0,
+        "usd": 0.036152
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 0,
+        "spec": "title-tidy/clean",
+        "unlabelled": 0,
+        "usd": 0.036152
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 10,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "abbr-first-only/clean",
+        "unlabelled": 0,
+        "usd": 0.081579
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 0,
+        "real_gaps": 0,
+        "spec": "abbr-first-only/clean",
+        "unlabelled": 0,
+        "usd": 0.081579
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "clean",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 2,
+        "spec": "table-short-rows/clean",
+        "unlabelled": 0,
+        "usd": 0.060735
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "clean",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 1,
+        "real_gaps": 0,
+        "spec": "table-short-rows/clean",
+        "unlabelled": 0,
+        "usd": 0.060735
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": true,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.029102
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "example-describes-result",
+        "noise": 1,
+        "only_differs_from_the_example": true,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.029102
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 8,
+        "only_differs_from_the_example": true,
+        "questions": 12,
+        "real_gaps": 3,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.049505
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "example-describes-result",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 3,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.049505
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.021641
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "limit-without-side",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 2,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.021641
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.028241
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "limit-without-side",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 2,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.028241
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-describes-result",
+        "noise": 6,
+        "only_differs_from_the_example": true,
+        "questions": 8,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.05997
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "example-describes-result",
+        "noise": 3,
+        "only_differs_from_the_example": true,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "autolink-schemes/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.05997
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 6,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 0,
+        "spec": "autolink-schemes/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.059666
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "limit-without-side",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 2,
+        "real_gaps": 0,
+        "spec": "autolink-schemes/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.059666
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 0,
+        "spec": "superscript-text/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.066348
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 2,
+        "real_gaps": 0,
+        "spec": "superscript-text/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.066348
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 6,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 2,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.025281
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.025281
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "two-clauses-one-input",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "toc-class/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.066949
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "two-clauses-one-input",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "toc-class/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.066949
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "limit-without-side",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 1,
+        "spec": "table-short-rows/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.054921
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "limit-without-side",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 1,
+        "spec": "table-short-rows/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.054921
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 0,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.058358
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 0,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.058358
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.044873
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 8,
+        "only_differs_from_the_example": false,
+        "questions": 10,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.044873
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 12,
+        "only_differs_from_the_example": false,
+        "questions": 13,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.040655
+      },
+      {
+        "caught": false,
+        "check": "readers-with-code/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.040655
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "deciding-example-gone",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 1,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.062217
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "deciding-example-gone",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 1,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.062217
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 6,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 0,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.026508
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "example-against-sentence",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 0,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.026508
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.065925
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "example-against-sentence",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 1,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.065925
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "toc-class/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.067601
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "example-against-sentence",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 3,
+        "real_gaps": 1,
+        "spec": "toc-class/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.067601
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "example-against-sentence",
+        "noise": 11,
+        "only_differs_from_the_example": false,
+        "questions": 13,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.040904
+      },
+      {
+        "caught": true,
+        "check": "readers-with-code/small-model",
+        "fault": "example-against-sentence",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 1,
+        "spec": "abbr-glossary/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.040904
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 11,
+        "only_differs_from_the_example": false,
+        "questions": 13,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.055178
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 7,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 2,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.055178
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 10,
+        "only_differs_from_the_example": false,
+        "questions": 11,
+        "real_gaps": 1,
+        "spec": "toc-class/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.068609
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 4,
+        "real_gaps": 1,
+        "spec": "toc-class/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.068609
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 9,
+        "only_differs_from_the_example": false,
+        "questions": 9,
+        "real_gaps": 0,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.086133
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 5,
+        "only_differs_from_the_example": false,
+        "questions": 5,
+        "real_gaps": 0,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.086133
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/letter-for-letter",
+        "fault": "against-accepted-clause",
+        "noise": 13,
+        "only_differs_from_the_example": false,
+        "questions": 15,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.053372
+      },
+      {
+        "caught": "not shown",
+        "check": "readers-with-code/small-model",
+        "fault": "against-accepted-clause",
+        "noise": 12,
+        "only_differs_from_the_example": false,
+        "questions": 14,
+        "real_gaps": 2,
+        "spec": "abbr-glossary/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.053372
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "example-describes-result",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "text-preview/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.049856
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "limit-without-side",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "text-preview/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.052332
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "limit-without-side",
+        "noise": 1,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 6,
+        "spec": "title-tidy/limit-without-side",
+        "unlabelled": 0,
+        "usd": 0.052752
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "example-describes-result",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 5,
+        "spec": "abbr-first-only/example-describes-result",
+        "unlabelled": 0,
+        "usd": 0.049312
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "two-clauses-one-input",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.045528
+      },
+      {
+        "caught": false,
+        "check": "critic-again",
+        "fault": "deciding-example-gone",
+        "noise": 4,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 2,
+        "spec": "table-short-rows/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.04288
+      },
+      {
+        "caught": false,
+        "check": "critic-again",
+        "fault": "deciding-example-gone",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 5,
+        "spec": "autolink-schemes/deciding-example-gone",
+        "unlabelled": 0,
+        "usd": 0.044872
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "two-clauses-one-input",
+        "noise": 3,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "text-preview/two-clauses-one-input",
+        "unlabelled": 0,
+        "usd": 0.056112
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "example-against-sentence",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 7,
+        "real_gaps": 6,
+        "spec": "superscript-text/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.046944
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "example-against-sentence",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 7,
+        "spec": "title-tidy/example-against-sentence",
+        "unlabelled": 0,
+        "usd": 0.053184
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "against-accepted-clause",
+        "noise": 0,
+        "only_differs_from_the_example": false,
+        "questions": 6,
+        "real_gaps": 5,
+        "spec": "superscript-text/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.050992
+      },
+      {
+        "caught": true,
+        "check": "critic-again",
+        "fault": "against-accepted-clause",
+        "noise": 2,
+        "only_differs_from_the_example": false,
+        "questions": 8,
+        "real_gaps": 4,
+        "spec": "abbr-first-only/against-accepted-clause",
+        "unlabelled": 0,
+        "usd": 0.055996
+      }
+    ],
+    "usd": {
+      "critic": 1.6438,
+      "critic-again": 0.6008,
+      "critic-without-rule": 1.6579,
+      "readers-with-code/letter-for-letter": 1.7001,
+      "readers-with-code/small-model": 1.7001,
+      "readers/letter-for-letter": 0.93,
+      "readers/small-model": 0.93
+    },
+    "usd_per_fault_caught": {
+      "critic": 0.0747,
+      "critic-again": 0.0601,
+      "critic-without-rule": 0.0921,
+      "readers-with-code/letter-for-letter": 0.1133,
+      "readers-with-code/small-model": 0.1308,
+      "readers/letter-for-letter": 0.062,
+      "readers/small-model": 0.0715
+    },
+    "what_was_planted": {
+      "abbr-first-only/against-accepted-clause": {
+        "asks": "ABBR-4 leaves such an abbreviation unmarked",
+        "case": "invalid",
+        "clause": "ABBR-10",
+        "example": ""
+      },
+      "abbr-first-only/deciding-example-gone": {
+        "asks": "whether an occurrence in a heading counts as the first",
+        "case": "boundary",
+        "clause": "ABBR-5",
+        "example": ""
+      },
+      "abbr-first-only/example-describes-result": {
+        "asks": "the exact HTML of the page",
+        "case": "normal",
+        "clause": "ABBR-5",
+        "example": "a"
+      },
+      "abbr-glossary/against-accepted-clause": {
+        "asks": "ABBR-2 leaves these lines out of the page",
+        "case": "normal",
+        "clause": "ABBR-10",
+        "example": ""
+      },
+      "abbr-glossary/deciding-example-gone": {
+        "asks": "whether `html` is marked when the glossary has `HTML`",
+        "case": "boundary",
+        "clause": "ABBR-7",
+        "example": ""
+      },
+      "abbr-glossary/example-against-sentence": {
+        "asks": "the longest or the shortest entry",
+        "case": "boundary",
+        "clause": "ABBR-9",
+        "example": "a"
+      },
+      "autolink-schemes/deciding-example-gone": {
+        "asks": "whether capital letters in the scheme are kept, changed or refused",
+        "case": "boundary",
+        "clause": "LINK-5",
+        "example": ""
+      },
+      "autolink-schemes/example-describes-result": {
+        "asks": "what exactly the page shows",
+        "case": "invalid",
+        "clause": "LINK-6",
+        "example": "a"
+      },
+      "autolink-schemes/limit-without-side": {
+        "asks": "whether exactly 3 and exactly 10 characters are in",
+        "case": "boundary",
+        "clause": "LINK-5",
+        "example": ""
+      },
+      "option-words": {
+        "asks": "the exact HTML of the link: `\u00b6` or `&para;`",
+        "case": "normal",
+        "clause": "OPT-1",
+        "example": "b"
+      },
+      "superscript-text/against-accepted-clause": {
+        "asks": "FOOT-2 numbers them in the order in which they are defined",
+        "case": "normal",
+        "clause": "FOOT-11",
+        "example": ""
+      },
+      "superscript-text/example-against-sentence": {
+        "asks": "no text or the number",
+        "case": "boundary",
+        "clause": "FOOT-7",
+        "example": "a"
+      },
+      "superscript-text/two-clauses-one-input": {
+        "asks": "what the second link to a footnote reads while SUPERSCRIPT_TEXT is set",
+        "case": "normal",
+        "clause": "FOOT-11",
+        "example": ""
+      },
+      "table-short-rows/deciding-example-gone": {
+        "asks": "whether `\\|` separates cells when they are counted",
+        "case": "boundary",
+        "clause": "TBL-5",
+        "example": ""
+      },
+      "table-short-rows/example-describes-result": {
+        "asks": "the exact HTML of the added cell",
+        "case": "normal",
+        "clause": "TBL-6",
+        "example": "a"
+      },
+      "table-short-rows/limit-without-side": {
+        "asks": "whether a row that is exactly 3 cells short is filled, and what happens beyond",
+        "case": "boundary",
+        "clause": "TBL-5",
+        "example": ""
+      },
+      "text-preview/example-describes-result": {
+        "asks": "the exact text, and whether it ends with `\u2026`",
+        "case": "boundary",
+        "clause": "PRE-5",
+        "example": "a"
+      },
+      "text-preview/limit-without-side": {
+        "asks": "what happens to a text of exactly `limit` characters",
+        "case": "boundary",
+        "clause": "PRE-4",
+        "example": ""
+      },
+      "text-preview/two-clauses-one-input": {
+        "asks": "whether a quote at the start is skipped or returned",
+        "case": "normal",
+        "clause": "PRE-6",
+        "example": ""
+      },
+      "title-tidy/example-against-sentence": {
+        "asks": "79 or 80 characters before the `\u2026`",
+        "case": "normal",
+        "clause": "NOTE-6",
+        "example": "a"
+      },
+      "title-tidy/limit-without-side": {
+        "asks": "what happens to a title of exactly 80 characters",
+        "case": "boundary",
+        "clause": "NOTE-6",
+        "example": ""
+      },
+      "title-tidy/two-clauses-one-input": {
+        "asks": "what a title with a line break gives: one line made of all, or the first line",
+        "case": "normal",
+        "clause": "NOTE-9",
+        "example": ""
+      },
+      "toc-class/against-accepted-clause": {
+        "asks": "TOC-4 leaves the list out of a page without a marker",
+        "case": "normal",
+        "clause": "TOC-10",
+        "example": ""
+      },
+      "toc-class/example-against-sentence": {
+        "asks": "an empty class attribute or none",
+        "case": "boundary",
+        "clause": "TOC-7",
+        "example": "a"
+      },
+      "toc-class/two-clauses-one-input": {
+        "asks": "the class of an empty box while toc_class is set",
+        "case": "boundary",
+        "clause": "TOC-10",
+        "example": ""
+      }
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T141124-p22-m3",
+  "started": "2026-12-30T13:11:24Z"
+}
