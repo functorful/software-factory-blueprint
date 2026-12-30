@@ -1,6 +1,6 @@
 # P22: proposed changes to the design docs
 
-**Status: decided by the design session on 30 December 2026, except 1 and 9, which wait for Miguel** ([decisions](#decisions)). No design doc has been changed from here. Numbers come from
+**Status: decided on 30 December 2026, 1 and 9 by Miguel and the others by the design session** ([decisions](#decisions)). No design doc has been changed from here. Numbers come from
 [the summary](../../docs/measurements/p22-spec-intake/SUMMARY.md) and carry its conditions: twelve small ideas, a small model in the person's place, one author.
 All are for the intake doc unless a line says otherwise.
 
@@ -23,7 +23,7 @@ All are for the intake doc unless a line says otherwise.
 
 | # | Decision | What the design will say |
 |---|---|---|
-| 1 | **Waits for Miguel;** recommended | The ten questions come first, because they cost almost nothing and gain when a person volunteers more |
+| 1 | Accepted by Miguel | The ten questions come first, then the chat asks what is still open. The questions cost almost nothing and gain when a person volunteers more |
 | 2 | Accepted | The agent does not see the list while it asks. The script checks when the agent says it is done. The status is "well-formed" |
 | 3 | Accepted | Every example has an origin. Those nobody confirmed stand together on the page. "I don't understand" leaves the item open |
 | 4 | Accepted, changed | The agent asks about a concrete situation. What it rules out by itself is on the signing page as its own assumption. The question is replaced, not dropped |
@@ -31,7 +31,7 @@ All are for the intake doc unless a line says otherwise.
 | 6 | Accepted, changed | Two concrete results, no recommendation. The person may answer "you choose", and the clause is then marked as proposed. Stays a guess |
 | 7 | Accepted | The critic may lower a label from said to proposed and never raise it. Not measured |
 | 8 | Accepted | Examples first. Each clause marked as proposed gets its own yes or no, then one signature. The script picks these clauses by their origin |
-| 9 | **Waits for Miguel;** recommended | T2 writes, one critic round, no readers. It changes "a capable agent" |
+| 9 | Accepted by Miguel | For XS and S: T2 writes, one critic round, no readers. It changes "a capable agent" |
 | 10 | Accepted in part | All but paths in a spec: the component map turns names into paths, so that no chat agent sets a scope. A fix whose behaviour no clause covers may add that clause, shown as proposed |
 | From review | Accepted | The script writes a decision, not the agent. It copies the recommendation the person accepted, or the person's own answer |
 | No product spec | Accepted as a guess | Clauses are written area by area from what the code does, marked "observed". Only those a change touches are confirmed |
