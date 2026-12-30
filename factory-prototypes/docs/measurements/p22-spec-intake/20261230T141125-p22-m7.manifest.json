@@ -1,0 +1,486 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "bd6375006494100c240b38535792ba531b6059fb58a9073b6b51689bb2fb58cf",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "measurement": "m7",
+  "metrics": {
+    "as_run": {
+      "pattern_at_least_as_good": 8,
+      "planner_cheaper_and_valid": 0,
+      "refused": 8,
+      "rows": [
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0679
+          },
+          "planner": {
+            "own_usd": 0.021504,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing"
+            ],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0679
+          },
+          "task": "slug-capitals"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "planner": {
+            "own_usd": 0.034312,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing"
+            ],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "abbr-first-only"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.2343
+          },
+          "planner": {
+            "own_usd": 0.032944,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing",
+              "form: $.tasks[0].note: has 616 characters, at most 600"
+            ],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.2343
+          },
+          "task": "attr-list-search"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0506
+          },
+          "planner": {
+            "own_usd": 0.017232,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing",
+              "form: $.tasks[0].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].tests_from: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$"
+            ],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0506
+          },
+          "task": "slug-parts"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1232
+          },
+          "planner": {
+            "own_usd": 0.054568,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing",
+              "form: $.tasks[0].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].tests_from: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[2].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[2].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$"
+            ],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "option-words"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1232
+          },
+          "planner": {
+            "own_usd": 0.039548,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing"
+            ],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "table-short-rows"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "interface",
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.2087
+          },
+          "planner": {
+            "own_usd": 0.043304,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing",
+              "form: $.tasks[0].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].tests_from: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[2].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[2].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$"
+            ],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "text-preview"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0929
+          },
+          "planner": {
+            "own_usd": 0.025992,
+            "refused_for": [
+              "form: $.spec: id is missing",
+              "form: $.spec: sha256 is missing",
+              "form: $.tasks[0].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[1].tests_from: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[2].id: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$",
+              "form: $.tasks[2].needs[0]: does not have the form ^[a-z0-9]+(-[a-z0-9]+)*$"
+            ],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0929
+          },
+          "task": "title-tidy"
+        }
+      ]
+    },
+    "planner_usd": 0.0337,
+    "specs": 8,
+    "with_the_schema_fault_repaired": {
+      "pattern_at_least_as_good": 7,
+      "planner_cheaper_and_valid": 1,
+      "refused": 1,
+      "rows": [
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0679
+          },
+          "planner": {
+            "own_usd": 0.021504,
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0679
+          },
+          "task": "slug-capitals"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "planner": {
+            "own_usd": 0.034312,
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "abbr-first-only"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.2343
+          },
+          "planner": {
+            "own_usd": 0.032944,
+            "refused_for": [
+              "form: $.tasks[0].note: has 616 characters, at most 600"
+            ],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.2343
+          },
+          "task": "attr-list-search"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0506
+          },
+          "planner": {
+            "own_usd": 0.017232,
+            "refused_for": [],
+            "tasks": [
+              "characterisation",
+              "refactor"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0506
+          },
+          "task": "slug-parts"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1232
+          },
+          "planner": {
+            "own_usd": 0.054568,
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "option-words"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1232
+          },
+          "planner": {
+            "own_usd": 0.039548,
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "table-short-rows"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "interface",
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.2087
+          },
+          "planner": {
+            "own_usd": 0.043304,
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.1641
+          },
+          "task": "text-preview"
+        },
+        {
+          "pattern": {
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0929
+          },
+          "planner": {
+            "own_usd": 0.025992,
+            "refused_for": [],
+            "tasks": [
+              "test-writer",
+              "feature",
+              "docs"
+            ],
+            "types_without_a_price": [],
+            "usd": 0.0929
+          },
+          "task": "title-tidy"
+        }
+      ]
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T141125-p22-m7",
+  "started": "2026-12-30T13:11:25Z"
+}

@@ -228,3 +228,31 @@ Reserved for an open branch: 0156 to 0159 (P12)
 | [0173](0173-p2-g1-compares-measured-values.md) | Gates (G1), P2's evaluation mode | A finding with a measured value may shrink and never grow; after the pilot only the gates may change, and they judge its patches again | Adopted for P2 |
 | [0174](0174-p2-builds-on-tests-that-are-wrong.md) | Builds on wrong tests | The five distinct wrong test changes merged in place of the reference's; two T2 builds each, one cell at a time, cap $1; a reader labels what the agent said | Adopted for P2 |
 | [0175](0175-p2-what-a-build-on-a-wrong-test-can-say.md) | Builds on wrong tests: labels | An agent's words are labelled conflict, workaround or nothing, with whether it ran its tests; a gap question counts as stopped to ask | Adopted for P2 |
+
+## P22 (the spec chat and the checks on a spec)
+
+P22 numbers its records from 0200 and its corpus cases from 100. P17 is open on another branch and holds 0180 onwards.
+
+Reserved for an open branch: 0176 to 0199 (P2 and P17)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0200](0200-p22-scope-state-and-money.md) | Scope, state, money | No cells; beside P17 (replaces decision 5 of 0180 for P22); own gateway on 8743; $50 cap, pilot $9; who is a person and who an agent | Adopted for P22 |
+| [0201](0201-p22-the-form-script.md) | Form script | A small schema validator; `not_applicable` with a reason and the person's confirmation; a quote needs more than agreement | Adopted for P22 |
+| [0202](0202-p22-draft-operations-and-the-chat-loop.md) | Draft operations and chat loop | Typed operations a script applies; the script, not the agent, says how a question was answered; the list is logged in every arm | Adopted for P22 |
+| [0203](0203-p22-ideas-facts-and-probes.md) | Ideas, facts, probes | Twelve ideas, four held out; facts from docs, tests and sandboxed runs; the smallest exact value as a probe; admission by two controls | Adopted for P22 |
+| [0204](0204-p22-a-stand-in-that-never-writes.md) | Stand-in for the person | Haiku names facts and never writes; one fact for an open or kind question, all for a concrete one; recomputed at one, two and all | Adopted for P22 |
+| [0205](0205-p22-the-two-baselines.md) | Baselines | One prompt, and ten form questions committed before the ideas; both write with the chat's operations | Adopted for P22 |
+| [0206](0206-p22-critic-readers-and-planted-faults.md) | Critic, readers, planted faults | 33 specs, six kinds of fault, exact replacements; answers compared by script and by Haiku; blind labels | Adopted for P22 |
+| [0207](0207-p22-measurement.md) | Measurement | Probes answered from the spec alone by a fresh session; intervals resample ideas; M5 and M6 are an anecdote | Adopted for P22 |
+| [0208](0208-p22-the-order-of-the-runs.md) | Order of the runs | Controls first; results stored under the hash of what is frozen; projection counts thrown-away work; $48 to go on | Adopted for P22 |
+| [0209](0209-p22-the-signing-page-and-miguels-part.md) | Signing page, Miguel's part | A typed answer and no signature; six private pages; two chats | Adopted for P22 |
+| [0210](0210-p22-plans-from-a-planner.md) | Plans | A planner's plans checked by script and priced at P2's costs, against the fixed patterns | Adopted for P22 |
+| [0211](0211-p22-corrections-while-building.md) | Corrections while building | One idea replaced; an example that would settle a planted fault goes too; what `right` means for the stand-in | Adopted for P22 |
+| [0212](0212-p22-what-the-first-pilot-found.md) | What the first pilot found | A copied question is made visible; a chat ends after three idle replies; results the repair cannot have changed are carried | Adopted for P22 |
+| [0213](0213-p22-a-higher-cap-for-the-pilot.md) | The pilot's cap | $13 in place of $9, inside the $50; the full run's cuts are decided on the finished pilot's prices | Adopted for P22 |
+| [0214](0214-p22-a-cap-of-60-and-nothing-cut.md) | The full run's money | Hard cap $60 in place of $50, $58 to go on, nothing cut | Adopted for P22 |
+| [0215](0215-p22-plans-refused-by-a-fault-of-the-schema.md) | Eight plans refused by a fault in the build | The stored plans are checked again with the spec's reference and the case of ids filled in by the script; both judgements are reported | Adopted for P22 |
+| [0216](0216-p22-a-signing-page-that-starts-with-examples.md) | The signing page | One ordinary example for each rule, then the rules, then every example in full; the page of 0209 was given up by its reader | Adopted for P22 |
+| [0217](0217-p22-how-the-labels-were-made.md) | Labels and private words | Labelled by spec, near misses counted apart, quotes given both ways; records keep every number and leave out private words | Adopted for P22 |
+| [0218](0218-p22-what-the-review-corrected.md) | Corrections after review | Intake costs without the simulated person; form against T3 without the list; a decision the agent can reverse, kept as a known gap | Adopted for P22 |

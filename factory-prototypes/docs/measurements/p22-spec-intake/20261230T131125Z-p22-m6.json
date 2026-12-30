@@ -1,0 +1,105 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "bd6375006494100c240b38535792ba531b6059fb58a9073b6b51689bb2fb58cf",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "manifest": {
+    "path": "20261230T141125-p22-m6.manifest.json",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgzMy5A3jxonX7W+2fn0peYNMvNL\nl3cOXcXK/h2qqpDeoAAAAUZmFjdG9yeS1ydW4tbWFuaWZlc3QAAAAAAAAABnNoYTUxMgAA\nAFMAAAALc3NoLWVkMjU1MTkAAABAygSFyh1OK3YTA17rN3iQOmKfKhctMqVxFjyCzh/qx6\nZB50aBr+Aq4T9lAu5Ivjxl5k1Sgx4bfNXDOtc45SfQDw==\n-----END SSH SIGNATURE-----\n"
+  },
+  "measurement": "m6",
+  "metrics": {
+    "idea": "superscript-text",
+    "note": "one person and two chats: an anecdote",
+    "own_change": {
+      "afterwards": {
+        "Were three questions at a time too many?": "no",
+        "What did the chat miss?": "The questions were good, but eventually we get to a stage where the agents wants me to confirm things and then writess the requests for confirmation in a way that is hard to follow. This syntax: \"failure does not apply to\".",
+        "Which questions were a waste?": "The confirmation one"
+      },
+      "clauses": 17,
+      "minutes": 4.9,
+      "questions": 6,
+      "turns": 2,
+      "words_to_read": 475
+    },
+    "person": {
+      "afterwards": {
+        "Were three questions at a time too many?": "no",
+        "What did the chat miss?": "References to footnotes, links and navigation between main page and footnnote links.",
+        "Which questions were a waste?": "The quesitons where the agent asked me to confirm some poorlly worded rules."
+      },
+      "minutes": 28.1,
+      "questions": 7,
+      "recovered": 0.375,
+      "turns": 4,
+      "words_to_read": 525,
+      "wrong": 0.5
+    },
+    "person_after_the_checks": {
+      "questions": 10,
+      "recovered": 0.5,
+      "turns": 1,
+      "words_to_read": 698,
+      "wrong": 0.375
+    },
+    "stand_in": [
+      {
+        "questions": 7,
+        "recovered": 0.75,
+        "turns": 3,
+        "words_to_read": 399,
+        "wrong": 0.0
+      },
+      {
+        "questions": 12,
+        "recovered": 0.75,
+        "turns": 4,
+        "words_to_read": 675,
+        "wrong": 0.0
+      }
+    ]
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T141125-p22-m6",
+  "started": "2026-12-30T13:11:25Z"
+}

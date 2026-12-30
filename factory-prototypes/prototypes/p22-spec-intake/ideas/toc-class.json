@@ -1,0 +1,351 @@
+{
+ "id": "toc-class",
+ "group": "real-change",
+ "held_out": false,
+ "title": "Choose the class of the table of contents",
+ "product": "markdown",
+ "component": "toc",
+ "kind": "feature",
+ "change": {
+  "option": "toc_class",
+  "before": "3.3.7",
+  "after": "3.4"
+ },
+ "context": [
+  {
+   "release": "3.3.7",
+   "path": "markdown/extensions/toc.py"
+  },
+  {
+   "release": "3.3.7",
+   "path": "docs/extensions/toc.md"
+  }
+ ],
+ "opening": "Our new theme gives the table of contents the wrong look, because its CSS class means something else there. I want to set that class myself. Please add an option toc_class to the toc extension.",
+ "goal": {
+  "problem": "The box around the table of contents has a fixed CSS class, and a theme that uses the class for something else gives it the wrong look.",
+  "outcome": "The owner of a site sets the class of the box.",
+  "for": "Owners of sites with their own theme"
+ },
+ "non_goals": [
+  "The class of any other element.",
+  "Checking whether the class exists in the theme."
+ ],
+ "accepted": [
+  [
+   "TOC-1",
+   "WHEN a page has the marker `[TOC]` in a paragraph of its own, the toc extension SHALL put a list of links to the headings there, in a box."
+  ],
+  [
+   "TOC-2",
+   "The toc extension SHALL give every heading an id made from its text."
+  ],
+  [
+   "TOC-3",
+   "WHERE a title is set, the toc extension SHALL show the title at the top of the box."
+  ],
+  [
+   "TOC-4",
+   "WHILE a page has no marker, the toc extension SHALL leave the list out of the page."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "boundary",
+   "source": "docs",
+   "where": "toc.md, toc_class: defaults to toc",
+   "answer": "If nobody sets it, the class stays toc, so other sites see no change."
+  },
+  {
+   "id": "F2",
+   "case": "normal",
+   "source": "test",
+   "where": "testTOCWithCustomClasses",
+   "answer": "I may give several classes with a space between them, and all of them go in, in my order."
+  },
+  {
+   "id": "F3",
+   "case": "normal",
+   "source": "observed",
+   "where": "3.4, with a title",
+   "answer": "Only the box gets my class. The title inside keeps its own class, toctitle."
+  },
+  {
+   "id": "F4",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, an empty text",
+   "answer": "If I set it to an empty text, keep the class attribute and leave it empty. Our checker wants one on every box."
+  },
+  {
+   "id": "F5",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, two markers",
+   "answer": "Some pages have the marker twice. Both boxes get my class."
+  },
+  {
+   "id": "F6",
+   "case": "abuse",
+   "source": "observed",
+   "where": "3.4, a quote mark",
+   "answer": "A double quote in the class must not break out of the attribute. Write it as &quot; in the HTML."
+  },
+  {
+   "id": "F7",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, no headings",
+   "answer": "On a page without any headings the box still appears, empty, with my class."
+  },
+  {
+   "id": "F8",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, spaces at the ends",
+   "answer": "Don't tidy up what I type. Spaces at the start or the end stay in."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "toc_class is not set. What is the value of the class attribute of the box?",
+   "expected": "toc",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A"
+    ],
+    "extensions": {
+     "toc": {}
+    },
+    "find": "<div class=\"([^\"]*)\"",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F2",
+   "ask": "toc_class is `side nav`. What is the value of the class attribute of the box?",
+   "expected": "side nav",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": "side nav"
+     }
+    },
+    "find": "<div class=\"([^\"]*)\"",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F3",
+   "ask": "toc_class is `nav` and the title is `Contents`. What is the value of the class attribute of the element around the title?",
+   "expected": "toctitle",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": "nav",
+      "title": "Contents"
+     }
+    },
+    "find": "<span class=\"([^\"]*)\">Contents",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F4",
+   "ask": "toc_class is an empty text. Write the opening tag of the box exactly as it is in the HTML.",
+   "expected": "<div class=\"\">",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": ""
+     }
+    },
+    "find": "(<div class=\"[^>]*>)",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F5",
+   "ask": "toc_class is `nav`. A page has the marker twice. How many boxes have the class `nav`?",
+   "expected": "2",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A\n\n[TOC]"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": "nav"
+     }
+    },
+    "find": "<div class=\"nav\">",
+    "text": -1,
+    "count": true
+   }
+  },
+  {
+   "fact": "F6",
+   "ask": "toc_class is `a\"b`. What stands between the quotes of the class attribute in the HTML source?",
+   "expected": "a&quot;b",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": "a\"b"
+     }
+    },
+    "find": "<div class=\"([^\"]*)\"",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F7",
+   "ask": "toc_class is `nav`. A page has the marker and no headings. How many boxes with the class `nav` are on the page?",
+   "expected": "1",
+   "observe": {
+    "texts": [
+     "[TOC]\n\ntext"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": "nav"
+     }
+    },
+    "find": "<div class=\"nav\">",
+    "text": -1,
+    "count": true
+   }
+  },
+  {
+   "fact": "F8",
+   "ask": "toc_class is ` nav `, with one space before and one after. How many characters long is the value of the class attribute?",
+   "expected": "5",
+   "observe": {
+    "texts": [
+     "[TOC]\n\n# A"
+    ],
+    "extensions": {
+     "toc": {
+      "toc_class": " nav "
+     }
+    },
+    "find": "<div class=\"([^\"]*)\"",
+    "text": -1,
+    "length": true
+   }
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The clause adds nothing to the page that TOC-8 does not already make safe."
+ },
+ "clauses": [
+  {
+   "id": "TOC-5",
+   "op": "add",
+   "text": "WHERE toc_class is set, the toc extension SHALL write that text, unchanged, as the class attribute of every box around a table of contents.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a page with a marker and headings",
+     "when": "toc_class is `side nav`",
+     "then": "the box is `<div class=\"side nav\">`"
+    },
+    {
+     "case": "boundary",
+     "given": "a page with two markers",
+     "when": "toc_class is `nav`",
+     "then": "2 boxes are `<div class=\"nav\">`"
+    },
+    {
+     "case": "boundary",
+     "given": "a page with a marker and no headings",
+     "when": "toc_class is `nav`",
+     "then": "1 empty box, `<div class=\"nav\">`"
+    },
+    {
+     "case": "boundary",
+     "given": "a page with a marker",
+     "when": "toc_class is ` nav ` with a space at both ends",
+     "then": "`<div class=\" nav \">`, 5 characters in the attribute"
+    }
+   ]
+  },
+  {
+   "id": "TOC-6",
+   "op": "add",
+   "text": "WHERE toc_class is not set, the toc extension SHALL give the box the class `toc`.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "a page with a marker",
+     "when": "toc_class is not set",
+     "then": "`<div class=\"toc\">`"
+    }
+   ]
+  },
+  {
+   "id": "TOC-7",
+   "op": "add",
+   "text": "WHERE toc_class is an empty text, the toc extension SHALL keep the class attribute with an empty value.",
+   "verify": "example",
+   "from": "F4",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "a page with a marker",
+     "when": "toc_class is an empty text",
+     "then": "`<div class=\"\">`"
+    }
+   ]
+  },
+  {
+   "id": "TOC-8",
+   "op": "add",
+   "text": "WHEN toc_class has a double quote, the toc extension SHALL write it as `&quot;` in the attribute.",
+   "verify": "example",
+   "from": "F6",
+   "examples": [
+    {
+     "case": "abuse",
+     "given": "a page with a marker",
+     "when": "toc_class is `a\"b`",
+     "then": "`<div class=\"a&quot;b\">`"
+    }
+   ]
+  },
+  {
+   "id": "TOC-9",
+   "op": "add",
+   "text": "WHERE toc_class is set, the toc extension SHALL leave the class of the title inside the box as `toctitle`.",
+   "verify": "example",
+   "from": "F3",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a page with a marker and the title `Contents`",
+     "when": "toc_class is `nav`",
+     "then": "`<span class=\"toctitle\">Contents</span>`"
+    }
+   ]
+  }
+ ]
+}

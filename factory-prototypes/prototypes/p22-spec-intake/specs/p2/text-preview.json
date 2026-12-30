@@ -1,0 +1,127 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/text-preview/spec.json",
+ "does_not_fit": [
+  "No clause has a SHALL; each was put into the sentence form.",
+  "Examples have `given` and `then` and no `when`; each was split.",
+  "No kind of case but the ones shown was considered, so the form script lists the others as missing.",
+  "C3 has three sentences and C2 has three; each became one sentence with several rules in it.",
+  "Kind `feature-api` does not exist; the interface task is the planner's decision.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "text-preview",
+  "title": "A plain text preview of a document",
+  "product": "markdown",
+  "kind": "feature",
+  "goal": {
+   "problem": "Every site cuts the line of plain text for a page out of the HTML in its own way.",
+   "outcome": "One function gives that line.",
+   "for": "Makers of link lists and search pages"
+  },
+  "components": {
+   "touches": [
+    "preview",
+    "guide"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Options for extensions.",
+   "Summaries of more than one paragraph.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [
+   {
+    "id": "PRE-1",
+    "op": "add",
+    "text": "WHEN `preview(text, limit=160)` in the new module `markdown/preview.py` is called with a document in Markdown's basic syntax, the function SHALL return the text of its first paragraph as a reader sees it: no markup, entities as characters, and every run of white space as one space.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "the document `Some *very* good `code`.`",
+      "when": "`preview` is called",
+      "then": "`Some very good code.`"
+     },
+     {
+      "id": "b",
+      "case": "normal",
+      "given": "the document `Fish &amp; chips`",
+      "when": "`preview` is called",
+      "then": "`Fish & chips`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "PRE-2",
+    "op": "add",
+    "text": "The function SHALL skip headings, lists, quotes and code blocks, with any paragraph inside them, and return an empty text when no other paragraph is there.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "A heading, then a quote, then the paragraph `Text.`",
+      "when": "`preview` is called",
+      "then": "`Text.`"
+     },
+     {
+      "id": "b",
+      "case": "boundary",
+      "given": "A document with only a heading",
+      "when": "`preview` is called",
+      "then": "An empty text"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "PRE-3",
+    "op": "add",
+    "text": "WHEN the text is longer than `limit` characters, the function SHALL return as many whole words as fit, or a part of the first word when not even that fits, followed by `…`, with at most `limit` characters in all.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "the document `one two three`",
+      "when": "the limit is 10",
+      "then": "`one two…`"
+     },
+     {
+      "id": "b",
+      "case": "boundary",
+      "given": "the document `abcdefghij`",
+      "when": "the limit is 5",
+      "then": "`abcd…`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   }
+  ],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

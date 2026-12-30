@@ -1,0 +1,112 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/title-tidy/spec.json",
+ "does_not_fit": [
+  "No clause has a SHALL; each was put into the sentence form.",
+  "Examples have `given` and `then` and no `when`; each was split.",
+  "No kind of case but the ones shown was considered, so the form script lists the others as missing.",
+  "An example describes its result instead of quoting it: C2, the second one.",
+  "C3 has a second sentence, that `title` wins when both are there. The clause already says so.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "title-tidy",
+  "title": "Titles that fit on one line",
+  "product": "notes",
+  "kind": "feature",
+  "goal": {
+   "problem": "Titles are shown in a list with one line each. Some have line breaks, some are whole sentences, and older notes have a `name` instead.",
+   "outcome": "Every title fits on one line of the list.",
+   "for": "People who read the list of notes"
+  },
+  "components": {
+   "touches": [
+    "front-matter",
+    "guide"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Cutting at a space.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [
+   {
+    "id": "NOTE-5",
+    "op": "add",
+    "text": "The `title` function in `src/front.ts` SHALL return the title on one line: without white space at both ends and with every run of white space inside, line breaks included, as one space.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "Front matter with `title: \"  Two   words \"`",
+      "when": "the title is read",
+      "then": "`Two words`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "NOTE-6",
+    "op": "add",
+    "text": "WHEN a title is longer than 80 characters, the function SHALL cut it to its first 79 characters followed by `…`.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "A title of 81 times the letter `a`",
+      "when": "the title is read",
+      "then": "79 times `a`, then `…`"
+     },
+     {
+      "id": "b",
+      "case": "boundary",
+      "given": "A title of 80 times the letter `a`",
+      "when": "the title is read",
+      "then": "The title as it is"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "NOTE-7",
+    "op": "add",
+    "text": "WHERE a note has no `title` field, the function SHALL use the value of its `name` field as the title, by the same rules.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "Front matter with only `name: Old note`",
+      "when": "the title is read",
+      "then": "`Old note`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   }
+  ],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

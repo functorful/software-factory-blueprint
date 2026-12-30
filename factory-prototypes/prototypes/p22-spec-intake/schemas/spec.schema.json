@@ -1,0 +1,992 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Factory change spec, draft 1",
+ "description": "Whole numbers only, money in US cents. The hash is over the canonical JSON encoding.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "spec/1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 60
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 100
+  },
+  "product": {
+   "type": "string",
+   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+   "maxLength": 60
+  },
+  "kind": {
+   "enum": [
+    "feature",
+    "fix",
+    "refactor",
+    "maintenance",
+    "product"
+   ]
+  },
+  "goal": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "problem": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 800
+    },
+    "outcome": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 800
+    },
+    "for": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "problem",
+    "outcome",
+    "for"
+   ]
+  },
+  "components": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "touches": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "uniqueItems": true,
+     "maxItems": 20
+    },
+    "new": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "maxLength": 60
+       },
+       "paths": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200
+        },
+        "minItems": 1,
+        "maxItems": 25
+       },
+       "risk": {
+        "enum": [
+         "R0",
+         "R1",
+         "R2",
+         "R3"
+        ]
+       },
+       "shared_state": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+         "maxLength": 60
+        },
+        "maxItems": 10
+       }
+      },
+      "required": [
+       "id",
+       "paths",
+       "risk",
+       "shared_state"
+      ]
+     },
+     "maxItems": 10
+    }
+   },
+   "required": [
+    "touches",
+    "new"
+   ]
+  },
+  "non_goals": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 300
+   },
+   "maxItems": 20
+  },
+  "clauses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+     },
+     "op": {
+      "enum": [
+       "add",
+       "change",
+       "remove",
+       "restore"
+      ],
+      "description": "restore: the product breaks a clause that is already accepted; it adds no intent"
+     },
+     "was": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Hash of the accepted clause this one changes, removes or restores. Forbidden for add"
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "description": "One EARS sentence with one SHALL"
+     },
+     "examples": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[a-z]$"
+        },
+        "case": {
+         "enum": [
+          "normal",
+          "boundary",
+          "invalid",
+          "failure",
+          "abuse"
+         ]
+        },
+        "given": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 400
+        },
+        "when": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 400
+        },
+        "then": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 400
+        }
+       },
+       "required": [
+        "id",
+        "case",
+        "given",
+        "when",
+        "then"
+       ]
+      },
+      "maxItems": 8
+     },
+     "not_applicable": {
+      "type": "array",
+      "description": "P22 (0201): kinds of case somebody thought of and that do not apply. The agent proposes one; it counts once the person has confirmed it",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "case": {
+         "enum": [
+          "boundary",
+          "invalid",
+          "failure",
+          "abuse"
+         ]
+        },
+        "reason": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        },
+        "confirmed": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 200,
+         "description": "Transcript turn in which the person confirmed it"
+        }
+       },
+       "required": [
+        "case",
+        "reason"
+       ]
+      },
+      "maxItems": 4
+     },
+     "verify": {
+      "enum": [
+       "example",
+       "property",
+       "contract",
+       "measure",
+       "judge"
+      ]
+     },
+     "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "metric": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+       },
+       "comparison": {
+        "enum": [
+         "at-most",
+         "at-least"
+        ]
+       },
+       "value": {
+        "type": "integer"
+       },
+       "unit": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30
+       },
+       "conditions": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+       }
+      },
+      "required": [
+       "metric",
+       "comparison",
+       "value",
+       "unit",
+       "conditions"
+      ]
+     },
+     "contract": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "Why a clause is changed or removed, or why only a judge can check it"
+     },
+     "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "how": {
+        "enum": [
+         "said",
+         "proposed",
+         "source"
+        ]
+       },
+       "ref": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Transcript turn, or a source id"
+       },
+       "quote": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300,
+        "description": "For said: the person's words, checked verbatim against the transcript"
+       }
+      },
+      "required": [
+       "how",
+       "ref"
+      ],
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "how": {
+           "const": "said"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "quote"
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "op",
+     "text",
+     "examples",
+     "verify",
+     "origin"
+    ],
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "op": {
+         "const": "add"
+        }
+       }
+      },
+      "then": {
+       "not": {
+        "required": [
+         "was"
+        ]
+       }
+      },
+      "else": {
+       "required": [
+        "was"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "op": {
+         "enum": [
+          "add",
+          "change",
+          "restore"
+         ]
+        }
+       }
+      },
+      "then": {
+       "properties": {
+        "examples": {
+         "minItems": 1
+        }
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "op": {
+         "enum": [
+          "change",
+          "remove"
+         ]
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "reason"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "verify": {
+         "const": "measure"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "measure"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "verify": {
+         "const": "contract"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "contract"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "verify": {
+         "const": "judge"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "reason"
+       ]
+      }
+     }
+    ]
+   },
+   "maxItems": 25
+  },
+  "contracts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "format": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    },
+    "required": [
+     "id",
+     "format",
+     "path",
+     "sha256"
+    ]
+   },
+   "maxItems": 20
+  },
+  "decisions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "how": {
+      "enum": [
+       "answered",
+       "accepted-recommendation"
+      ]
+     }
+    },
+    "required": [
+     "question",
+     "answer",
+     "how"
+    ]
+   },
+   "maxItems": 40
+  },
+  "open_questions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "blocks": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+      }
+     }
+    },
+    "required": [
+     "question",
+     "blocks"
+    ]
+   },
+   "maxItems": 20
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+     },
+     "label": {
+      "enum": [
+       "repository",
+       "person-pasted",
+       "vetted-remote",
+       "tracker",
+       "telemetry"
+      ]
+     },
+     "handle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "handle"
+    ]
+   },
+   "maxItems": 30
+  },
+  "risk": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "raise_to": {
+     "enum": [
+      "R0",
+      "R1",
+      "R2",
+      "R3"
+     ]
+    },
+    "irreversible": {
+     "type": "boolean"
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 300
+    }
+   },
+   "required": [
+    "irreversible"
+   ]
+  },
+  "size": {
+   "enum": [
+    "XS",
+    "S",
+    "M",
+    "L"
+   ]
+  },
+  "budget_cents": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "priority": {
+   "enum": [
+    "high",
+    "normal",
+    "low"
+   ]
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "amends": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "Hash of the signed version this one amends. Required from version 2"
+  },
+  "operations_profile": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "product_kind": {
+     "enum": [
+      "library",
+      "installed",
+      "service",
+      "service-with-data"
+     ],
+     "description": "Decides which parts of the operations kit, and which fields here, are required"
+    },
+    "environments": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 10,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+       },
+       "ships": {
+        "enum": [
+         "factory",
+         "customer"
+        ]
+       },
+       "operates": {
+        "enum": [
+         "factory",
+         "customer",
+         "nobody"
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "ships",
+       "operates"
+      ]
+     }
+    },
+    "platform": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400,
+     "description": "What the platform on offer provides. The spec check compares it with what the profile asks for"
+    },
+    "service_targets": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 20,
+     "uniqueItems": true,
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+     },
+     "description": "Ids of clauses in this spec that are checked by measure"
+    },
+    "disaster": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "max_loss_minutes": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "max_downtime_minutes": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "max_loss_minutes",
+      "max_downtime_minutes"
+     ]
+    },
+    "requests_per_day": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "data_held": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 30,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "what": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "personal": {
+        "type": "boolean"
+       },
+       "keep_days": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "required": [
+       "what",
+       "personal",
+       "keep_days"
+      ]
+     }
+    },
+    "person_to_call": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 100
+      },
+      "channel": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      }
+     },
+     "required": [
+      "name",
+      "channel"
+     ]
+    },
+    "support_months": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "required": [
+    "product_kind",
+    "environments",
+    "platform",
+    "support_months"
+   ],
+   "description": "What no agent can work out from the code. Required for a new product; changes only through a signed spec",
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "product_kind": {
+        "enum": [
+         "service",
+         "service-with-data"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "service_targets",
+       "disaster",
+       "requests_per_day",
+       "person_to_call"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "product_kind": {
+        "const": "service-with-data"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "data_held"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "required": [
+  "schema",
+  "id",
+  "title",
+  "product",
+  "kind",
+  "goal",
+  "components",
+  "non_goals",
+  "clauses",
+  "contracts",
+  "decisions",
+  "open_questions",
+  "sources",
+  "risk",
+  "size",
+  "budget_cents",
+  "priority",
+  "version"
+ ],
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "version": {
+      "const": 1
+     }
+    }
+   },
+   "then": {
+    "not": {
+     "required": [
+      "amends"
+     ]
+    }
+   },
+   "else": {
+    "required": [
+     "amends"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "fix"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "clauses": {
+      "minItems": 1,
+      "items": {
+       "properties": {
+        "op": {
+         "const": "restore"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "enum": [
+       "refactor",
+       "maintenance"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "clauses": {
+      "maxItems": 0
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "product"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "clauses": {
+      "items": {
+       "properties": {
+        "op": {
+         "const": "add"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "feature"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "clauses": {
+      "items": {
+       "properties": {
+        "op": {
+         "enum": [
+          "add",
+          "change",
+          "remove"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "enum": [
+       "feature",
+       "product"
+      ]
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "clauses": {
+      "minItems": 1
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "product"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "operations_profile"
+    ]
+   }
+  }
+ ]
+}
