@@ -1,6 +1,6 @@
 # P17: does a reviewer catch wrong tests?
 
-**Result (29 Dec 2026): yes.** A reviewer with a cell caught 24 of 24 wrong test changes and blocked no right one, for $0.04 on Sonnet and $0.08 on Opus. Read [the summary](../../docs/measurements/p17-reviewer-calibration/SUMMARY.md)
+**Result (29 Dec 2026): yes.** A reviewer with a cell caught 24 of 24 wrong test changes and blocked none of 46 right ones, for $0.04 on Sonnet and $0.08 on Opus. Read [the summary](../../docs/measurements/p17-reviewer-calibration/SUMMARY.md)
 with its limits, and [the proposed design changes](DESIGN-CHANGES.md).
 
 P2 accepted seven wrong test changes out of 34, and no gate saw one. The gates design puts a separate reviewer session in front of such changes. This
@@ -10,8 +10,7 @@ Nothing here merges anything for real. State is under `.factory/p17/`; P2's own 
 
 ## Status
 
-Done on 29 and 30 Dec 2026: pilot, run, labels, reviews, repairs and the signed report. $22.60 of the $45 cap.
-One step is ready and has not run: Sonnet on the 30 right changes it has not seen (0192).
+Done on 29 and 30 Dec 2026: pilot, run, labels, reviews, repairs and the signed report. Then the follow-up on Sonnet's false blocks (0192): none in 46. $23.84 of the $45 cap.
 
 ## How to run
 
