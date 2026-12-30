@@ -10,7 +10,7 @@ Nothing here merges anything for real. State is under `.factory/p17/`; P2's own 
 
 ## Status
 
-Built, and every check that costs nothing has run. The pilot and the run are the operator's and have not started, so there is no result yet.
+Done on 29 and 30 Dec 2026: pilot, run, labels, reviews, repairs and the signed report. $22.60 of the $45 cap.
 
 ## How to run
 
