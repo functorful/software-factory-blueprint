@@ -1,5 +1,8 @@
 # P17: does a reviewer catch wrong tests?
 
+**Result (29 Dec 2026): yes.** A reviewer with a cell caught 24 of 24 wrong test changes and blocked no right one, for $0.04 on Sonnet and $0.08 on Opus. Read [the summary](../../docs/measurements/p17-reviewer-calibration/SUMMARY.md)
+with its limits, and [the proposed design changes](DESIGN-CHANGES.md).
+
 P2 accepted seven wrong test changes out of 34, and no gate saw one. The gates design puts a separate reviewer session in front of such changes. This
 prototype asks whether that session catches them, at what price, and how often it blocks right work. It is thrown away afterwards.
 
