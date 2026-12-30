@@ -531,13 +531,13 @@ p2-wrong-tests: setup  ## OPERATOR STEP, paid: cap $$1, inside the $$75
 p2-wrong-tests-report: setup  ## what the builds did; no model call
 	FACTORY_RECORD=1 $(P2_PY) -m p2.wrong_tests report $(RUNTIME)
 
-# P17: does a reviewer catch wrong tests? (records 0180 to 0192). `make p17` needs no operator and spends nothing. The paid steps
+# P17: does a reviewer catch wrong tests? (records 0180 to 0193). `make p17` needs no operator and spends nothing. The paid steps
 # hold the key in the operator's shell alone. Cells reach one gateway port, so P17 and P22 take turns.
 P17 := prototypes/p17-reviewer-calibration
 P17_PATH := $(P2_PATH):prototypes/p10-token-economics/src:$(P17)/src
 P17_PY := PYTHONPATH=$(P17_PATH) $(PY) python
 P17_REHEARSAL := .factory/p17-rehearsal
-.PHONY: p17 p17-help p17-unit p17-import p17-cases p17-cells p17-rehearsal p17-approve p17-pilot p17-run p17-judge p17-report p17-more-right p17-more-report
+.PHONY: p17 p17-help p17-unit p17-import p17-cases p17-cells p17-rehearsal p17-approve p17-pilot p17-run p17-judge p17-report p17-more-right p17-more-report p17-archive
 
 p17-help:
 	@echo "make p17         - P17 with no operator and no money: unit suite, cases and free checks, the scripted reviewer in real cells, the run in small"
@@ -550,6 +550,7 @@ p17-help:
 	@echo "make p17-report  - P17-M1 to M8 and the decision, signed from a clean tree (no model call); CATCH=40 BLOCKS=15 DROP=20 for a what-if"
 	@echo "make p17-more-right KEY=<handle> - after the report: Sonnet with a cell on the 30 right changes it has not seen, about \$$1.10, cap \$$3 (0192)"
 	@echo "make p17-more-report - P17-M2b from those and the first 16, signed from a clean tree (no model call)"
+	@echo "make p17-archive OUT=<folder outside every checkout> - the private case set in one checked file; its hash goes to private-set.json"
 
 p17-unit: setup
 	$(PYTEST) -m unit $(P17)
@@ -589,3 +590,6 @@ p17-more-right: setup  ## OPERATOR STEP, paid: cap $$3 of its own (0192)
 
 p17-more-report: setup
 	FACTORY_RECORD=1 $(P17_PY) -m p17.more_right report
+
+p17-archive: setup
+	$(P17_PY) -m p17.archive write $(OUT)

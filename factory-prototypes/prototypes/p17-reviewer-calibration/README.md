@@ -34,6 +34,10 @@ The operator's steps, in order. Each takes `DRY=1`.
 not installed, the gateway's ports are taken (P22 uses the same), the projection is over the cap, the labels' hash is not committed, or anything frozen has changed. A
 run that stopped goes on where it was. If the projection is over $45, `CUT=1`, `2` or `3` applies the brief's cuts in their order.
 
+**The private case set** calibrates the reviewer whenever its model, prompt or pack changes, and most of it is only in `.factory/p17/`. `make p17-archive OUT=<folder>` writes it to one file outside every checkout and checks it against the
+committed indexes. `private-set.json` has the hash and counts, not names, because names would give labels away. Unpacked as `.factory/p17/` it can be used again. The key that made the case names is not in it, so `p17.store build` on an unpacked set
+would rename every case: add cases beside the old ones instead.
+
 **Other thresholds.** `settings.json` holds the three values of the decision. `make p17-report CATCH=40 BLOCKS=15 DROP=20` gives the decision at other
 values from the stored results. It is marked a what-if and never recorded.
 
@@ -62,6 +66,7 @@ small features on two repositories, and a model may remember Markdown's code.
 | `specs/` | The eight fresh specs with references and held-out examples |
 | `plan.py`, `settings.json` | Numbers, conditions and caps; the thresholds |
 | `store.py`, `builds.py` | Test changes and builds under review. Private ones stay below `.factory/p17/`; `cases-index.json` and `builds-index.json` have their hashes |
+| `archive.py`, `private-set.json` | The private set in one checked file outside every checkout; its hash and what it holds, in counts |
 | `starter/` | The public part of the case set: P2's five wrong changes and four right ones |
 | `facts.py`, `labels.py`, `evidence.py` | What each test does on the base, the reference and other correct builds; the label that follows from it; what settles a disputed one |
 | `pack.py`, `prompt.py`, `verdict.py` | What a reviewer is given and asked, and what counts as its answer |
