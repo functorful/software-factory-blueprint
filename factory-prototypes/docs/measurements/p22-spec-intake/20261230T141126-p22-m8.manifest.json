@@ -1,0 +1,242 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "bd6375006494100c240b38535792ba531b6059fb58a9073b6b51689bb2fb58cf",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "measurement": "m8",
+  "metrics": {
+    "cached_share_in_chats": 0.8071,
+    "clauses_per_spec": {
+      "abbr-first-only": 3,
+      "abbr-glossary": 7,
+      "align-attribute": 5,
+      "autolink-schemes": 4,
+      "expense-rates": 10,
+      "forget-member": 10,
+      "permalink-leading": 6,
+      "superscript-text": 5,
+      "table-short-rows": 4,
+      "text-preview": 7,
+      "title-tidy": 4,
+      "toc-class": 5
+    },
+    "intake_usd": {
+      "abbr-first-only": {
+        "chat": 0.2874,
+        "checks": 1.4714,
+        "together": 1.7588
+      },
+      "abbr-glossary": {
+        "chat": 0.4923,
+        "checks": 1.7171,
+        "together": 2.2094
+      },
+      "align-attribute": {
+        "chat": 0.3488,
+        "checks": 1.288,
+        "together": 1.6368
+      },
+      "autolink-schemes": {
+        "chat": 0.2878,
+        "checks": 1.4798,
+        "together": 1.7676
+      },
+      "expense-rates": {
+        "chat": 0.5783,
+        "checks": 1.6518,
+        "together": 2.2301
+      },
+      "forget-member": {
+        "chat": 0.7043,
+        "checks": 1.4991,
+        "together": 2.2034
+      },
+      "permalink-leading": {
+        "chat": 0.3166,
+        "checks": 1.1002,
+        "together": 1.4168
+      },
+      "superscript-text": {
+        "chat": 0.3868,
+        "checks": 1.4136,
+        "together": 1.8004
+      },
+      "table-short-rows": {
+        "chat": 0.2704,
+        "checks": 0.6068,
+        "together": 0.8772
+      },
+      "text-preview": {
+        "chat": 0.4707,
+        "checks": 1.6135,
+        "together": 2.0842
+      },
+      "title-tidy": {
+        "chat": 0.3997,
+        "checks": 1.32,
+        "together": 1.7197
+      },
+      "toc-class": {
+        "chat": 0.2955,
+        "checks": 1.147,
+        "together": 1.4425
+      }
+    },
+    "p2_paid_to_build_usd": {
+      "abbr-first-only": 0.1641,
+      "table-short-rows": 0.1232,
+      "text-preview": 0.2087,
+      "title-tidy": 0.0929
+    },
+    "per_unit": {
+      "arm/chat-t2": {
+        "minutes_mean": 0.78,
+        "tokens_out_mean": 7135,
+        "turns_mean": 3.8,
+        "units": 12,
+        "usd_mean": 0.1425
+      },
+      "arm/chat-t2-list": {
+        "minutes_mean": 0.97,
+        "tokens_out_mean": 9102,
+        "turns_mean": 4.4,
+        "units": 12,
+        "usd_mean": 0.166
+      },
+      "arm/chat-t3": {
+        "minutes_mean": 2.07,
+        "tokens_out_mean": 15912,
+        "turns_mean": 4.6,
+        "units": 12,
+        "usd_mean": 0.508
+      },
+      "arm/chat-t3-list": {
+        "minutes_mean": 1.8,
+        "tokens_out_mean": 13450,
+        "turns_mean": 3.2,
+        "units": 16,
+        "usd_mean": 0.4083
+      },
+      "arm/form": {
+        "minutes_mean": 2.01,
+        "tokens_out_mean": 15753,
+        "turns_mean": 0,
+        "units": 12,
+        "usd_mean": 0.4548
+      },
+      "arm/one-prompt": {
+        "minutes_mean": 1.21,
+        "tokens_out_mean": 9360,
+        "turns_mean": 0,
+        "units": 12,
+        "usd_mean": 0.2884
+      },
+      "broken/critic": {
+        "minutes_mean": 0.32,
+        "tokens_out_mean": 1911,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0498
+      },
+      "broken/critic-again": {
+        "minutes_mean": 0.32,
+        "tokens_out_mean": 1918,
+        "turns_mean": 0,
+        "units": 12,
+        "usd_mean": 0.0501
+      },
+      "broken/critic-without-rule": {
+        "minutes_mean": 0.32,
+        "tokens_out_mean": 1937,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0502
+      },
+      "broken/readers": {
+        "minutes_mean": 0.25,
+        "tokens_out_mean": 2431,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0282
+      },
+      "broken/readers-with-code": {
+        "minutes_mean": 0.25,
+        "tokens_out_mean": 2510,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0515
+      },
+      "checks/critic-1": {
+        "minutes_mean": 1.84,
+        "tokens_out_mean": 13199,
+        "turns_mean": 2.4,
+        "units": 12,
+        "usd_mean": 0.4692
+      },
+      "checks/critic-2": {
+        "minutes_mean": 1.74,
+        "tokens_out_mean": 12370,
+        "turns_mean": 1.8,
+        "units": 12,
+        "usd_mean": 0.468
+      },
+      "checks/readers": {
+        "minutes_mean": 2.24,
+        "tokens_out_mean": 20719,
+        "turns_mean": 0.6,
+        "units": 12,
+        "usd_mean": 0.482
+      },
+      "plan": {
+        "minutes_mean": 0.15,
+        "tokens_out_mean": 891,
+        "turns_mean": 0,
+        "units": 8,
+        "usd_mean": 0.0337
+      }
+    },
+    "spent_usd": 55.3763
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T141126-p22-m8",
+  "started": "2026-12-30T13:11:26Z"
+}

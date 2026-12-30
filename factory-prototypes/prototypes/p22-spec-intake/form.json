@@ -1,0 +1,15 @@
+{
+ "written": "2026-12-29, before any idea and its facts (record 0205)",
+ "questions": [
+  {"id": "F1", "from": "goal", "text": "What is wrong today, what should be true afterwards, and for whom?"},
+  {"id": "F2", "from": "case normal", "text": "What should happen in the usual case? Give an example with the exact result."},
+  {"id": "F3", "from": "case boundary", "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"},
+  {"id": "F4", "from": "case invalid", "text": "What should happen when the input is wrong or missing?"},
+  {"id": "F5", "from": "case failure", "text": "What should happen when something this depends on fails?"},
+  {"id": "F6", "from": "case abuse", "text": "How could someone misuse this, and what should happen then?"},
+  {"id": "F7", "from": "clause text", "text": "What should happen when nobody sets or uses the new behaviour?"},
+  {"id": "F8", "from": "change to an accepted clause", "text": "How should this work together with what the product already does?"},
+  {"id": "F9", "from": "non-goals", "text": "What should stay as it is, or is not part of this?"},
+  {"id": "F10", "from": "risk", "text": "Does anything here delete something, or can anything not be undone?"}
+ ]
+}

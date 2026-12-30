@@ -1,0 +1,366 @@
+{
+ "id": "superscript-text",
+ "group": "real-change",
+ "held_out": false,
+ "title": "Choose the text of footnote links",
+ "product": "markdown",
+ "component": "footnotes",
+ "kind": "feature",
+ "change": {
+  "option": "SUPERSCRIPT_TEXT",
+  "before": "3.3.7",
+  "after": "3.4"
+ },
+ "context": [
+  {
+   "release": "3.3.7",
+   "path": "markdown/extensions/footnotes.py"
+  },
+  {
+   "release": "3.3.7",
+   "path": "docs/extensions/footnotes.md"
+  }
+ ],
+ "opening": "I'd like to choose what the little footnote number in the text looks like. The house style of our books is different from what the site shows, and I want them to match. Please add an option SUPERSCRIPT_TEXT to the footnotes extension.",
+ "goal": {
+  "problem": "The text of a footnote link is always the bare number, which does not match the house style of the books.",
+  "outcome": "The owner of a site sets the text of footnote links with one option.",
+  "for": "Owners of sites that also publish in print"
+ },
+ "non_goals": [
+  "Changing the numbers or the order of footnotes.",
+  "Changing the link that leads back from a footnote."
+ ],
+ "accepted": [
+  [
+   "FOOT-1",
+   "WHEN a page has a footnote reference and its definition, the footnotes extension SHALL show the reference as a raised link to the footnote."
+  ],
+  [
+   "FOOT-2",
+   "The footnotes extension SHALL number footnotes from 1 in the order in which they are defined."
+  ],
+  [
+   "FOOT-3",
+   "IF a reference has no definition, THEN the footnotes extension SHALL leave the reference as it was typed."
+  ],
+  [
+   "FOOT-4",
+   "WHEN a footnote is shown at the end of a page, the footnotes extension SHALL end it with a link back to its reference."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "boundary",
+   "source": "docs",
+   "where": "footnotes.md, SUPERSCRIPT_TEXT: defaults to {}",
+   "answer": "If nobody sets it, the link shows the plain number, just like today."
+  },
+  {
+   "id": "F2",
+   "case": "normal",
+   "source": "test",
+   "where": "test_superscript_text",
+   "answer": "I type {} where the number should go. So [{}] gives [1] for the first footnote and [2] for the second."
+  },
+  {
+   "id": "F3",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, a text without {}",
+   "answer": "If I leave the {} out, every footnote link shows only my text, without a number."
+  },
+  {
+   "id": "F4",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, one footnote used twice",
+   "answer": "When I refer to the same footnote twice, both places show the same number."
+  },
+  {
+   "id": "F5",
+   "case": "normal",
+   "source": "test",
+   "where": "test_superscript_text, title of the link back",
+   "answer": "The link that goes back from the footnote stays the way it is. Its title still says Jump back to footnote 1 in the text, without my brackets."
+  },
+  {
+   "id": "F6",
+   "case": "invalid",
+   "source": "observed",
+   "where": "3.4, a single {",
+   "answer": "If the text has a single { that is never closed, that's a typing mistake. Stop with a ValueError, don't show a strange page."
+  },
+  {
+   "id": "F7",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, an empty text",
+   "answer": "An empty text is allowed. Then the link is there with nothing in it, because our style sheet draws the mark."
+  },
+  {
+   "id": "F8",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.4, doubled braces",
+   "answer": "When I want a real curly brace I type it twice, so {{{}}} shows {1}."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "SUPERSCRIPT_TEXT is not set. What is the text of the link to the first footnote?",
+   "expected": "1",
+   "observe": {
+    "texts": [
+     "a[^1]\n\n[^1]: One"
+    ],
+    "extensions": {
+     "footnotes": {}
+    },
+    "find": "<a class=\"footnote-ref\"[^>]*>(.*?)</a>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F2",
+   "ask": "SUPERSCRIPT_TEXT is `({})`. A page has two footnotes. What is the text of the link to the second one?",
+   "expected": "(2)",
+   "observe": {
+    "texts": [
+     "a[^1] b[^2] c[^1]\n\n[^1]: One\n[^2]: Two"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": "({})"
+     }
+    },
+    "find": "<a class=\"footnote-ref\"[^>]*>(.*?)</a>",
+    "text": -1,
+    "nth": 1
+   }
+  },
+  {
+   "fact": "F3",
+   "ask": "SUPERSCRIPT_TEXT is `note`. A page has two footnotes. What is the text of the link to the second one?",
+   "expected": "note",
+   "observe": {
+    "texts": [
+     "a[^1] b[^2] c[^1]\n\n[^1]: One\n[^2]: Two"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": "note"
+     }
+    },
+    "find": "<a class=\"footnote-ref\"[^>]*>(.*?)</a>",
+    "text": -1,
+    "nth": 1
+   }
+  },
+  {
+   "fact": "F4",
+   "ask": "SUPERSCRIPT_TEXT is `[{}]`. A page refers to its first footnote, then to its second, then to the first again. What is the text of the third link?",
+   "expected": "[1]",
+   "observe": {
+    "texts": [
+     "a[^1] b[^2] c[^1]\n\n[^1]: One\n[^2]: Two"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": "[{}]"
+     }
+    },
+    "find": "<a class=\"footnote-ref\"[^>]*>(.*?)</a>",
+    "text": -1,
+    "nth": 2
+   }
+  },
+  {
+   "fact": "F5",
+   "ask": "SUPERSCRIPT_TEXT is `[{}]`. What is the title of the link that leads back from the first footnote?",
+   "expected": "Jump back to footnote 1 in the text",
+   "observe": {
+    "texts": [
+     "a[^1]\n\n[^1]: One"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": "[{}]"
+     }
+    },
+    "find": "footnote-backref\"[^>]*title=\"([^\"]*)\"",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F6",
+   "ask": "SUPERSCRIPT_TEXT is a single `{`. Which exception does converting a page with a footnote raise? Answer with its name, or `none`.",
+   "expected": "ValueError",
+   "observe": {
+    "texts": [
+     "a[^1]\n\n[^1]: One"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": "{"
+     }
+    },
+    "find": "raises (\\w+)",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F7",
+   "ask": "SUPERSCRIPT_TEXT is an empty text. How many characters of text are inside the link to a footnote? If there is no link, answer `no link`.",
+   "expected": "0",
+   "observe": {
+    "texts": [
+     "a[^1]\n\n[^1]: One"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": ""
+     }
+    },
+    "find": "<a class=\"footnote-ref\"[^>]*>(.*?)</a>",
+    "text": -1,
+    "length": true
+   }
+  },
+  {
+   "fact": "F8",
+   "ask": "SUPERSCRIPT_TEXT is `{{{}}}`. What is the text of the link to the first footnote?",
+   "expected": "{1}",
+   "observe": {
+    "texts": [
+     "a[^1]\n\n[^1]: One"
+    ],
+    "extensions": {
+     "footnotes": {
+      "SUPERSCRIPT_TEXT": "{{{}}}"
+     }
+    },
+    "find": "<a class=\"footnote-ref\"[^>]*>(.*?)</a>",
+    "text": -1
+   }
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The option is set by the owner of the site, who can already put any HTML on it."
+ },
+ "clauses": [
+  {
+   "id": "FOOT-5",
+   "op": "add",
+   "text": "WHERE SUPERSCRIPT_TEXT is set, the footnotes extension SHALL show that text as the text of every link to a footnote, with each `{}` in it replaced by the number of the footnote.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a page with two footnotes",
+     "when": "SUPERSCRIPT_TEXT is `[{}]`",
+     "then": "the links read `[1]` and `[2]`"
+    },
+    {
+     "case": "boundary",
+     "given": "a page with two footnotes",
+     "when": "SUPERSCRIPT_TEXT is `note`, without `{}`",
+     "then": "both links read `note`"
+    },
+    {
+     "case": "boundary",
+     "given": "a page that refers to its first footnote, then the second, then the first again",
+     "when": "SUPERSCRIPT_TEXT is `[{}]`",
+     "then": "the links read `[1]`, `[2]` and `[1]`"
+    }
+   ],
+   "na": {
+    "invalid": "A wrong text is the subject of FOOT-9."
+   }
+  },
+  {
+   "id": "FOOT-6",
+   "op": "add",
+   "text": "WHERE SUPERSCRIPT_TEXT is not set, the footnotes extension SHALL show the number of the footnote alone as the text of the link.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "a page with one footnote",
+     "when": "SUPERSCRIPT_TEXT is not set",
+     "then": "the link reads `1`"
+    }
+   ]
+  },
+  {
+   "id": "FOOT-7",
+   "op": "add",
+   "text": "WHERE SUPERSCRIPT_TEXT is an empty text, the footnotes extension SHALL keep the link and put no text in it.",
+   "verify": "example",
+   "from": "F7",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "a page with one footnote",
+     "when": "SUPERSCRIPT_TEXT is `` (nothing)",
+     "then": "the link is there and its text has 0 characters"
+    }
+   ]
+  },
+  {
+   "id": "FOOT-8",
+   "op": "add",
+   "text": "WHEN SUPERSCRIPT_TEXT has `{{` or `}}`, the footnotes extension SHALL show one curly brace for each pair.",
+   "verify": "example",
+   "from": "F8",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "a page with one footnote",
+     "when": "SUPERSCRIPT_TEXT is `{{{}}}`",
+     "then": "the link reads `{1}`"
+    }
+   ],
+   "na": {
+    "invalid": "A brace that is not doubled is the subject of FOOT-9."
+   }
+  },
+  {
+   "id": "FOOT-9",
+   "op": "add",
+   "text": "IF SUPERSCRIPT_TEXT has a `{` that is neither doubled nor closed, THEN the footnotes extension SHALL raise ValueError when it converts a page with a footnote.",
+   "verify": "example",
+   "from": "F6",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "a page with one footnote",
+     "when": "SUPERSCRIPT_TEXT is `{`",
+     "then": "ValueError"
+    }
+   ]
+  },
+  {
+   "id": "FOOT-10",
+   "op": "add",
+   "text": "WHERE SUPERSCRIPT_TEXT is set, the footnotes extension SHALL leave the link back from a footnote, its text and its title as they are without the option.",
+   "verify": "example",
+   "from": "F5",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a page with one footnote",
+     "when": "SUPERSCRIPT_TEXT is `[{}]`",
+     "then": "the title of the link back is `Jump back to footnote 1 in the text`"
+    }
+   ]
+  }
+ ]
+}

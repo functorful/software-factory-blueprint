@@ -1,0 +1,254 @@
+{
+ "id": "abbr-first-only",
+ "group": "p2",
+ "held_out": false,
+ "title": "Mark an abbreviation only where it is first used",
+ "product": "markdown",
+ "component": "abbr",
+ "kind": "feature",
+ "context": [
+  {
+   "release": "3.11.4",
+   "path": "markdown/extensions/abbr.py"
+  },
+  {
+   "release": "3.11.4",
+   "path": "docs/extensions/abbreviations.md"
+  }
+ ],
+ "opening": "A long page explains the same abbreviation dozens of times, and all those dotted lines are tiring. Readers need it once. Please add an option first_only to the abbreviations extension.",
+ "goal": {
+  "problem": "A long page marks the same abbreviation dozens of times.",
+  "outcome": "An abbreviation is marked where a reader meets it first.",
+  "for": "Readers of long pages"
+ },
+ "non_goals": [
+  "Counting per section or per paragraph."
+ ],
+ "accepted": [
+  [
+   "ABBR-1",
+   "WHEN a page has a line `*[X]: text`, the abbreviations extension SHALL put `X` in an `<abbr>` element with that text as its title."
+  ],
+  [
+   "ABBR-2",
+   "The abbreviations extension SHALL leave the lines that define abbreviations out of the page."
+  ],
+  [
+   "ABBR-3",
+   "WHERE a glossary is set, the abbreviations extension SHALL treat each of its entries as if every page defined it."
+  ],
+  [
+   "ABBR-4",
+   "IF an abbreviation has an empty definition, THEN the abbreviations extension SHALL leave it unmarked."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "boundary",
+   "source": "spec",
+   "where": "abbr-first-only C3",
+   "answer": "It's off unless somebody turns it on. Then every one is marked, like today."
+  },
+  {
+   "id": "F2",
+   "case": "normal",
+   "source": "spec",
+   "where": "abbr-first-only C2",
+   "answer": "Every abbreviation counts on its own. The first HTML and the first CSS are both marked."
+  },
+  {
+   "id": "F3",
+   "case": "boundary",
+   "source": "spec",
+   "where": "abbr-first-only C2",
+   "answer": "Start counting again for every page, also when the same converter does several pages."
+  },
+  {
+   "id": "F4",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "first in a heading",
+   "answer": "First means first in reading order, and headings and lists count too."
+  },
+  {
+   "id": "F5",
+   "case": "normal",
+   "source": "held-out",
+   "where": "nested first, plain later",
+   "answer": "The later ones are plain text again, but bold or italics around them stay."
+  },
+  {
+   "id": "F6",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "one abbreviation inside another",
+   "answer": "If one abbreviation is part of another, like SS and CSS, they are still two different ones."
+  },
+  {
+   "id": "F7",
+   "case": "normal",
+   "source": "held-out",
+   "where": "with a glossary",
+   "answer": "It has to work for the words of the glossary too, not only for those defined on the page."
+  },
+  {
+   "id": "F8",
+   "case": "boundary",
+   "source": "spec",
+   "where": "abbr-first-only, out of scope",
+   "answer": "Once per page, not once per section. A new heading doesn't start the count again."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "first_only is not set. `HTML` is defined and the text is `HTML HTML`. How many are marked?",
+   "expected": "2"
+  },
+  {
+   "fact": "F2",
+   "ask": "first_only is on. `HTML` and `CSS` are defined and the text is `HTML CSS HTML CSS`. How many words are marked?",
+   "expected": "2"
+  },
+  {
+   "fact": "F3",
+   "ask": "first_only is on and `HTML` is in the glossary. One converter converts two pages, each with the text `HTML HTML`. How many are marked on the second page?",
+   "expected": "1"
+  },
+  {
+   "fact": "F4",
+   "ask": "first_only is on and `API` is defined. A page has the heading `The API` and below it the paragraph `The API is here.` Is the word marked in the `heading`, the `paragraph` or `both`?",
+   "expected": "heading"
+  },
+  {
+   "fact": "F5",
+   "ask": "first_only is on and `API` is defined. The text is `**API** and *API*`. What HTML does the second one, with its asterisks, become?",
+   "expected": "<em>API</em>"
+  },
+  {
+   "fact": "F6",
+   "ask": "first_only is on. `SS` is defined as `Sheets` and `CSS` as `Style`. The text is `SS CSS`. What HTML does `CSS` become?",
+   "expected": "<abbr title=\"Style\">CSS</abbr>"
+  },
+  {
+   "fact": "F7",
+   "ask": "first_only is on. The glossary explains `API`, the page defines nothing, and the text is `API API`. How many are marked?",
+   "expected": "1"
+  },
+  {
+   "fact": "F8",
+   "ask": "first_only is on and `API` is defined. A page has two sections, each with a heading `Section` and the text `API`. How many are marked on the page?",
+   "expected": "1"
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The option is set by the owner of the site, who can already put any HTML on it."
+ },
+ "clauses": [
+  {
+   "id": "ABBR-5",
+   "op": "add",
+   "text": "WHERE first_only is on, the abbreviations extension SHALL mark only the first occurrence of each abbreviation on a page, in reading order over headings, lists and paragraphs.",
+   "verify": "example",
+   "from": "opening",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "`HTML` is defined as `Hyper Text`",
+     "when": "a page has the text `HTML and HTML.`",
+     "then": "`<abbr title=\"Hyper Text\">HTML</abbr> and HTML.`"
+    },
+    {
+     "case": "boundary",
+     "given": "`API` is defined",
+     "when": "a page has the heading `The API` and the paragraph `The API is here.`",
+     "then": "`API` is marked in the heading and plain in the paragraph"
+    },
+    {
+     "case": "boundary",
+     "given": "`API` is defined",
+     "when": "a page has two sections, each with a heading and the text `API`",
+     "then": "the first `API` is marked, the one in the second section is not"
+    },
+    {
+     "case": "normal",
+     "given": "the glossary has `API`, and the page defines nothing",
+     "when": "a page has the text `API API`",
+     "then": "the first `API` is marked, the second is not"
+    }
+   ],
+   "quote": "Readers need it once."
+  },
+  {
+   "id": "ABBR-6",
+   "op": "add",
+   "text": "WHERE first_only is on, the abbreviations extension SHALL count each abbreviation on its own, also when one is part of another.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "`HTML` and `CSS` are defined",
+     "when": "a page has the text `HTML CSS HTML CSS`",
+     "then": "the first `HTML` and the first `CSS` are marked, 2 in all"
+    },
+    {
+     "case": "boundary",
+     "given": "`SS` is defined as `Sheets` and `CSS` as `Style`",
+     "when": "a page has the text `SS CSS`",
+     "then": "`<abbr title=\"Sheets\">SS</abbr> <abbr title=\"Style\">CSS</abbr>`"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-7",
+   "op": "add",
+   "text": "WHERE first_only is on, the abbreviations extension SHALL start counting again for each page, also when one converter converts several pages.",
+   "verify": "example",
+   "from": "F3",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "`HTML` is in the glossary",
+     "when": "one converter converts two pages with the text `HTML HTML`",
+     "then": "on each page the first `HTML` is marked and the second is not"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-8",
+   "op": "add",
+   "text": "WHERE first_only is on, the abbreviations extension SHALL leave each later occurrence as plain text and keep the markup around it.",
+   "verify": "example",
+   "from": "F5",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "`API` is defined as `Interface`",
+     "when": "a page has the text `**API** and *API*`",
+     "then": "`<strong><abbr title=\"Interface\">API</abbr></strong> and <em>API</em>`"
+    }
+   ]
+  },
+  {
+   "id": "ABBR-9",
+   "op": "add",
+   "text": "WHERE first_only is not set, the abbreviations extension SHALL mark every occurrence.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "`HTML` is defined and first_only is not set",
+     "when": "a page has the text `HTML HTML`",
+     "then": "both are marked"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/slug-parts/spec.json",
+ "does_not_fit": [
+  "A refactor has no clauses. Both clauses moved to the outcome, where no script and no test looks.",
+  "Its two examples have no place.",
+  "That it comes after `slug-capitals` has no field: the schema has no order between specs.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "slug-parts",
+  "title": "The two steps of a slug, by name",
+  "product": "notes",
+  "kind": "refactor",
+  "goal": {
+   "problem": "`slug` does two things in one line of regular expressions, and nobody reads it the same way twice.",
+   "outcome": "In `src/text.ts`, joining words with dashes and taking dashes off both ends are two functions with a name of their own, which `slug` calls. Neither is exported. `slug` returns the same text as before for every title.",
+   "for": "People who maintain the notes"
+  },
+  "components": {
+   "touches": [
+    "slugs"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Any change of behaviour, also where today's is odd.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

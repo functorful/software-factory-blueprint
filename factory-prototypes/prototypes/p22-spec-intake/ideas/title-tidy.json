@@ -1,0 +1,269 @@
+{
+ "id": "title-tidy",
+ "group": "p2",
+ "held_out": false,
+ "title": "Titles that fit on one line",
+ "product": "notes",
+ "component": "front-matter",
+ "kind": "feature",
+ "context": [
+  {
+   "repository": "fixture-notes",
+   "path": "src/front.ts"
+  },
+  {
+   "repository": "fixture-notes",
+   "path": "src/text.ts"
+  },
+  {
+   "repository": "fixture-notes",
+   "path": "tests/front.test.ts"
+  },
+  {
+   "repository": "fixture-notes",
+   "path": "docs/guide.md"
+  }
+ ],
+ "opening": "Titles are shown in a list with one line each. Some of them have line breaks in them and some are whole sentences, and then the list looks broken. Please make sure that every title fits on one line.",
+ "goal": {
+  "problem": "Titles with line breaks and very long titles break the list of notes.",
+  "outcome": "The title of every note fits on one line of the list.",
+  "for": "People who read the list of notes"
+ },
+ "non_goals": [
+  "Cutting a title at a space.",
+  "The slug of a note."
+ ],
+ "accepted": [
+  [
+   "NOTE-1",
+   "WHEN the front matter of a note has a `title` field, the title helper SHALL take the title from that field."
+  ],
+  [
+   "NOTE-2",
+   "IF the front matter of a note has no `title` field, THEN the title helper SHALL return an empty text."
+  ],
+  [
+   "NOTE-3",
+   "The slug helper SHALL join the words of a title with dashes."
+  ],
+  [
+   "NOTE-4",
+   "The slug helper SHALL neither start nor end a slug with a dash."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "normal",
+   "source": "spec",
+   "where": "title-tidy C1",
+   "answer": "Take the white space off both ends, and make every run of white space inside one space. Line breaks and tabs count as white space."
+  },
+  {
+   "id": "F2",
+   "case": "boundary",
+   "source": "spec",
+   "where": "title-tidy C2",
+   "answer": "If a title is longer than 80 characters, show the first 79 and then the one character … ."
+  },
+  {
+   "id": "F3",
+   "case": "boundary",
+   "source": "spec",
+   "where": "title-tidy C2, second example",
+   "answer": "A title of exactly 80 characters is fine as it is."
+  },
+  {
+   "id": "F4",
+   "case": "normal",
+   "source": "spec",
+   "where": "title-tidy C3",
+   "answer": "Older notes have a name field instead of a title. Use that when there is no title."
+  },
+  {
+   "id": "F5",
+   "case": "boundary",
+   "source": "spec",
+   "where": "title-tidy C3 and a held-out test",
+   "answer": "If a note has both, the title wins, whichever comes first."
+  },
+  {
+   "id": "F6",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "length is measured after white space is tidied",
+   "answer": "Count the length after the white space is tidied up, not before."
+  },
+  {
+   "id": "F7",
+   "case": "boundary",
+   "source": "spec",
+   "where": "title-tidy, out of scope",
+   "answer": "Just cut in the middle of a word if it falls there, don't look for a space."
+  },
+  {
+   "id": "F8",
+   "case": "invalid",
+   "source": "held-out",
+   "where": "a number is still a title",
+   "answer": "Some titles are just a number, like 2026. That is still a title."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "The `title` field is ` Two`, a line break, then `words `. What is the title?",
+   "expected": "Two words"
+  },
+  {
+   "fact": "F2",
+   "ask": "The `title` field is 81 times the letter `a`. How many letters `a` does the title have?",
+   "expected": "79"
+  },
+  {
+   "fact": "F3",
+   "ask": "The `title` field is 80 times the letter `a`. How many letters `a` does the title have?",
+   "expected": "80"
+  },
+  {
+   "fact": "F4",
+   "ask": "The front matter has only `name: Old note`. What is the title? If it is empty, answer `empty`.",
+   "expected": "Old note"
+  },
+  {
+   "fact": "F5",
+   "ask": "The front matter has `name: Old` on the first line and `title: New` on the second. What is the title?",
+   "expected": "New"
+  },
+  {
+   "fact": "F6",
+   "ask": "The `title` field is 40 times `a`, then 5 spaces, then 39 times `b`. How many letters `b` does the title have?",
+   "expected": "39"
+  },
+  {
+   "fact": "F7",
+   "ask": "The `title` field is 70 times `a`, then a space, then 20 times `b`. How many letters `b` does the title have?",
+   "expected": "8"
+  },
+  {
+   "fact": "F8",
+   "ask": "The front matter is `title: 2026`, a number. What is the title? If it is empty, answer `empty`.",
+   "expected": "2026"
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The owner of the notes writes the titles; nobody else can."
+ },
+ "clauses": [
+  {
+   "id": "NOTE-5",
+   "op": "add",
+   "text": "The title helper SHALL return the title without white space at its ends and with every run of white space inside it, line breaks and tabs included, as one space.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "the title field is `  Two   words `",
+     "when": "the title is read",
+     "then": "`Two words`"
+    },
+    {
+     "case": "boundary",
+     "given": "the title field is `Two`, a line break, `words`",
+     "when": "the title is read",
+     "then": "`Two words`"
+    }
+   ]
+  },
+  {
+   "id": "NOTE-6",
+   "op": "add",
+   "text": "WHEN a title has more than 80 characters after its white space is tidied, the title helper SHALL return its first 79 characters followed by `…`, also when that cuts a word.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a title of 81 times `a`",
+     "when": "the title is read",
+     "then": "79 times `a`, then `…`"
+    },
+    {
+     "case": "boundary",
+     "given": "a title of 80 times `a`",
+     "when": "the title is read",
+     "then": "80 times `a`, unchanged"
+    },
+    {
+     "case": "boundary",
+     "given": "40 times `a`, 5 spaces, 39 times `b`",
+     "when": "the title is read",
+     "then": "40 times `a`, one space, 39 times `b`: 80 characters, unchanged"
+    },
+    {
+     "case": "boundary",
+     "given": "70 times `a`, a space, 20 times `b`",
+     "when": "the title is read",
+     "then": "70 times `a`, a space, 8 times `b`, then `…`"
+    }
+   ]
+  },
+  {
+   "id": "NOTE-7",
+   "op": "add",
+   "text": "WHERE a note has no `title` field and has a `name` field, the title helper SHALL use the value of `name` as the title, by the same rules.",
+   "verify": "example",
+   "from": "F4",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "front matter with only `name: Old note`",
+     "when": "the title is read",
+     "then": "`Old note`"
+    },
+    {
+     "case": "boundary",
+     "given": "`name: Old` on the first line and `title: New` on the second",
+     "when": "the title is read",
+     "then": "`New`"
+    }
+   ]
+  },
+  {
+   "id": "NOTE-8",
+   "op": "add",
+   "text": "IF the value of the field is a number, THEN the title helper SHALL return the number as text.",
+   "verify": "example",
+   "from": "F8",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "front matter with `title: 2026`",
+     "when": "the title is read",
+     "then": "`2026`"
+    }
+   ]
+  },
+  {
+   "id": "NOTE-2",
+   "op": "change",
+   "text": "IF the front matter of a note has neither a `title` nor a `name` field, THEN the title helper SHALL return an empty text.",
+   "verify": "example",
+   "from": "F4",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "front matter with only `draft: true`",
+     "when": "the title is read",
+     "then": "an empty text, 0 characters"
+    }
+   ],
+   "reason": "A note without a title now takes its name."
+  }
+ ]
+}

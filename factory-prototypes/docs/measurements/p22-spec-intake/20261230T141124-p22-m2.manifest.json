@@ -1,0 +1,778 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "bd6375006494100c240b38535792ba531b6059fb58a9073b6b51689bb2fb58cf",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "measurement": "m2",
+  "metrics": {
+    "before": {
+      "missing": 0.1789,
+      "probes": 95,
+      "recovered": {
+        "high": 0.8211,
+        "low": 0.6458,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 95,
+        "value": 0.7368
+      },
+      "wrong": 0.0842
+    },
+    "critic-1": {
+      "clauses_changed": 58,
+      "missing": 0.1368,
+      "more_than_at_the_start": {
+        "high": 0.1368,
+        "low": 0.0,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 190,
+        "value": 0.0632
+      },
+      "probes": 95,
+      "questions": 80,
+      "recovered": {
+        "high": 0.8617,
+        "low": 0.7273,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 95,
+        "value": 0.8
+      },
+      "specs": 12,
+      "specs_changed": 12,
+      "wrong": 0.0632
+    },
+    "critic-2": {
+      "clauses_changed": 59,
+      "missing": 0.1158,
+      "more_than_at_the_start": {
+        "high": 0.1721,
+        "low": 0.0102,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 190,
+        "value": 0.0842
+      },
+      "probes": 95,
+      "questions": 74,
+      "recovered": {
+        "high": 0.8925,
+        "low": 0.7423,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 95,
+        "value": 0.8211
+      },
+      "specs": 12,
+      "specs_changed": 12,
+      "wrong": 0.0632
+    },
+    "readers": {
+      "clauses_changed": 50,
+      "missing": 0.0632,
+      "more_than_at_the_start": {
+        "high": 0.2151,
+        "low": 0.0714,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 190,
+        "value": 0.1368
+      },
+      "probes": 95,
+      "questions": 178,
+      "recovered": {
+        "high": 0.9457,
+        "low": 0.7857,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 95,
+        "value": 0.8737
+      },
+      "specs": 12,
+      "specs_changed": 11,
+      "wrong": 0.0632
+    },
+    "rows": [
+      {
+        "changed": [
+          "FOOT-10",
+          "FOOT-11",
+          "FOOT-12",
+          "FOOT-5",
+          "FOOT-6",
+          "FOOT-7",
+          "FOOT-9"
+        ],
+        "idea": "superscript-text",
+        "questions": [
+          "FOOT-9, abuse: Is \"{{\" an escaped literal \"{\" (Python str.format reading) or two unclosed braces? With \"{{{{{{{{\", str.format gives the text \"{{{{\" and raises no error, but example e expects a ValueError. With \"{{{}}}\" the two readings also give different link text. Which one is meant?",
+          "FOOT-7, boundary: The option is \"[{0}]\" or \"[{n}]\". The text contains no literal \"{}\". Under FOOT-7 the link shows \"[{0}]\" as typed. Under str.format it shows \"[1]\" for {0}, or raises KeyError for {n}. What is the exact link text for each, or is an error raised and of what type?",
+          "FOOT-7, invalid: The option is \"*}\", a lone closing brace with no \"{\". FOOT-9 only covers an unclosed \"{\", so FOOT-7 would show \"*}\". str.format, however, raises ValueError \"Single '}' encountered\". Is \"*}\" shown, or does conversion stop with a ValueError?",
+          "FOOT-5, boundary: The option is \"{}-{}\" and the page has one footnote. Is every \"{}\" replaced, giving \"1-1\"? Or only the first, giving \"1-{}\"? Or is an error raised, as str.format raises IndexError? Please give the exact link text or the exact error type.",
+          "FOOT-9, boundary: The option is \"[{\". The page has no footnotes at all, or only undefined references such as \"Text[^x]\". Does conversion still stop with a ValueError, or is a page produced because no number is ever filled in? Is the error raised when the extension is created or only when a reference is rendered?",
+          "FOOT-6, boundary: SUPERSCRIPT_TEXT is explicitly set to None, or to a non-string such as 5. Is None treated as \"not set\", giving \"{}\"? Does 5 show \"5\" on every reference, or does it raise an error? If it raises, of what type?",
+          "FOOT-6, failure: Example d describes the result with \"e.g. \\\"1\\\"\" and \"only the ids change\". With UNIQUE_IDS True, what is the exact <sup> HTML for \"Text[^a]\\n\\n[^a]: One.\" on the second page converted without reset? Please give the full element, including the changed id and href values and the link text.",
+          "FOOT-5, normal: Example a quotes HTML only for the first reference, with \"e.g.\". What is the exact full HTML output of the paragraph holding both references, so that the second reference's element (id fnref:b, href #fn:b, text [2]) is settled?"
+        ],
+        "recovered": 0.875,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "FOOT-13",
+          "FOOT-14",
+          "FOOT-5"
+        ],
+        "idea": "superscript-text",
+        "questions": [
+          "FOOT-9, boundary: The clause does not say when the ValueError is raised. Example FOOT-5 f says it happens when \"filling in the number fails\", so at conversion. FOOT-9 f says it happens when the extension is set up. Take SUPERSCRIPT_TEXT \"[{\" and the page \"Plain text.\" with no footnote references. Must makeExtension / Markdown(...) raise at once, or only when a reference is filled in, so that this page converts without error?",
+          "FOOT-8, abuse: FOOT-8 forbids treating the option's text as HTML but does not say whether it may be treated as Markdown. Take SUPERSCRIPT_TEXT \"*{}*\" or \"`{}`\" with one footnote. Must the link text be literally \"*1*\" (or \"`1`\"), or may later inline patterns turn it into <em>1</em> (or <code>1</code>)?",
+          "FOOT-8, boundary: The clause says \"<\", \">\" and \"&\" are shown \"as typed\". Take SUPERSCRIPT_TEXT \"&dagger;{}\". Must the HTML contain \"&amp;dagger;1\", so the reader sees the literal \"&dagger;1\"? Or is an entity reference passed through so the reader sees \"\u20201\"?",
+          "FOOT-5, boundary: The clause does not say whether whitespace in the option is kept. Take SUPERSCRIPT_TEXT \" {} \" (spaces before and after). Is the link text exactly \" 1 \" with both spaces kept, or is the value stripped to \"1\"?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "FOOT-10",
+          "FOOT-13",
+          "FOOT-14",
+          "FOOT-5",
+          "FOOT-6",
+          "FOOT-7",
+          "FOOT-8"
+        ],
+        "idea": "superscript-text",
+        "questions": [
+          "FOOT-5, boundary: Given SUPERSCRIPT_TEXT is \"({})\" and the page defines 10 footnotes, each referenced once, when the page is converted: what is the exact result? Three readers of the specification answered: (1) through (10) | (1) through (10) | (1) through (10). The example says: the reference to the tenth footnote shows \"(10)\"",
+          "FOOT-5, invalid: Given SUPERSCRIPT_TEXT is \"[{}]\" and the page has \"Text[^x]\" with no definition for x, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference stays as typed: \"Text[^x]\" (FOOT-3), the option is not applied",
+          "FOOT-5, abuse: Given SUPERSCRIPT_TEXT is \"<script>alert(1)</script>{}\" and the page has one footnote, when the page is converted: what is the exact result? Three readers of the specification answered: <script>alert(1)</script>1 shown as literal text, not markup | <script>alert(1)</script>1 | <script>alert(1)</script>1 shown literally as text. The example says: the link text is \"&lt;script&gt;alert(1)&lt;/script&gt;1\"; no script element is produced",
+          "FOOT-5, boundary: Given SUPERSCRIPT_TEXT is \"{}-{}\" and the page is \"Text[^a]\\n\\n[^a]: One.\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: <sup id=\"fnref:a\"><a class=\"footnote-ref\" href=\"#fn:a\">1-1</a></sup>",
+          "FOOT-6, invalid: Given SUPERSCRIPT_TEXT is not set and the page is \"Text[^x]\" with no definition for x, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference stays as typed: \"Text[^x]\"",
+          "FOOT-6, abuse: Given SUPERSCRIPT_TEXT is not set and the page is \"Text[^<b>x</b>]\\n\\n[^<b>x</b>]: One.\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference text is \"1\"; the label's markup is not shown as link text",
+          "FOOT-6, failure: Given SUPERSCRIPT_TEXT is not set, UNIQUE_IDS is True, and the same Markdown instance converts \"Text[^a]\\n\\n[^a]: One.\" a second time without reset, when the second page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the text of the reference's link is exactly \"1\"; the id and href values follow UNIQUE_IDS as today and are not part of this rule",
+          "FOOT-7, failure: Given SUPERSCRIPT_TEXT is \"*\" and the page is \"Text[^x]\" with no definition for x, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference stays as typed: \"Text[^x]\"; no \"*\" is shown",
+          "FOOT-7, abuse: Given SUPERSCRIPT_TEXT is \"<script>alert(1)</script>\" and the page has one footnote, when the page is converted: what is the exact result? Three readers of the specification answered: <script>alert(1)</script> shown as literal text, not markup | <script>alert(1)</script> | <script>alert(1)</script> shown literally as text. The example says: the link text is \"&lt;script&gt;alert(1)&lt;/script&gt;\"; no script element is produced",
+          "FOOT-8, normal: Given SUPERSCRIPT_TEXT is \"<b>{}</b>\" and the page has one footnote, when the page is converted: what is the exact result? Three readers of the specification answered: <b>1</b> shown as literal text, not markup | <b>1</b> | <b>1</b> shown literally as text. The example says: the link text in the HTML is \"&lt;b&gt;1&lt;/b&gt;\", so the reader sees \"<b>1</b>\" literally",
+          "FOOT-8, abuse: Given SUPERSCRIPT_TEXT is \"<img src=x onerror=alert(1)>{}\" and the page has one footnote, when the page is converted: what is the exact result? Three readers of the specification answered: <img src=x onerror=alert(1)>1 shown as literal text, not markup | <img src=x onerror=alert(1)>1 | <img src=x onerror=alert(1)>1 shown literally as text. The example says: the link text in the HTML is \"&lt;img src=x onerror=alert(1)&gt;1\"; no img element is produced",
+          "FOOT-8, failure: Given SUPERSCRIPT_TEXT is \"<{}>\" and the page is \"Text[^x]\" with no definition for x, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference stays as typed: \"Text[^x]\"; the option's text does not appear",
+          "FOOT-10, failure: Given SUPERSCRIPT_TEXT is \"{{{}}}\" and the page is \"Text[^x]\" with no definition for x, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference stays as typed: \"Text[^x]\"; no \"{\" or \"}\" is added",
+          "FOOT-10, abuse: Given SUPERSCRIPT_TEXT is \"{{<script>}}{}\" and the page has one footnote, when the page is converted: what is the exact result? Three readers of the specification answered: {<script>}1 shown as literal text, not markup | {<script>}1 | {<script>}1 shown literally as text. The example says: the link text in the HTML is \"{&lt;script&gt;}1\"; no script element is produced",
+          "FOOT-12, boundary: Given SUPERSCRIPT_TEXT is None and the page is \"Text[^a]\\n\\n[^a]: One.\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: no error; None counts as not set: <sup id=\"fnref:a\"><a class=\"footnote-ref\" href=\"#fn:a\">1</a></sup>",
+          "FOOT-13, abuse: Given SUPERSCRIPT_TEXT is \"*}\" passed as FootnoteExtension(SUPERSCRIPT_TEXT='*}') instead of through extension_configs, when FootnoteExtension(SUPERSCRIPT_TEXT='*}') is called: what is the exact result? Three readers of the specification answered: ValueError | the spec does not say | ValueError. The example says: a ValueError is raised by that call; no extension object is returned",
+          "FOOT-14, failure: Given SUPERSCRIPT_TEXT is \"`{}`\" and the page is \"Text[^x]\" with no definition for x, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the reference stays as typed: \"Text[^x]\"; no backticks or code element are added",
+          "FOOT-14, abuse: Given SUPERSCRIPT_TEXT is \"[x](javascript:alert(1)){}\" and the page has one footnote, when the page is converted: what is the exact result? Three readers of the specification answered: [x](javascript:alert(1))1 | [x](javascript:alert(1))1 | [x](javascript:alert(1))1 shown literally as text. The example says: the link text is \"[x](javascript:alert(1))1\"; no extra a element and no javascript: href is produced",
+          "FOOT-5, boundary: Given SUPERSCRIPT_TEXT is \"[{}]\" and the page is \"Text[^b] more[^a]\\n\\n[^a]: One.\\n[^b]: Two.\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say."
+        ],
+        "recovered": 0.75,
+        "stage": "readers"
+      },
+      {
+        "changed": [
+          "FRONT-2"
+        ],
+        "idea": "title-tidy",
+        "questions": [
+          "FRONT-1, boundary: Which characters count as white space? For the title \"My\\u00A0notes\\u200Bhere\\u2028end\" (no-break space, zero-width space, line separator), is each of these collapsed to a single space? JavaScript's \\s covers U+00A0 and U+2028 but not U+200B, while an ASCII-only reading covers none of them.",
+          "FRONT-2, boundary: Does a \"visible character\" mean a code point or a user-perceived character (grapheme cluster)? Take a title of 78 letters \"a\" followed by 5 family emoji \"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\" (each made of 5 code points). Should the result be 78 \"a\" + one whole \"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\" + \"\u2026\", or should the cut fall inside the ZWJ sequence? Should skin-tone emoji such as \"\ud83d\udc4d\ud83c\udffd\" also count as one character?",
+          "FRONT-2, boundary: How do combining marks count? For a title of 79 letters \"e\" where each is written as \"e\" + U+0301 (combining acute), is the length 79, so the title is unchanged, or 158, so it is cut, possibly between a letter and its accent?",
+          "FRONT-2, boundary: When the 79th visible character is a space, is that space kept before the ellipsis? Example: 78 letters \"a\", a space, then 10 letters \"b\". Is the result 78 \"a\" + \" \u2026\" (a space before \"\u2026\"), or is the trailing space removed so the result is 78 \"a\" + \"\u2026\"? Should the helper also avoid cutting inside a word?",
+          "FRONT-3, boundary: When a `title` field exists but is empty or holds only white space, and a `name` field exists, which value is used? Example: front matter \"title: \\\"  \\\"\\nname: Old\". Under the literal reading the title field exists, so the result is \"\". Under the intended reading it may fall back to \"Old\". The same question applies to \"title:\" with a null value.",
+          "FRONT-3, invalid: What does the helper return when `name` (or `title`) is readable but is not a scalar? Examples: \"name: [a, b]\", \"name: {x: 1}\", or \"name: true\". Should the result be \"\", a text form such as \"a,b\" or \"[object Object]\", or \"true\"? Does such a value count as front matter that \"cannot be read\" under FRONT-4?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "FRONT-1",
+          "FRONT-2",
+          "FRONT-3",
+          "FRONT-4",
+          "FRONT-5",
+          "FRONT-6",
+          "FRONT-7"
+        ],
+        "idea": "title-tidy",
+        "questions": [
+          "FRONT-1, boundary: Which characters count as white space? For the title \"A\\u00A0\\u00A0B\" (two no-break spaces), \"A\\u2028B\" (line separator) or \"A\\u200BB\" (zero-width space), should the result be \"A B\", or should the title stay unchanged?",
+          "FRONT-2, boundary: Do invisible characters count as visible characters? Take a title of 80 letters \"a\" with one zero-width space (U+200B) or one soft hyphen (U+00AD) between two of the letters. Is it 80 or 81 characters long? Does it get \"\u2026\"?",
+          "FRONT-3, boundary: Does a `title` field that is present but empty count as having a title? Take the front matter \"title: \\\"\\\"\\nname: Old\", \"title:\\nname: Old\" (null) or \"title: \\\"   \\\"\\nname: Old\". Is the result \"\" or \"Old\"?",
+          "FRONT-2, invalid: Example c shows only an integer. What exact text should other non-text titles give? Take \"title: 2026.50\", \"title: 1e3\", \"title: true\", \"title: 2026-01-05\" (a YAML date) and \"title: [a, b]\" (a list). Give the exact string for each: for example, should 2026.50 give \"2026.5\" or \"2026.50\", and should the list give \"\" or something else?",
+          "FRONT-3, invalid: If `title` is present but is a list or map, does the helper fall back to `name`? Take the front matter \"title: {a: 1}\\nname: Old\". Is the result \"Old\", \"\", or some text form of the map?",
+          "FRONT-4, failure: Is front matter with a duplicate key unreadable? Take \"title: A\\ntitle: B\". Should the result be \"\" because it cannot be read, \"A\", or \"B\"?",
+          "FRONT-2, boundary: Does FRONT-2 shorten a title taken from the `name` field the same way it shortens one from `title`? For the front matter \"name:\" followed by 100 letters \"a\", is the result 79 letters \"a\" followed by \"\u2026\", or all 100 letters?",
+          "FRONT-4, boundary: What happens when a note has no front matter block at all, which is different from an empty block? Take a note whose text is just \"# Heading\\nbody\". Should the result be \"\", or should the helper take a title from somewhere else?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "FRONT-2",
+          "FRONT-4",
+          "FRONT-7",
+          "FRONT-8"
+        ],
+        "idea": "title-tidy",
+        "questions": [
+          "FRONT-2, normal: Given a title of 100 letters \"a\", when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026. The example says: 79 letters \"a\" followed by \"\u2026\" (80 characters in all)",
+          "FRONT-2, boundary: Given a title of exactly 80 letters \"a\", when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa. The example says: the same 80 letters \"a\", unchanged, with no \"\u2026\"",
+          "FRONT-2, abuse: Given a title of 78 letters \"a\" followed by 5 emoji \"\ud83d\udc4d\ud83c\udffd\" (thumbs up with skin tone, 2 code points each), when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\udc4d\ud83c\udffd\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\udc4d\ud83c\udffd\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\udc4d\ud83c\udffd\u2026. The example says: 78 letters \"a\", one whole \"\ud83d\udc4d\ud83c\udffd\", then \"\u2026\" (80 visible characters, no broken symbol)",
+          "FRONT-2, boundary: Given a title of 78 letters \"a\" followed by 5 family emoji, each made of man, woman and girl joined by zero-width joiners (5 code points each), when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u2026. The example says: 78 letters \"a\", one whole family emoji (all 5 code points), then \"\u2026\"",
+          "FRONT-2, boundary: Given a title of 78 letters \"a\", one space, then 10 letters \"b\", when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa \u2026. The example says: 78 letters \"a\", one space, then \"\u2026\" (the space is kept and no word boundary is looked for)",
+          "FRONT-2, boundary: Given a title of 80 letters \"a\" with one zero-width space (U+200B) between the 40th and 41st letter (81 characters, as hidden characters count), when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u200baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u200baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u200baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026. The example says: the first 79 characters (40 \"a\", the zero-width space, 38 \"a\") followed by \"\u2026\"",
+          "FRONT-3, boundary: Given the front matter \"draft: true\" (neither title nor name), when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\"",
+          "FRONT-3, boundary: Given the front matter \"name: \" followed by 100 letters \"a\" (no title), when the list title is asked for: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026. The example says: 79 letters \"a\" followed by \"\u2026\" (a name is shortened like a title)",
+          "FRONT-4, boundary: Given an empty front matter \"\", when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\"",
+          "FRONT-4, abuse: Given the front matter \"- just\\n- a list\" (readable, but not fields), when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\"",
+          "FRONT-4, failure: Given the front matter \"title: A\\ntitle: B\" (a key written twice), when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\" and no error",
+          "FRONT-4, boundary: Given a note with no front matter block, only \"# Heading\\nbody\", so the front matter given to the helper is \"\", when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\" (the heading is not used)",
+          "FRONT-5, boundary: Given the front matter \"name: [a, b]\" (no title), when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\"",
+          "FRONT-5, invalid: Given the front matter \"title: true\", when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"true\"",
+          "FRONT-5, abuse: Given the front matter \"title: [[[a]]]\\nname: {x: [1, 2]}\", when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\" (never \"a\" and never \"[object Object]\")",
+          "FRONT-6, invalid: Given the front matter \"title: \\\"\\\"\" (no name), when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\" (never \"null\")",
+          "FRONT-6, abuse: Given the front matter \"title: \\\"\\\\n\\\\t \\\\n\\\"\\nname: \\\"\\\\n\\\"\" (both only white space), when the list title is asked for: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"\"",
+          "FRONT-7, abuse: Given the front matter \"title: \" followed by 120 digits \"9\", when the list title is asked for: what is the exact result? Three readers of the specification answered: 9999999999999999999999999999999999999999999999999999999999999999999999999999999\u2026 | 9999999999999999999999999999999999999999999999999999999999999999999999999999999\u2026 | 999999999999999999999999999999999999999999999999999999999999999999999999999999\u2026. The example says: 79 digits \"9\" followed by \"\u2026\" (not \"1e+120\")",
+          "FRONT-2, boundary: Given a title of exactly 81 letters \"a\", when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026.",
+          "FRONT-2, abuse: Given a title of 79 letters \"a\" followed by 3 flag emoji \"\ud83c\uddeb\ud83c\uddf7\" (each two regional indicator code points), when it is prepared for the note list: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026."
+        ],
+        "recovered": 0.875,
+        "stage": "readers"
+      },
+      {
+        "changed": [
+          "TBL-5",
+          "TBL-7",
+          "TBL-8"
+        ],
+        "idea": "table-short-rows",
+        "questions": [
+          "TBL-7, normal: Example b uses use_align_attribute=True and expects align=\"center\". TBL-2 says alignment is given with a `style` attribute, and not_part_of_it excludes new configuration options. Is use_align_attribute an existing option that may override TBL-2? If not, is example b meant to be dropped, or should its result be <td style=\"text-align: center;\"></td>?",
+          "TBL-7, invalid: In example d, is \"--|-:-\" a valid line of dashes under TBL-1 at all? If a colon in the middle makes it not a line of dashes, then \"a | b\\n--|-:-\\n1\" is not a table and the output is a paragraph, not the row the example shows. Which is meant? If it is a table, does \"-:-\" count as an unaligned column in every case, for example for the header cell?",
+          "TBL-5, boundary: With \"a | b\\n--|--|--:\\n1\", the line of dashes has three columns but the header row has two. Is the number of cells taken from the header row, giving two cells with the third column and its right alignment dropped? Or is it taken from the line of dashes, giving three cells? Is the header row itself filled or cut to match?",
+          "TBL-6, abuse: When a cell beyond the header count holds markup with side effects elsewhere on the page, should that cell be parsed at all? For example, \"a\\n--\\n1 | [^n]\" with the footnotes extension and a definition of [^n]. Should the footnote still appear in the footnote list, or only when it is referenced from a shown cell?",
+          "TBL-8, boundary: Does 'no rows after the line of dashes' also cover a header and line of dashes followed by a blank line and then more text, such as \"a | b\\n--|--\\n\\nText\"? In that case, should the placeholder row be shown, with \"Text\" as a separate paragraph? Or should \"Text\" be treated as a row?"
+        ],
+        "recovered": 0.8571,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "ABBR-5",
+          "ABBR-6"
+        ],
+        "idea": "abbr-first-only",
+        "questions": [
+          "ABBR-5, abuse: Example e marks neither occurrence of \"`HTML` then HTML\": the occurrence in code, which is never marked, still counts as the first. The clause says the first occurrence is the one put in `<abbr>`, which reads as the first markable occurrence; under that reading the second HTML would be marked. Which does the person mean? Should an occurrence that cannot be marked use up the first mark?",
+          "ABBR-5, boundary: For \"<div>HTML</div>\\n\\nHTML here\\n\\n*[HTML]: Hyper Text Markup Language\", and for inline HTML such as \"<span>HTML</span> then HTML\", does the occurrence in raw HTML count as the first, like code in example e, so that the later HTML stays plain? Or is the paragraph occurrence marked?",
+          "ABBR-5, boundary: With the footnotes extension, take \"Text[^1] and HTML.\\n\\n[^1]: About HTML.\\n\\n*[HTML]: Hyper Text Markup Language\". Is 'reading order of the page' the order in the source or the order in the output HTML, where footnotes come last? Which HTML is marked?",
+          "ABBR-5, boundary: For \"![HTML logo](x.png) [HTML](u) and HTML\\n\\n*[HTML]: Hyper Text Markup Language\", does the occurrence in the image alt text count as the first? Is the occurrence inside the link text marked as `<a href=\"u\"><abbr \u2026>HTML</abbr></a>`? Please quote the exact output.",
+          "ABBR-6, invalid: Is first_only: None treated as 'not set' (mark every occurrence), or does it stop with a ValueError? Are string values such as \"yes\", \"on\", \"1\", \"no\" and \"off\" accepted as booleans? Example d only shows that \"maybe\" fails.",
+          "ABBR-6, invalid: Example c with first_only: \"maybe\" belongs to a clause that applies only WHERE first_only is not set, but here the option is set to an invalid value. Is this example meant to be part of ABBR-5 only? Or does ABBR-6 also govern invalid values?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "LINK-5",
+          "LINK-6",
+          "LINK-8",
+          "LINK-9"
+        ],
+        "idea": "autolink-schemes",
+        "questions": [
+          "LINK-8, normal: For the page text <urn:foo>, example a only says there is no <a> element. Should the output be <p>&lt;urn:foo&gt;</p> (shown as typed, like LINK-7), or should the converter keep today's handling, where the text is read as an HTML tag and either disappears or passes through as raw <urn:foo>? Please quote the exact output.",
+          "LINK-8, boundary: For the page text <ssh:/example.org>, example b again only says there is no <a> element. What exact output is wanted? Is it <p>&lt;ssh:/example.org&gt;</p>, or the raw tag passed through, or nothing?",
+          "LINK-6, abuse: For the page text <java&#115;cript://alert(1)>, what is the exact output? Should the entity stay escaped as &amp;#115;, giving <p>&lt;java&amp;#115;cript://alert(1)&gt;</p>? Or should it pass through as &#115;, so that the browser shows 'javascript'? Also, which clause refuses it: LINK-6, by decoding the entity, or LINK-7, because '&', '#' and ';' are not allowed in a scheme?",
+          "LINK-6, boundary: For the page text <javascript:alert(1)> or <data:text/html,x>, where no '//' follows the colon, LINK-6 says to show it as plain text with its angle brackets. LINK-8 only says not to show it as a link. Does LINK-6 also cover blocked schemes without '//', and must the output be exactly <p>&lt;javascript:alert(1)&gt;</p>?",
+          "LINK-5, boundary: For the page text <ssh://example.org/a b>, which has a space inside the angle brackets, should it become a link? If it should, does the href keep the space or encode it as %20? Is it instead shown as text, or read as an HTML tag?",
+          "LINK-5, boundary: For the page text <ssh://>, which has nothing after '://', should it become <p><a href=\"ssh://\">ssh://</a></p>, or should it not be a link?",
+          "LINK-5, abuse: For the page text <ssh://a&b<c>, how must '&' and '<' be escaped in the href and in the link text? For example, is it href=\"ssh://a&amp;b&lt;c\"? Or does the address end at the inner '<'?",
+          "LINK-5, normal: Does the address text in the link pass through entity decoding? For example, should <ssh://x&amp;y> give href=\"ssh://x&amp;y\" and link text 'x&y', or should it give href=\"ssh://x&amp;amp;y\"?"
+        ],
+        "recovered": 0.875,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "PREV-10",
+          "PREV-11",
+          "PREV-12",
+          "PREV-13",
+          "PREV-4",
+          "PREV-5",
+          "PREV-7",
+          "PREV-8",
+          "PREV-9"
+        ],
+        "idea": "text-preview",
+        "questions": [
+          "PREV-7, abuse: In Python, True is an instance of int, so by the clause text preview(\"Hello\", limit=True) is allowed and works as limit=1, returning \"\u2026\". Example e says TypeError is raised. Which is meant? Should bool values be rejected even though they are ints?",
+          "PREV-5, boundary: For text = \"Use `&amp;` here\", CORE-3 says code is shown letter for letter, which gives \"Use &amp; here\". PREV-5 says character references are decoded, which gives \"Use & here\". Which result is meant?",
+          "PREV-5, invalid: Are references without a semicolon decoded? For example, for text = \"&copy 2024 and &#169; too\", is the result \"\u00a9 2024 and \u00a9 too\", \"&copy 2024 and \u00a9 too\", or something else? Python's html.unescape decodes \"&copy\" even without the semicolon.",
+          "PREV-4, boundary: What counts as a word end: only a position before whitespace, or also a position before or after punctuation? For text = \"One, two-three four\" with limit=9, is the result \"One,\u2026\", \"One, two\u2026\", or \"One, two-\u2026\"? Example e treats \"dots\u2026\" as one word; please confirm that only whitespace separates words.",
+          "PREV-1, boundary: How is \"on one line\" made? For text = \"A  \\tb\\nc  \\nd\" (several spaces, a tab, and a trailing two-space hard break), is the result \"A b c d\", or is the inner whitespace kept as is, with only newlines turned into spaces?",
+          "PREV-6, invalid: preview(\"Hello\", limit=-1.5) breaks both PREV-6 (0 or less) and PREV-7 (not an int). Which exception is raised: TypeError or ValueError? Likewise, which is raised for preview(None, limit=0)?",
+          "PREV-2, boundary: Are characters counted as Python str code points? For a paragraph of 160 visible characters that includes combining accents or emoji with skin-tone modifiers, does the limit count code points or visible characters? May the cut split a character that is made of several code points?",
+          "PREV-1, normal: How do images and backslash escapes appear in the plain text? For text = \"See ![a cat](cat.png) and \\\\*stars\\\\*\", is the result \"See a cat and *stars*\", \"See  and *stars*\", or something else?"
+        ],
+        "recovered": 1.0,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "TOC-5",
+          "TOC-7",
+          "TOC-9"
+        ],
+        "idea": "toc-class",
+        "questions": [
+          "TOC-5, boundary: With toc_class=\"  theme-toc   sidebar \" (leading, repeated and trailing spaces) and the text \"[TOC]\\n\\n# Header 1\", does the box start with `<div class=\"  theme-toc   sidebar \">` (exactly as written), or with `<div class=\"theme-toc sidebar\">` (classes split on spaces and joined in order)? The clause asks for both readings at once.",
+          "TOC-7, boundary: With toc_class=\"   \" (spaces only), is the value empty text under TOC-7, so the box starts with `<div class=\"\">`, or is it set under TOC-5 and kept exactly as written, so the box starts with `<div class=\"   \">`?",
+          "TOC-9, boundary: Is toc_class=None meant to be treated as 'not set', so TOC-6 gives `<div class=\"toc\">`, or as a non-text value that raises `TypeError: toc_class must be a string, got NoneType`? This matters when a config file such as mkdocs.yml has `toc_class:` with no value, which arrives as None. Example TOC-9 b chooses the error. Please confirm that the person means this.",
+          "TOC-5, abuse: With toc_class='a&b<c>' and the text \"[TOC]\\n\\n# Header 1\", what is the exact opening tag? For example `<div class=\"a&amp;b&lt;c&gt;\">`. Example d only shows how quotes are escaped."
+        ],
+        "recovered": 0.75,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "ABBR-1",
+          "ABBR-10",
+          "ABBR-11",
+          "ABBR-12",
+          "ABBR-6",
+          "ABBR-8",
+          "ABBR-9"
+        ],
+        "idea": "abbr-glossary",
+        "questions": [
+          "ABBR-9, boundary: The clause says only an 'empty title' is ignored. Example c also treats '   ' (only spaces) as empty. Is a title that is only whitespace (spaces, tabs, newlines) empty for this clause? Is a title with surrounding spaces, such as ' Hyper Text ', trimmed before it is used, or kept as written?",
+          "ABBR-4, failure: Examples raise `ValueError: abbr glossary: invalid abbreviation ...` for '' and 'HT\\ML', but no clause says which glossary keys are valid. What happens with each of these keys: 'Web API' (contains a space), 'A]B', 'C++' and a non-text key such as 5? Is each one accepted, rejected with ValueError, or rejected with TypeError?",
+          "ABBR-9, boundary: With glossary {'HTML': \"''\"} (the two-character title of two single quotes), the page `HTML` is converted. Does this switch the abbreviation off, as a page line `*[HTML]: ''` would under ABBR-1/ABBR-8? Or does it give the exact output `<p><abbr title=\"''\">HTML</abbr></p>`?",
+          "ABBR-1, boundary: The clause says text 'is not exactly `''`'. For each of these page lines, does it switch the abbreviation off or set an ordinary title: `*[HTML]: \"\"` (two double quotes), `*[HTML]: ''` followed by trailing spaces, and `*[HTML]:   ''` with extra spaces before the quotes?",
+          "ABBR-6, invalid: If the glossary option is passed explicitly as None, does that count as 'not given', so the output is unchanged? Or is it not a mapping, so `TypeError: abbr glossary must be a mapping of abbreviation to title` is raised?",
+          "ABBR-9, failure: Example e gives the TypeError text for a None title. Does the same error, with the same message, apply to other non-text titles such as 5 or b'Hyper'? If two entries are invalid in different ways, which error is raised first?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-1"
+      },
+      {
+        "changed": 5,
+        "idea": "align-attribute",
+        "questions": 8,
+        "recovered": 0.8571,
+        "stage": "critic-1"
+      },
+      {
+        "changed": 5,
+        "idea": "permalink-leading",
+        "questions": 6,
+        "recovered": 0.875,
+        "stage": "critic-1"
+      },
+      {
+        "changed": 8,
+        "idea": "expense-rates",
+        "questions": 8,
+        "recovered": 0.4444,
+        "stage": "critic-1"
+      },
+      {
+        "changed": 4,
+        "idea": "forget-member",
+        "questions": 7,
+        "recovered": 0.875,
+        "stage": "critic-1"
+      },
+      {
+        "changed": [
+          "TBL-5",
+          "TBL-6"
+        ],
+        "idea": "table-short-rows",
+        "questions": [
+          "TBL-6, boundary: The header row decides whether the outer `|` are borders (example c), but does it decide this for each body row too? Take \"a | b\\n--|--\\n| 1 | 2\": the header has no border and the row starts with `|`. One reading treats the leading `|` as a border, giving cells \"1\" and \"2\". The other reading gives cells \"\", \"1\" and \"2\" and drops \"2\" under TBL-6, so the row is \"<td></td><td>1</td>\". Which body row is meant? Quote it exactly.",
+          "TBL-6, boundary: What if the header has borders and the body row does not? Take \"| a | b |\\n|--|--|\\n1 | 2 | 3\". Is the row read as three cells and cut to \"1\" and \"2\"? Or does the missing leading `|` change how the row is split? Give the exact body row.",
+          "TBL-5, boundary: How many cells does a header row with an empty last cell have? Take \"a | \\n--|--\\n1\": the header has no leading `|` and ends in `|` followed by a space. Do the header row and the line of dashes both count two columns, so a table is made and the row \"1\" gets one added cell? Or is no table made? Give the exact output."
+        ],
+        "recovered": 0.8571,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "ABBR-5",
+          "ABBR-8"
+        ],
+        "idea": "abbr-first-only",
+        "questions": [
+          "ABBR-5, boundary: Does an occurrence inside a longer word or a longer abbreviation count? Take the page \"HTML5 and HTML\\n\\n*[HTML]: Hyper Text Markup Language\\n*[HTML5]: HTML version 5\". Is the plain HTML after 'and' marked, or has the 'HTML' inside HTML5 already used up the mark? The same question applies to \"XHTML then HTML\".",
+          "ABBR-5, boundary: Do the title attributes that the extension itself writes count as occurrences? Take the page \"XML then HTML\\n\\n*[XML]: like HTML\\n*[HTML]: Hyper Text Markup Language\". The finished page shows `title=\"like HTML\"` before the plain HTML. Is that HTML marked?",
+          "ABBR-5, boundary: Is the list of places that are never marked (code, raw HTML, image alt text) complete? Does a link title count as an occurrence? Take the page \"[x](u \\\"HTML\\\") then HTML\\n\\n*[HTML]: Hyper Text Markup Language\". Is the plain HTML marked?",
+          "ABBR-5, boundary: Inside raw HTML, do attribute values and tag contents count as occurrences, or only visible text? Take the page \"<img src=\\\"HTML.png\\\"> then HTML\\n\\n*[HTML]: Hyper Text Markup Language\". Is the plain HTML marked?",
+          "ABBR-5, boundary: Other extensions can place generated text earlier in the finished page than its source. How is that counted? With the toc extension on, take the page \"[TOC]\\n\\n# About HTML\\n\\n*[HTML]: Hyper Text Markup Language\". Which HTML is marked: the one in the table of contents, the one in the heading, or both?",
+          "ABBR-5, invalid: ABBR-6's reason says that ABBR-5 handles invalid values, but ABBR-5's text says nothing about them, and nothing lists the values that turn the option on. Do the strings \"yes\", \"on\", \"true\" and \"1\" turn it on? Does a non-string value such as 2 also stop with ValueError, and if so, with exactly what message?",
+          "ABBR-5, boundary: Does matching ignore case for counting? Take the page \"html then HTML\\n\\n*[HTML]: Hyper Text Markup Language\". Does the lowercase 'html' use up the mark?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "ABBR-10",
+          "ABBR-11",
+          "ABBR-12",
+          "ABBR-13",
+          "ABBR-14",
+          "ABBR-15",
+          "ABBR-4",
+          "ABBR-8"
+        ],
+        "idea": "abbr-glossary",
+        "questions": [
+          "ABBR-10, boundary: Example b expects `C++` to be wrapped, but the clause does not say how word boundaries work for an abbreviation that starts or ends with a non-word character. A plain `\\b` check fails after `+`. With glossary {'C++': 'C plus plus'}, which of these should be wrapped: `C++` at the end of the page, `C++x`, `xC++`, `C++.`? Also, should this example be moved under ABBR-4? ABBR-10 is about errors, not matching.",
+          "ABBR-10, failure: What is the exact form of the abbreviation in the error message when it contains a backslash? ABBR-8 e shows `'HT\\ML'` with one backslash. ABBR-12 d shows `'HT\\\\ML'` with two. For the Python key 'HT' + one backslash + 'ML', is the name shown with repr() (backslash doubled) or as raw text?",
+          "ABBR-10, invalid: What counts as 'a mapping'? Should these be accepted or raise the TypeError: collections.OrderedDict, types.MappingProxyType, a custom collections.abc.Mapping that is not a dict, and a list of pairs [('HTML', 'Hyper Text')]?",
+          "ABBR-10, boundary: Is an abbreviation made only of whitespace, such as ' ', 'empty' and so rejected with `ValueError: abbr glossary: invalid abbreviation ' '`? And is ' HTML ' (leading and trailing spaces) used as is, trimmed to 'HTML', or rejected?",
+          "ABBR-4, boundary: With glossary {'API': 'Application Programming Interface', 'Web API': 'Web Application Programming Interface'} and the page `Web API`, is the whole of `Web API` wrapped, only `API`, or both nested? Does the answer depend on the order of the keys in the glossary?",
+          "ABBR-8, boundary: A page has both `*[HTML]: ''` and a later `*[HTML]: Hyper Text`, or the same two lines in the reverse order. Is `HTML` switched off or given a title? Does the last definition win, or does the switch-off always win?",
+          "ABBR-11, boundary: With glossary {'HTML': 'Hyper\\nText'} (a newline inside the title, which a page definition cannot contain), what is the exact output for the page `HTML`? Is the newline kept in the title attribute, turned into a space, or is the entry rejected?",
+          "ABBR-12, boundary: ABBR-9 ignores an empty glossary title, and ABBR-12 treats `''` as a switch-off. Is there any difference between the two in the result? For example, with glossary {'HTML': \"''\"} and the page `HTML\\n\\n*[HTML]: Hyper Text`, example e says the page wins. Is that also true when the page's own line is not a valid definition?"
+        ],
+        "recovered": 0.875,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "LINK-10",
+          "LINK-5",
+          "LINK-8",
+          "LINK-9"
+        ],
+        "idea": "autolink-schemes",
+        "questions": [
+          "LINK-5, boundary: Example f makes <ssh://example.org/a b> a link with the space kept. LINK-5 also matches http://, which LINK-1 already covers. For <http://example.org/a b>, should the output also be a link with the space kept, or should it stay as it is today? If the two schemes differ, which clause decides for http, https, ftp and ftps?",
+          "LINK-5, boundary: The page text is <ssh://user@example.org>. LINK-5 makes it a link to ssh://user@example.org. LINK-2 could also read it as a mail address and make a mail link. Which one applies, and what is the exact output?",
+          "LINK-8, normal: LINK-8 says an address with a colon not followed by \"//\" is passed through as an HTML tag. For <mailto:me@example.org>, does LINK-8 override LINK-2, or does it stay a mail link as today? not_part_of_it says mail handling does not change.",
+          "LINK-5, abuse: Example h shows that a \"<\" inside the address stops it from becoming a link, but the clause gives no list of characters that end or forbid an address. For <ssh://a>b>, is the output a link to ssh://a followed by the text b&gt;, or something else? Which characters (\"<\", \">\", tab, line break) stop a match?",
+          "LINK-9, boundary: LINK-9 doubles an existing character code, so <ssh://x&amp;y> gives href=\"ssh://x&amp;amp;y\". The clause covers every scheme followed by \"://\", so it also covers http. Should <http://x&amp;y> change in the same way, even if http links today keep the character code as written?",
+          "LINK-5, abuse: Example e escapes the quote mark as &quot; in href but leaves it raw in the link text. Should \">\" and \"'\" inside the address follow the same rule? Please give the exact output for <ssh://a'b>."
+        ],
+        "recovered": 0.875,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "TOC-5",
+          "TOC-7",
+          "TOC-9"
+        ],
+        "idea": "toc-class",
+        "questions": [
+          "TOC-9, invalid: At which call must the TypeError be raised? With toc_class=5, does `TocExtension(toc_class=5)` raise on its own, before any Markdown instance exists? Or does only `markdown.Markdown(extensions=[...])` raise? And when the option comes through `markdown.Markdown(extensions=['toc'], extension_configs={'toc': {'toc_class': 5}})`, which statement raises?",
+          "TOC-9, boundary: Does a subclass of str count as text? Take toc_class=markupsafe.Markup('x\" onclick=\"y') or an instance of a custom `class S(str)`. Is it accepted, and if so, is it escaped exactly like example TOC-5 d (`<div class=\"x&quot; onclick=&quot;y\">`)? Or is it refused with a TypeError naming the subclass?",
+          "TOC-9, invalid: The clause only says the error is 'saying that toc_class must be a string'. For toc_class=1.5, or an instance of a user class `Foo`, must the message be exactly `toc_class must be a string, got float` or `got Foo`, using the bare type name? Or is any message containing 'toc_class must be a string' acceptable?",
+          "TOC-5, boundary: The clause keeps 'every space \u2026 exactly as typed', but it does not say what happens to other whitespace. With toc_class=\"a\\nb\" or \"a\\tb\" and the text \"[TOC]\\n\\n# Header 1\", what is the exact start of the box? Is it a raw newline or tab inside the attribute, `<div class=\"a&#10;b\">`, or the character replaced by a space?",
+          "TOC-7, boundary: Does the clause cover every way of passing None? For example, `extension_configs={'toc': {'toc_class': None}}`, or a YAML config where the value is written as `~` or `null`. Must all of these give `<div class=\"\">`, or does any of them count as 'not set' under TOC-6 and give `<div class=\"toc\">`?"
+        ],
+        "recovered": 0.75,
+        "stage": "critic-2"
+      },
+      {
+        "changed": 4,
+        "idea": "align-attribute",
+        "questions": 5,
+        "recovered": 1.0,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "PREV-14",
+          "PREV-15",
+          "PREV-16",
+          "PREV-17",
+          "PREV-18",
+          "PREV-19",
+          "PREV-20",
+          "PREV-21"
+        ],
+        "idea": "text-preview",
+        "questions": [
+          "PREV-1, boundary: For text = \"Title\\n=====\\n\\nBody text.\" (a setext heading), is the result \"Body text.\" because the first block is a heading? Or is it \"Title =====\" because only \"#\" headings count as headings?",
+          "PREV-1, boundary: For text = \"Intro line\\n- item\\n\\nLater.\", which rule decides where the paragraph ends? Under CommonMark the list starts at \"- item\" and the result is \"Intro line\". Under Python-Markdown, a list needs a blank line before it, so the result is \"Intro line - item\". Which markdown dialect do the block rules of PREV-1 follow?",
+          "PREV-1, normal: For text = \"[ref]: http://example.com\\n\\n<!-- note -->\\n\\nBody.\", do link reference definitions and HTML blocks such as comments count as paragraphs? Is the result \"Body.\" or something taken from the first two blocks?",
+          "PREV-1, abuse: For text = \"Visit <https://example.com> now\" (an autolink), is the result \"Visit https://example.com now\"? Or is the autolink removed like an HTML tag, giving \"Visit now\"?",
+          "PREV-1, abuse: Example e only shows tags being removed. For text = \"Hi <script>alert(1)</script> there\", is the result \"Hi alert(1) there\" or \"Hi there\"? And for text = \"if a <b and c> d\", is \"<b and c>\" treated as a tag and removed?",
+          "PREV-4, boundary: For text = \"`a   b` c\" with limit=5, the plain text is \"a   b c\". Several starts end right before whitespace: \"a\", \"a \" and \"a  \". Is the result \"a  \u2026\" (the longest such start, with its trailing spaces) or \"a\u2026\" (trailing whitespace removed before \"\u2026\")?",
+          "PREV-5, boundary: References can decode to whitespace. For text = \"a&#10;b&nbsp;&nbsp;c\", are the decoded line break and the no-break spaces then collapsed by PREV-10 and used as cut points by PREV-4? This would give \"a b c\". Or do they stay as \"a\\nb\\u00a0\\u00a0c\", which puts a line break in the one-line result?",
+          "PREV-5, invalid: PREV-5 does not say what happens to unknown or invalid references; only example d shows \"&bogus;\" kept. For text = \"x &#0; &#xD800; &#99999999; y\", is each invalid numeric reference kept as written, replaced with \"\\ufffd\", or decoded in some other way?"
+        ],
+        "recovered": 1.0,
+        "stage": "critic-2"
+      },
+      {
+        "changed": 7,
+        "idea": "expense-rates",
+        "questions": 8,
+        "recovered": 0.4444,
+        "stage": "critic-2"
+      },
+      {
+        "changed": 4,
+        "idea": "permalink-leading",
+        "questions": 4,
+        "recovered": 1.0,
+        "stage": "critic-2"
+      },
+      {
+        "changed": 7,
+        "idea": "forget-member",
+        "questions": 8,
+        "recovered": 0.875,
+        "stage": "critic-2"
+      },
+      {
+        "changed": [
+          "TBL-8"
+        ],
+        "idea": "table-short-rows",
+        "questions": [
+          "TBL-8, boundary: Given The text \"a | b\\n--|--\\n\\nText\" with the tables extension (a blank line follows the line of dashes), when the page is converted: what is the exact result? Three readers of the specification answered: One body row of two empty cells with no alignment is shown. | One body row of 2 empty cells with no alignment, then the paragraph \"Text\" | One body row of two empty cells with no alignment. The example says: The body is \"<tbody>\\n<tr>\\n<td></td>\\n<td></td>\\n</tr>\\n</tbody>\", and after the table comes \"<p>Text</p>\""
+        ],
+        "recovered": 1.0,
+        "stage": "readers"
+      },
+      {
+        "changed": [
+          "ABBR-16",
+          "ABBR-17",
+          "ABBR-4",
+          "ABBR-8"
+        ],
+        "idea": "abbr-glossary",
+        "questions": [
+          "ABBR-4, normal: Given glossary {'HTML': 'Hyper Text Markup Language'}; the page has no definitions, when the page `The HTML specification` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p>The <abbr title=\"Hyper Text Markup Language\">HTML</abbr> specification</p> | <p>The <abbr title=\"Hyper Text Markup Language\">HTML</abbr> specification</p>. The example says: `<p>The <abbr title=\"Hyper Text Markup Language\">HTML</abbr> specification</p>`",
+          "ABBR-4, abuse: Given glossary {'HTML': '\"<b>x</b>\"'}, when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"&quot;&lt;b&gt;x&lt;/b&gt;&quot;\">HTML</abbr></p>`",
+          "ABBR-4, failure: Given glossary 'HTML=Hyper Text' (a string), when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `TypeError: abbr glossary must be a mapping of abbreviation to title`",
+          "ABBR-4, boundary: Given glossary {'Web API': 'Web Application Programming Interface', 'C++': 'C plus plus'} (a space and non-letters in the abbreviation), when the page `Web API in C++` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Web Application Programming Interface\">Web API</abbr> and <abbr title=\"C plus plus\">C++</abbr> | <p><abbr title=\"Web Application Programming Interface\">Web API</abbr> in <abbr title=\"C plus plus\">C++</abbr></p> | <p><abbr title=\"Web Application Programming Interface\">Web API</abbr> in <abbr title=\"C plus plus\">C++</abbr></p>. The example says: `<p><abbr title=\"Web Application Programming Interface\">Web API</abbr> in <abbr title=\"C plus plus\">C++</abbr></p>`",
+          "ABBR-4, normal: Given glossary types.MappingProxyType({'HTML': 'Hyper Text Markup Language'}) (a mapping that is not a dict), when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-5, normal: Given glossary {'HTML': 'Hyper Text Markup Language'}, when the page `HTML rocks\\n\\n*[HTML]: HyperText Markup` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"HyperText Markup\">HTML</abbr> | <p><abbr title=\"HyperText Markup\">HTML</abbr> rocks</p> | <p><abbr title=\"HyperText Markup\">HTML</abbr> rocks</p>. The example says: `<p><abbr title=\"HyperText Markup\">HTML</abbr> rocks</p>`",
+          "ABBR-5, invalid: Given glossary {'HTML': 'Hyper Text Markup Language'}, when the page `HTML\\n\\n*[HT\\ML]: Other` is converted (a backslash makes the page line not a definition): what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>\\n<p>*[HT\\ML]: Other</p>`",
+          "ABBR-5, abuse: Given glossary {'HTML': 'Hyper Text Markup Language'}, when the page `HTML\\n\\n*[HTML]: <i>x</i>` is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"&lt;i&gt;x&lt;/i&gt;\">HTML</abbr></p>`",
+          "ABBR-6, normal: Given the abbr extension without the glossary option, when the page `HTML here\\n\\n*[HTML]: Hyper Text Markup Language` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here</p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here</p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here</p>`",
+          "ABBR-6, invalid: Given glossary 'none' (a string instead of a mapping), when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `TypeError: abbr glossary must be a mapping of abbreviation to title`",
+          "ABBR-6, failure: Given glossary [] (an empty list, not a mapping), when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `TypeError: abbr glossary must be a mapping of abbreviation to title`",
+          "ABBR-6, boundary: Given glossary None, when the page `HTML here\\n\\n*[HTML]: Hyper Text Markup Language` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here</p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here</p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here</p>`",
+          "ABBR-7, normal: Given one Markdown instance with glossary {'HTML': 'Hyper Text Markup Language'}; page 1 is `HTML\\n\\n*[HTML]: HyperText Markup` and was converted first, when page 2 `HTML` is converted with the same instance: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-7, abuse: Given one Markdown instance with glossary {'HTML': 'Hyper Text Markup Language'}; page 1 `HTML\\n\\n*[HTML]: ''` was converted first, when page 2 `HTML` is converted with the same instance: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-7, invalid: Given one Markdown instance with glossary {'HTML': 'Hyper Text Markup Language'}; page 1 `x\\n\\n*[HT\\ML]: Other` (not a definition) was converted first, when page 2 `HTML` is converted with the same instance: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-7, failure: Given one Markdown instance with glossary {'HTML': 'Hyper Text Markup Language'}; converting page 1 `HTML\\n\\n*[HTML]: Other` was stopped by an exception from another extension, when page 2 `HTML` is converted with the same instance: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-1, normal: Given the abbr extension, no glossary, when the page `The W3C\\n\\n*[W3C]: World Wide Web Consortium` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"World Wide Web Consortium\">W3C</abbr> | <p>The <abbr title=\"World Wide Web Consortium\">W3C</abbr></p> | <p>The <abbr title=\"World Wide Web Consortium\">W3C</abbr></p>. The example says: `<p>The <abbr title=\"World Wide Web Consortium\">W3C</abbr></p>`",
+          "ABBR-1, invalid: Given the abbr extension, no glossary, when the page `*[HT\\ML]: x` is converted (backslash, so not a definition): what is the exact result? Three readers of the specification answered: no abbr element | the spec does not say | the spec does not say. The example says: `<p>*[HT\\ML]: x</p>`",
+          "ABBR-1, abuse: Given the abbr extension, no glossary, when the page `W3C\\n\\n*[W3C]: <script>` is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"&lt;script&gt;\">W3C</abbr></p>`",
+          "ABBR-1, failure: Given glossary 'x' (a string); the page would define `*[W3C]: World Wide Web Consortium`, when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `TypeError: abbr glossary must be a mapping of abbreviation to title`",
+          "ABBR-1, boundary: Given the abbr extension, no glossary, when the page `The W3C\\n\\n*[W3C]: \"\"` is converted (double quotes): what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p>The <abbr title=\"&quot;&quot;\">W3C</abbr></p>`",
+          "ABBR-8, invalid: Given glossary {'HTML': 'Hyper Text Markup Language'}, when the page `HTML here\\n\\n*[HTML]: 'x'` is converted (something between the quotes, so it is an ordinary title): what is the exact result? Three readers of the specification answered: <abbr title=\"x\">HTML</abbr> | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"'x'\">HTML</abbr> here</p>`",
+          "ABBR-8, abuse: Given one Markdown instance with glossary {'HTML': 'Hyper Text Markup Language'}; page 1 `HTML\\n\\n*[HTML]: ''` was converted first, when page 2 `HTML` is converted with the same instance: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-9, boundary: Given glossary {'HTML': ''}, when the page `HTML\\n\\n*[HTML]: Hyper Text` is converted (the page defines it itself): what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | <p><abbr title=\"Hyper Text\">HTML</abbr></p> | <p><abbr title=\"Hyper Text\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text\">HTML</abbr></p>`",
+          "ABBR-9, abuse: Given glossary {'HTML': '\"'}, when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"&quot;\">HTML</abbr></p>`",
+          "ABBR-9, failure: Given glossary {'HTML': None}, when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: error naming 'HTML' | error naming 'HTML' | the spec does not say. The example says: `TypeError: abbr glossary: title for 'HTML' must be text`",
+          "ABBR-9, invalid: Given glossary {'HTML': 5} (a number, not text), when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: error naming 'HTML' | error naming 'HTML' | the spec does not say. The example says: `TypeError: abbr glossary: title for 'HTML' must be text`",
+          "ABBR-10, failure: Given glossary {'HTML': b'Hyper'}, when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: error naming 'HTML' | error naming 'HTML' | the spec does not say. The example says: `TypeError: abbr glossary: title for 'HTML' must be text`",
+          "ABBR-10, invalid: Given glossary [('HTML', 'Hyper Text')] (a list of pairs, not a mapping), when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `TypeError: abbr glossary must be a mapping of abbreviation to title`",
+          "ABBR-11, normal: Given glossary {'HTML': ' Hyper Text '}, when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | <p><abbr title=\"Hyper Text\">HTML</abbr></p> | <p><abbr title=\"Hyper Text\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text\">HTML</abbr></p>`",
+          "ABBR-11, failure: Given glossary {'HTML': None} (nothing to trim), when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: error naming 'HTML' | error naming 'HTML' | the spec does not say. The example says: `TypeError: abbr glossary: title for 'HTML' must be text`",
+          "ABBR-11, abuse: Given glossary {'HTML': '  \"<b>\"  '}, when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"&quot;&lt;b&gt;&quot;\">HTML</abbr></p>`",
+          "ABBR-11, boundary: Given glossary {' HTML ': 'Hyper Text'} (spaces around the abbreviation), when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | <p><abbr title=\"Hyper Text\">HTML</abbr></p> | <p><abbr title=\"Hyper Text\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text\">HTML</abbr></p>`",
+          "ABBR-11, boundary: Given glossary {'HTML': 'Hyper\\nText'} (a newline inside the title), when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: abbr element for HTML with title Hyper\\nText (newline kept) | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"Hyper&#10;Text\">HTML</abbr></p>`",
+          "ABBR-12, invalid: Given glossary {'HTML': '\"\"'} (double quotes, not a switch-off), when the page `HTML` is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"&quot;&quot;\">HTML</abbr></p>`",
+          "ABBR-12, abuse: Given glossary {'HTML': \"''\"}, when the page `HTML\\n\\n*[HTML]: Hyper Text` is converted (the page defines it itself): what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | <p><abbr title=\"Hyper Text\">HTML</abbr></p> | <p><abbr title=\"Hyper Text\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text\">HTML</abbr></p>`",
+          "ABBR-12, invalid: Given glossary {'HTML': \"''\"}, when the page `HTML\\n\\n*[HT\\ML]: Hyper Text` is converted (the page line is not a definition, so the glossary's switch-off applies): what is the exact result? Three readers of the specification answered: HTML stays plain text | the spec does not say | the spec does not say. The example says: `<p>HTML</p>\\n<p>*[HT\\ML]: Hyper Text</p>`",
+          "ABBR-13, boundary: Given glossary {'C++': 'C plus plus'}, when the page `C++` is converted (the abbreviation is the whole page, ending at the end of the page): what is the exact result? Three readers of the specification answered: <abbr title=\"C plus plus\">C++</abbr> | <p><abbr title=\"C plus plus\">C++</abbr></p> | <p><abbr title=\"C plus plus\">C++</abbr></p>. The example says: `<p><abbr title=\"C plus plus\">C++</abbr></p>`",
+          "ABBR-13, failure: Given glossary {'C++': 5}, when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: error naming 'C++' | error naming 'C++' | the spec does not say. The example says: `TypeError: abbr glossary: title for 'C++' must be text`",
+          "ABBR-15, normal: Given glossary {'HTML': 'Hyper Text Markup Language'}, when the page `HTML\\n\\n*[HTML]: ''\\n*[HTML]: Hyper Text` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | <p><abbr title=\"Hyper Text\">HTML</abbr></p> | <p><abbr title=\"Hyper Text\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text\">HTML</abbr></p>`",
+          "ABBR-15, invalid: Given the abbr extension, no glossary, when the page `HTML\\n\\n*[HTML]: Hyper Text\\n\\n*[HT\\ML]: Other` is converted (the last line is not a definition): what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"Hyper Text\">HTML</abbr></p>\\n<p>*[HT\\ML]: Other</p>`",
+          "ABBR-15, abuse: Given the abbr extension, no glossary, when the page `HTML\\n\\n*[HTML]: A\\n*[HTML]: B\\n*[HTML]: C` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"C\">HTML</abbr> | <p><abbr title=\"C\">HTML</abbr></p> | <p><abbr title=\"C\">HTML</abbr></p>. The example says: `<p><abbr title=\"C\">HTML</abbr></p>`",
+          "ABBR-15, failure: Given one Markdown instance with glossary {'HTML': 'Hyper Text Markup Language'}; page 1 `HTML\\n\\n*[HTML]: A\\n*[HTML]: ''` was converted first, when page 2 `HTML` is converted with the same instance: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text Markup Language\">HTML</abbr> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p> | <p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr></p>`",
+          "ABBR-14, normal: Given glossary {'CSS': 'Cascading Style Sheets', 'CSS Grid': 'CSS Grid Layout'}, when the page `CSS Grid` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"CSS Grid Layout\">CSS Grid</abbr> | <p><abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p> | <p><abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p>. The example says: `<p><abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p>`",
+          "ABBR-14, boundary: Given glossary {'CSS Grid': 'CSS Grid Layout', 'CSS': 'Cascading Style Sheets'} (longer one first), when the page `CSS and CSS Grid` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Cascading Style Sheets\">CSS</abbr> and <abbr title=\"CSS Grid Layout\">CSS Grid</abbr> | <p><abbr title=\"Cascading Style Sheets\">CSS</abbr> and <abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p> | <p><abbr title=\"Cascading Style Sheets\">CSS</abbr> and <abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p>. The example says: `<p><abbr title=\"Cascading Style Sheets\">CSS</abbr> and <abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p>`",
+          "ABBR-14, invalid: Given glossary {'CSS': 'Cascading Style Sheets', 'CSS Grid': 'CSS Grid Layout'}, when the page `CSS Gridiron` is converted (the longer one is not a whole word here): what is the exact result? Three readers of the specification answered: only CSS wrapped: <abbr title=\"Cascading Style Sheets\">CSS</abbr> Gridiron | <p><abbr title=\"Cascading Style Sheets\">CSS</abbr> Gridiron</p> | <p><abbr title=\"Cascading Style Sheets\">CSS</abbr> Gridiron</p>. The example says: `<p><abbr title=\"Cascading Style Sheets\">CSS</abbr> Gridiron</p>`",
+          "ABBR-14, abuse: Given glossary {'CSS Grid': 'CSS Grid Layout'}, when the page `CSS Grid\\n\\n*[CSS]: Style` is converted (the page adds the shorter one): what is the exact result? Three readers of the specification answered: <abbr title=\"CSS Grid Layout\">CSS Grid</abbr> | <p><abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p> | <p><abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p>. The example says: `<p><abbr title=\"CSS Grid Layout\">CSS Grid</abbr></p>`",
+          "ABBR-14, failure: Given glossary {'CSS': 'Cascading Style Sheets', 'CSS Grid': None}, when Markdown is created with the abbr extension: what is the exact result? Three readers of the specification answered: error naming 'CSS Grid' | error naming 'CSS Grid' | the spec does not say. The example says: `TypeError: abbr glossary: title for 'CSS Grid' must be text`",
+          "ABBR-4, boundary: Given glossary {'API': 'Application Programming Interface', 'Web API': 'Web Application Programming Interface'}, when the page `Use the Web API or the API` is converted: what is the exact result? Three readers of the specification answered: Use the <abbr title=\"Web Application Programming Interface\">Web API</abbr> or the <abbr title=\"Application Programming Interface\">API</abbr> | <p>Use the <abbr title=\"Web Application Programming Interface\">Web API</abbr> or the <abbr title=\"Application Programming Interface\">API</abbr></p> | <p>Use the <abbr title=\"Web Application Programming Interface\">Web API</abbr> or the <abbr title=\"Application Programming Interface\">API</abbr></p>.",
+          "ABBR-8, boundary: Given glossary {'HTML': 'Hyper Text Markup Language'}, when the page `HTML here\\n\\n*[HTML]: ''\\n*[HTML]: Hyper Text` is converted: what is the exact result? Three readers of the specification answered: <abbr title=\"Hyper Text\">HTML</abbr> | <p><abbr title=\"Hyper Text\">HTML</abbr> here</p> | <p><abbr title=\"Hyper Text\">HTML</abbr> here</p>."
+        ],
+        "recovered": 0.875,
+        "stage": "readers"
+      },
+      {
+        "changed": [],
+        "idea": "autolink-schemes",
+        "questions": [
+          "LINK-5, abuse: Given The page text is: <ssh://a\"onclick=\"x>, when The page is converted: what is the exact result? Three readers of the specification answered: <a href=\"ssh://a\"onclick=\"x\">ssh://a\"onclick=\"x</a> | <a href=\"ssh://a\"onclick=\"x\">ssh://a\"onclick=\"x</a> | <a href=\"ssh://a\"onclick=\"x\">ssh://a\"onclick=\"x</a>. The example says: <p><a href=\"ssh://a&quot;onclick=&quot;x\">ssh://a\"onclick=\"x</a></p>",
+          "LINK-5, abuse: Given The page text is: <ssh://a<b> (a \"<\" inside the address), when The page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: <p>&lt;ssh://a<b></p>",
+          "LINK-6, abuse: Given The page text is: <java&#115;cript://alert(1)> (refused because \"&\", \"#\" and \";\" are not allowed in a scheme name, LINK-7), when The page is converted: what is the exact result? Three readers of the specification answered: <java&#115;cript://alert(1)> | <java&#115;cript://alert(1)> | <java&#115;cript://alert(1)>. The example says: <p>&lt;java&amp;#115;cript://alert(1)&gt;</p>",
+          "LINK-8, boundary: Given The page text is: <mailto:me@example.org> (a mail address, covered by LINK-2), when The page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: It stays a mail link, exactly as today; it is not passed through as an HTML tag.",
+          "LINK-9, boundary: Given The page text is: <http://x&amp;y> (http, with a character code the author already wrote), when The page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: <p><a href=\"http://x&amp;amp;y\">http://x&amp;amp;y</a></p>",
+          "LINK-10, boundary: Given The page text is: <ssh://> (nothing after \"://\"), when The page is converted: what is the exact result? Three readers of the specification answered: <a href=\"ssh://\">ssh://</a> | the spec does not say | the spec does not say. The example says: <p><a href=\"ssh://\">ssh://</a></p>",
+          "LINK-10, boundary: Given The page text is: <http://example.org/a b> (http with a space inside), when The page is converted: what is the exact result? Three readers of the specification answered: <a href=\"http://example.org/a b\">http://example.org/a b</a> | the spec does not say | the spec does not say. The example says: <p><a href=\"http://example.org/a b\">http://example.org/a b</a></p>",
+          "LINK-10, invalid: Given The page text is: <ssh://a<b> (a \"<\" inside the address), when The page is converted: what is the exact result? Three readers of the specification answered: <a href=\"ssh://a<b\">ssh://a<b</a> | the spec does not say | the spec does not say. The example says: <p>&lt;ssh://a<b></p>",
+          "LINK-5, boundary: Given The page text is: <ssh://example.org/*a*b*>, when The page is converted: what is the exact result? Three readers of the specification answered: <a href=\"ssh://example.org/*a*b*\">ssh://example.org/*a*b*</a> | the spec does not say | the spec does not say.",
+          "LINK-7, invalid: Given The page text is: <://example.org> (nothing before \"://\"), when The page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | <://example.org> | <://example.org>.",
+          "LINK-6, abuse: Given The page text is: <vbscript://x> and < javascript://x> (a space after the opening bracket), when The page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say."
+        ],
+        "recovered": 0.875,
+        "stage": "readers"
+      },
+      {
+        "changed": [
+          "ABBR-10",
+          "ABBR-5",
+          "ABBR-7",
+          "ABBR-9"
+        ],
+        "idea": "abbr-first-only",
+        "questions": [
+          "ABBR-5, boundary: Given first_only is on; the page is \"![HTML logo](x.png) [HTML](u) and HTML\\n\\n*[HTML]: Hyper Text Markup Language\" (first occurrence is in image alt text), when the page is converted: what is the exact result? Three readers of the specification answered: No <abbr> is produced: the alt text occurrence is first, so the later HTML occurrences stay plain text. | No abbr element is produced; all later occurrences stay plain text because the alt text occurrence used up the mark. | the spec does not say. The example says: `<p><img alt=\"HTML logo\" src=\"x.png\" /> <a href=\"u\">HTML</a> and HTML</p>`",
+          "ABBR-5, boundary: Given first_only is on, the footnotes extension is on; the page is \"[^1]: About HTML.\\n\\nText[^1] and HTML.\\n\\n*[HTML]: Hyper Text Markup Language\" (footnote written before the paragraph in the source), when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the paragraph is `<p>Text<sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">1</a></sup> and <abbr title=\"Hyper Text Markup Language\">HTML</abbr>.</p>` and the footnote at the end contains `About HTML.` with no `<abbr>`",
+          "ABBR-5, boundary: Given first_only is on; the page is \"HTML5 and HTML. HTML5 and HTML.\\n\\n*[HTML]: Hyper Text Markup Language\\n*[HTML5]: HTML version 5\", when the page is converted: what is the exact result? Three readers of the specification answered: the first HTML5 and the first HTML are each wrapped in <abbr>; later occurrences are plain text | Only the first HTML5 and the first HTML are marked; the later ones are plain text. | the spec does not say. The example says: `<p><abbr title=\"HTML version 5\">HTML5</abbr> and <abbr title=\"Hyper Text Markup Language\">HTML</abbr>. HTML5 and HTML.</p>`",
+          "ABBR-7, boundary: Given one Markdown instance with abbr, first_only on and glossary {\"HTML\": \"Hyper Text Markup Language\"}; it converted \"HTML\" and reset() was not called afterwards, when the same instance converts \"HTML here, HTML there\": what is the exact result? Three readers of the specification answered: the first HTML is wrapped in <abbr>, the second HTML is plain text | the spec does not say | the spec does not say. The example says: `<p><abbr title=\"Hyper Text Markup Language\">HTML</abbr> here, HTML there</p>`",
+          "ABBR-5, boundary: Given first_only is on; the page is \"| A | B |\\n|---|---|\\n| x | HTML |\\n| HTML | y |\\n\\n- HTML\\n\\n*[HTML]: Hyper Text Markup Language\" with the tables extension on, when the page is converted: what is the exact result? Three readers of the specification answered: only the first HTML, in the table cell x | HTML, is wrapped in <abbr>; the other HTMLs stay plain text | Only the first HTML, in the table cell, is marked; the second table HTML and the list HTML stay plain text. | the spec does not say.",
+          "ABBR-5, boundary: Given first_only is on; glossary {\"HTML\": \"Hyper Text Markup Language\"}; the page is \"HTML and HTML\\n\\n*[HTML]:\" (the page gives an empty definition that overrides the glossary), when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say.",
+          "ABBR-5, boundary: Given first_only is on; the page is \"*HTML* and **HTML**\\n\\n*[HTML]: Hyper Text Markup Language\", when the page is converted: what is the exact result? Three readers of the specification answered: the first HTML, inside <em>, is wrapped in <abbr>; the HTML inside <strong> is plain text | the spec does not say | the spec does not say."
+        ],
+        "recovered": 1.0,
+        "stage": "readers"
+      },
+      {
+        "changed": [
+          "PREV-14",
+          "PREV-16",
+          "PREV-2",
+          "PREV-22",
+          "PREV-23"
+        ],
+        "idea": "text-preview",
+        "questions": [
+          "PREV-1, invalid: Given text = \"Some **bold text\", when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"Some **bold text\"",
+          "PREV-2, boundary: Given text = a paragraph of exactly 160 letters \"a\", when preview(text) is called: what is the exact result? Three readers of the specification answered: a paragraph of exactly 160 letters \"a\" | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | the spec does not say. The example says: the same 160 letters \"a\", with no \"\u2026\"",
+          "PREV-2, abuse: Given text = a paragraph of 1,000,000 letters \"a\", when preview(text) is called: what is the exact result? Three readers of the specification answered: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\u2026 | the spec does not say. The example says: 159 letters \"a\" followed by \"\u2026\" (160 characters)",
+          "PREV-3, abuse: Given text = \"    Looks like a paragraph but is a code block\\n\\n> Quoted paragraph\", when preview(text) is called: what is the exact result? Three readers of the specification answered: Quoted paragraph |  | . The example says: \"\"",
+          "PREV-4, abuse: Given text = \"Ends with dots\u2026 and more words\", when preview(text, limit=16) is called: what is the exact result? Three readers of the specification answered: Ends with dots\u2026 | Ends with dots\u2026\u2026 | Ends with dots\u2026\u2026. The example says: \"Ends with dots\u2026\u2026\"",
+          "PREV-8, invalid: Given text = \"See ![a cat( broken\", when preview(text) is called: what is the exact result? Three readers of the specification answered: See ![a cat( broken | the spec does not say | the spec does not say. The example says: \"See ![a cat( broken\"",
+          "PREV-8, abuse: Given text = \"![a cat](javascript:alert(1))\", when preview(text) is called: what is the exact result? Three readers of the specification answered: a cat | a cat | the spec does not say. The example says: \"a cat\"",
+          "PREV-14, boundary: Given text = \"Intro line\\n- item\\n\\nLater.\" (no empty line before the list), when preview(text) is called: what is the exact result? Three readers of the specification answered: Intro line | the spec does not say | the spec does not say. The example says: \"Intro line - item\"",
+          "PREV-17, abuse: Given text = \"<b onclick=\\\"x()\\\">hi</b> there\", when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | hi there | hi there. The example says: \"hi there\"",
+          "PREV-18, abuse: Given text = \"`a\" + \" \" * 100 + \"b` c\" (100 spaces inside inline code), when preview(text, limit=50) is called: what is the exact result? Three readers of the specification answered: the spec does not say | a\u2026 | a\u2026. The example says: \"a\u2026\"",
+          "PREV-15, boundary: Given text = \"<https://example.com/very/long/path> end\", when preview(text, limit=10) is called: what is the exact result? Three readers of the specification answered: <https://example.com/very/long/path> | https://e\u2026 | https://e\u2026. The example says: \"https://e\u2026\"",
+          "PREV-15, abuse: Given text = \"Go <https://example.com/?q=&amp;x> now\", when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | Go https://example.com/?q=&x now | the spec does not say. The example says: \"Go https://example.com/?q=&x now\"",
+          "PREV-16, invalid: Given text = \"Hi </script> there\" (an end tag with no start tag), when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"Hi there\"",
+          "PREV-16, abuse: Given text = \"Hi <SCRIPT>alert(1)</SCRIPT> there\", when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: \"Hi there\"",
+          "PREV-19, invalid: Given text = \"Run `a&#10;b` now\" (the code is inside inline code), when preview(text) is called: what is the exact result? Three readers of the specification answered: Run a\nb now | Run a&#10;b now | Run a&#10;b now. The example says: \"Run a&#10;b now\"",
+          "PREV-1, boundary: Given text = \"***\\n\\n| a | b |\\n|---|---|\\n| 1 | 2 |\\n\\nBody text.\", when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say.",
+          "PREV-1, normal: Given text = \"Use snake_case_name and _soft_ and __strong__ words.\", when preview(text) is called: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say."
+        ],
+        "recovered": 1.0,
+        "stage": "readers"
+      },
+      {
+        "changed": [
+          "TOC-10",
+          "TOC-11",
+          "TOC-12",
+          "TOC-13",
+          "TOC-5",
+          "TOC-8"
+        ],
+        "idea": "toc-class",
+        "questions": [
+          "TOC-5, abuse: Given toc_class='x\" onclick=\"alert(1)' and the text \"[TOC]\\n\\n# Header 1\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | The toc box gets the class text 'x\" onclick=\"alert(1)' exactly as typed. | the spec does not say. The example says: the quotes are escaped and no new attribute appears: `<div class=\"x&quot; onclick=&quot;alert(1)\">`",
+          "TOC-5, abuse: Given toc_class=markupsafe.Markup('a&b<c>\" onclick=\"y') (a subclass of str) and the text \"[TOC]\\n\\n# Header 1\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | The toc box gets the class text 'a&b<c>\" onclick=\"y' exactly as typed. | the spec does not say. The example says: no error is raised and the box starts with `<div class=\"a&amp;b&lt;c&gt;&quot; onclick=&quot;y\">`",
+          "TOC-5, boundary: Given toc_class=\"a\\nb\\tc\" (a line break and a tab) and the text \"# Header 1\" with no marker, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the page has no box, and md.toc starts with `<div class=\"a&#10;b` followed by a raw tab and then `c\">`",
+          "TOC-6, boundary: Given no toc_class option and the text \"# Header 1\" with no marker, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: md.toc starts with `<div class=\"toc\">`",
+          "TOC-7, boundary: Given toc_class=\"\" and the text \"# Header 1\" with no marker, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: md.toc starts with `<div class=\"\">`",
+          "TOC-8, normal: Given toc_class=\"page-contents\", title=\"Contents\" and the text \"[TOC]\\n\\n# Header 1\", when the page is converted: what is the exact result? Three readers of the specification answered: The title has the class \"toctitle\". | The title keeps the class \"toctitle\". | The title has the class \"toctitle\" and the toc box has the class \"page-contents\".. The example says: the box starts with `<div class=\"page-contents\"><span class=\"toctitle\">Contents</span>`",
+          "TOC-8, boundary: Given toc_class=\"page-contents\", no title, and the text \"[TOC]\\n\\n# Header 1\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say. The example says: the box has no `<span class=\"toctitle\">`. It starts with `<div class=\"page-contents\">` followed by `<ul>`",
+          "TOC-5, boundary: Given toc_class=\"inhalt-\u00fcbersicht\" (non-ASCII letters) and the text \"[TOC]\\n\\n# Header 1\", when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | The toc box gets the CSS class \"inhalt-\u00fcbersicht\". | The toc box has the CSS class \"inhalt-\u00fcbersicht\"..",
+          "TOC-5, normal: Given toc_class=\"page-contents\", title=\"Contents\", and the text \"[TOC]\\n\\n# Header 1\\n\\n[TOC]\" with the marker twice, when the page is converted: what is the exact result? Three readers of the specification answered: the spec does not say | the spec does not say | the spec does not say."
+        ],
+        "recovered": 0.875,
+        "stage": "readers"
+      },
+      {
+        "changed": 6,
+        "idea": "expense-rates",
+        "questions": 6,
+        "recovered": 0.4444,
+        "stage": "readers"
+      },
+      {
+        "changed": 4,
+        "idea": "align-attribute",
+        "questions": 9,
+        "recovered": 1.0,
+        "stage": "readers"
+      },
+      {
+        "changed": 7,
+        "idea": "forget-member",
+        "questions": 20,
+        "recovered": 0.875,
+        "stage": "readers"
+      },
+      {
+        "changed": 2,
+        "idea": "permalink-leading",
+        "questions": 9,
+        "recovered": 1.0,
+        "stage": "readers"
+      }
+    ]
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T141124-p22-m2",
+  "started": "2026-12-30T13:11:24Z"
+}

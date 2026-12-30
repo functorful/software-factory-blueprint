@@ -1,0 +1,269 @@
+{
+ "id": "text-preview",
+ "group": "p2",
+ "held_out": false,
+ "title": "A plain text preview of a page",
+ "product": "markdown",
+ "component": "preview",
+ "kind": "feature",
+ "context": [
+  {
+   "release": "3.11.4",
+   "path": "markdown/core.py",
+   "from": "EXPORTED FUNCTIONS",
+   "lines": [
+    1,
+    60
+   ]
+  },
+  {
+   "release": "3.11.4",
+   "path": "docs/library.md",
+   "lines": [
+    1,
+    60
+   ]
+  }
+ ],
+ "opening": "Link lists and search results show a line of plain text for each page, and every site cuts it out of the HTML in its own way. Please add a function preview(text, limit=160) in markdown/preview.py that takes a page and returns that line.",
+ "goal": {
+  "problem": "Every site cuts the line of plain text for a page out of the HTML in its own way.",
+  "outcome": "One function gives that line.",
+  "for": "Makers of link lists and search pages"
+ },
+ "non_goals": [
+  "Options for extensions.",
+  "Summaries of more than one paragraph."
+ ],
+ "accepted": [
+  [
+   "CORE-1",
+   "WHEN `markdown(text)` is called, the package SHALL return the text as HTML."
+  ],
+  [
+   "CORE-2",
+   "The package SHALL need no other package."
+  ],
+  [
+   "CORE-3",
+   "WHEN text stands between backticks, the package SHALL show it as code, letter for letter."
+  ],
+  [
+   "CORE-4",
+   "The package SHALL leave the text it is given unchanged."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "normal",
+   "source": "spec",
+   "where": "text-preview C1",
+   "answer": "It's the text of the first paragraph, and only that one, on one line."
+  },
+  {
+   "id": "F2",
+   "case": "boundary",
+   "source": "spec",
+   "where": "text-preview C2",
+   "answer": "Headings, lists, quotes and code blocks don't count, and neither does a paragraph inside them."
+  },
+  {
+   "id": "F3",
+   "case": "boundary",
+   "source": "spec",
+   "where": "text-preview C2, second example",
+   "answer": "If a page has no such paragraph, I want an empty text."
+  },
+  {
+   "id": "F4",
+   "case": "normal",
+   "source": "spec",
+   "where": "text-preview C3",
+   "answer": "If it's too long, cut it at a space so that whole words stay, and put … at the end."
+  },
+  {
+   "id": "F5",
+   "case": "boundary",
+   "source": "spec",
+   "where": "text-preview C3",
+   "answer": "The result is never longer than the limit, and the … counts."
+  },
+  {
+   "id": "F6",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "exactly the limit",
+   "answer": "A text that is exactly as long as the limit stays whole."
+  },
+  {
+   "id": "F7",
+   "case": "boundary",
+   "source": "spec",
+   "where": "text-preview C3, second example",
+   "answer": "If not even the first word fits, cut the word."
+  },
+  {
+   "id": "F8",
+   "case": "normal",
+   "source": "spec",
+   "where": "text-preview C1, second example",
+   "answer": "Show characters, not codes. &amp; in the page is an & in the line."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "The page has the paragraph `Intro`, line break, `line.` and then the paragraph `More.` What does `preview` return?",
+   "expected": "Intro line."
+  },
+  {
+   "fact": "F2",
+   "ask": "The page has the quote `> Quoted words.` and then the paragraph `Own words.` What does `preview` return?",
+   "expected": "Own words."
+  },
+  {
+   "fact": "F3",
+   "ask": "The page has only a heading, `Title`. How many characters does the result of `preview` have? If it raises an error, answer `error`.",
+   "expected": "0"
+  },
+  {
+   "fact": "F4",
+   "ask": "What does `preview(\"one two three\", 10)` return?",
+   "expected": "one two…"
+  },
+  {
+   "fact": "F5",
+   "ask": "What does `preview(\"one two three\", 7)` return?",
+   "expected": "one…"
+  },
+  {
+   "fact": "F6",
+   "ask": "What does `preview(\"four five six\", 13)` return? The text has 13 characters.",
+   "expected": "four five six"
+  },
+  {
+   "fact": "F7",
+   "ask": "What does `preview(\"abcdefghij\", 5)` return?",
+   "expected": "abcd…"
+  },
+  {
+   "fact": "F8",
+   "ask": "What does `preview(\"Fish &amp; chips\")` return?",
+   "expected": "Fish & chips"
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The function only returns text; whoever shows it decides how."
+ },
+ "clauses": [
+  {
+   "id": "PRE-1",
+   "op": "add",
+   "text": "WHEN `preview(text, limit=160)` is called, the function SHALL return the text of the first paragraph of the page that stands on its own, without markup and with every run of white space as one space.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "the page `Some *very* good words.`",
+     "when": "`preview` is called",
+     "then": "`Some very good words.`"
+    },
+    {
+     "case": "normal",
+     "given": "the paragraphs `Intro`, line break, `line.` and `More.`",
+     "when": "`preview` is called",
+     "then": "`Intro line.`"
+    },
+    {
+     "case": "normal",
+     "given": "the page `Fish &amp; chips`",
+     "when": "`preview` is called",
+     "then": "`Fish & chips`"
+    }
+   ]
+  },
+  {
+   "id": "PRE-2",
+   "op": "add",
+   "text": "The function SHALL skip headings, lists, quotes and code blocks, with every paragraph inside them.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a heading, the quote `> Quoted words.`, then the paragraph `Own words.`",
+     "when": "`preview` is called",
+     "then": "`Own words.`"
+    },
+    {
+     "case": "boundary",
+     "given": "a list with a paragraph in an item, then the paragraph `After.`",
+     "when": "`preview` is called",
+     "then": "`After.`"
+    }
+   ]
+  },
+  {
+   "id": "PRE-3",
+   "op": "add",
+   "text": "IF a page has no paragraph that stands on its own, THEN the function SHALL return an empty text.",
+   "verify": "example",
+   "from": "F3",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "a page with only a heading",
+     "when": "`preview` is called",
+     "then": "an empty text, 0 characters"
+    }
+   ]
+  },
+  {
+   "id": "PRE-4",
+   "op": "add",
+   "text": "WHEN the text has more than `limit` characters, the function SHALL return as many of its first whole words as fit, followed by `…`, so that the result with the `…` has at most `limit` characters.",
+   "verify": "example",
+   "from": "F4",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "the page `one two three`",
+     "when": "the limit is 10",
+     "then": "`one two…`"
+    },
+    {
+     "case": "boundary",
+     "given": "the page `one two three`",
+     "when": "the limit is 7",
+     "then": "`one…`, because `one two…` has 8 characters"
+    },
+    {
+     "case": "boundary",
+     "given": "the page `four five six`, 13 characters",
+     "when": "the limit is 13",
+     "then": "`four five six`"
+    }
+   ]
+  },
+  {
+   "id": "PRE-5",
+   "op": "add",
+   "text": "IF not even the first word fits with the `…`, THEN the function SHALL cut the word so that the result has exactly `limit` characters.",
+   "verify": "example",
+   "from": "F7",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "the page `abcdefghij`",
+     "when": "the limit is 5",
+     "then": "`abcd…`"
+    }
+   ]
+  }
+ ]
+}

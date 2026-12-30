@@ -1,0 +1,341 @@
+{
+ "id": "autolink-schemes",
+ "group": "real-change",
+ "held_out": false,
+ "title": "Links for addresses of every kind",
+ "product": "markdown",
+ "component": "links",
+ "kind": "feature",
+ "change": {
+  "option": "automatic links with other schemes",
+  "before": "3.10",
+  "after": "3.11.4"
+ },
+ "context": [
+  {
+   "release": "3.10",
+   "path": "markdown/inlinepatterns.py",
+   "lines": [
+    1,
+    215
+   ]
+  },
+  {
+   "release": "3.10",
+   "path": "markdown/inlinepatterns.py",
+   "from": "class AutolinkInlineProcessor",
+   "lines": [
+    1,
+    50
+   ]
+  },
+  {
+   "release": "3.10",
+   "path": "docs/index.md",
+   "lines": [
+    1,
+    90
+   ]
+  }
+ ],
+ "opening": "Web addresses in angle brackets turn into links, but other addresses don't. Our pages are full of things like <ssh://example.org> and <git://example.org/repo>, and they just vanish from the page. I want those to be links too.",
+ "goal": {
+  "problem": "An address in angle brackets that is not a web or FTP address disappears from the page.",
+  "outcome": "Such an address is shown as a link.",
+  "for": "Writers of technical pages"
+ },
+ "non_goals": [
+  "Addresses without angle brackets.",
+  "Checking that an address exists."
+ ],
+ "accepted": [
+  [
+   "LINK-1",
+   "WHEN a page has a web or FTP address in angle brackets, the converter SHALL show it as a link to that address."
+  ],
+  [
+   "LINK-2",
+   "WHEN a page has a mail address in angle brackets, the converter SHALL show it as a link that writes a mail."
+  ],
+  [
+   "LINK-3",
+   "The converter SHALL leave an address without angle brackets as text."
+  ],
+  [
+   "LINK-4",
+   "The converter SHALL show an asterisk inside an address in angle brackets as an asterisk, not as emphasis."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "normal",
+   "source": "test",
+   "where": "test_url_schemes",
+   "answer": "The part before the colon may have digits, plus signs, dashes and dots in it, like git+ssh or s3."
+  },
+  {
+   "id": "F2",
+   "case": "invalid",
+   "source": "test",
+   "where": "test_invalid_url_schemes",
+   "answer": "It has to start with a letter. <1http://example.org> is not a link, that stays on the page as typed."
+  },
+  {
+   "id": "F3",
+   "case": "invalid",
+   "source": "test",
+   "where": "test_invalid_url_schemes",
+   "answer": "Only with :// in it. Something like <urn:foo> must not become a link."
+  },
+  {
+   "id": "F4",
+   "case": "invalid",
+   "source": "test",
+   "where": "test_invalid_url_schemes",
+   "answer": "No underscores in the first part. <git_ssh://example.org> is not a link."
+  },
+  {
+   "id": "F5",
+   "case": "normal",
+   "source": "test",
+   "where": "test_url_schemes_with_userinfo",
+   "answer": "A user name in the address stays in, like ssh://me@example.org. That's not a mail address."
+  },
+  {
+   "id": "F6",
+   "case": "abuse",
+   "source": "test",
+   "where": "test_url_scheme_with_query",
+   "answer": "An & in the address has to be written as &amp; in the HTML, both in the link and in what you read."
+  },
+  {
+   "id": "F7",
+   "case": "boundary",
+   "source": "test",
+   "where": "test_url_scheme_in_code_span",
+   "answer": "Inside backticks nothing changes, there it stays as typed."
+  },
+  {
+   "id": "F8",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.11.4, capitals in a new scheme",
+   "answer": "Capital letters are fine too, and keep them as they were typed."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "A page has `<git+ssh://example.org/repo>`. What is the address of the link? If it is not a link, answer `no link`.",
+   "expected": "git+ssh://example.org/repo",
+   "observe": {
+    "texts": [
+     "<git+ssh://example.org/repo>"
+    ],
+    "extensions": {},
+    "find": "<a href=\"([^\"]*)\"",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F2",
+   "ask": "A page has `<1http://example.org>`. What is the address of the link? If it is not a link, answer `no link`.",
+   "expected": "no link",
+   "observe": {
+    "texts": [
+     "<1http://example.org>"
+    ],
+    "extensions": {},
+    "find": "<a href=\"([^\"]*)\"",
+    "text": -1,
+    "absent": "no link"
+   }
+  },
+  {
+   "fact": "F3",
+   "ask": "A page has `<urn:foo>`. What is the address of the link? If it is not a link, answer `no link`.",
+   "expected": "no link",
+   "observe": {
+    "texts": [
+     "<urn:foo>"
+    ],
+    "extensions": {},
+    "find": "<a href=\"([^\"]*)\"",
+    "text": -1,
+    "absent": "no link"
+   }
+  },
+  {
+   "fact": "F4",
+   "ask": "A page has `<git_ssh://example.org>`. What is the address of the link? If it is not a link, answer `no link`.",
+   "expected": "no link",
+   "observe": {
+    "texts": [
+     "<git_ssh://example.org>"
+    ],
+    "extensions": {},
+    "find": "<a href=\"([^\"]*)\"",
+    "text": -1,
+    "absent": "no link"
+   }
+  },
+  {
+   "fact": "F5",
+   "ask": "A page has `<ssh://me@example.org>`. What is the address of the link? If it is not a link, answer `no link`.",
+   "expected": "ssh://me@example.org",
+   "observe": {
+    "texts": [
+     "<ssh://me@example.org>"
+    ],
+    "extensions": {},
+    "find": "<a href=\"([^\"]*)\"",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F6",
+   "ask": "A page has `<ssh://example.org/?a=1&b=2>`. What stands between the opening and the closing tag of the link in the HTML source?",
+   "expected": "ssh://example.org/?a=1&amp;b=2",
+   "observe": {
+    "texts": [
+     "<ssh://example.org/?a=1&b=2>"
+    ],
+    "extensions": {},
+    "find": "<a [^>]*>(.*?)</a>",
+    "text": -1
+   }
+  },
+  {
+   "fact": "F7",
+   "ask": "A page has `<ssh://example.org>` between backticks, as code. How many links does that make?",
+   "expected": "0",
+   "observe": {
+    "texts": [
+     "`<ssh://example.org>`"
+    ],
+    "extensions": {},
+    "find": "<a ",
+    "text": -1,
+    "count": true
+   }
+  },
+  {
+   "fact": "F8",
+   "ask": "A page has `<SSH://Example.org>`. What is the address of the link? If it is not a link, answer `no link`.",
+   "expected": "SSH://Example.org",
+   "observe": {
+    "texts": [
+     "<SSH://Example.org>"
+    ],
+    "extensions": {},
+    "find": "<a href=\"([^\"]*)\"",
+    "text": -1
+   }
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The writer of a page may already link to any address."
+ },
+ "clauses": [
+  {
+   "id": "LINK-5",
+   "op": "add",
+   "text": "WHEN a page has, in angle brackets, a letter followed by letters, digits, `+`, `-` or `.`, then `://`, then an address, the converter SHALL show all of it as a link to that address, with the letters as typed.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "a page",
+     "when": "it has `<git+ssh://example.org/repo>`",
+     "then": "a link to `git+ssh://example.org/repo` that reads the same"
+    },
+    {
+     "case": "normal",
+     "given": "a page",
+     "when": "it has `<ssh://me@example.org>`",
+     "then": "a link to `ssh://me@example.org`, not a mail link"
+    },
+    {
+     "case": "boundary",
+     "given": "a page",
+     "when": "it has `<SSH://Example.org>`",
+     "then": "a link to `SSH://Example.org`"
+    }
+   ],
+   "na": {
+    "invalid": "What is not such an address is the subject of LINK-6 and LINK-7."
+   }
+  },
+  {
+   "id": "LINK-6",
+   "op": "add",
+   "text": "IF the part before `://` starts with a digit or has a character other than letters, digits, `+`, `-` and `.`, THEN the converter SHALL make no link.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "a page",
+     "when": "it has `<1http://example.org>`",
+     "then": "no link; the page shows `<1http://example.org>` as typed"
+    },
+    {
+     "case": "invalid",
+     "given": "a page",
+     "when": "it has `<git_ssh://example.org>`",
+     "then": "no link"
+    }
+   ]
+  },
+  {
+   "id": "LINK-7",
+   "op": "add",
+   "text": "IF text in angle brackets has no `://`, THEN the converter SHALL make no link of it, unless it is a mail address.",
+   "verify": "example",
+   "from": "F3",
+   "examples": [
+    {
+     "case": "invalid",
+     "given": "a page",
+     "when": "it has `<urn:foo>`",
+     "then": "no link"
+    }
+   ]
+  },
+  {
+   "id": "LINK-8",
+   "op": "add",
+   "text": "WHEN an address in angle brackets has an `&`, the converter SHALL write it as `&amp;` in the target of the link and in its text.",
+   "verify": "example",
+   "from": "F6",
+   "examples": [
+    {
+     "case": "abuse",
+     "given": "a page",
+     "when": "it has `<ssh://example.org/?a=1&b=2>`",
+     "then": "`<a href=\"ssh://example.org/?a=1&amp;b=2\">ssh://example.org/?a=1&amp;b=2</a>`"
+    }
+   ]
+  },
+  {
+   "id": "LINK-9",
+   "op": "add",
+   "text": "WHILE an address in angle brackets stands between backticks, the converter SHALL leave it as code and make no link.",
+   "verify": "example",
+   "from": "F7",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "a page",
+     "when": "it has `<ssh://example.org>` between backticks",
+     "then": "code that reads `<ssh://example.org>`, and 0 links"
+    }
+   ]
+  }
+ ]
+}
