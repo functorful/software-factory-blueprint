@@ -254,3 +254,4 @@ Reserved for an open branch: 0176 to 0199 (P2 and P17)
 | [0214](0214-p22-a-cap-of-60-and-nothing-cut.md) | The full run's money | Hard cap $60 in place of $50, $58 to go on, nothing cut | Adopted for P22 |
 | [0215](0215-p22-plans-refused-by-a-fault-of-the-schema.md) | Eight plans refused by a fault in the build | The stored plans are checked again with the spec's reference and the case of ids filled in by the script; both judgements are reported | Adopted for P22 |
 | [0216](0216-p22-a-signing-page-that-starts-with-examples.md) | The signing page | One ordinary example for each rule, then the rules, then every example in full; the page of 0209 was given up by its reader | Adopted for P22 |
+| [0217](0217-p22-how-the-labels-were-made.md) | Labels and private words | Labelled by spec, near misses counted apart, quotes given both ways; records keep every number and leave out private words | Adopted for P22 |

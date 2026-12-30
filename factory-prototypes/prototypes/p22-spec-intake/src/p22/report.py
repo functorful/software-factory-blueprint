@@ -212,6 +212,22 @@ def _p2_paid() -> dict:
     return {n: planner.price(planner.by_pattern(n), broken.p2_specs()[n]["spec"]["product"])["usd"] for n in sorted(P2_PAID)}
 
 
+def public(found: dict[str, dict], held_out: set[str]) -> dict[str, dict]:
+    """The same measurements without the words of what stays private (records 0203, 0209 and 0217): every row and number stays."""
+    def m1_row(row: dict) -> dict:
+        return row | {"scores": [{k: v for k, v in s.items() if k != "answer"} for s in row["scores"]]} if row["idea"] in held_out else row
+
+    def m2_row(row: dict) -> dict:
+        return row | {"questions": len(row["questions"]), "changed": len(row["changed"])} if row["idea"] in held_out else row
+
+    kept = dict(found)
+    kept["m1"] = found["m1"] | {"rows": [m1_row(r) for r in found["m1"]["rows"]]}
+    kept["m2"] = found["m2"] | {"rows": [m2_row(r) for r in found["m2"]["rows"]]}
+    if "pages" in found["m5"]:
+        kept["m5"] = found["m5"] | {"pages": [{k: v for k, v in p.items() if k != "why"} for p in found["m5"]["pages"]]}
+    return kept
+
+
 MEASUREMENTS = {"m1": m1, "m2": m2, "m3": m3, "m4": m4, "m5": m5, "m6": m6, "m7": m7, "m8": m8}
 
 
@@ -225,7 +241,7 @@ def main(argv: list[str]) -> int:
     if not res.arms():
         print("nothing to report: the pilot has not run")
         return 1
-    found = compute(res)
+    found = public(compute(res), {n for n, i in res.by_id.items() if i.held_out})
     if argv == ["--record"]:
         if manifest.git_state(ROOT)["dirty"]:
             print("refused: records are signed from a clean tree")
