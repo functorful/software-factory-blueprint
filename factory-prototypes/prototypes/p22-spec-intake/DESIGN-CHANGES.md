@@ -1,13 +1,13 @@
 # P22: proposed changes to the design docs
 
-**Status: proposals for the design session. No design doc has been changed.** Numbers come from
+**Status: decided by the design session on 30 December 2026, except 1 and 9, which wait for Miguel** ([decisions](#decisions)). No design doc has been changed from here. Numbers come from
 [the summary](../../docs/measurements/p22-spec-intake/SUMMARY.md) and carry its conditions: twelve small ideas, a small model in the person's place, one author.
 All are for the intake doc unless a line says otherwise.
 
 | # | Proposal | Evidence |
 |---|---|---|
-| 1 | Start with the form's ten questions, then let the chat ask what is still open | Form ahead by 11 points; the combination itself is untested |
-| 2 | The list of missing items is a check, not a guide, and "complete" gets another name | Strong for this material |
+| 1 | Start with the form's ten questions, then let the chat ask what is still open | They cost almost nothing and gain with a talkative person. The combination is untested |
+| 2 | The list of missing items is a check, not a guide, and "complete" gets another name | "Complete": strong for this material. The list as a guide: fair |
 | 3 | An example the person did not see is marked as such | One real chat, seen clearly |
 | 4 | "Does not apply" is never put to the person in those words | Both real chats |
 | 5 | One critic round with the rule on exact form, then readers | Fair; the order was not varied |
@@ -17,15 +17,37 @@ All are for the intake doc unless a line says otherwise.
 | 9 | A lighter path for XS and S | Strong on cost |
 | 10 | Schema changes | From the free checks and the run |
 
+**1 and 2 rest largely on one effect.** The form's 11 points are against the chat with the list. Against T3 without the list the form is ahead by 3 [−4, +11], which is no difference that this run can show.
+
+## Decisions
+
+| # | Decision | What the design will say |
+|---|---|---|
+| 1 | **Waits for Miguel;** recommended | The ten questions come first, because they cost almost nothing and gain when a person volunteers more |
+| 2 | Accepted | The agent does not see the list while it asks. The script checks when the agent says it is done. The status is "well-formed" |
+| 3 | Accepted | Every example has an origin. Those nobody confirmed stand together on the page. "I don't understand" leaves the item open |
+| 4 | Accepted, changed | The agent asks about a concrete situation. What it rules out by itself is on the signing page as its own assumption. The question is replaced, not dropped |
+| 5 | Accepted | One critic round with the rule on exact form, at every size. A second only at R3 or for something irreversible. Readers for M and L, or R2 and R3, without the code |
+| 6 | Accepted, changed | Two concrete results, no recommendation. The person may answer "you choose", and the clause is then marked as proposed. Stays a guess |
+| 7 | Accepted | The critic may lower a label from said to proposed and never raise it. Not measured |
+| 8 | Accepted | Examples first. Each clause marked as proposed gets its own yes or no, then one signature. The script picks these clauses by their origin |
+| 9 | **Waits for Miguel;** recommended | T2 writes, one critic round, no readers. It changes "a capable agent" |
+| 10 | Accepted in part | All but paths in a spec: the component map turns names into paths, so that no chat agent sets a scope. A fix whose behaviour no clause covers may add that clause, shown as proposed |
+| From review | Accepted | The script writes a decision, not the agent. It copies the recommendation the person accepted, or the person's own answer |
+| No product spec | Accepted as a guess | Clauses are written area by area from what the code does, marked "observed". Only those a change touches are confirmed |
+
+The sections below are the proposals as they were made, with the numbers corrected after review.
+
 ## 1. The form first, then the chat
 
-**Seen.** Ten fixed questions recovered 84 %, the designed chat 74 %. The form asks broadly, so one answer can bring several facts. The chat asks narrowly.
+**Seen.** Ten fixed questions recovered 84 %, the designed chat 74 %, the same chat without the list 81 %. The form did not win by asking better: it brought out 57 % of the facts, the chats 53 % and 63 %.
+What speaks for it is that its questions cost almost nothing, and that it brings out 72 % when a broad question earns two facts.
 **Proposed.** The first turn of every intake is the ten questions, on one page, with "skip" allowed. The chat then asks only what the answers leave open.
 **Against it.** The form left five of twelve specs unfinished by the script's rules, so it does not replace the chat. New behaviour of size M or more was not tested apart.
 
 ## 2. The list is a check
 
-**Seen.** With the list, chats end sooner and recover 2 and 7 points less. 26 % of the requirements were missing or wrong in specs called complete.
+**Seen.** With the list, chats end sooner and recover 2 and 7 points less [−11, +7] and [−14, 0]. This is largely the same effect as the form's lead in proposal 1. 26 % of the requirements were missing or wrong in specs called complete.
 **Proposed.** The agent does not see the list while it asks. The script checks when the agent says that it is done. The status is called "well-formed" and not "complete", and at least one critic round is
 required at every size.
 
@@ -65,13 +87,13 @@ A single approval for the whole page let one through.
 
 ## 9. A lighter path for XS and S
 
-**Seen.** Intake costs $0.88 to $2.23, building the same kind of spec $0.09 to $0.21. T2 writes a spec for 28 to 41 % of T3's price and recovers about as much.
+**Seen.** Intake costs $0.86 to $2.17, building the same kind of spec $0.09 to $0.21. T2 writes a spec for 25 to 37 % of T3's price and recovers about as much.
 
 | Size and risk | Checks | About |
 |---|---|---|
-| XS and S, low risk | The form's questions, a T2 chat that writes the spec, script, one critic round, signature | $0.6 |
-| M, or a contract others rely on | The same, then readers | $1.1 |
-| High risk, or anything that cannot be undone | The same with a second critic round | $1.6 |
+| XS and S, low risk | The form's questions, a T2 chat that writes the spec, script, one critic round, signature | $0.55 |
+| M, or a contract others rely on | The same, then readers | $1.00 |
+| High risk, or anything that cannot be undone | The same with a second critic round | $1.45 |
 
 The brief's rule for this result drops the critic at XS and S. H3 asks for it at every size. This table follows H3. Prices are added up from the parts; no such path was run.
 
@@ -96,5 +118,5 @@ accepted clauses from what the code does, checked by running it, and the person 
 
 ## Other design docs
 
-- **Cost model:** G97 to G100 and G50, with values in section 9 of the summary. For small work intake costs more than the build.
+- **Cost model:** G97 to G100 and G50, with values in section 9 of the summary. For small work intake costs more than the build. The prices are those of M8 as signed again (0218).
 - **Gates and loop:** nothing. **Planning:** fixed patterns for small work; a planner is still to be measured from size M.

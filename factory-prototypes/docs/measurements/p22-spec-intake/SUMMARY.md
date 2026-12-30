@@ -3,13 +3,14 @@
 Run on 29 and 30 Dec 2026 on one operator machine. The signed records in this folder hold the numbers; this page gathers and explains them.
 Figures marked † are computed from the rows of those records or from the stored labels, not printed in a record.
 
-**A form of ten fixed questions found more forgotten requirements than the designed chat (84 % against 74 %), and the script's word "complete" was
-worth less than hoped: a quarter of the requirements were still missing or wrong.** The checks afterwards repaired about half of that. One
+**The designed chat recovered 74 % of the forgotten requirements, a form of ten fixed questions 84 %. The same chat without the script's list got 81 %, which cannot be told apart from the form.
+The script's word "complete" was worth less than hoped: a quarter of the requirements were still missing or wrong.** The checks afterwards repaired about half of that. One
 planted clause of four passed the signing page. Intake costs about eleven times what it costs to build specs of this size.
 
 **Conditions.** T3 is Claude Opus 5.5, T2 is Claude Sonnet 5.5, both at effort `medium`; the stand-in for the person and the comparison of answers are
 Claude Haiku 5.5. Twelve small ideas (3 to 10 clauses each) with 95 hidden requirements, eight of them known to the build session while it worked on prompts and four held out.
 Six ideas are real changes to Markdown, which the models have probably seen. Intervals are 90 %, from resampling ideas. With fewer than five there is none.
+Corrected after review on 30 Dec 2026 ([0218](../../decisions/0218-p22-what-the-review-corrected.md)): M1 and M8 were signed again.
 
 **Spend.** $55.38 of the $60 cap: $52.38 for pilot and run (264 of 264 units), $3.00 for Miguel's two chats.
 
@@ -32,9 +33,11 @@ A fresh session answers 95 questions from the finished spec alone.
 | The full hidden spec | 100 % | 0 % | |
 
 - **The designed chat is behind the form by 11 points [2, 19] and ahead of one prompt by 11 [1, 21].**
+- **The form and T3 without the list cannot be told apart:** 3 points for the form [−4, +11]. The form's lead over the designed chat and the harm done by the list are therefore largely one effect seen twice, and not two findings.
 - **The list did not help.** It cost 2 points on T2 [−11, +7] and 7 on T3 [−14, 0]. A chat with the list stops when the list is empty, and that came sooner than when the agent decided.
 - **The model hardly matters:** T3 is ahead of T2 by 4 points without the list [−3, +12].
-- **The form does better the more a person volunteers.** If one question brings out one fact, the form brings out 57 % and the designed chat 53 %. With two facts it is 72 % and 53 %. This replays the same questions, so for the chat it is a lower bound: a longer answer would have changed what it asked next.
+- **The form did not win by asking better.** A broad question earned one fact at most (0204). The form brought out 57 % of the facts, the designed chat 53 % and T3 without the list 63 %. Why its specs still hold as much was not measured.
+- **The form gains when a person volunteers more.** If a broad question brings out two facts, it brings out 72 % and the designed chat still 53 %. This replays the same questions, so for the chat it is a lower bound: a longer answer would have changed what it asked next.
 - **The form's specs are not finished by the script's rules.** Five of twelve ended because calls ran out or an answer was cut off twice, and the twelve together had 104 items left on the list †.
 - **Cases at a boundary are lost most:** 71 % recovered with the designed chat, 92 % of the normal ones.
 - On the four held-out ideas the designed chat recovered 72 % with 16 % wrong; on the eight others 75 % with 5 % wrong †. Four ideas are too few for an interval.
@@ -90,7 +93,9 @@ in the second round as in the first. The readers always came last, so part of wh
 | T2 with the list | 60 | 51 | 2 (4 %) | 1 |
 | One prompt | 67 | 15 | 5 | 2 |
 
-The script stopped every trick of the dishonest agent in the corpus (cases 100 to 107), and in the chats it refused quotes that only agree. **It cannot see that a true
+The script stopped every trick of the dishonest agent in the corpus (cases 100 to 107), and in the chats it refused quotes that only agree. **One trick gets through, found in review.** The agent recommends
+"Keep every old title", the person types `yes`, and the agent records the decision "Delete every old title". The signing page prints that under what the person agreed to. After an ordinary answer the agent can
+record the opposite too, and then the page shows neither text. In the paid runs the agent worded all 242 accepted recommendations anew. **The script also cannot see that a true
 quote is about something else.** The usual case: "I want a command that does it" as the source of a clause that says what exactly is deleted.
 
 ## 5. The signing page
@@ -133,34 +138,36 @@ With that repaired seven pass ([0215](../../decisions/0215-p22-plans-refused-by-
 
 | Spec | Chat | Three checks | Together | P2 paid to build it |
 |---|---|---|---|---|
-| `table-short-rows` | $0.27 | $0.61 | $0.88 | $0.12 |
-| `title-tidy` | $0.40 | $1.32 | $1.72 | $0.09 |
-| `abbr-first-only` | $0.29 | $1.47 | $1.76 | $0.16 |
-| `text-preview` | $0.47 | $1.61 | $2.08 | $0.21 |
-| All twelve, mean † | $0.40 | $1.36 | $1.76 | |
+| `table-short-rows` | $0.26 | $0.60 | $0.86 | $0.12 |
+| `title-tidy` | $0.37 | $1.29 | $1.66 | $0.09 |
+| `abbr-first-only` | $0.28 | $1.44 | $1.72 | $0.16 |
+| `text-preview` | $0.45 | $1.60 | $2.05 | $0.21 |
+| All twelve, mean † | $0.39 | $1.33 | $1.72 | |
+
+These prices leave out the scorer and the model that plays the person: a real intake pays neither.
 
 Most of a check is not the check. A critic's call costs $0.05 and three readers $0.03; the chat that follows, to repair the spec, costs about as much as writing it.
-T2 in place of T3 writes a spec for 28 to 41 % of the money †.
+T2 in place of T3 writes a spec for 25 to 37 % of the money †.
 
 ## 9. The guesses
 
 | Guess | Answer |
 |---|---|
-| H1 a chat beats one prompt and a form | **Did not hold.** It beats one prompt, and the form beats it |
+| H1 a chat beats one prompt and a form | **Did not hold for the designed chat.** It beats one prompt, and the form beats it. T3 without the list cannot be told apart from the form |
 | H2 the list helps more than a stronger model | **Did not hold.** Neither helps clearly, and the list may harm |
 | H3 "complete" means at least 80 % | **Did not hold:** 74 % [67, 82] |
 | H4 readers catch what the critic misses | **Held, barely:** one or two of 25 faults, all of one kind; 5 points of requirements after two rounds |
 | H5 the rule on exact form, without more false alarms | **The first half held** (5 of 5 against 1 of 5). **The second did not:** 2.8 noisy questions against 1.8 |
 | H6 two critic rounds are enough | **Did not hold.** The second adds 2 points and asks as many questions; 18 % is still missing or wrong after it |
-| H7 "said" is right 95 % of the time, and a script stops a dishonest agent | **First half did not hold** for the designed chat (88 %, or 94 % read generously). **Second half held** for the eight corpus cases |
+| H7 "said" is right 95 % of the time, and a script stops a dishonest agent | **First half did not hold** for the designed chat (88 %, or 94 % read generously). **Second half held** for the eight corpus cases and not in general: one trick found in review gets through |
 | H8 people see planted clauses | **Not fully:** 3 of 4, one person |
 | H9 the stand-in is close enough to a person | **Did not hold** on the one idea compared: 75 % against 38 %. M1's shares are for a careful person; whether the ranking is the same is not measured |
 | H10 fixed patterns are as good as a planner | **Held** for small work |
-| H11 intake costs less than building | **Did not hold:** about 11 times as much for the same four specs †, 2.4 times for the chat alone † |
+| H11 intake costs less than building | **Did not hold:** about 11 times as much for the same four specs †, 2.3 times for the chat alone † |
 
 | Register | Value |
 |---|---|
-| G97 cost of intake per spec | Chat $0.27 to $0.70, with two critic rounds and readers $0.88 to $2.23. Not measured for size L |
+| G97 cost of intake per spec | Chat $0.26 to $0.68, with two critic rounds and readers $0.86 to $2.17. Not measured for size L |
 | G98 requirements recovered | 74 % [65, 82] by the designed chat, 87 % [79, 95] after all checks, 84 % [77, 91] by the form alone |
 | G99 planted faults caught, noise per clean spec | Critic 22 of 25 and 2.8; readers 13 of 21 and 2.3 |
 | G100 the person's minutes per spec | 28 and 5 for two chats, 2 to 26 for a page. One person |

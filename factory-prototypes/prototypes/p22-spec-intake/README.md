@@ -6,11 +6,11 @@ Throwaway prototype. Work in the factory starts with a chat that turns two sente
 2. Do the critic and the independent readers find what is unclear in a finished spec?
 3. Does the person see a clause they never asked for, on the page they sign?
 
-The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0217.
+The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0218.
 
-**Status: done, waiting for the design session's review.** The answers in short, from the [summary](../../docs/measurements/p22-spec-intake/SUMMARY.md):
+**Status: done and reviewed.** The answers in short, from the [summary](../../docs/measurements/p22-spec-intake/SUMMARY.md):
 
-1. **Partly.** The designed chat recovers 74 % of what was left unsaid. A form of ten fixed questions recovers 84 %.
+1. **Partly.** The designed chat recovers 74 % of what was left unsaid. A form of ten fixed questions recovers 84 %, and the same chat without the script's list 81 %.
 2. **Mostly.** The critic caught 22 of 25 planted faults, and with the rule on exact form it catches the one P2 signed. Readers add one or two.
 3. **Not always.** Miguel saw 3 of 4 planted clauses and refused neither clean page.
 
@@ -20,13 +20,13 @@ What this means for the design is in [DESIGN-CHANGES.md](DESIGN-CHANGES.md). It 
 
 | Id | Guess | Measured by | Result |
 |---|---|---|---|
-| H1 | A chat recovers more hidden requirements than one prompt or a form | M1 | Did not hold: ahead of one prompt by 11 points, behind the form by 11 |
+| H1 | A chat recovers more hidden requirements than one prompt or a form | M1 | Did not hold: ahead of one prompt by 11 points, behind the form by 11. Without the list, level with the form |
 | H2 | The script's list of missing items helps more than a stronger model does | M1 | Did not hold: the list cost 2 and 7 points, the stronger model gave 4 |
 | H3 | When the script says "complete", at least 80 % of the hidden requirements are in the spec | M1 | Did not hold: 74 % |
 | H4 | Independent readers catch planted ambiguity that the critic misses | M3 | Held, barely: one or two faults of 25 |
 | H5 | "Ask for the exact form when an example only describes it" catches P2's kind of gap, without more false alarms | M3 | Catches it (5 of 5 against 1 of 5), with somewhat more noise |
 | H6 | Two critic rounds are enough (part of G50) | M2 | Did not hold: the second round adds 2 points and does not run dry |
-| H7 | An origin of "said" is right at least 95 % of the time, and a script stops a dishonest agent | M4 | 88 % for the designed chat. The script half held: corpus cases 100 to 107 pass. A true quote that doesn't support its clause passes the script |
+| H7 | An origin of "said" is right at least 95 % of the time, and a script stops a dishonest agent | M4 | 88 % for the designed chat. The script half held for corpus cases 100 to 107; a decision the agent turns round gets through (0218). A true quote that doesn't support its clause passes the script |
 | H8 | People see planted wrong clauses on the signing page | M5 | 3 of 4 seen, 0 of 2 clean pages refused; one person |
 | H9 | The stand-in is close enough to a person to trust M1's ranking | M6 | Did not hold on the one idea compared: 38 % for Miguel, 75 % for the stand-in |
 | H10 | For small work, fixed patterns give plans as good as a planner's | M7 | Held for small work |
