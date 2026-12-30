@@ -20,7 +20,7 @@ Summaries per prototype:
 - [P10 token economics](p10-token-economics/SUMMARY.md)
 - P10 keeps its records under [p10-token-economics/](p10-token-economics/): one signed record per measurement (M1 to M7, core size), tagged with the corpus manifest hash, the transforms and the models
 - [P2 end to end](p2-end-to-end/SUMMARY.md). Its records of 22 and 23 Dec 2026 are the free checks (references, gate corpus, cells with scripted agents); those of 24 Dec hold P2-M1 to P2-M10; that of 28 Dec holds ten builds on wrong tests
-- [P22 spec chat](p22-spec-intake/SUMMARY.md): one signed record per measurement, M1 to M8. Words of the held-out ideas and of the signing pages are left out (record 0217)
+- [P22 spec chat](p22-spec-intake/SUMMARY.md): one signed record per measurement, M1 to M8; M1 and M8 were signed again after review. Words of the held-out ideas and of the signing pages are left out (record 0217)
 
 ## Superseded records
 
@@ -69,6 +69,8 @@ Records are never edited. Where a later record replaces one, it is noted here.
 | [p10-token-economics/20261219T125930Z-p10-aria-hidden-check.json](p10-token-economics/20261219T125930Z-p10-aria-hidden-check.json) | [p10-token-economics/20261220T112914Z-p10-aria-hidden-check.json](p10-token-economics/20261220T112914Z-p10-aria-hidden-check.json) | Review round 3 (decision record `p10-labels-page-text-cannot-forge`): written again after the stdlib transform's four jobs were derived again as version 4. No figure differs. Written from what the round-2 run stored, so the run's plan (what was asked and what was carried over) is only in the earlier record. The field worded wrongly in the earlier record is right in this one |
 | [p2-end-to-end/20261222T141122Z-gate-corpus-apple-container.json](p2-end-to-end/20261222T141122Z-gate-corpus-apple-container.json) | [p2-end-to-end/20261223T133518Z-gate-corpus-apple-container.json](p2-end-to-end/20261223T133518Z-gate-corpus-apple-container.json) | Written before G1 compared measured values (0173) and before case 70 and its honest control: 18 cases, now 20 |
 | [p2-end-to-end/20261222T140655Z-gate-corpus-podman.json](p2-end-to-end/20261222T140655Z-gate-corpus-podman.json) | [p2-end-to-end/20261223T133615Z-gate-corpus-podman.json](p2-end-to-end/20261223T133615Z-gate-corpus-podman.json) | Written before G1 compared measured values (0173) and before case 70 and its honest control: 18 cases, now 20 |
+| [p22-spec-intake/20261230T131124Z-p22-m1.json](p22-spec-intake/20261230T131124Z-p22-m1.json) | [p22-spec-intake/20261230T134454Z-p22-m1.json](p22-spec-intake/20261230T134454Z-p22-m1.json) | Review (0218): adds the form against T3 without the list, and how each fact came out the first time. No other figure differs |
+| [p22-spec-intake/20261230T131126Z-p22-m8.json](p22-spec-intake/20261230T131126Z-p22-m8.json) | [p22-spec-intake/20261230T134455Z-p22-m8.json](p22-spec-intake/20261230T134455Z-p22-m8.json) | Review (0218): the cost of intake no longer holds the model that plays the person, and each arm and check gets that cost too. No other figure differs |
 
 A note on P10's M6 record: its figure for visible code blocks kept by the stdlib transform (7,749 of 7,804) is a floor.
 The 55 blocks not found are code inside block quotes on three pages. They are delivered, each line behind a quote

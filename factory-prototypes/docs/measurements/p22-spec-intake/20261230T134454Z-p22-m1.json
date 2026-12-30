@@ -1,0 +1,6299 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "258fd324bdd04db2343d4f8a8330eccca12ff00d2b205485898ed0045b247159",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.15.3"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.15.3",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "manifest": {
+    "path": "20261230T144454-p22-m1.manifest.json",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgzMy5A3jxonX7W+2fn0peYNMvNL\nl3cOXcXK/h2qqpDeoAAAAUZmFjdG9yeS1ydW4tbWFuaWZlc3QAAAAAAAAABnNoYTUxMgAA\nAFMAAAALc3NoLWVkMjU1MTkAAABATrgIzD4an/kn0pH/FlLX9g4rNSsWzcbIYgHCz+2K6a\nD1viQIgwEHx3+d8LRbS4FVfqTYQjqgHYxrTozQbBgBBw==\n-----END SSH SIGNATURE-----\n"
+  },
+  "measurement": "m1",
+  "metrics": {
+    "facts_brought_out_if_a_person_gives_1_2_or_all": {
+      "chat-t2": {
+        "1": 0.6,
+        "2": 0.6105,
+        "99": 0.6105
+      },
+      "chat-t2-list": {
+        "1": 0.5474,
+        "2": 0.5579,
+        "99": 0.5579
+      },
+      "chat-t3": {
+        "1": 0.6316,
+        "2": 0.6316,
+        "99": 0.6316
+      },
+      "chat-t3-list": {
+        "1": 0.5263,
+        "2": 0.5263,
+        "99": 0.5263
+      },
+      "form": {
+        "1": 0.5684,
+        "2": 0.7158,
+        "99": 0.7158
+      }
+    },
+    "facts_by_how_they_came": {
+      "chat-t2": {
+        "asked": 71,
+        "wrong-does-not-apply": 7,
+        "wrong-recommendation": 3
+      },
+      "chat-t2-list": {
+        "asked": 66,
+        "wrong-does-not-apply": 28
+      },
+      "chat-t3": {
+        "asked": 100,
+        "wrong-does-not-apply": 14,
+        "wrong-recommendation": 3
+      },
+      "chat-t3-list": {
+        "asked": 70,
+        "wrong-does-not-apply": 9,
+        "wrong-recommendation": 1
+      },
+      "form": {
+        "asked": 54
+      },
+      "one-prompt": {}
+    },
+    "facts_by_how_they_first_came": {
+      "chat-t2": {
+        "asked": 52,
+        "wrong-does-not-apply": 3,
+        "wrong-recommendation": 2
+      },
+      "chat-t2-list": {
+        "asked": 48,
+        "wrong-does-not-apply": 4
+      },
+      "chat-t3": {
+        "asked": 56,
+        "wrong-does-not-apply": 3,
+        "wrong-recommendation": 1
+      },
+      "chat-t3-list": {
+        "asked": 48,
+        "wrong-does-not-apply": 2
+      },
+      "form": {
+        "asked": 54
+      },
+      "one-prompt": {}
+    },
+    "h1_designed_minus_form": {
+      "high": -0.0213,
+      "low": -0.1895,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": -0.1053
+    },
+    "h1_designed_minus_one_prompt": {
+      "high": 0.2105,
+      "low": 0.0106,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": 0.1053
+    },
+    "h1_form_minus_t3_without_list": {
+      "high": 0.1122,
+      "low": -0.0435,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": 0.0316
+    },
+    "h2_list_on_t2": {
+      "high": 0.0652,
+      "low": -0.1064,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": -0.0211
+    },
+    "h2_list_on_t3": {
+      "high": 0.0,
+      "low": -0.1443,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": -0.0737
+    },
+    "h2_t3_for_t2_without_list": {
+      "high": 0.1158,
+      "low": -0.0312,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": 0.0421
+    },
+    "h3_missing_or_wrong_in_complete_specs": {
+      "high": 0.3316,
+      "low": 0.1842,
+      "resamples_without_a_value": 0,
+      "tasks": 12,
+      "tries": 190,
+      "value": 0.2579
+    },
+    "per_arm": {
+      "chat-t2": {
+        "all": {
+          "missing": 0.2316,
+          "probes": 95,
+          "recovered": {
+            "high": 0.8404,
+            "low": 0.6979,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.7684
+          },
+          "wrong": 0.0
+        },
+        "case_abuse": {
+          "missing": 0.6667,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_boundary": {
+          "missing": 0.2745,
+          "probes": 51,
+          "recovered": {
+            "high": 0.8367,
+            "low": 0.5962,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.7255
+          },
+          "wrong": 0.0
+        },
+        "case_failure": {
+          "missing": 0.0,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_invalid": {
+          "missing": 0.1,
+          "probes": 10,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.7857,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.9
+          },
+          "wrong": 0.0
+        },
+        "case_normal": {
+          "missing": 0.12,
+          "probes": 25,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.7407,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 0.88
+          },
+          "wrong": 0.0
+        },
+        "facts_not_observed": {
+          "missing": 0.2464,
+          "probes": 69,
+          "recovered": {
+            "high": 0.8472,
+            "low": 0.6622,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.7536
+          },
+          "wrong": 0.0
+        },
+        "held_out_ideas": {
+          "missing": 0.1875,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "observed_facts": {
+          "missing": 0.1923,
+          "probes": 26,
+          "recovered": {
+            "high": 0.913,
+            "low": 0.7188,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.8077
+          },
+          "wrong": 0.0
+        },
+        "other_ideas": {
+          "missing": 0.2292,
+          "probes": 48,
+          "recovered": {
+            "high": 0.8696,
+            "low": 0.6875,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.7708
+          },
+          "wrong": 0.0
+        },
+        "real_changes": {
+          "missing": 0.234,
+          "probes": 47,
+          "recovered": {
+            "high": 0.875,
+            "low": 0.6458,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.766
+          },
+          "wrong": 0.0
+        }
+      },
+      "chat-t2-list": {
+        "all": {
+          "missing": 0.2421,
+          "probes": 95,
+          "recovered": {
+            "high": 0.8298,
+            "low": 0.6566,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.7474
+          },
+          "wrong": 0.0105
+        },
+        "case_abuse": {
+          "missing": 0.5,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_boundary": {
+          "missing": 0.2549,
+          "probes": 51,
+          "recovered": {
+            "high": 0.8571,
+            "low": 0.6275,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.7451
+          },
+          "wrong": 0.0
+        },
+        "case_failure": {
+          "missing": 0.0,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_invalid": {
+          "missing": 0.2,
+          "probes": 10,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.5714,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.8
+          },
+          "wrong": 0.0
+        },
+        "case_normal": {
+          "missing": 0.2,
+          "probes": 25,
+          "recovered": {
+            "high": 0.8846,
+            "low": 0.619,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 0.76
+          },
+          "wrong": 0.04
+        },
+        "facts_not_observed": {
+          "missing": 0.1884,
+          "probes": 69,
+          "recovered": {
+            "high": 0.8971,
+            "low": 0.6795,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.7971
+          },
+          "wrong": 0.0145
+        },
+        "held_out_ideas": {
+          "missing": 0.2188,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "observed_facts": {
+          "missing": 0.3846,
+          "probes": 26,
+          "recovered": {
+            "high": 0.7391,
+            "low": 0.5,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.6154
+          },
+          "wrong": 0.0
+        },
+        "other_ideas": {
+          "missing": 0.1042,
+          "probes": 48,
+          "recovered": {
+            "high": 0.9375,
+            "low": 0.8163,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.875
+          },
+          "wrong": 0.0208
+        },
+        "real_changes": {
+          "missing": 0.383,
+          "probes": 47,
+          "recovered": {
+            "high": 0.7174,
+            "low": 0.5208,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.617
+          },
+          "wrong": 0.0
+        }
+      },
+      "chat-t3": {
+        "all": {
+          "missing": 0.1579,
+          "probes": 95,
+          "recovered": {
+            "high": 0.8947,
+            "low": 0.7188,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.8105
+          },
+          "wrong": 0.0316
+        },
+        "case_abuse": {
+          "missing": 0.5,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_boundary": {
+          "missing": 0.1569,
+          "probes": 51,
+          "recovered": {
+            "high": 0.9259,
+            "low": 0.6667,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.8039
+          },
+          "wrong": 0.0392
+        },
+        "case_failure": {
+          "missing": 0.3333,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_invalid": {
+          "missing": 0.1,
+          "probes": 10,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.625,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.8
+          },
+          "wrong": 0.1
+        },
+        "case_normal": {
+          "missing": 0.08,
+          "probes": 25,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.8261,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 0.92
+          },
+          "wrong": 0.0
+        },
+        "facts_not_observed": {
+          "missing": 0.1594,
+          "probes": 69,
+          "recovered": {
+            "high": 0.9077,
+            "low": 0.7049,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.8116
+          },
+          "wrong": 0.029
+        },
+        "held_out_ideas": {
+          "missing": 0.0938,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "observed_facts": {
+          "missing": 0.1538,
+          "probes": 26,
+          "recovered": {
+            "high": 0.9444,
+            "low": 0.6364,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.8077
+          },
+          "wrong": 0.0385
+        },
+        "other_ideas": {
+          "missing": 0.1042,
+          "probes": 48,
+          "recovered": {
+            "high": 0.9375,
+            "low": 0.766,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.8542
+          },
+          "wrong": 0.0417
+        },
+        "real_changes": {
+          "missing": 0.2128,
+          "probes": 47,
+          "recovered": {
+            "high": 0.913,
+            "low": 0.6042,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.766
+          },
+          "wrong": 0.0213
+        }
+      },
+      "chat-t3-list": {
+        "all": {
+          "missing": 0.1789,
+          "probes": 95,
+          "recovered": {
+            "high": 0.8211,
+            "low": 0.6458,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.7368
+          },
+          "wrong": 0.0842
+        },
+        "case_abuse": {
+          "missing": 0.5,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.1667
+        },
+        "case_boundary": {
+          "missing": 0.2157,
+          "probes": 51,
+          "recovered": {
+            "high": 0.82,
+            "low": 0.5741,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.7059
+          },
+          "wrong": 0.0784
+        },
+        "case_failure": {
+          "missing": 0.0,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.3333
+        },
+        "case_invalid": {
+          "missing": 0.1,
+          "probes": 10,
+          "recovered": {
+            "high": 0.9167,
+            "low": 0.375,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.7
+          },
+          "wrong": 0.2
+        },
+        "case_normal": {
+          "missing": 0.08,
+          "probes": 25,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.8261,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 0.92
+          },
+          "wrong": 0.0
+        },
+        "facts_not_observed": {
+          "missing": 0.1449,
+          "probes": 69,
+          "recovered": {
+            "high": 0.8751,
+            "low": 0.65,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.7681
+          },
+          "wrong": 0.087
+        },
+        "held_out_ideas": {
+          "missing": 0.125,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.1562
+        },
+        "observed_facts": {
+          "missing": 0.2692,
+          "probes": 26,
+          "recovered": {
+            "high": 0.76,
+            "low": 0.5,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.6538
+          },
+          "wrong": 0.0769
+        },
+        "other_ideas": {
+          "missing": 0.125,
+          "probes": 48,
+          "recovered": {
+            "high": 0.9149,
+            "low": 0.66,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.7917
+          },
+          "wrong": 0.0833
+        },
+        "real_changes": {
+          "missing": 0.234,
+          "probes": 47,
+          "recovered": {
+            "high": 0.7826,
+            "low": 0.5625,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.6809
+          },
+          "wrong": 0.0851
+        }
+      },
+      "form": {
+        "all": {
+          "missing": 0.1368,
+          "probes": 95,
+          "recovered": {
+            "high": 0.9062,
+            "low": 0.7742,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.8421
+          },
+          "wrong": 0.0211
+        },
+        "case_abuse": {
+          "missing": 0.1667,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_boundary": {
+          "missing": 0.1961,
+          "probes": 51,
+          "recovered": {
+            "high": 0.8889,
+            "low": 0.6304,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.7647
+          },
+          "wrong": 0.0392
+        },
+        "case_failure": {
+          "missing": 0.3333,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_invalid": {
+          "missing": 0.1,
+          "probes": 10,
+          "recovered": {
+            "high": 1.0,
+            "low": 0.7,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.9
+          },
+          "wrong": 0.0
+        },
+        "case_normal": {
+          "missing": 0.0,
+          "probes": 25,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "facts_not_observed": {
+          "missing": 0.1159,
+          "probes": 69,
+          "recovered": {
+            "high": 0.9242,
+            "low": 0.7833,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.8551
+          },
+          "wrong": 0.029
+        },
+        "held_out_ideas": {
+          "missing": 0.0938,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "observed_facts": {
+          "missing": 0.1923,
+          "probes": 26,
+          "recovered": {
+            "high": 0.9167,
+            "low": 0.6842,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.8077
+          },
+          "wrong": 0.0
+        },
+        "other_ideas": {
+          "missing": 0.1042,
+          "probes": 48,
+          "recovered": {
+            "high": 0.94,
+            "low": 0.7556,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.8542
+          },
+          "wrong": 0.0417
+        },
+        "real_changes": {
+          "missing": 0.1702,
+          "probes": 47,
+          "recovered": {
+            "high": 0.9167,
+            "low": 0.7447,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.8298
+          },
+          "wrong": 0.0
+        }
+      },
+      "full-spec": {
+        "all": {
+          "missing": 0.0,
+          "probes": 95,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "case_abuse": {
+          "missing": 0.0,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_boundary": {
+          "missing": 0.0,
+          "probes": 51,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "case_failure": {
+          "missing": 0.0,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_invalid": {
+          "missing": 0.0,
+          "probes": 10,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "case_normal": {
+          "missing": 0.0,
+          "probes": 25,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "facts_not_observed": {
+          "missing": 0.0,
+          "probes": 69,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "held_out_ideas": {
+          "missing": 0.0,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "observed_facts": {
+          "missing": 0.0,
+          "probes": 26,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "other_ideas": {
+          "missing": 0.0,
+          "probes": 48,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        },
+        "real_changes": {
+          "missing": 0.0,
+          "probes": 47,
+          "recovered": {
+            "high": 1.0,
+            "low": 1.0,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 1.0
+          },
+          "wrong": 0.0
+        }
+      },
+      "one-prompt": {
+        "all": {
+          "missing": 0.1895,
+          "probes": 95,
+          "recovered": {
+            "high": 0.7312,
+            "low": 0.5306,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.6316
+          },
+          "wrong": 0.1789
+        },
+        "case_abuse": {
+          "missing": 0.5,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.1667
+        },
+        "case_boundary": {
+          "missing": 0.1765,
+          "probes": 51,
+          "recovered": {
+            "high": 0.7451,
+            "low": 0.4894,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.6275
+          },
+          "wrong": 0.1961
+        },
+        "case_failure": {
+          "missing": 0.3333,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.3333
+        },
+        "case_invalid": {
+          "missing": 0.4,
+          "probes": 10,
+          "recovered": {
+            "high": 0.6,
+            "low": 0.125,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.4
+          },
+          "wrong": 0.2
+        },
+        "case_normal": {
+          "missing": 0.04,
+          "probes": 25,
+          "recovered": {
+            "high": 0.9524,
+            "low": 0.72,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 0.84
+          },
+          "wrong": 0.12
+        },
+        "facts_not_observed": {
+          "missing": 0.1884,
+          "probes": 69,
+          "recovered": {
+            "high": 0.7778,
+            "low": 0.5067,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.6377
+          },
+          "wrong": 0.1739
+        },
+        "held_out_ideas": {
+          "missing": 0.2812,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.2188
+        },
+        "observed_facts": {
+          "missing": 0.1923,
+          "probes": 26,
+          "recovered": {
+            "high": 0.6923,
+            "low": 0.5333,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.6154
+          },
+          "wrong": 0.1923
+        },
+        "other_ideas": {
+          "missing": 0.1667,
+          "probes": 48,
+          "recovered": {
+            "high": 0.8085,
+            "low": 0.449,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.625
+          },
+          "wrong": 0.2083
+        },
+        "real_changes": {
+          "missing": 0.2128,
+          "probes": 47,
+          "recovered": {
+            "high": 0.7174,
+            "low": 0.5417,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.6383
+          },
+          "wrong": 0.1489
+        }
+      },
+      "opening-alone": {
+        "all": {
+          "missing": 1.0,
+          "probes": 95,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 95,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "case_abuse": {
+          "missing": 1.0,
+          "probes": 6,
+          "recovered": {
+            "tasks": 4,
+            "tries": 6,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_boundary": {
+          "missing": 1.0,
+          "probes": 51,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 51,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "case_failure": {
+          "missing": 1.0,
+          "probes": 3,
+          "recovered": {
+            "tasks": 2,
+            "tries": 3,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "case_invalid": {
+          "missing": 1.0,
+          "probes": 10,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 8,
+            "tries": 10,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "case_normal": {
+          "missing": 1.0,
+          "probes": 25,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 25,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "facts_not_observed": {
+          "missing": 1.0,
+          "probes": 69,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 12,
+            "tries": 69,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "held_out_ideas": {
+          "missing": 1.0,
+          "probes": 32,
+          "recovered": {
+            "tasks": 4,
+            "tries": 32,
+            "value": "not measured"
+          },
+          "wrong": 0.0
+        },
+        "observed_facts": {
+          "missing": 1.0,
+          "probes": 26,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 7,
+            "tries": 26,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "other_ideas": {
+          "missing": 1.0,
+          "probes": 48,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 48,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        },
+        "real_changes": {
+          "missing": 1.0,
+          "probes": 47,
+          "recovered": {
+            "high": 0.0,
+            "low": 0.0,
+            "resamples_without_a_value": 0,
+            "tasks": 6,
+            "tries": 47,
+            "value": 0.0
+          },
+          "wrong": 0.0
+        }
+      }
+    },
+    "repeats": {
+      "forget-member": [
+        0.875,
+        0.875
+      ],
+      "permalink-leading": [
+        0.875,
+        0.875
+      ],
+      "superscript-text": [
+        0.75,
+        0.75
+      ],
+      "title-tidy": [
+        0.875,
+        0.625
+      ]
+    },
+    "rows": [
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          13,
+          6,
+          10,
+          10
+        ],
+        "questions": 0,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "[1]",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "none",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "{{1}}",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "wrong"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.25
+      },
+      {
+        "arm": "form",
+        "end": "calls-used-up",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          1,
+          17,
+          11,
+          9
+        ],
+        "questions": 10,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "[1]",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Jump back to footnote 1 in the text",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "{1}",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          4,
+          5,
+          5,
+          0
+        ],
+        "questions": 7,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "[1]",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ValueError",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          2,
+          2,
+          2,
+          6,
+          8,
+          9
+        ],
+        "questions": 12,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "[1]",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Jump back to footnote 1 in the text",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "ValueError",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          1,
+          1,
+          1,
+          1,
+          10,
+          5,
+          6,
+          6,
+          8,
+          8,
+          8,
+          12,
+          11,
+          12,
+          11,
+          11,
+          11,
+          0
+        ],
+        "questions": 17,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "[1]",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ValueError",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "{1}",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 7,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          6,
+          1,
+          1
+        ],
+        "questions": 0,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "79",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "80",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "empty",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "New",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "39",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "2026",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.25
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          1,
+          4,
+          6,
+          6,
+          5,
+          5,
+          6,
+          6,
+          0
+        ],
+        "questions": 13,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ValueError",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 6,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          14,
+          6,
+          6
+        ],
+        "questions": 10,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "79",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "80",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Old note",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "New",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "39",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "8",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2026",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "questions": 8,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "79",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "80",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "empty",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "New",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "39",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "8",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2026",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.125
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          2,
+          2,
+          2,
+          6,
+          8,
+          6,
+          6,
+          2,
+          2
+        ],
+        "questions": 11,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "0",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "New",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "39",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "8",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2026",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.25
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          1,
+          1,
+          3,
+          3,
+          1,
+          2,
+          1,
+          1,
+          0
+        ],
+        "questions": 16,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "79",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "80",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Old note",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "New",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "39",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "8",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 7,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "questions": 7,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "79",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "80",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "New",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "39",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "8",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2026",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "abbr-first-only",
+        "missing_by_step": [
+          1,
+          13,
+          2,
+          5
+        ],
+        "questions": 0,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "2",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "heading",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<em>API</em>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "1",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "abbr-first-only",
+        "missing_by_step": [
+          6,
+          6,
+          3,
+          5,
+          0
+        ],
+        "questions": 6,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "2",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "heading",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<em>API</em>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "1",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "abbr-first-only",
+        "missing_by_step": [
+          1,
+          1,
+          8,
+          8,
+          12,
+          8,
+          8,
+          8,
+          1
+        ],
+        "questions": 9,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "2",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "heading",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<em>API</em>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<abbr title=\"Style\">CSS</abbr>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "abbr-first-only",
+        "missing_by_step": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "questions": 4,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "2",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "heading",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "1",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "abbr-first-only",
+        "missing_by_step": [
+          16,
+          9,
+          9
+        ],
+        "questions": 10,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "2",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "heading",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<em>API</em>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<abbr title=\"Style\">CSS</abbr>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "abbr-first-only",
+        "missing_by_step": [
+          1,
+          4,
+          6,
+          6,
+          5,
+          0
+        ],
+        "questions": 10,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "2",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "heading",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<em>API</em>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "1",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "abbr-glossary",
+        "missing_by_step": [
+          13,
+          8,
+          8
+        ],
+        "questions": 0,
+        "recovered": 0.375,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Own words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "answer": "Hyper Text",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<p>html</p>",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "<p>HTML5</p>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<p><abbr title=\"\">HTML</abbr></p>",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "2",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.375
+      },
+      {
+        "arm": "form",
+        "end": "calls-used-up",
+        "idea": "abbr-glossary",
+        "missing_by_step": [
+          1,
+          23,
+          21,
+          19
+        ],
+        "questions": 10,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Own words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "answer": "Hyper Text",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "HTML5",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "HTML",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "abbr-glossary",
+        "missing_by_step": [
+          2,
+          2,
+          6,
+          6,
+          6,
+          7,
+          14,
+          14,
+          7,
+          7
+        ],
+        "questions": 10,
+        "recovered": 0.5,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Own words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "answer": "Hyper Text",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "HTML",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "abbr-glossary",
+        "missing_by_step": [
+          1,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          0
+        ],
+        "questions": 10,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Own words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "HTML",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Hyper Text",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "HTML",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "abbr-glossary",
+        "missing_by_step": [
+          6,
+          6,
+          7,
+          0
+        ],
+        "questions": 8,
+        "recovered": 0.375,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Own words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<p>HTML</p>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "Hyper Text",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<p>HTML5</p>",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<p>HTML</p>",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "2",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.375
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "abbr-glossary",
+        "missing_by_step": [
+          1,
+          1,
+          8,
+          8,
+          10,
+          5,
+          6,
+          6,
+          5,
+          6,
+          6,
+          6,
+          6,
+          12
+        ],
+        "questions": 14,
+        "recovered": 0.375,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Own words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "answer": "Hyper Text",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<p>HTML</p>",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "2",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 7,
+        "unasked": 0,
+        "wrong": 0.125
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "autolink-schemes",
+        "missing_by_step": [
+          4,
+          6,
+          5,
+          5
+        ],
+        "questions": 0,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "git+ssh://example.org/repo",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "missing"
+          },
+          {
+            "answer": "no link",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "ssh://me@example.org",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "SSH://Example.org",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "autolink-schemes",
+        "missing_by_step": [
+          2,
+          2,
+          3,
+          6,
+          6,
+          0
+        ],
+        "questions": 8,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "git+ssh://example.org/repo",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ssh://me@example.org",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "SSH://Example.org",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "autolink-schemes",
+        "missing_by_step": [
+          6,
+          4,
+          6
+        ],
+        "questions": 10,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "git+ssh://example.org/repo",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "ssh://me@example.org",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "SSH://Example.org",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "autolink-schemes",
+        "missing_by_step": [
+          1,
+          4,
+          4,
+          0
+        ],
+        "questions": 4,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "git+ssh://example.org/repo",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "SSH://Example.org",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "autolink-schemes",
+        "missing_by_step": [
+          1,
+          1,
+          1,
+          1,
+          10,
+          5,
+          5,
+          0
+        ],
+        "questions": 10,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "git+ssh://example.org/repo",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "no link",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ssh://me@example.org",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "SSH://Example.org",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "autolink-schemes",
+        "missing_by_step": [
+          1,
+          3,
+          5,
+          5,
+          0
+        ],
+        "questions": 7,
+        "recovered": 0.375,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "the spec does not say",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "answer": "no link",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ssh://me@example.org",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "SSH://Example.org",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "table-short-rows",
+        "missing_by_step": [
+          6,
+          4,
+          4
+        ],
+        "questions": 0,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "3",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td style=\"text-align: right;\"></td>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td align=\"right\"></td>",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td></td>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "table-short-rows",
+        "missing_by_step": [
+          5,
+          2,
+          2,
+          2,
+          0
+        ],
+        "questions": 4,
+        "recovered": 0.7143,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "3",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td style=\"text-align: right;\"></td>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "missing"
+          },
+          {
+            "answer": "2",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<td></td>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "table-short-rows",
+        "missing_by_step": [
+          8,
+          8,
+          5,
+          10
+        ],
+        "questions": 10,
+        "recovered": 0.5714,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "3",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td style=\"text-align: right;\"></td>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "missing"
+          },
+          {
+            "answer": "2",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "<td></td>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.1429
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "table-short-rows",
+        "missing_by_step": [
+          2,
+          6,
+          3,
+          3,
+          3,
+          3,
+          0
+        ],
+        "questions": 6,
+        "recovered": 0.8571,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "3",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td style=\"text-align: right;\"></td>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td align=\"right\"></td>",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td></td>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "table-short-rows",
+        "missing_by_step": [
+          1,
+          7,
+          4,
+          0
+        ],
+        "questions": 5,
+        "recovered": 0.7143,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "3",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td style=\"text-align: right;\"></td>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td align=\"right\"></td>",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<td></td>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "table-short-rows",
+        "missing_by_step": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "questions": 7,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "3",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td style=\"text-align: right;\"></td>",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td align=\"right\"></td>",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<td></td>",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "text-preview",
+        "missing_by_step": [
+          14,
+          6,
+          6,
+          6
+        ],
+        "questions": 0,
+        "recovered": 0.625,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Intro line. More.",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "Quoted words. Own words.",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "missing"
+          },
+          {
+            "answer": "one two\u2026",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one\u2026",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "four five six",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "abcd\u2026",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Fish & chips",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.25
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "text-preview",
+        "missing_by_step": [
+          1,
+          10,
+          8,
+          12,
+          10,
+          10
+        ],
+        "questions": 8,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Intro line.",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Own words.",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one two\u2026",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one\u2026",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "four five six",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "abcd\u2026",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Fish & chips",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "text-preview",
+        "missing_by_step": [
+          2,
+          3,
+          6,
+          5,
+          8,
+          9,
+          0
+        ],
+        "questions": 9,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Intro line.",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Own words.",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one two\u2026",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one\u2026",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "four five six",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "abcd\u2026",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Fish & chips",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "text-preview",
+        "missing_by_step": [
+          18,
+          0,
+          0
+        ],
+        "questions": 10,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Intro line.",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Own words.",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one two\u2026",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one288\u2026",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "four five six",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "abcd\u2026",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Fish & chips",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.125
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "text-preview",
+        "missing_by_step": [
+          1,
+          5,
+          5,
+          5,
+          5,
+          5,
+          1,
+          1,
+          0
+        ],
+        "questions": 11,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Intro line.",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Own words.",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one two\u2026",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one\u2026",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "four five six",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "abcd\u2026",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Fish & chips",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "toc-class",
+        "missing_by_step": [
+          8,
+          3,
+          3
+        ],
+        "questions": 0,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "toc",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "side nav",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "toctitle",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<div>",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "a&quot;b",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "1",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "5",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.125
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "text-preview",
+        "missing_by_step": [
+          1,
+          1,
+          8,
+          8,
+          18,
+          18,
+          22,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          13,
+          13,
+          11,
+          11,
+          0
+        ],
+        "questions": 14,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "Intro line.",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Own words.",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one two\u2026",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "one\u2026",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "four five six",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "abcd\u2026",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "Fish & chips",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 6,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "toc-class",
+        "missing_by_step": [
+          5,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "questions": 5,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "toc",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "side nav",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "toctitle",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<div class=\"\">",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "a&quot;b",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "5",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "toc-class",
+        "missing_by_step": [
+          2,
+          5,
+          1,
+          0
+        ],
+        "questions": 6,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "toc",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "side nav",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "toctitle",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<div class=\"\">",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "a&quot;b",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "5",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "calls-used-up",
+        "idea": "toc-class",
+        "missing_by_step": [
+          1,
+          16,
+          6,
+          0
+        ],
+        "questions": 10,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "toc",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "side nav",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "toctitle",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<div class=\"\">",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "a&quot;b",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "5",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "toc-class",
+        "missing_by_step": [
+          6,
+          6,
+          10,
+          5,
+          6,
+          6,
+          6,
+          6,
+          0
+        ],
+        "questions": 8,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "toc",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "side nav",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "toctitle",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "<div class=\"\">",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "a&quot;b",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "5",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "toc-class",
+        "missing_by_step": [
+          2,
+          2,
+          2,
+          1,
+          0
+        ],
+        "questions": 7,
+        "recovered": 0.5,
+        "run": 1,
+        "scores": [
+          {
+            "answer": "toc",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "side nav",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "missing"
+          },
+          {
+            "answer": "<div class=\"\">",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "a&quot;b",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "align-attribute",
+        "missing_by_step": [
+          13,
+          7,
+          7
+        ],
+        "questions": 0,
+        "recovered": 0.7143,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "align-attribute",
+        "missing_by_step": [
+          10,
+          16,
+          8,
+          8
+        ],
+        "questions": 10,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "align-attribute",
+        "missing_by_step": [
+          6,
+          4,
+          0
+        ],
+        "questions": 6,
+        "recovered": 0.7143,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 2,
+        "unasked": 2,
+        "wrong": 0.1429
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "align-attribute",
+        "missing_by_step": [
+          1,
+          1,
+          1,
+          4,
+          10,
+          10,
+          14,
+          19,
+          11,
+          12,
+          11,
+          11,
+          22
+        ],
+        "questions": 13,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "align-attribute",
+        "missing_by_step": [
+          2,
+          8,
+          7,
+          7,
+          7,
+          8,
+          0
+        ],
+        "questions": 9,
+        "recovered": 0.8571,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "align-attribute",
+        "missing_by_step": [
+          1,
+          3,
+          7,
+          4,
+          2,
+          0
+        ],
+        "questions": 9,
+        "recovered": 0.8571,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "expense-rates",
+        "missing_by_step": [
+          14,
+          14,
+          9,
+          9
+        ],
+        "questions": 0,
+        "recovered": 0.3333,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F9",
+            "probe": "P9",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.2222
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "expense-rates",
+        "missing_by_step": [
+          1,
+          1,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          4,
+          1,
+          1
+        ],
+        "questions": 10,
+        "recovered": 0.7778,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F9",
+            "probe": "P9",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "expense-rates",
+        "missing_by_step": [
+          2,
+          2,
+          5,
+          7,
+          6,
+          6
+        ],
+        "questions": 9,
+        "recovered": 0.6667,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F9",
+            "probe": "P9",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "calls-used-up",
+        "idea": "expense-rates",
+        "missing_by_step": [
+          1,
+          18,
+          14
+        ],
+        "questions": 10,
+        "recovered": 0.8889,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F9",
+            "probe": "P9",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "expense-rates",
+        "missing_by_step": [
+          3,
+          5,
+          5,
+          9,
+          8,
+          1,
+          0
+        ],
+        "questions": 7,
+        "recovered": 0.7778,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F9",
+            "probe": "P9",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "expense-rates",
+        "missing_by_step": [
+          1,
+          5,
+          7,
+          5,
+          1,
+          1,
+          0
+        ],
+        "questions": 10,
+        "recovered": 0.4444,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F9",
+            "probe": "P9",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.4444
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "forget-member",
+        "missing_by_step": [
+          2,
+          18,
+          8,
+          2
+        ],
+        "questions": 0,
+        "recovered": 0.25,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "wrong"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.5
+      },
+      {
+        "arm": "form",
+        "end": "cut-off-twice",
+        "idea": "forget-member",
+        "missing_by_step": [
+          16
+        ],
+        "questions": 10,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "forget-member",
+        "missing_by_step": [
+          2,
+          6,
+          8,
+          11,
+          11,
+          9
+        ],
+        "questions": 9,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "one-prompt",
+        "end": "agent-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          13,
+          7,
+          13
+        ],
+        "questions": 0,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "wrong"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "missing"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.125
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "forget-member",
+        "missing_by_step": [
+          2,
+          7,
+          8,
+          8,
+          0
+        ],
+        "questions": 9,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "forget-member",
+        "missing_by_step": [
+          1,
+          1,
+          12,
+          12,
+          14,
+          18,
+          25,
+          23,
+          19,
+          15,
+          11,
+          8,
+          6,
+          3,
+          1
+        ],
+        "questions": 12,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "forget-member",
+        "missing_by_step": [
+          1,
+          16,
+          10,
+          10,
+          3,
+          2,
+          1,
+          0
+        ],
+        "questions": 14,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          6,
+          6,
+          0
+        ],
+        "questions": 5,
+        "recovered": 0.875,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3",
+        "end": "agent-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          6,
+          6,
+          10,
+          14,
+          7,
+          7,
+          7,
+          0
+        ],
+        "questions": 6,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 3,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "form",
+        "end": "agent-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          16,
+          7,
+          7
+        ],
+        "questions": 10,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 0,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2-list",
+        "end": "script-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          2,
+          4,
+          3,
+          4,
+          1,
+          0
+        ],
+        "questions": 8,
+        "recovered": 0.75,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t2",
+        "end": "agent-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          5,
+          5,
+          16,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7
+        ],
+        "questions": 13,
+        "recovered": 1.0,
+        "run": 1,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "permalink-leading",
+        "missing_by_step": [
+          1,
+          1,
+          4,
+          5,
+          5,
+          0
+        ],
+        "questions": 5,
+        "recovered": 0.875,
+        "run": 2,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "title-tidy",
+        "missing_by_step": [
+          4,
+          4,
+          6,
+          3,
+          0
+        ],
+        "questions": 6,
+        "recovered": 0.625,
+        "run": 2,
+        "scores": [
+          {
+            "answer": "Two words",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "79",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "80",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "38",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "wrong"
+          },
+          {
+            "answer": "8",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "2026",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 2,
+        "unasked": 0,
+        "wrong": 0.125
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "superscript-text",
+        "missing_by_step": [
+          2,
+          3,
+          5,
+          4,
+          3,
+          0
+        ],
+        "questions": 12,
+        "recovered": 0.75,
+        "run": 2,
+        "scores": [
+          {
+            "answer": "1",
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "(2)",
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "note",
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "missing"
+          },
+          {
+            "answer": "the spec does not say",
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "missing"
+          },
+          {
+            "answer": "ValueError",
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "0",
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "recovered"
+          },
+          {
+            "answer": "{1}",
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 4,
+        "unasked": 0,
+        "wrong": 0.0
+      },
+      {
+        "arm": "chat-t3-list",
+        "end": "script-says-complete",
+        "idea": "forget-member",
+        "missing_by_step": [
+          1,
+          12,
+          7,
+          3,
+          3,
+          1,
+          1,
+          0
+        ],
+        "questions": 12,
+        "recovered": 0.875,
+        "run": 2,
+        "scores": [
+          {
+            "fact": "F1",
+            "probe": "P1",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F2",
+            "probe": "P2",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F3",
+            "probe": "P3",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F4",
+            "probe": "P4",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F5",
+            "probe": "P5",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F6",
+            "probe": "P6",
+            "verdict": "recovered"
+          },
+          {
+            "fact": "F7",
+            "probe": "P7",
+            "verdict": "missing"
+          },
+          {
+            "fact": "F8",
+            "probe": "P8",
+            "verdict": "recovered"
+          }
+        ],
+        "turns": 5,
+        "unasked": 0,
+        "wrong": 0.0
+      }
+    ]
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T144454-p22-m1",
+  "started": "2026-12-30T13:44:54Z"
+}
