@@ -249,3 +249,4 @@ Reserved for an open branch: 0176 to 0179 (kept free for P2)
 | [0189](0189-p17-measurement-and-the-decision.md) | Measurement and decision | M1 to M8; thresholds in a settings file, signed with the result; other values are a what-if; intervals resample specs | Adopted for P17 |
 | [0190](0190-p17-corrections-while-building.md) | Corrections, hypotheses | `title-parts` for `note-tags`; constants in the pack; all defects planted; what the gates stop of hostile code; one rule per hypothesis | Adopted for P17 |
 | [0191](0191-p17-labels-by-check-before-opinion.md) | Case set, labels | A repeatable check settles a disputed label, a plain question to the operator the rest; first answers kept and reported (replaces part of 0181) | Adopted for P17 |
+| [0192](0192-p17-sonnet-on-the-right-cases-it-has-not-seen.md) | Measurement | Sonnet with a cell reviews the 30 right changes it has not seen; own cap of $3; how 46 are read is fixed before | Adopted for P17 |

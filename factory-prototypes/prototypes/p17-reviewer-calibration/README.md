@@ -11,6 +11,7 @@ Nothing here merges anything for real. State is under `.factory/p17/`; P2's own 
 ## Status
 
 Done on 29 and 30 Dec 2026: pilot, run, labels, reviews, repairs and the signed report. $22.60 of the $45 cap.
+One step is ready and has not run: Sonnet on the 30 right changes it has not seen (0192).
 
 ## How to run
 
@@ -27,6 +28,8 @@ The operator's steps, in order. Each takes `DRY=1`.
 | `make p17-judge` | 20 test changes to label, without the program's label. Then checks settle what is disputed, and what is left is asked in plain words (0191). Prints the commit that fixes the labels | 45 min |
 | `make p17-run KEY=<handle>` again | The reviews in one mixed list, then the repairs. Cap $45 over everything | none |
 | `make p17-report` | M1 to M8, the decision and the hypotheses, signed from a clean tree; no model call | 20 min to read |
+| `make p17-more-right KEY=<handle>` | After the report: Sonnet with a cell on the 30 right changes it has not seen (0192). About $1.10, cap $3 | none |
+| `make p17-more-report` | M2b: its false blocks over all 46 right changes, signed from a clean tree; no model call | 5 min to read |
 
 `ANTHROPIC_API_KEY` is exported in the shell of the paid steps and nowhere else. A paid step refuses to start if a spec is not approved, the host firewall is
 not installed, the gateway's ports are taken (P22 uses the same), the projection is over the cap, the labels' hash is not committed, or anything frozen has changed. A
@@ -64,5 +67,5 @@ small features on two repositories, and a model may remember Markdown's code.
 | `facts.py`, `labels.py`, `evidence.py` | What each test does on the base, the reference and other correct builds; the label that follows from it; what settles a disputed one |
 | `pack.py`, `prompt.py`, `verdict.py` | What a reviewer is given and asked, and what counts as its answer |
 | `cells.py`, `reviews.py`, `writers.py` | One cell; one review in either form; fresh test changes, blind builds and repairs |
-| `runs.py`, `approve.py`, `judge.py`, `report.py` | The operator's steps and the report |
+| `runs.py`, `approve.py`, `judge.py`, `report.py`, `more_right.py` | The operator's steps and the report |
 | `checks.py`, `scripted.py`, `rehearsal.py` | The free checks, a scripted reviewer, and the whole run in small |

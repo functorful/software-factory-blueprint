@@ -1,4 +1,4 @@
-"""The whole run in small, with scripted agents and a fake provider: pilot, both stages, labels, repairs, report. Nothing is paid.
+"""The whole run in small, with scripted agents and a fake provider: pilot, both stages, labels, repairs, further right changes, report. Nothing is paid.
 
     FACTORY_P17_STATE=<an empty folder below .factory> python -m p17.rehearsal
 
@@ -15,7 +15,7 @@ import sys
 from adapters.agent.interface import AgentTask
 from factory.fake_upstream import FakeUpstream
 from factory.gateway import Upstream
-from p17 import STATE, builds, judge, labels, pack, plan, report, runs, store, verdict as v
+from p17 import STATE, builds, judge, labels, more_right, pack, plan, report, runs, store, verdict as v
 from p17.scripted import SCRIPT, TALK, Provider, ScriptedReviewer, says
 from p17.writers import REVIEWED
 from p2 import experiment as ex, repos
@@ -67,34 +67,36 @@ def main() -> int:
     os.environ[KEY_ENV] = FAKE_KEY
     fake = FakeUpstream().start()
     undo = Provider(answer).install()
-    real = {"writing": runs.writing, "plan": runs.review_plan, "claude": runs.Cells}
+    real = {"writing": runs.writing, "plan": runs.review_plan, "claude": runs.Cells, "more": more_right.unseen}
     runs.writing = lambda: [j for j in real["writing"]() if j[1] in FRESH and j[3] == 1]
     runs.review_plan = lambda cases, known, built, cut=0: small(real["plan"](cases, known, built, cut), 3)
+    more_right.unseen = lambda *a: real["more"](*a)[:3]
     runs.Cells = lambda session, secret_values=(): real["claude"](session, agent=lambda model: Everyone(), secret_values=secret_values)
     labels.PUBLIC, store.HOME, store.STARTER = STATE / "labels-hash.json", STATE, STATE / "starter"
     labels.committed = lambda path=None: json.loads(labels.PUBLIC.read_text())["labels_sha256"]
     try:
-        for stage in ("pilot", "write", "judge", "review"):
+        for stage in ("pilot", "write", "judge", "review", "more"):
             print(f"== {stage}", flush=True)
             if stage == "judge":
                 cases = {c.id: c for c in store.load()}
                 answers = judge.run(cases, json.loads(labels.ITEMS.read_text()), lambda question: "r")
                 labels.write(labels.settled(list(cases.values()), json.loads(labels.FACTS.read_text()), answers))
                 continue
-            session = ex.paid(runtime_named(plan.RUNTIME), plan.PILOT if stage == "pilot" else plan.RUN, plan.CAP_USD, runs.spent(), Upstream(fake.base_url, api_key_env=KEY_ENV))
+            session = ex.paid(runtime_named(plan.RUNTIME), {"pilot": plan.PILOT, "more": more_right.LABEL}.get(stage, plan.RUN), plan.CAP_USD, runs.spent(), Upstream(fake.base_url, api_key_env=KEY_ENV))
             try:
-                ended = runs.pilot(session, (FAKE_KEY,)) if stage == "pilot" else runs.full(session, (FAKE_KEY,), 0)
+                ended = {"pilot": runs.pilot, "more": more_right.review}[stage](session, (FAKE_KEY,)) if stage in ("pilot", "more") else runs.full(session, (FAKE_KEY,), 0)
             finally:
                 session.close()
             if ended:
                 print(f"FAIL {stage} ended with {ended}")
                 return 1
-        found = report.everything(json.loads(plan.SETTINGS.read_text()))
+        found, more = report.everything(json.loads(plan.SETTINGS.read_text())), more_right.everything()
     finally:
         undo()
         fake.shutdown()
-    print(json.dumps({k: found["decision"][k] for k in ("decision", "best", "labels", "hypotheses", "spent_usd")} | {"M6": found["M6"], "M4": found["M4"]["builds"]}, indent=1))
+    print(json.dumps({k: found["decision"][k] for k in ("decision", "best", "labels", "hypotheses", "spent_usd")} | {"M6": found["M6"], "M4": found["M4"]["builds"], more_right.MEASUREMENT: more}, indent=1))
     failed = [r["key"] for r in runs.rows_of() if r["outcome"] == v.FAILED]
+    failed += [] if more else [more_right.MEASUREMENT]
     print("FAIL " + str(failed) if failed else "ok: the run came to its end")
     return 1 if failed else 0
 
