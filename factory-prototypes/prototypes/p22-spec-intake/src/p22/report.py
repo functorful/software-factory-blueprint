@@ -150,7 +150,8 @@ def _chat(number: int) -> dict:
 
 def m5(_res: Results) -> dict:
     found = judge.results()
-    note = "Miguel received the brief before the test, and says he paid no attention to how the pages are made up. One person and six pages: an anecdote."
+    note = ("Miguel received the brief before the test, and says he paid no attention to how the pages are made up. One person and six pages: an anecdote. "
+            "He stopped before the first page in the layout of 0209, as messy and hard to understand; the pages were judged in the layout of 0216.")
     return (found or {"value": NOT_MEASURED}) | {"note": note}
 
 

@@ -101,7 +101,7 @@ def test_a_page_takes_approve_or_a_clause_and_nothing_else(capsys):
     clause = idea.full_spec()["clauses"][0]["id"]
     ticks = iter([0.0, 90.0])
     given = judge.ask(content, 1, typing("yes", clause.lower(), "I never said that"), lambda: next(ticks))
-    assert given == {"answer": clause, "why": "I never said that", "seconds": 90.0}
+    assert given == {"answer": clause, "why": "I never said that", "seconds": 90.0, "layout": judge.LAYOUT}
 
 
 def test_the_operators_answers_are_timed():

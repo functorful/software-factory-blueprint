@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from p10.store import Records
-from p22 import page
+from p22 import clear, page
 from p22.state import PROTOTYPE_DIR, p22_state, private
 from p22.transcript import Transcript
 
@@ -25,6 +25,7 @@ HASHES = PROTOTYPE_DIR / "pages.json"
 SEED = "p22-pages-1"
 APPROVE = "approve"
 PAGES = 6
+LAYOUT = "clear"  # the page of record 0216, not the one of 0209
 
 
 class PagesChanged(RuntimeError):
@@ -58,7 +59,7 @@ def ask(content: dict, number: int, read=input, clock=time.monotonic) -> dict:
     print(f"\n{'=' * 110}\nPage {number} of {PAGES}\n\nWhat you asked for:\n")
     print("\n".join(page.block(content["asked"], "  ")))
     print(f"\n{'-' * 110}\n")
-    print(page.render(content["spec"], content["accepted"], Transcript.from_json(content["transcript"])))
+    print(clear.render(content["spec"], content["accepted"], Transcript.from_json(content["transcript"])))
     ids = {c["id"] for c in content["spec"]["clauses"]}
     started = clock()
     while True:
@@ -67,7 +68,7 @@ def ask(content: dict, number: int, read=input, clock=time.monotonic) -> dict:
             break
         print("That is neither.")
     why = "" if said.lower() == APPROVE else read("What is wrong with it? ").strip()
-    return {"answer": APPROVE if said.lower() == APPROVE else said.upper(), "why": why, "seconds": round(clock() - started, 1)}
+    return {"answer": APPROVE if said.lower() == APPROVE else said.upper(), "why": why, "seconds": round(clock() - started, 1), "layout": LAYOUT}
 
 
 def results() -> dict:
