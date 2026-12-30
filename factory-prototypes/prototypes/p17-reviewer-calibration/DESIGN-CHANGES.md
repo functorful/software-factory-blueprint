@@ -11,7 +11,7 @@ Proposals 1 to 8 are for [Verification gates and self-improvement loop](https://
 | 2 | For tests, a cell matters more than the model tier | Good: 24 of 24 caught and 0 of 46 blocked on Sonnet |
 | 3 | The pack for a test change holds the code its tests run | It worked; no other pack was tried |
 | 4 | "No verdict" and "the clause is unclear" are outcomes of their own, and neither lets a change through | Strong for the first, one case for the second |
-| 5 | The verdict travels on a channel that code in the cell cannot write to, in a form that is enforced | By construction, tested with forged verdicts; the form from 252 reviews |
+| 5 | The verdict is what the gateway recorded, in a form that is enforced. Code that takes over the conversation stays an open gap | Tested with forged verdicts, not with a takeover; the form from 252 reviews |
 | 6 | A fixed calibration set runs on every change of model, prompt or pack | Good |
 | 7 | Labels come from running something; people are asked about intent | Strong, from one operator |
 | 8 | Builds are reviewed too, in a cell | Six hostile and eight defective builds: it can work |
@@ -41,12 +41,14 @@ names no author, no model and no gate result." Known gap: code behind the point 
   exactly what the review is for.
 - "A test whose clause can be read both ways goes back to the spec's owner as a question, not to the test writer." One case here was of this kind.
 
-## 5. A verdict that code cannot write
+## 5. The verdict comes from the gateway, in an enforced form
 
 "The verdict is the last message of the session as the gateway recorded it. A file in the cell, or a model call made by code in the cell, is not a verdict." The code under review runs in the same cell as the reviewer.
 
 Add: "The verdict has a fixed form that the API enforces, such as a tool call or a schema." Here the reviewer with a cell wrote it as text, and Sonnet put words after it in 10 of 70 reviews. Each was asked again and one was lost. The reviewer that only reads
-answered in an enforced schema, and none of its 111 reviews needed a second try. Such a tool call is also seen by the gateway, so it stays out of reach of code in the cell.
+answered in an enforced schema, and none of its 111 reviews needed a second try. An enforced form fixes answers that
+break the form, and nothing more. **The takeover stays open:** code in the cell runs as the same user as the agent. It could stop the agent and take over its conversation, and a taken-over conversation can make the tool call too
+(0185). Nobody tried that here. What was tested is a verdict written to a file, and a call of its own beside the conversation.
 
 ## 6. A fixed calibration set
 
