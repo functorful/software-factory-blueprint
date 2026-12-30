@@ -98,10 +98,10 @@ These are real web pages, read on the operator's machine. So:
 
 - **The source-list approval shows consistency, not presence.** It is signed with the plain operator key in
   `.factory/keys`, which any process running as the operator can use. It shows the list did not change after it was
-  signed, not that a person approved it. Once P18 is merged, the approval becomes a P18 confirmation request with a
-  presence signature. A unit test (`test_the_approval_moves_to_a_presence_signature_once_p18_is_here`) fails as soon
-  as P18's verifier is in the checkout and the approval still uses the plain key. Record
-  `p10-approval-shows-consistency-not-presence`.
+  signed, not that a person approved it (record `p10-approval-shows-consistency-not-presence`). Accepted for P10 only,
+  because its list was fetched once and will not be fetched again (record `p10-plain-key-approval-gap-accepted`). A
+  unit test passes only while that record exists and the key is still the plain one. A real factory's source list
+  needs a presence signature.
 - **The fetcher is a host process**, not a Z3 sandbox (record `p10-host-fetcher-with-address-checks`, point 8).
 - **The fetch deadline bounds the body, not the headers.** A server can drip the status line and headers past it.
   The fix is one timer for the whole exchange, left to P11 (record `p10-a-read-that-returns-when-bytes-arrive`,
