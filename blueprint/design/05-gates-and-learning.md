@@ -200,7 +200,7 @@ Chapter 5 already proposes separate agents for tests and implementation, an impl
 
 ## Reviewer agent session and model rules
 
-The reviewer agent is a fresh, narrative-free session with a cell of its own, and its "no objection" is necessary but never sufficient. The basic rule is a separate session, on a stronger model if one exists and else on the same best model. The one exception is a change to protected tests at a low risk level, where a cheaper model that has passed calibration is enough. A different model family is preferred and not required.
+The reviewer agent is a fresh, narrative-free session with a cell of its own, and its "no objection" is necessary but never sufficient. The basic rule is a separate session, on a stronger model if one exists and else on the same best model. A different model family is preferred and not required.
 
 ### Session rules
 
@@ -221,15 +221,14 @@ The reviewer agent is a fresh, narrative-free session with a cell of its own, an
 
 ### Reviews of builds
 
-The same session reviews builds from risk level R1 up, always on the strongest model, because P17 tried no other on builds. The evidence is thin but points the right way. With a cell the reviewer agent named 7 of 8 planted defects and all 6 hostile builds, each of which every gate had accepted. By reading alone it named 1 of the 6 hostile ones. It blocked one of 8 builds labelled right, and that build did have the defect it named. So the rule stands, and its rates are open (guess G101) until prototype P27 measures them. A reviewer agent does not replace the capability check for path B5.
+The same kind of session reviews builds from risk level R1 up. The evidence is thin but points the right way. With a cell the reviewer agent named 7 of 8 planted defects and all 6 hostile builds, each of which every gate had accepted. By reading alone it named 1 of the 6 hostile ones. It blocked one of 8 builds labelled right, and that build did have the defect it named. So the rule stands, and its rates are open (guess G101) until prototype P27 measures them. A reviewer agent does not replace the capability check for path B5.
 
 ### Model rules
 
 | Situation | Reviewer model | Sessions |
 | --- | --- | --- |
-| Change to protected tests at risk level R1 or below | The cheapest tier whose calibration passes the product’s limits. In P17 that was the mid tier, at about half the price of the top tier | 1 |
-| Change to protected tests from R2 up, or any build; the author agent used a lower tier | Highest tier available, preferring a different family at that tier | 1 |
-| The same, and the author agent used the highest tier | Highest-tier model from a different family if one exists; otherwise the same model in a fresh session | 1 |
+| Author agent used a lower tier | Highest tier available, preferring a different family at that tier | 1 |
+| Author agent used the highest tier | Highest-tier model from a different family if one exists; otherwise the same model in a fresh session | 1 |
 | High-risk tier (auth, payments, data deletion paths, policy-defined) | As above | 2 independent sessions with different review lenses (for example security and spec conformance); any block blocks. The lenses must differ: in P17 a second identical session gave the same verdict 16 of 16 times |
 | Change of the reviewer agent’s model, prompt or pack | In force only after the calibration set passes with it | n/a |
 
@@ -239,7 +238,7 @@ The model ID, version and prompt version of every reviewer agent run go into the
 
 A reviewer agent that never blocks looks the same as one with nothing to block. So the factory keeps a fixed set of labelled changes, and runs it whenever the reviewer agent’s model, prompt or pack changes, and when the drift check of the golden tasks shows a drop. If the catch rate is below the product’s limit, or the false-block rate above it, the change of reviewer agent is refused.
 
-- **Size.** At least 29 right changes, because with fewer even zero false blocks do not show a rate under 10%. P17’s set has 71 test changes and 22 builds. One run of the test changes costs about $2.70 on the mid tier and $5.70 on the top tier.
+- **Size.** At least 29 right changes, because with fewer even zero false blocks do not show a rate under 10%. P17’s set has 71 test changes and 22 builds. One run of the test changes costs about $5.70 on the top tier.
 - **Private.** The set lives with the golden tasks, where normal work cannot read it. A public part may be known to a later model and does not count.
 - **Growth.** P17’s set is at its ceiling: it shows a drop and cannot show an improvement. Each wrong test that the factory finds later joins the set, above all from new kinds of specs.
 - **Labels come from something that can be run again.** A person is asked only what a clause was meant to say.
@@ -247,6 +246,7 @@ A reviewer agent that never blocks looks the same as one with nothing to block. 
 ### Alternatives considered
 
 - **Different model family for review** (book Ch. 5 preference). The ideal, because it is the best defence against shared blind spots, and the rules above prefer it. It is not required, because often no other family offers a model at the same tier, and a weaker reviewer agent from another family is worse than the best model in a fresh session.
+- **A cheaper model for changes to tests.** In P17 a mid tier model with a cell did as well as the top tier, at about half the price. Rejected: the set is small and mostly planted, and one mid tier review ended without a verdict.
 - **Reviewer agent can approve** (book's PR Reviewer). Rejected: turns attacker-reachable model output into a positive decision.
 - **Panel voting.** Kept only in the form above: several sessions, any block blocks, no vote to approve.
 - **No reviewer agent for builds at low tiers.** Reasonable where deterministic gates cover the change fully, such as dependency bumps with a full suite. Changes to protected tests always get one.

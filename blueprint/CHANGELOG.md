@@ -5,7 +5,7 @@
 The results of prototype P17 are in.
 
 - Every change to protected tests is reviewed by a reviewer agent that can run code in a throwaway cell.
-- At risk level R1 or below, a cheaper model that passes calibration may review test changes. Everything else stays on the strongest model.
+- The reviewer agent stays on the strongest available model for every review.
 - The verdict is a tool call in an enforced schema. No verdict never passes, and an unclear clause goes to the operator.
 - Code that the reviewer agent runs must be kept away from its session. Designed, not tested.
 - A fixed calibration set replaces defects seeded among real reviews.

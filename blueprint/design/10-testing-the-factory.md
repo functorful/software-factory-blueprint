@@ -291,7 +291,7 @@ The 2.7 hours come from P2, which ran 108 tries with their gates in 73 minutes.
 
 Batch pays off for work that needs a single answer, such as a reviewer agent that reads a diff without running code. That is an option for the model gateway to add when such evals become a visible cost.
 
-**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). A calibration run of the reviewer agent on test changes adds $2.70 to $5.70, only when its model, prompt or pack changes. Intake evals come on top and are priced by P22.
+**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). A calibration run of the reviewer agent on test changes adds about $5.70, only when its model, prompt or pack changes. Intake evals come on top and are priced by P22.
 
 ## Who may change the tests
 
