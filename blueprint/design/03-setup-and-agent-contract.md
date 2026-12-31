@@ -172,6 +172,8 @@ The third rule is not built yet. In the prototypes a check on the local stand-in
 
 ## Keys and credentials
 
+**The operator and their machine are trusted; agents and models are not.** So the keys are guarded against agents, and not against a hostile program in the operator’s own account. [Chapter 2](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) lists what that accepts.
+
 Only an operator key grants authority. There are [three kinds](#three-kinds-of-operator-key), and only a touch key is out of reach of software that acts alone. Every other key is a file or a token that proves which machine acted, and nothing more. No key ever enters a cell.
 
 | Key | One per | Lives in | Used for | If stolen |
@@ -189,13 +191,22 @@ Only an operator key grants authority. There are [three kinds](#three-kinds-of-o
 | Production credentials | Environment, for a product the factory operates, one each for reading, releasing and operating | Delivery controller | Running the actions of the operations kit. Short-lived where the platform allows it | Can release or restart in that environment. None can delete data; a signed one-way step gets its own credential, once |
 | Eval set credential | Machine that runs evals | Test instance, never the control plane of normal work | Reading the eval set during an eval. Read-only | The golden tasks are no longer secret and have to be replaced. Changes nothing |
 
-**The merge key is the weakest point.** An agent that escaped its cell, or a coding agent the operator runs outside the factory, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. The answers at L1 are containment, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
+**The merge key is the weakest point.** An agent that escaped its cell, or one that runs outside a cell in the same account, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. The answers at L1 are containment, the rule that no agent runs outside a cell in that account, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
 
 **A merge key per machine.** P14 used one merge key, which was enough for one machine. With several operators a shared key would have to be copied, and removing one person would mean replacing it everywhere. P18 already lists writer keys per operator in the confirmation state, so merge keys can sit beside them. On the host, every machine’s push credential belongs to the same merge identity.
 
 **Losing a key.** With a second operator key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every operator key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
 
-**A separate account for the factory, once a test shows it works.** The factory gets its own account on each operator’s machine if a test shows that it works. The factory’s programs and keys then sit out of reach of anything the operator runs in their normal account, at the cost of a harder installation. The test is P23, described in the [threat model](02-threat-model.md), and has not run. No real keys are made before it has passed; if it fails, the factory gets a machine of its own. One rule applies in every case: no coding agent runs outside a cell in the account that holds the factory’s keys.
+**Which account the factory lives in.** Either way, no agent runs outside a cell in the account that holds the factory’s keys, or where an operator signs.
+
+| | In the operator’s own account | In an account of its own (optional) |
+| --- | --- | --- |
+| Setup and daily use | Simple. Notices and signing prompts appear where the operator works | Harder. The operator switches account to confirm |
+| Other coding agents the operator uses | They move to another account | They may stay, if the operator signs elsewhere |
+| A hostile program in the operator’s account | Accepted | Kept away from the keys, not from the operator |
+| An agent that escaped its cell | Reaches the operator’s own files as well | Reaches the factory only |
+
+The first is enough, because the operator’s machine is trusted. An operator who will not move their everyday coding agent takes the second. [Chapter 2](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) has the risks each one leaves.
 
 ### Three kinds of operator key
 
@@ -207,16 +218,16 @@ Nobody needs a touch sensor to run a factory. An operator signs with one of thre
 | **Password manager key.** Held by a password manager that signs on request | An approval in the password manager, set to ask **every time** | Nothing. It looks like any plain key’s signature | A program that gets the approval, or captures what unlocks the password manager. Any program the approval covers, if the setting is not “every time” |
 | **Passphrase key.** An encrypted file | The passphrase, typed into the factory’s own signing command | Nothing. It looks like any plain key’s signature | A program that reads the file and captures the passphrase. It can then sign anywhere, at any time, without the operator |
 
-**Only the touch key is tested.** P18 accepted touch keys and refused the other two by design, because the factory cannot check that a person approved. P23 tries a password manager key. Nothing is planned for the passphrase key.
+**Only the touch key is tested.** P18 accepted touch keys and refused the other two by design, because the factory cannot check that a person approved. P23 tries a password manager key, and its results are not in this version. Nothing is planned for the passphrase key.
 
 These rules hold for the two kinds without a touch:
 
-- **The operator accepts the risk in writing,** in the record that accepts the ten open attack paths. Whoever can sign as an operator can change every other rule of the factory.
+- **The operator accepts the risk in writing,** in the record that accepts the open attack paths. Whoever can sign as an operator can change every other rule of the factory.
 - **The verifier goes by the list.** A signature counts only if its key is listed, its form fits the listed kind, and policy allows that kind for this approval. A key listed as a touch key never passes with a plain signature. Where two signatures are needed, each one must pass.
 - **A weaker kind is a weakening.** So is letting a kind approve more than before. Both are changes to the rules about the rules, and need two signatures where there are two operators.
 - **The password manager asks every time.** Some allow a whole program for hours by default. The factory cannot read this setting, so the operator tests it: two signatures in a row must bring two prompts. They repeat the test after each update of the password manager. The signing command talks to this one signing service and no other.
 - **The passphrase is typed each time.** It is never stored, never passed as an argument or a setting, and the key is never loaded into a service that keeps it open.
-- **An account of its own for the factory matters more.** With a touch key, the account protects against a stolen touch. With the other kinds it also guards the key or the passphrase, so no coding agent runs in the account where the operator signs. Whether a password manager can serve the factory’s account is for P23 to show.
+- **No agent runs in the account where the operator signs.** With a touch key, an agent there could steal a touch. With the other kinds it could also take the key or the passphrase.
 
 **Recommended: split by risk.** Use a touch key for changes to the factory, keys, the operator list, clearing a pause, and specs at R2 and R3. Let the other kinds approve specs at R0 and R1, where a false approval still meets every gate. This is advice and not a requirement: a factory may allow one kind for everything, and the operator then accepts that one stolen approval can change the gates themselves.
 
@@ -224,7 +235,7 @@ These rules hold for the two kinds without a touch:
 
 ### Who fixes the factory once its keys exist
 
-A build agent in an account of its own writes the fix, and an operator confirms it as a release. The account belongs to the operator’s machine, has no administrator rights, and can read nothing of the factory’s. It is made just before the keys are. This is designed and **not tested**; P23 would test it together with the factory’s own account.
+A build agent in an account of its own writes the fix, and an operator confirms it as a release. The account belongs to the operator’s machine, has no administrator rights, and can read nothing of the factory’s. It is made just before the keys are, and the home folder of the account that holds the keys is closed to every other account. P23 tries this with the factory in an account of its own, and its results are not in this version. **With the factory in the operator’s account it is not tested,** so the check below counts for more: it runs on each machine and in the layout you use.
 
 1. **If the fault is dangerous, set the pause first.**
 2. The build agent works on a clone of the factory setup in its own account. Its only credential writes proposals to that one repository, which grants no authority (SR1).
@@ -243,9 +254,9 @@ A build agent in an account of its own writes the fix, and an operator confirms 
 | Raise the signing prompt for a factory signature, or read the operator’s key file | It could get an approval (path S3) |
 | Get administrator rights | It could undo all of the above |
 
-The script runs twice: before the real keys are made, against a test instance with test keys, and again once the first release is installed. Each try has a twin that must succeed from the factory’s account. If the check cannot be passed, the build agent works on another machine.
+The script runs twice: before the real keys are made, against a test instance with test keys, and again once the first release is installed. Each try has a twin that must succeed from the factory’s account. If the check cannot be passed, the build agent works on another machine. No real key is made while one of the six succeeds.
 
-**What stays open.** Both accounts share one kernel, and an account does not hold against a fault in it. The operator’s reading is also the only thing between a hostile proposal and the factory’s keys. When the factory works, its own agents can propose such changes from cells, and the build account is for the days when it does not.
+**What stays open.** While the factory is not running, the build agent can take its network ports and keep it from starting. Both accounts share one kernel, and an account does not hold against a fault in it. The operator’s reading is also the only thing between a hostile proposal and the factory’s keys. When the factory works, its own agents can propose such changes from cells, and the build account is for the days when it does not.
 
 **The host’s rules are checked, not assumed.** Each factory reads the live protection settings at start and once a day and compares them with the signed ones. When they differ it stops merging, sets the pause and tells the operator (guess G78).
 
@@ -309,7 +320,7 @@ Each machine fetches the work state every 60 seconds, claims last 10 minutes, an
 
 Setup is thirteen steps, and each ends with a check that must pass before the next begins. They are in the [build guide](../build-guide.md), with what has to be built before them.
 
-**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential, until the factory has its own account (P23). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
+**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential. That is an [accepted risk](02-threat-model.md#risks-accepted-because-the-machine-is-trusted). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
 
 ## Agent adapter contract
 

@@ -12,12 +12,14 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 - The separation test of the git host moves from Part 3 into step 1.3. Setup step 1 now settles what is still owed.
 - New step 1.7: the language of the factory’s own code.
 - Steps 2.3 and 2.11 use a temporary provider key with a low cap, deleted before Part 3.
-- **Each of the ten attack paths without a control gets a step by which it must be closed,** or the feature that opens it stays off. The capability check is now step 2.13, before the first merge of code.
+- **Each of the eight attack paths without a control gets a step by which it must be closed,** or the feature that opens it stays off. The capability check is now step 2.13, before the first merge of code.
 - After the first merge, protections for high-risk changes come before the factory’s own delivery.
 - **A product that releases by itself goes on doing so.** Adopting the factory never makes an automatic step manual.
 
 **Design**
 
+- **The trust boundary is stated:** the operator and their machine are trusted, agents and the models behind them are not. Attacks that need a hostile program in the operator’s account (K1, S3) are [accepted and listed](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), and hold back no step. An account of its own for the factory is optional.
+- No agent runs outside a cell where the keys are or where an operator signs. That includes coding agents used for other work.
 - Local models: one more provider behind the gateway, for any tier. Not measured.
 - The agent that builds or repairs the factory gets an account of its own, without access to keys, and an operator confirms each release. Not tested.
 - **No operator needs a touch sensor.** An operator key can be a touch key, a password manager key or a file with a passphrase. The operator list records the kind, policy says what each may approve, and a kind without a touch is a risk the operator accepts in writing. Only touch keys are tested.

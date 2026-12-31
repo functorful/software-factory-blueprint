@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 71 of the 110 numbered values are guesses in full or in part, and 47 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
+This is the list to read before trusting a number or a mechanism in this blueprint. 71 of the 110 numbered values are guesses in full or in part, and 47 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -15,8 +15,8 @@ These are ordered by how much would have to change if the guess is wrong.
 | A person signs a spec that is complete and means one thing | Everything downstream builds the wrong product correctly | The first real specs. P22 tried twelve small ideas, almost all with a model in the person’s place |
 | A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
 | A check for undeclared capabilities stops few honest changes | The most serious attack path (B5) stays open | P24, not run |
-| The factory can run in its own account on an operator’s machine | A program with the operator’s rights can use the merge key (K1) | P23, not run |
-| A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | P23, and the six tries in setup step 5 |
+| The operator’s machine is clean, and no agent runs in the account with the keys | Whoever gets in can act as the factory (K1, S3) | Nothing. It is [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) |
+| A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | The six tries in setup steps 5 and 7. P23 tries another layout |
 | A local model does T1 and T2 work well enough | A factory that relies on one pays in failed tries and waiting time | P28, not run, and each factory’s golden tasks |
 | Costs of small tasks say something about larger ones | Prices, tier choice and budgets need new values | The first real product |
 | Golden tasks detect a harmful factory change | Factory upgrades are a matter of faith | E2, not run |
@@ -61,19 +61,19 @@ P22 showed that ten questions, a short chat and one critic round give a usable s
 
 ## Attacks with no working control
 
-Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. The build guide gives each path [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
+Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only, 8 have none that works and 2 are accepted. A control is designed for each of the eight, and none is built. The build guide gives each path [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
 
 | Path | Attack | Designed control | Tested by |
 | --- | --- | --- | --- |
 | B5 | A change passes every gate and also does something hostile | Capability check on what a change newly uses | P24 |
-| K1 | A program with the operator’s rights uses the merge key | An account of its own for the factory | P23 |
 | B10 | The release build reaches the signing key | A build cell without keys or network | A hostile build script |
 | C3 | A broken shared kernel reaches the gate cells | A kernel or virtual machine apart for gates | P1’s suite on the new placement |
 | C8, C9 | A scout agent carries private data to the open web | Two kinds of scout agent; questions capped, scanned and counted | P21 |
 | K6 | The git host’s rules are switched off | Read them at start and daily, and refuse to merge when they differ | A scratch repository |
 | Q10 | A documentation routine leaks its write key | No such routine at L1 | A hostile document |
-| S3 | A background program steals an approval: a touch, or the password or passphrase of a key without one | An account of its own; an unrequested prompt stops the factory | P23, but not for a passphrase key |
 | K7 | A revocation is hidden from a new machine | Compare its state with a second operator or a signed checkpoint | P13 |
+
+**Accepted:** K1, a program with the operator’s rights uses the merge key, and S3, a background program steals an approval. Both need a hostile program on the operator’s trusted machine. [Chapter 2](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) says what each could do and what would close it.
 
 ## Mechanisms that have never run
 
@@ -88,7 +88,7 @@ Each is designed in full and rests on reasoning alone.
 | Learning loop with weekly factory releases | [5](design/05-gates-and-learning.md) | P19 |
 | Labels on content that follow a cell and change what it may do | [2](design/02-threat-model.md) | Nothing planned |
 | A local model behind the gateway | [8](design/08-cost-model.md#local-models) | P28 |
-| An account of its own for the agent that builds or repairs the factory | [3](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) | P23 |
+| An account of its own for the agent that builds or repairs the factory | [3](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) | Setup steps 5 and 7. P23 for the layout with two extra accounts |
 | Operator keys without a touch: in a password manager, or in a file with a passphrase | [3](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key) | P23 for a password manager. Nothing planned for the passphrase |
 | Integration tests against a service inside the gate cell | [5](design/05-gates-and-learning.md#tests-that-need-a-service) | The first product that needs one |
 | Test integrity and package rules for languages other than Python and TypeScript | [5](design/05-gates-and-learning.md#a-language-nobody-has-measured), [6](design/06-remote-resources.md) | The first such product |
@@ -113,7 +113,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess | P24, over P2’s 119 accepted changes |
 | G77 | Longest question to a web scout agent | 300 characters | Guess | P21 |
 | G78 | How often the git host’s rules are read | At start and once a day | Guess. The gap is at most one day of merges | Operation |
-| G79 | The factory’s own account works with both container runtimes, the firewall rule, notifications and the operator key | Yes | Guess | P23 |
+| G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Yes | Guess | P23 |
 | G87 | Fetch, claim and renewal times | Fetch every 60 s, claims last 10 minutes, renewal every 200 s | Guess. Used in P20 on simulated time and in one operator session | First factory with two real operators |
 | G88 | Cadence and billed time of the routine job | Hourly, about 720 billed minutes a month | Guess, calculated from per-minute rounding | First month of a real factory |
 | G89 | The fetch check on product merges is enough on a host that runs no custom checks | Yes | Guess. The check is not built | A short test beside the factory’s own tests |

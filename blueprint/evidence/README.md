@@ -152,7 +152,7 @@ Ids are never reused.
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
 | P21 | Egress inspection | 7 | Not run |
 | P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
-| P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | Not run |
+| P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | First round run. Results not in this version |
 | P24 | Capability check | 2, 5 | Not run |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |

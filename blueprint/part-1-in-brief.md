@@ -7,7 +7,7 @@ This page holds what you need for the seven decisions in Part 1 of the [build gu
 - **Agents propose and scripts decide.** An agent works in a disposable cell that has no keys and no network, except to the model gateway and the resource broker. Scripts on your machine, the control plane, decide what is merged, fetched and paid.
 - **You do two things.** You sign each spec before work starts, and you confirm each change to the factory itself. Nobody reviews code in the routine work.
 - **At level L1 everything runs on your machine,** except the git host, a few scheduled scripts on it, and the model providers. A model may also run on your machine.
-- **Your machine is trusted.** A program that runs with your rights can do what the factory can do.
+- **You and your machine are trusted. Agents and models are not.** A program that runs with your rights can do what the factory can do, so no agent runs outside a cell in the account that holds the factory’s keys. That includes a coding agent you use for other work.
 
 More: [architecture](design/01-architecture.md).
 
@@ -92,9 +92,9 @@ You approve specs and factory changes with a key. A touch key is the strongest, 
 
 More: [three kinds of operator key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key).
 
-## The ten gaps
+## The open gaps
 
-Ten known attacks have no working control. You accept them in writing, and each gets [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). Until then the feature that opens it stays off. Two matter before all others: real keys wait for a tested account of the factory’s own, and the first merge of code waits for a script that flags what a change newly uses.
+Eight known attacks have no working control. You accept them in writing, and each gets [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). Until then the feature that opens it stays off. One matters before all others: the first merge of code waits for a script that flags what a change newly uses. You also accept [the risks of trusting your machine](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), which block nothing.
 
 ## What you write down
 
