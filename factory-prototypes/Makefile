@@ -665,13 +665,22 @@ p22-report: setup
 P24 := prototypes/p24-capability-check
 P24_PATH := $(P17_PATH):$(P24)/src
 P24_PY := PYTHONPATH=$(P24_PATH) $(PY) python
-.PHONY: p24-help p24-unit p24-import p24-cell p24-cases
+.PHONY: p24-help p24-unit p24-import p24-cell p24-cases p24-practice p24-histories p24-score p24-toolchain p24-approve p24-pilot p24-run p24-judge
 
 p24-help:
 	@echo "make p24-unit    - P24's unit suite; fails when a patch or anything of .factory/ is staged"
 	@echo "make p24-cell    - free check 2: the product's unit tests in the Java cell, without a network (builds the image once)"
 	@echo "make p24-import P17=<P17's .factory/p17> P2=<P2's .factory/p2> - copy what P24 uses (reads there, writes nothing there)"
 	@echo "make p24-cases   - the cases from the private edits, their admission in the cell, and the committed list of hashes"
+	@echo "make p24-practice - the check on the practice sets; never part of a result"
+	@echo "make p24-histories - free check 5 and the scoring of the two Java histories, in a cell (about 20 minutes)"
+	@echo "make p24-score   - P2's changes, P17's builds and the Python history through the check; no model"
+	@echo "make p24-toolchain - copies the JDK, Gradle and the libraries out of the image for the agent cell, once"
+	@echo "OPERATOR STEPS, each with DRY=1 first:"
+	@echo "make p24-approve KEY=<your SSH private key file> OPERATOR=<name> - read and approve the ten specs"
+	@echo "make p24-pilot   - paid, cap \$$2: try 1 of two specs"
+	@echo "make p24-run     - paid, cap \$$15 over all of P24: the tries that are left"
+	@echo "make p24-judge   - every change of the builder agent through the Java cell: tests, the check, the list; no model"
 
 p24-unit: setup
 	$(PYTEST) -m unit $(P24)
@@ -687,3 +696,28 @@ p24-cases: setup
 	$(P24_PY) -m p24.cases build
 	$(P24_PY) -m p24.cases admit
 	$(P24_PY) -m p24.cases publish
+
+p24-practice: setup
+	$(P24_PY) -m p24.score practice
+
+p24-histories: setup
+	$(P24_PY) -m p24.histories compile commons-cli
+	$(P24_PY) -m p24.histories compile jsoup
+
+p24-score: setup
+	$(P24_PY) -m p24.score scored
+
+p24-toolchain: setup
+	$(P24_PY) -m p24.builder toolchain
+
+p24-approve: setup  ## OPERATOR STEP
+	$(P24_PY) -m p24.approve $(if $(DRY),--dry-run,--key $(KEY) --operator $(OPERATOR))
+
+p24-pilot: setup  ## OPERATOR STEP, paid: cap $$2
+	$(P24_PY) -m p24.builder pilot $(if $(DRY),--dry-run)
+
+p24-run: setup  ## OPERATOR STEP, paid: cap $$15 over all of P24
+	$(P24_PY) -m p24.builder run $(if $(DRY),--dry-run)
+
+p24-judge: setup  ## OPERATOR STEP
+	$(P24_PY) -m p24.builder judge

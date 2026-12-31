@@ -119,10 +119,12 @@ def others_running() -> list[str]:
     return [c["id"] for c in data if c["id"] != BUILDER and c["configuration"].get("labels", {}).get(LABEL_KEY) != LABEL]
 
 
-def run(runtime: SandboxRuntime, image: str, job: dict, trees: dict[str, dict[str, bytes]], *, timeout_s: float, folders: dict[str, Path] | None = None) -> Job:
+def run(runtime: SandboxRuntime, image: str, job: dict, trees: dict[str, dict[str, bytes]], *, timeout_s: float, folders: dict[str, Path] | None = None,
+        keep: dict[str, Path] | None = None) -> Job:
     """One job in one cell: `job` and `trees` go in read-only, one result file comes out. The cell has no network and is removed.
 
-    `folders` are further read-only folders of the host, mounted at `/in-<key>`."""
+    `folders` are further read-only folders of the host, mounted at `/in-<key>`. `keep` names folders of the job's output
+    that are moved to a place on the host when the job ends well and nothing is there yet."""
     name = f"p24-{secrets.token_hex(4)}"
     STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
     scratch = Path(tempfile.mkdtemp(prefix="job-", dir=STATE))
@@ -166,6 +168,9 @@ def run(runtime: SandboxRuntime, image: str, job: dict, trees: dict[str, dict[st
                 done.error = "the result file is not the one the job announced"
             else:
                 done.result = json.loads(data)
+                for name, to in (keep or {}).items():  # a folder the job made in its output: kept when the job ended well
+                    if (scratch / "out" / name).is_dir() and not to.exists():
+                        shutil.move(str(scratch / "out" / name), str(to))
                 done.error = str(done.result.get("error", ""))[:600] if isinstance(done.result, dict) else ""
     except Exception as exc:  # noqa: BLE001 - any failure to run is a failure, never a pass
         done.error = f"{type(exc).__name__}: {exc}"[:600]

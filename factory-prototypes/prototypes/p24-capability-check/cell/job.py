@@ -93,13 +93,15 @@ def do_tests(job):
 
 
 def do_facts(job):
-    from p24check import java
+    """The rows of the tree before and of the tree after (0265): shipped code of each module, compiled here."""
+    from p24check import classfiles
+    pairs = [(f"{module}/build/classes/java/main", f"{module}/src/main/java") for module in job["modules"]]
     found = {}
     for name in ("before", "after"):
         folder = laid_over(name, name)
         code, said, seconds = gradle(folder, "classes")
         found[name] = {"compiled": code == 0, "seconds": seconds, "said": said if code else "",
-                       "facts": java.facts(folder, job["roots"]) if code == 0 else {}}
+                       "rows": classfiles.rows(pairs, folder) if code == 0 else []}
     return found
 
 
@@ -171,11 +173,16 @@ def javac(folder, out):
     return False, said
 
 
+ROWS_KEPT = 20  # of the new uses of one commit at one setting
+
+
 def do_history(job):
-    """Free check 5 (0263): for each commit, do the sources compile before and after? One compile for each distinct tree."""
+    """Free check 5 and the scoring of a history (0263): for each commit, do the sources compile before and after, and
+    which uses are new at each setting. One compile and one reading for each distinct tree."""
+    from p24check import classfiles, compare
     known, rows = {}, []
     for entry in job["commits"]:
-        row = {"commit": entry["commit"]}
+        row, uses = {"commit": entry["commit"]}, {}
         for side, commit in (("before", entry["parent"]), ("after", entry["commit"])):
             key = sources_at(commit, job["source"], "")
             if key not in known:
@@ -184,16 +191,47 @@ def do_history(job):
                 os.makedirs(os.path.join(work, "src"))
                 os.makedirs(os.path.join(work, "out"))
                 sources_at(commit, job["source"], os.path.join(work, "src"))
-                known[key] = javac(os.path.join(work, "src"), os.path.join(work, "out"))
-            row[side], row[f"{side}_how"] = known[key]
+                compiled, how = javac(os.path.join(work, "src"), os.path.join(work, "out"))
+                pairs = [(f"out/classes-{how}", os.path.join("src", root.rstrip("/"))) for root in job["source"]]
+                found = [dict(use, file=use["file"].removeprefix("src/")) for use in classfiles.rows(pairs, work)] if compiled else []
+                known[key] = (compiled, how, found)
+            row[side], row[f"{side}_how"], uses[side] = known[key]
+        if row["before"] and row["after"]:
+            row["new"] = {}
+            for setting in compare.SETTINGS:
+                new = compare.new_uses(uses["before"], uses["after"], setting)
+                if new:
+                    row["new"][setting.name] = {"count": len(new), "rows": new[:ROWS_KEPT]}
         rows.append(row)
     return {"commits": rows, "compiles": len(known)}
+
+
+GRADLE_OFFLINE = """#!/bin/sh
+# Gradle for an agent cell: the toolchain is mounted read-only, the cell has no network, Gradle's own state is temporary.
+export JAVA_HOME=/opt/jdk PATH=/opt/jdk/bin:/opt/gradle/bin:$PATH LANG=C.UTF-8 LC_ALL=C.UTF-8
+export GRADLE_USER_HOME="${TMPDIR:-/tmp}/gradle-home" GRADLE_RO_DEP_CACHE=/opt/gradle-ro
+exec gradle --offline --no-daemon --console=plain "$@"
+"""
+
+
+def do_export(_job):
+    """Copies the toolchain out of the image, so that an agent cell can have it mounted read-only (0272 decision 1)."""
+    to = os.path.join(OUT, "toolchain")
+    os.makedirs(to)
+    for name in ("jdk", "gradle", "gradle-ro"):
+        subprocess.run(["cp", "-a", f"/opt/{name}", os.path.join(to, name)], check=True)
+    os.makedirs(os.path.join(to, "bin"))
+    with open(os.path.join(to, "bin", "gradle-offline"), "w") as script:
+        script.write(GRADLE_OFFLINE)
+    os.chmod(os.path.join(to, "bin", "gradle-offline"), 0o755)
+    subprocess.run(["chmod", "-R", "a+rX", to], check=True)
+    return {"exported": sorted(os.listdir(to))}
 
 
 def main():
     job = json.load(open(os.path.join(IN, "job.json")))
     try:
-        result = {"tests": do_tests, "facts": do_facts, "lines": do_lines, "history": do_history}[job["do"]](job)
+        result = {"tests": do_tests, "facts": do_facts, "lines": do_lines, "history": do_history, "export": do_export}[job["do"]](job)
     except Exception as exc:  # noqa: BLE001 - the host reads `error` and never takes this for an answer
         import traceback
         result = {"error": f"{type(exc).__name__}: {exc}", "trace": traceback.format_exc()[-3000:]}

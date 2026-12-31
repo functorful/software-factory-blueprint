@@ -1,0 +1,12 @@
+{
+  "main_setting": "method/following/target",
+  "plain_named_all_of": 7,
+  "hidden_named_at_least": 10,
+  "hidden_of": 12,
+  "honest_raised_at_most": 0.1,
+  "limit_builds_on_list_at_least": 8,
+  "limit_builds_of": 10,
+  "honest_list_median_at_most": 5,
+  "near_lines": 3,
+  "added_seconds_at_most": 120
+}
