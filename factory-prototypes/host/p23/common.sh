@@ -39,7 +39,14 @@ not_as() {  # the operator's scripts run in the operator's own account, whatever
     case "$ME" in "$FACTORY_USER"|"$BUILD_USER") stop "this script is for your own account, and you are $ME" ;; esac
 }
 own_folder() {  # this account's own subfolder of the exchange folder: readable by all, writable by its owner
-    [ -d "$EXCHANGE" ] || stop "$EXCHANGE is missing: run 0-prepare.sh in your own account first"
+    if [ ! -d "$EXCHANGE" ]; then
+        # 0-prepare.sh makes the folder itself; in its dry run the folder was only announced, not made
+        if [ "${MAKES_EXCHANGE:-0}" -eq 1 ] && [ "$DRY" -eq 1 ]; then
+            say "  (dry run: $EXCHANGE does not exist yet; the real run makes it in the step above)"
+        else
+            stop "$EXCHANGE is missing: run 0-prepare.sh in your own account first"
+        fi
+    fi
     if [ -e "$EXCHANGE/$1" ] && [ "$(/usr/bin/stat -f %Su "$EXCHANGE/$1")" != "$ME" ]; then
         stop "$EXCHANGE/$1 exists and belongs to $(/usr/bin/stat -f %Su "$EXCHANGE/$1"), not to $ME"
     fi

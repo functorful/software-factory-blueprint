@@ -25,6 +25,7 @@ done
 say "2. The exchange folder: anyone may add to it, only an owner may change what is theirs."
 run /bin/mkdir -p "$EXCHANGE"
 run /bin/chmod 1777 "$EXCHANGE"
+MAKES_EXCHANGE=1
 own_folder operator
 
 say "3. The code, as one file."
