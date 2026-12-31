@@ -235,7 +235,7 @@ Root: the attacker gets an operator’s signature, or does without it.
 | --- | --- | --- |
 | **S1.** Forges, reuses or edits a confirmation | Signature over the exact change, base and expiry | **Measured.** P18: 84 of 88 attacks stopped; the four that got through all need K1. Measured with touch keys only |
 | **S2.** Makes a weakening look harmless | Weakenings listed first, with the attacks that would now pass | **Partly.** P18 showed the listing works. Whether a person then refuses is not measured |
-| **S3.** Gets an approval the operator did not mean: raises its own prompt, or captures the password or passphrase of a key without a touch | One touch or approval per confirmation; a prompt nobody asked for is an alarm. Nothing shows a captured password | **Accepted.** P18: a background job got a signature, and the prompt does not say what is signed. The two kinds without a touch are not tested |
+| **S3.** Gets an approval the operator did not mean: raises its own prompt, or captures the password or passphrase of a key without a touch | One touch or approval per confirmation; a prompt nobody asked for is an alarm. Nothing shows a captured password | **Accepted.** P18: a background job got a signature, and the prompt does not say what is signed. P23: the same with a password manager. From other accounts it was refused |
 | **S4.** Gets the operator to approve a hostile package | The question is not asked; a rule refuses | **Measured.** P12: with full information the operator approved 3 of 3 hostile packages, so the rule replaced the prompt |
 | **S5.** Slips a clause into a spec | Each clause the person did not ask for needs its own yes. A script records the person’s answers | **Partly.** P22: scripts refused eight kinds of trick, and one person saw 3 of 4 planted clauses. The two controls in this row came out of that and are not tried |
 | **S6.** One operator acts alone where two are needed | Two signatures, refused when they cannot be given | **Measured.** P18: 10 of 10 stopped |
@@ -335,15 +335,15 @@ A hostile program in the operator’s own account can do what the operator can d
 | Risk | Path | What it could do | What would close it |
 | --- | --- | --- | --- |
 | It takes a key, or writes to the state and the ledger | K1, and the four attacks of S1 that got through in P18 | Merge code that no gate saw, or forge the record of a run. A second factory’s fetch check may notice a false merge | An account of its own for the factory. Fully only at L2, with a referee on the git host that repeats the gates |
-| It replaces a tool that the factory runs, for example in a package manager’s folder that the operator can write to | K1 | The factory starts the attacker’s program with its own rights | Tools in a folder that only an administrator can write to, and a check of their hashes before each start |
+| It replaces a tool that the factory runs, for example in a package manager’s folder that the operator can write to. P23 found the container programs there | K1 | The factory starts the attacker’s program with its own rights | Tools in a folder that only an administrator can write to, and a check of their hashes before each start |
 | It gets an approval that the operator did not mean, or captures the password or passphrase of a key without a touch | S3 | Approve a spec or a change to the factory | A touch key, and a signer that shows what it signs. An account of its own helps |
 | It reads the credential of the eval set | K1 | Reveal the golden tasks, so that scores mean nothing | An account of its own for the factory |
 | It takes production credentials | O9 | Release or restart in production | An account of its own, or releases from a place outside the machine |
 
 What limits the damage without defending the machine: each machine has its own merge key and can be shut out, every factory checks new merges at each fetch, and an operator who sees a prompt they did not ask for sets the pause.
 
-**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). Prototype P23 tries this layout. Its results are not in this version.
+**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and the factory itself did not work well there: its self-test did not pass and its notifications did not arrive.
 
 ## What rests on guesses
 
-Guesses G25 and G76 to G79 belong to this chapter. They are in [what is still a guess](../guesses.md), with the prototypes that would settle them.
+Guesses G25, G76 to G79 and G111 to G115 belong to this chapter. They are in [what is still a guess](../guesses.md), with the prototypes that would settle them.

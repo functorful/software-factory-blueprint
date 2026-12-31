@@ -69,7 +69,7 @@ An agent qualifies on paper when its model traffic can be sent to an address you
 | T2 | Builder agents, first try | Mid-range |
 | T3 | Spec chat, planner, critic and reviewer agents; builder agents after a new kind of failure | The best you have |
 
-- **Any tier can be a local model** once it has shown that it can do that tier’s work. Nothing about local models has been measured here, so begin where a script checks the result, and keep the reviewer agent on your strongest model. [Local models](design/08-cost-model.md#local-models) has the rules.
+- **Any tier can be a local model** once it has shown that it can do that tier’s work. No local model has run inside a factory yet, so begin where a script checks the result, and keep the reviewer agent on your strongest model. [Local models](design/08-cost-model.md#local-models) has the rules.
 - Name a second choice per tier. With one provider, an outage stops everything.
 - **If the agent that helps you decide comes from the vendor of a candidate,** it says so, gives a source for each claim, and does not decide. Someone else checks the record before the agent is admitted: another person, or an agent from another vendor.
 
@@ -88,7 +88,7 @@ Every component inherits it. Choose one you can review, with as few packages as 
 
 ## How you will sign
 
-You approve specs and factory changes with a key. A touch key is the strongest, because software alone cannot use it. **It is not required:** a password manager that asks every time, or a key file with a passphrase, also works. With those two, the factory cannot tell that a person approved. You accept that in writing, and the advice is to use them for specs at R0 and R1 only. Neither is tested.
+You approve specs and factory changes with a key. A touch key is the strongest, because software alone cannot use it. **It is not required:** a password manager that asks every time, or a key file with a passphrase, also works. With those two, the factory cannot tell that a person approved. You accept that in writing, and the advice is to use them for specs at R0 and R1 only. Only the first of the two has been tried, in three confirmations.
 
 More: [three kinds of operator key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key).
 

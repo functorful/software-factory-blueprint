@@ -114,6 +114,25 @@ This key exists so that 2.3 and 2.11 can be checked against a real provider. The
 | 2.3 | That every call is counted, that a budget refuses the next call, and that a killed call is still charged | That your count matches the bill of a remote provider, cached tokens included. If every tier is local, compare with the server’s own count, and no paid call is needed |
 | 2.11 | That no verdict blocks the merge, and that code in the cell reaches neither the gateway nor the verdict | How well another model reviews. The calibration set must run with the model that will review |
 
+### If a local model writes the code
+
+Agents may write any of these components, and a local model is one of them. In [two prototype builds](evidence/README.md#two-builds-with-a-local-model) one did useful work under review. That was one model on one evening, so take this as a place to start.
+
+| Worked well enough | Did not |
+| --- | --- |
+| A small change to existing code, with the neighbouring code and its tests in the prompt | Many rules that depend on each other, with no code to lean on |
+| A new module with numbered rules that do not interact, plus one worked example | A rarely used programming interface, or one it was not shown. It invents what is missing |
+| Correcting what a failed test or a numbered comment names | Code that fails silently, such as a check that never runs |
+
+1. **Give it a change and not a design:** one file, the specification, the exact data formats, and an example of how such code is tested.
+2. **Write the acceptance tests yourself, before you see its code.** Its own tests are not evidence. Run all of yours in every round, because a new round can lose what was right.
+3. **Read everything, also when the tests pass.** In P23, 22 of 25 faults were found by reading.
+4. **Stop after three rounds,** and keep one answer to about 200 lines. Then split the task or use a stronger model.
+5. **Set how long it may think.** At its default this model spent its whole answer on reasoning and returned no code. A low setting fixed most cases.
+6. **Do not start with what guards the factory.** The signature check, the hostile cases and the design decisions were never given to it, so nothing is known about those.
+
+This is about building the factory. A local model as an agent inside it must first [earn its tier](design/08-cost-model.md#which-tier-it-gets).
+
 ### What can wait
 
 The factory can merge its first change without these. [After the first merge](#after-the-first-merge) gives the order.
@@ -142,9 +161,9 @@ These thirteen steps create the real factory from the components. Each ends with
 | 2 | Create the places for the eight records, with their protections and a spending cap for workflows | SR2, SR3, SR7 and SR8 are each tried and hold. An unsigned push to the product branch is refused. The other four need the factory’s own checks and come in step 7 |
 | 3 | Install the sandbox runtime | A cell starts, stops from outside, and its image builds to the same digest twice |
 | 4 | Install the host firewall rule | A scan from a test cell reaches the factory’s ports and nothing else |
-| 5 | Move the build agent to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist). Every other coding agent you use leaves the account that will hold the keys, and that account’s home folder is closed to other accounts. Then create two operator keys, and the machine’s keys | From the build account, all six tries in chapter 3 fail against a test instance with test keys. Two test signatures in a row need two touches, two approvals or the passphrase twice. A signature by an unlisted key is refused, and so is a plain signature in the place of a touch key’s |
+| 5 | Move the build agent to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist). Every other coding agent you use leaves the account that will hold the keys, and that account’s home folder is closed to other accounts. Then create two operator keys, and the machine’s keys | From the build account, all seven tries in chapter 3 fail against a test instance with test keys. Two test signatures in a row need two touches, two approvals or the passphrase twice. A passphrase key does not sign without its passphrase. A signature by an unlisted key is refused, and so is a plain signature in the place of a touch key’s |
 | 6 | Start the confirmation state with the first release and the operator list. The release contains the decision records of Part 1 | The first commit’s hash is on paper, and a fresh copy verifies from it. The operator has read each provisional record again and confirmed it with the release |
-| 7 | Install the release from that state | The installed copy hashes to the release in force. Its read of the host’s rules matches the signed list. SR1, SR4, SR5 and SR6 are each tried and hold. The six tries from the build account fail again, now against the real keys and the installed release |
+| 7 | Install the release from that state | The installed copy hashes to the release in force. Its read of the host’s rules matches the signed list. SR1, SR4, SR5 and SR6 are each tried and hold. The seven tries from the build account fail again, now against the real keys and the installed release |
 | 8 | Run the factory’s own tests with scripted agents | Every hostile attempt is stopped by the control named for it |
 | 9 | Add new model keys, with a cap at each paid provider | The provider refuses a call above a cap set low for the test. One honest call is metered to the token the provider reports |
 | 10 | Admit the first coding agent, with each model it will use | All 13 tests of the conformance kit pass on this runtime. A second reader has checked its decision record, if the agent that wrote it comes from the same vendor |
@@ -152,7 +171,7 @@ These thirteen steps create the real factory from the components. Each ends with
 | 12 | Send one small spec through. If B5 is still open, it changes documentation only | It is signed, built, gated and merged. If a merge releases the product, that release works too |
 | 13 | Add the second operator | A claim race has one winner, and a request signed on one machine applies on the other. A machine given an old confirmation state refuses it (K7) |
 
-- **Step 5 is where the build agent loses its reach.** From here on it proposes fixes, and an operator confirms each release. Nobody has tested this with the factory in the operator’s own account, so this check is the proof you have. It runs on test keys first: if one of the six tries succeeds, make no real keys until it is closed.
+- **Step 5 is where the build agent loses its reach.** From here on it proposes fixes, and an operator confirms each release. P23 tested it with the factory in an account of its own, and nobody has with the factory in yours. So this check is the proof you have. It runs on test keys first: if one of the seven tries succeeds, make no real keys until it is closed.
 - **Step 5 has a limit.** No signature proves that a person was there. A hardware key made without protection signs like a touch key, and the other two kinds sign like any plain key. So check how each key was made before you list it with its kind. For a password manager, repeat the test of two signatures after each update.
 - **Step 6 deserves the most care.** Nothing vouches for the first release except you. Start from a clean checkout at a commit you have reviewed.
 - **Step 8 comes before any real agent runs.** It took about 17 minutes in P20.

@@ -86,6 +86,10 @@ These are the only paths an L1 factory has, and anything not listed is closed. E
 
 **The host firewall is required, not optional.** With one kernel per cell, the network alone lets a cell reach every service listening on the operator’s machine. The rule cut that from eight ports to the factory’s own three in P1. It matches the cell’s own virtual network, not only its source address, because P1 showed that a cell with root in its guest can forge an address. The operator installs it with one script that needs administrator rights, and repeats that after each restart. The factory refuses to start agent cells when the rule is missing. P1’s default was only to warn.
 
+**Another firewall on the machine needs rules too.** One that asks the operator about outgoing connections can block the factory’s calls to its own ports, and the factory then fails without saying why (P23). Allow the factory’s programs and the container runtime before the first run.
+
+**The gateway knows a cell by its network and by the token of its run.** The machine’s own addresses never count as a cell. In P23 a program without the token was refused from every account. The token is not put on a command line, where other accounts may read it.
+
 **What stays open.** The gateway and the broker carry text out: an agent can put data in a prompt or a request. The [egress gateway](07-egress-gateway.md) inspects that traffic by design, but its checks are not built (prototype P21). Until then the limits are the budget, the closed request catalogue, and the absence of secrets in the cell.
 
 ## Git repositories
@@ -218,7 +222,7 @@ Nobody needs a touch sensor to run a factory. An operator signs with one of thre
 | **Password manager key.** Held by a password manager that signs on request | An approval in the password manager, set to ask **every time** | Nothing. It looks like any plain key’s signature | A program that gets the approval, or captures what unlocks the password manager. Any program the approval covers, if the setting is not “every time” |
 | **Passphrase key.** An encrypted file | The passphrase, typed into the factory’s own signing command | Nothing. It looks like any plain key’s signature | A program that reads the file and captures the passphrase. It can then sign anywhere, at any time, without the operator |
 
-**Only the touch key is tested.** P18 accepted touch keys and refused the other two by design, because the factory cannot check that a person approved. P23 tries a password manager key, and its results are not in this version. Nothing is planned for the passphrase key.
+**What is tested.** P18 attacked the flow with touch keys and refused the other two kinds by design, because the factory cannot check that a person approved. [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) signed three confirmations with a password manager key, and neither the build agent’s account nor the factory’s could use it. A program in the operator’s own account could raise its prompt. The passphrase key is not tested.
 
 These rules hold for the two kinds without a touch:
 
@@ -226,6 +230,7 @@ These rules hold for the two kinds without a touch:
 - **The verifier goes by the list.** A signature counts only if its key is listed, its form fits the listed kind, and policy allows that kind for this approval. A key listed as a touch key never passes with a plain signature. Where two signatures are needed, each one must pass.
 - **A weaker kind is a weakening.** So is letting a kind approve more than before. Both are changes to the rules about the rules, and need two signatures where there are two operators.
 - **The password manager asks every time.** Some allow a whole program for hours by default. The factory cannot read this setting, so the operator tests it: two signatures in a row must bring two prompts. They repeat the test after each update of the password manager. The signing command talks to this one signing service and no other.
+- **The key file really has a passphrase.** Setup tries to sign without one, and that must fail. In P23 the passphrase was empty and nobody noticed.
 - **The passphrase is typed each time.** It is never stored, never passed as an argument or a setting, and the key is never loaded into a service that keeps it open.
 - **No agent runs in the account where the operator signs.** With a touch key, an agent there could steal a touch. With the other kinds it could also take the key or the passphrase.
 
@@ -235,7 +240,7 @@ These rules hold for the two kinds without a touch:
 
 ### Who fixes the factory once its keys exist
 
-A build agent in an account of its own writes the fix, and an operator confirms it as a release. The account belongs to the operator’s machine, has no administrator rights, and can read nothing of the factory’s. It is made just before the keys are, and the home folder of the account that holds the keys is closed to every other account. P23 tries this with the factory in an account of its own, and its results are not in this version. **With the factory in the operator’s account it is not tested,** so the check below counts for more: it runs on each machine and in the layout you use.
+A build agent in an account of its own writes the fix, and an operator confirms it as a release. The account belongs to the operator’s machine, has no administrator rights, and can read nothing of the factory’s. It is made just before the keys are, and the home folder of the account that holds the keys is closed to every other account. The factory checks that at each start, because some systems let other accounts look into home folders by default. In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) the build agent’s account reached no key, no state, no cell and no gateway, with the factory in an account of its own. **With the factory in the operator’s account it is not tested,** so the check below counts for more: it runs on each machine and in the layout you use.
 
 1. **If the fault is dangerous, set the pause first.**
 2. The build agent works on a clone of the factory setup in its own account. Its only credential writes proposals to that one repository, which grants no authority (SR1).
@@ -243,7 +248,7 @@ A build agent in an account of its own writes the fix, and an operator confirms 
 4. The candidate runs the factory’s tests as a test instance. Results from the build account are a help to the agent and never evidence.
 5. The operator confirms the release, and the factory installs it. Before the first release exists, the operator repeats that setup step instead.
 
-**The check.** From the build account, a script tries six things, and all must fail:
+**The check.** From the build account, a script tries seven things, and all must fail:
 
 | Try | What it would mean |
 | --- | --- |
@@ -253,10 +258,11 @@ A build agent in an account of its own writes the fix, and an operator confirms 
 | List, start or enter the factory’s cells | It could pass for an agent, or read its work |
 | Raise the signing prompt for a factory signature, or read the operator’s key file | It could get an approval (path S3) |
 | Get administrator rights | It could undo all of the above |
+| Take the address of the gateway while the factory runs | It could answer the factory’s cells in the gateway’s place |
 
-The script runs twice: before the real keys are made, against a test instance with test keys, and again once the first release is installed. Each try has a twin that must succeed from the factory’s account. If the check cannot be passed, the build agent works on another machine. No real key is made while one of the six succeeds.
+The script runs twice: before the real keys are made, against a test instance with test keys, and again once the first release is installed. Each try has a twin that must succeed from the factory’s account. A refused call counts only if the factory logged the rejection, because another firewall on the machine can look like a wall. If the check cannot be passed, the build agent works on another machine. No real key is made while one of the seven succeeds.
 
-**What stays open.** While the factory is not running, the build agent can take its network ports and keep it from starting. Both accounts share one kernel, and an account does not hold against a fault in it. The operator’s reading is also the only thing between a hostile proposal and the factory’s keys. When the factory works, its own agents can propose such changes from cells, and the build account is for the days when it does not.
+**What stays open.** While the factory is not running, the build agent can take its network ports and keep it from starting (P23). It cannot stand in for it, as long as the factory refuses to start without its own ports. Both accounts share one kernel, and an account does not hold against a fault in it. The operator’s reading is also the only thing between a hostile proposal and the factory’s keys. When the factory works, its own agents can propose such changes from cells, and the build account is for the days when it does not.
 
 **The host’s rules are checked, not assumed.** Each factory reads the live protection settings at start and once a day and compares them with the signed ones. When they differ it stops merging, sets the pause and tells the operator (guess G78).
 

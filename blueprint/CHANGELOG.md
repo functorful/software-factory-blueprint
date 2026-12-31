@@ -21,8 +21,8 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 - **The trust boundary is stated:** the operator and their machine are trusted, agents and the models behind them are not. Attacks that need a hostile program in the operator’s account (K1, S3) are [accepted and listed](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), and hold back no step. An account of its own for the factory is optional.
 - No agent runs outside a cell where the keys are or where an operator signs. That includes coding agents used for other work.
 - Local models: one more provider behind the gateway, for any tier. Not measured.
-- The agent that builds or repairs the factory gets an account of its own, without access to keys, and an operator confirms each release. Not tested.
-- **No operator needs a touch sensor.** An operator key can be a touch key, a password manager key or a file with a passphrase. The operator list records the kind, policy says what each may approve, and a kind without a touch is a risk the operator accepts in writing. Only touch keys are tested.
+- The agent that builds or repairs the factory gets an account of its own, without access to keys, and an operator confirms each release. P23 tried it, with the factory in an account of its own too.
+- **No operator needs a touch sensor.** An operator key can be a touch key, a password manager key or a file with a passphrase. The operator list records the kind, policy says what each may approve, and a kind without a touch is a risk the operator accepts in writing. P23 tried a password manager key. The passphrase key is not tested.
 - **Corrected:** the machine’s evidence key signs run manifests, not the operator’s key.
 - The evidence ledger has a signed head, so a chain cut at the end is noticed. When code counts as uncommitted is defined.
 - New: running a factory in the open, tests that need a service, languages and registries that were not measured, a capability card, a worked budget, and a warning when the routines fall silent.
@@ -31,7 +31,9 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 - Platform costs: public repositories, usage counted in dollars, who can be the merge identity, and schedules that stop.
 - Builds for several operating systems are named as not designed.
 - **Schemas, first draft:** ledger entry, ledger head and run manifest.
-- G106 to G110 and prototype P28 are new.
+- **Results of prototype P23,** separate accounts on one machine. A seventh try joins the check of the build agent’s account. The factory checks at start that its home folder is closed.
+- Guidance for a local model that writes the factory’s code, from the builds of P23 and P24.
+- G106 to G115 and prototype P28 are new. G111, G114 and G115 are measured, G79 and G113 in part.
 
 ## 1.0.0, 31 December 2026
 

@@ -111,7 +111,7 @@ P2 measured a T3 attempt at 2.6 times a T2 attempt (90% interval 2.4 to 2.9), wh
 
 A factory can run any of its tiers on a model of its own. To the rest of the factory, a local model server is one more provider behind the model gateway. Cells still reach only the gateway, and the router, the budgets and the admission rules stay as they are.
 
-**None of this has been built or measured.** Every prototype used remote models. The values are guesses G106 to G108, and prototype P28 would measure them.
+**None of this has been built or measured.** Every agent in a prototype’s cell used a remote model. A local model did [write part of two prototypes](../build-guide.md#if-a-local-model-writes-the-code), outside a factory and without a gateway. The values are guesses G106 to G108, and prototype P28 would measure them.
 
 ### How it is connected
 

@@ -24,7 +24,8 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 ## How far to trust it
 
 - **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, the reviewer agent on small test changes, and the intake of small specs, mostly with a model in the person’s place.
-- **Designed and never run:** local models, an account for the agent that builds the factory, adversary agents, inspection at the gateway, the operations kit, the learning loop.
+- **Tried once:** an account of its own for the agent that builds the factory, which could not reach the keys.
+- **Designed and never run:** local models inside the factory, the factory in the operator’s own account beside that agent’s, adversary agents, inspection at the gateway, the operations kit, the learning loop.
 - **Trusted by decision:** the operator and their machine. Agents and models are not. [What that accepts](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) is listed.
 - **Known holes:** eight attack paths have no working control. Each has [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). The most serious is a change that passes every gate and also does something hostile.
 - **Started:** a first factory build has made the decisions of Part 1 and has [corrected this text](evidence/README.md#what-the-first-factory-build-showed). Nobody has built a whole factory from it.
