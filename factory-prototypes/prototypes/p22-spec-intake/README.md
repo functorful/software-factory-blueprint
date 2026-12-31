@@ -14,9 +14,11 @@ The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.
 2. **Mostly.** The critic caught 22 of 25 planted faults, and with the rule on exact form it catches the one P2 signed. Readers add one or two.
 3. **Not always.** Miguel saw 3 of 4 planted clauses and refused neither clean page.
 
-What this means for the design is in [DESIGN-CHANGES.md](DESIGN-CHANGES.md). It cost $55.38 of $60.
+What this means for the design is in [DESIGN-CHANGES.md](DESIGN-CHANGES.md). It cost $55.38 of $60, and the follow-up $4.10 more.
 
-**The new order: built, not run.** Form, T2 chat, check at `finish`, one critic round, follow-up. Nothing is measured yet. The rules for C1 to C5 are fixed in [0220](../../docs/decisions/0220-p22-cap-and-rules-for-the-new-order.md).
+**The new order, run as a whole on 31 December 2026.** Form, T2 chat, check at `finish`, one critic round, follow-up. All twelve specs are well-formed, 85 % of what was left unsaid is recovered, and a spec costs $0.29.
+By the rules of [0220](../../docs/decisions/0220-p22-cap-and-rules-for-the-new-order.md) C1 to C3 hold and C5 does not: 8 of 95 answers are wrong, six of them by the scorer's fault
+([section 11](../../docs/measurements/p22-spec-intake/SUMMARY.md#11-the-new-order-run-as-a-whole)).
 
 ## Guesses tested
 

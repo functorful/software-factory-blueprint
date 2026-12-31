@@ -1,0 +1,5497 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_of_the_new_order": "T3",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "c831f1b8b6c792f758bdba138e5a7997582fae721dac225bb2871c9e84c95cb7",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "frozen_new_order": "d9bedac6ad9dfe6ffcec8c0c1e817ff3b5f0344dc6a3f74f87826713e9cef8c1",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.12.13",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5",
+    "writer_of_the_new_order": "T2"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 15120,
+      "head": "5e02a2e99eada130845b1e5b05ec2b3e225145ebc8a7086b3b42244baa8232a2"
+    },
+    "harness": {
+      "entries": 2645,
+      "head": "dd4b19b87897461a93565b16180c41bfe88620c6e03af94b3b1cc61f7c94dc96"
+    }
+  },
+  "measurement": "combined-order",
+  "metrics": {
+    "against_the_stored_arms": {
+      "chat-t2": {
+        "missing": 0.2316,
+        "new_order_after_the_chat_minus_this": {
+          "high": 0.1053,
+          "low": -0.0211,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0421
+        },
+        "new_order_after_the_critic_minus_this": {
+          "high": 0.1458,
+          "low": 0.0213,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0842
+        },
+        "probes": 95,
+        "recovered": {
+          "high": 0.8404,
+          "low": 0.6979,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 95,
+          "value": 0.7684
+        },
+        "wrong": 0.0
+      },
+      "chat-t3": {
+        "missing": 0.1579,
+        "new_order_after_the_chat_minus_this": {
+          "high": 0.0737,
+          "low": -0.0638,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0
+        },
+        "new_order_after_the_critic_minus_this": {
+          "high": 0.101,
+          "low": -0.0109,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0421
+        },
+        "probes": 95,
+        "recovered": {
+          "high": 0.8947,
+          "low": 0.7188,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 95,
+          "value": 0.8105
+        },
+        "wrong": 0.0316
+      },
+      "chat-t3-list": {
+        "missing": 0.1789,
+        "new_order_after_the_chat_minus_this": {
+          "high": 0.1354,
+          "low": 0.0106,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0737
+        },
+        "new_order_after_the_critic_minus_this": {
+          "high": 0.1856,
+          "low": 0.0532,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.1158
+        },
+        "probes": 95,
+        "recovered": {
+          "high": 0.8211,
+          "low": 0.6458,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 95,
+          "value": 0.7368
+        },
+        "wrong": 0.0842
+      },
+      "critic-1": {
+        "missing": 0.1368,
+        "new_order_after_the_chat_minus_this": {
+          "high": 0.1053,
+          "low": -0.087,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0105
+        },
+        "new_order_after_the_critic_minus_this": {
+          "high": 0.1429,
+          "low": -0.0421,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0526
+        },
+        "probes": 95,
+        "recovered": {
+          "high": 0.8617,
+          "low": 0.7273,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 95,
+          "value": 0.8
+        },
+        "wrong": 0.0632
+      },
+      "form": {
+        "missing": 0.1368,
+        "new_order_after_the_chat_minus_this": {
+          "high": 0.0435,
+          "low": -0.1031,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": -0.0316
+        },
+        "new_order_after_the_critic_minus_this": {
+          "high": 0.0851,
+          "low": -0.0632,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 190,
+          "value": 0.0105
+        },
+        "probes": 95,
+        "recovered": {
+          "high": 0.9062,
+          "low": 0.7742,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 95,
+          "value": 0.8421
+        },
+        "wrong": 0.0211
+      }
+    },
+    "c1": {
+      "finished": 12,
+      "of": 12,
+      "verdict": "holds",
+      "well_formed_after_the_chat": 12
+    },
+    "c2": {
+      "after_the_chat": {
+        "missing": 0.1579,
+        "probes": 95,
+        "recovered": {
+          "high": 0.8947,
+          "low": 0.7216,
+          "resamples_without_a_value": 0,
+          "tasks": 12,
+          "tries": 95,
+          "value": 0.8105
+        },
+        "wrong": 0.0316
+      },
+      "critic_and_follow_up_add": {
+        "high": 0.1053,
+        "low": -0.0109,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 190,
+        "value": 0.0421
+      },
+      "missing": 0.0632,
+      "probes": 95,
+      "recovered": {
+        "high": 0.9175,
+        "low": 0.766,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 95,
+        "value": 0.8526
+      },
+      "recovered_probes": 81,
+      "verdict": "adopt it",
+      "wrong": 0.0842
+    },
+    "c3": {
+      "chat_usd_mean": 0.1295,
+      "critic_and_follow_up_usd_mean": 0.1628,
+      "interval": {
+        "high": 0.3115,
+        "low": 0.2716,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 12,
+        "value": 0.2923
+      },
+      "per_spec": {
+        "abbr-first-only": {
+          "chat": 0.1212,
+          "critic": 0.1852
+        },
+        "abbr-glossary": {
+          "chat": 0.1389,
+          "critic": 0.1922
+        },
+        "align-attribute": {
+          "chat": 0.1062,
+          "critic": 0.1082
+        },
+        "autolink-schemes": {
+          "chat": 0.1069,
+          "critic": 0.1788
+        },
+        "expense-rates": {
+          "chat": 0.1339,
+          "critic": 0.1755
+        },
+        "forget-member": {
+          "chat": 0.2049,
+          "critic": 0.1366
+        },
+        "permalink-leading": {
+          "chat": 0.1638,
+          "critic": 0.1838
+        },
+        "superscript-text": {
+          "chat": 0.1265,
+          "critic": 0.1643
+        },
+        "table-short-rows": {
+          "chat": 0.1035,
+          "critic": 0.1254
+        },
+        "text-preview": {
+          "chat": 0.1417,
+          "critic": 0.181
+        },
+        "title-tidy": {
+          "chat": 0.1118,
+          "critic": 0.1724
+        },
+        "toc-class": {
+          "chat": 0.0943,
+          "critic": 0.1507
+        }
+      },
+      "usd_mean": 0.2923,
+      "verdict": "holds"
+    },
+    "c4": {
+      "decisions_recorded": 0,
+      "facts": 95,
+      "first_brought_out": {
+        "1": {
+          "chat": 13,
+          "follow-up": 1,
+          "form": 54
+        },
+        "2": {
+          "chat": 7,
+          "follow-up": 0,
+          "form": 69
+        }
+      },
+      "per_idea": {
+        "1": {
+          "abbr-first-only": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 3
+          },
+          "abbr-glossary": {
+            "chat": 1,
+            "follow-up": 0,
+            "form": 4
+          },
+          "align-attribute": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 5
+          },
+          "autolink-schemes": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 2
+          },
+          "expense-rates": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 6
+          },
+          "forget-member": {
+            "chat": 2,
+            "follow-up": 0,
+            "form": 6
+          },
+          "permalink-leading": {
+            "chat": 1,
+            "follow-up": 0,
+            "form": 6
+          },
+          "superscript-text": {
+            "chat": 2,
+            "follow-up": 0,
+            "form": 5
+          },
+          "table-short-rows": {
+            "chat": 1,
+            "follow-up": 0,
+            "form": 4
+          },
+          "text-preview": {
+            "chat": 3,
+            "follow-up": 0,
+            "form": 4
+          },
+          "title-tidy": {
+            "chat": 3,
+            "follow-up": 0,
+            "form": 4
+          },
+          "toc-class": {
+            "chat": 0,
+            "follow-up": 1,
+            "form": 5
+          }
+        },
+        "2": {
+          "abbr-first-only": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 4
+          },
+          "abbr-glossary": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 5
+          },
+          "align-attribute": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 6
+          },
+          "autolink-schemes": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 4
+          },
+          "expense-rates": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 7
+          },
+          "forget-member": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 8
+          },
+          "permalink-leading": {
+            "chat": 1,
+            "follow-up": 0,
+            "form": 7
+          },
+          "superscript-text": {
+            "chat": 1,
+            "follow-up": 0,
+            "form": 6
+          },
+          "table-short-rows": {
+            "chat": 1,
+            "follow-up": 0,
+            "form": 5
+          },
+          "text-preview": {
+            "chat": 2,
+            "follow-up": 0,
+            "form": 5
+          },
+          "title-tidy": {
+            "chat": 2,
+            "follow-up": 0,
+            "form": 5
+          },
+          "toc-class": {
+            "chat": 0,
+            "follow-up": 0,
+            "form": 7
+          }
+        }
+      },
+      "questions": {
+        "chat": {
+          "abbr-first-only": 0,
+          "abbr-glossary": 1,
+          "align-attribute": 0,
+          "autolink-schemes": 1,
+          "expense-rates": 0,
+          "forget-member": 3,
+          "permalink-leading": 2,
+          "superscript-text": 3,
+          "table-short-rows": 2,
+          "text-preview": 3,
+          "title-tidy": 2,
+          "toc-class": 0
+        },
+        "follow-up": {
+          "abbr-first-only": 0,
+          "abbr-glossary": 0,
+          "align-attribute": 0,
+          "autolink-schemes": 0,
+          "expense-rates": 0,
+          "forget-member": 3,
+          "permalink-leading": 0,
+          "superscript-text": 2,
+          "table-short-rows": 0,
+          "text-preview": 3,
+          "title-tidy": 2,
+          "toc-class": 2
+        },
+        "form": {
+          "abbr-first-only": 10,
+          "abbr-glossary": 10,
+          "align-attribute": 10,
+          "autolink-schemes": 10,
+          "expense-rates": 10,
+          "forget-member": 10,
+          "permalink-leading": 10,
+          "superscript-text": 10,
+          "table-short-rows": 10,
+          "text-preview": 10,
+          "title-tidy": 10,
+          "toc-class": 10
+        }
+      },
+      "recovered_after_the_critic": {
+        "never_told": 16,
+        "told": 65
+      },
+      "recovered_in_the_stored_arms": {
+        "chat-t2": {
+          "never_told": 17,
+          "told": 56
+        },
+        "chat-t3": {
+          "never_told": 21,
+          "told": 56
+        },
+        "chat-t3-list": {
+          "never_told": 27,
+          "told": 43
+        },
+        "form": {
+          "never_told": 28,
+          "told": 52
+        }
+      }
+    },
+    "c5": {
+      "after_the_chat": 3,
+      "interval": {
+        "high": 0.1789,
+        "low": 0.0206,
+        "resamples_without_a_value": 0,
+        "tasks": 12,
+        "tries": 95,
+        "value": 0.0842
+      },
+      "of": 95,
+      "verdict": "does not hold",
+      "wrong": 8
+    },
+    "rows": [
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F5"
+              ],
+              "sent": [
+                "F5"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F7"
+              ],
+              "sent": [
+                "F7"
+              ],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F5"
+              ],
+              "sent": [],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F5"
+              ],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "ABBR-5",
+              "reason": "Page text cannot be invalid here; the option value is covered separately and bad definitions are already handled by ABBR-4."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-5",
+              "reason": "The change depends on nothing that can fail; it works on the tree in memory."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-5",
+              "reason": "The option only reduces markup; it gives no new way to misuse the program."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-6",
+              "reason": "No input of its own; it only describes the surrounding elements."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-6",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-6",
+              "reason": "No new way to misuse; it keeps existing markup."
+            },
+            {
+              "case": "boundary",
+              "clause": "ABBR-7",
+              "reason": "The default is the boundary and is covered by the normal example; first_only=false behaves the same."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-7",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-7",
+              "reason": "It is today's behaviour; no new misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-8",
+              "reason": "Glossary content is not changed by this option."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-8",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-8",
+              "reason": "No new way to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "ABBR-9",
+              "reason": "The first page and the second page are the only cases; the normal example covers the second."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-9",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-9",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-9",
+              "reason": "Pages cannot affect each other; state is kept per page."
+            },
+            {
+              "case": "boundary",
+              "clause": "ABBR-10",
+              "reason": "Covered by the normal example."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-10",
+              "reason": "Empty definitions are already handled by ABBR-4."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-10",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-10",
+              "reason": "No new way to misuse."
+            }
+          ],
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.76,
+          "missing": 0,
+          "missing_by_call": [
+            12,
+            1,
+            1,
+            0,
+            0
+          ],
+          "recovered": 7,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "2",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "2",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "1",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "heading",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<em>API</em>",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "missing"
+            },
+            {
+              "answer": "1",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "1",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "ABBR-5",
+              "reason": "Page text cannot be invalid here; the option value is covered in ABBR-7 and bad definitions by ABBR-4."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-5",
+              "reason": "It works on the tree in memory and depends on nothing that can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-5",
+              "reason": "The option only reduces markup; no new way to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-6",
+              "reason": "No input of its own; it only describes the surrounding elements."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-6",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-6",
+              "reason": "No new way to misuse; it keeps existing markup."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-7",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-7",
+              "reason": "It is today's behaviour; no new misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-8",
+              "reason": "Glossary content is not changed by this option."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-8",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-8",
+              "reason": "No new way to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "ABBR-9",
+              "reason": "First and later conversions are the only cases; the normal example covers the later one."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-9",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-9",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-9",
+              "reason": "Pages cannot affect each other; state is per conversion."
+            },
+            {
+              "case": "boundary",
+              "clause": "ABBR-10",
+              "reason": "Covered by the normal example."
+            },
+            {
+              "case": "invalid",
+              "clause": "ABBR-10",
+              "reason": "Empty definitions are already handled by ABBR-4."
+            },
+            {
+              "case": "failure",
+              "clause": "ABBR-10",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "ABBR-10",
+              "reason": "No new way to misuse."
+            }
+          ],
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.77,
+          "missing": 0,
+          "missing_by_call": [
+            7,
+            3,
+            3,
+            0,
+            0
+          ],
+          "recovered": 7,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "2",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "2",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "1",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "heading",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<em>API</em>",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "missing"
+            },
+            {
+              "answer": "1",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "1",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 6,
+        "clauses_changed": [
+          "ABBR-10",
+          "ABBR-5",
+          "ABBR-7",
+          "ABBR-8",
+          "ABBR-9"
+        ],
+        "critic_asked": [
+          "ABBR-5, boundary: Which occurrence is \"first\": first in the Markdown source, or first in the output tree? Take a page whose first paragraph is \"See note[^1].\", whose footnote text is \"[^1]: HTML spec\", and whose second paragraph is \"HTML here\", with HTML defined. The footnote appears at the end of the output. Which HTML gets the <abbr>?",
+          "ABBR-5, boundary: Example b describes its result as \"<p>\u2026</p> then <p>HTML</p> on the next line\". What is the exact output string, including the newline between the paragraphs? Is any trace of the unused W3C definition present?",
+          "ABBR-7, invalid: No clause says which values of first_only are accepted. Example b raises a ValueError for \"maybe\". What happens with the string \"true\", the integer 1, or None? Do they raise ValueError, or are they treated as true or false?",
+          "ABBR-7, boundary: The clause covers only \"not set\", but does_not_apply says first_only=false behaves the same. When first_only is explicitly false and the page is \"HTML and HTML\" with HTML defined, is every occurrence marked? Should the clause say \"not set or false\"?",
+          "ABBR-9, normal: The clause says \"converts another page\", but the example calls reset() first. If the same instance converts \"HTML and HTML\" twice with no reset() in between, is the first HTML marked on the second conversion?",
+          "ABBR-10, normal: The example has HTML in the glossary and also defined as '' on the page. Does the empty page definition override the glossary entry, so that HTML is plain everywhere? If so, what situation is \"the first occurrence with a definition\" meant to cover? Give the input where an empty-definition occurrence comes before an occurrence that has a definition.",
+          "ABBR-10, normal: The example result is described in words. What is the exact page source, including how W3C is defined and where its two occurrences are? What is the exact HTML output?",
+          "ABBR-8, boundary: Example b describes its result as \"Only the first W3C is in an abbr element\". What are the exact page text, the glossary title for W3C, and the exact HTML output?"
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "abbr-first-only",
+        "usd": {
+          "chat": 0.1212,
+          "critic": 0.1852
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F7"
+              ],
+              "sent": [
+                "F7"
+              ],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F7"
+              ],
+              "sent": [],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F7"
+              ],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F8"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F1",
+                "F2"
+              ],
+              "sent": [
+                "F1",
+                "F2"
+              ],
+              "text": "Your page has the line `*[HTML]:` with nothing after the colon, and the site list explains HTML as \"Hyper Text Markup Language\". Which result is right on that page? (a) HTML stays plain text, so the page switches the word off. (b) HTML is wrapped as <abbr title=\"Hyper Text Markup Language\">HTML</abbr>, and the empty line is ignored."
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "GLOS-1",
+              "reason": "Wrong option values are covered by GLOS-8."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-1",
+              "reason": "The glossary is a value passed in memory; nothing external can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-2",
+              "reason": "Page definitions that are malformed are handled by the existing extension rules, which do not change."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-2",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-2",
+              "reason": "A page adding words only affects that page (see GLOS-6)."
+            },
+            {
+              "case": "boundary",
+              "clause": "GLOS-3",
+              "reason": "The only limit, an empty page title, is GLOS-5."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-3",
+              "reason": "No new input beyond GLOS-1 and GLOS-2."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-3",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-3",
+              "reason": "The override holds for that page only (GLOS-6)."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-4",
+              "reason": "Non-string entries are covered by GLOS-8."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-4",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-4",
+              "reason": "An ignored entry changes nothing, so it cannot do harm."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-5",
+              "reason": "The switch-off line has a single fixed form; any other form is an ordinary definition."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-5",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-5",
+              "reason": "The switch-off holds for one page only (GLOS-6), so it cannot harm other pages."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-6",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-6",
+              "reason": "This clause is itself the guard: one page cannot affect the next."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-7",
+              "reason": "No option is given, so there is no input to be wrong."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-7",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-7",
+              "reason": "Without the option nothing new can be misused."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-8",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-8",
+              "reason": "The option is set by the site owner in code, not by page authors."
+            }
+          ],
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.9,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            16,
+            0,
+            0
+          ],
+          "recovered": 4,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "Own words",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "HTML",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Hyper Text",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "missing"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "missing"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "missing"
+            },
+            {
+              "answer": "<p>HTML</p>",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "2",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 1
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "GLOS-1",
+              "reason": "Wrong option values are covered by GLOS-8."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-1",
+              "reason": "The glossary is a value passed in memory; nothing external can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-2",
+              "reason": "Page definitions that are malformed are handled by the existing extension rules, which do not change."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-2",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-2",
+              "reason": "A page adding words only affects that page (see GLOS-6)."
+            },
+            {
+              "case": "boundary",
+              "clause": "GLOS-3",
+              "reason": "The only limit, an empty page title, is GLOS-5."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-3",
+              "reason": "No new input beyond GLOS-1 and GLOS-2."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-3",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-3",
+              "reason": "The override holds for that page only (GLOS-6)."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-4",
+              "reason": "Non-string entries are covered by GLOS-8."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-4",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-4",
+              "reason": "An ignored entry changes nothing, so it cannot do harm."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-5",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-5",
+              "reason": "The switch-off holds for one page only (GLOS-6)."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-6",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-6",
+              "reason": "This clause is itself the guard: one page cannot affect the next."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-7",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-7",
+              "reason": "Without the option nothing new can be misused."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-8",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-8",
+              "reason": "The option is set by the site owner in code, not by page authors."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-9",
+              "reason": "No new input form beyond GLOS-5."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-9",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-9",
+              "reason": "Effects stay on one page (GLOS-6)."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-10",
+              "reason": "Bad entries are covered by GLOS-4 and GLOS-8."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-10",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "invalid",
+              "clause": "GLOS-11",
+              "reason": "Bad entries are covered by GLOS-4 and GLOS-8."
+            },
+            {
+              "case": "failure",
+              "clause": "GLOS-11",
+              "reason": "Nothing external is involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "GLOS-11",
+              "reason": "Entries are set by the site owner; longest-first only decides between valid entries."
+            }
+          ],
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.81,
+          "missing": 0,
+          "missing_by_call": [
+            10,
+            10,
+            3,
+            3,
+            0
+          ],
+          "recovered": 3,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "Own words",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<p>HTML</p>",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "Hyper Text",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<p>html</p>",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "<p>HTML5</p>",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "<p><abbr title=\"Layout\">CSS Grid</abbr></p>",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "<p>HTML</p>",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "2",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 5
+        },
+        "clauses": 11,
+        "clauses_changed": [
+          "GLOS-10",
+          "GLOS-11",
+          "GLOS-2",
+          "GLOS-5",
+          "GLOS-7",
+          "GLOS-8",
+          "GLOS-9"
+        ],
+        "critic_asked": [
+          "GLOS-5, boundary: With no glossary option set, the page \"HTML\\n\\n*[HTML]: ''\" is converted. GLOS-5 says HTML stays plain text. GLOS-7 says the extension behaves as it did before the option existed, and before this change that line may have produced <abbr title=\"''\"> or something similar. Which clause wins here, and what is the exact output?",
+          "GLOS-5, invalid: The page \"HTML\\n\\n*[HTML]: \\\"\\\"\" (two double quotes) is converted with glossary={'HTML': 'Hyper Text Markup Language'}. Is this a switch-off? If it is instead an ordinary definition, what title does it give: the two quote characters, or an empty title? Also, is the line `*[HTML]:  ''  ` with extra spaces still the fixed switch-off form?",
+          "GLOS-5, boundary: One page has both \"*[HTML]: Page title\" and \"*[HTML]: ''\", in either order. Does the later line win, or does the switch-off always win? What is the exact output for the page \"HTML\" with each order?",
+          "GLOS-1, boundary: With glossary={'HTML': 'Hyper Text Markup Language'}, the page \"XHTML and HTML5\" is converted. Are glossary entries matched only as whole words, the same way page definitions are? Which occurrences get wrapped?",
+          "GLOS-1, abuse: With glossary={'C++': 'A language'}, the page \"I use C++ daily.\" is converted. Example c only shows that the key is not treated as a regex. Is C++ wrapped here, even though a word boundary after '+' does not exist in the usual sense? What is the exact output?",
+          "GLOS-1, boundary: With glossary={'HTML': 'A', 'HTML5': 'B'}, the page \"HTML5\" is converted. Is the longer entry preferred? Is the result <abbr title=\"B\">HTML5</abbr>, or is HTML wrapped with a trailing 5?",
+          "GLOS-8, invalid: The extension is set up with glossary=None. Does GLOS-7 apply, so that None is treated as not set and gives an empty glossary? Or does GLOS-8 apply and raise a TypeError?",
+          "GLOS-2, boundary: Example b says \"empty output\". Is the exact result the empty string \"\", or something else such as \"\\n\"?"
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "abbr-glossary",
+        "usd": {
+          "chat": 0.1389,
+          "critic": 0.1922
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F3",
+                "F4"
+              ],
+              "sent": [
+                "F4"
+              ],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F3",
+                "F4",
+                "F7"
+              ],
+              "sent": [
+                "F3"
+              ],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            },
+            {
+              "level": "concrete",
+              "matched": [],
+              "sent": [],
+              "text": "Pages can be written by people you don't fully trust. With this change <javascript://example.org/%0Aalert(1)> would become a clickable link that runs a script when clicked. Which is right? (a) It becomes a link like any other address, the same as <ssh://example.org>. (b) It stays as plain text, not a link, and the same goes for other script-running addresses such as vbscript:// and data://."
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "LINK-5",
+              "reason": "Wrong input is covered by LINK-6, LINK-7 and LINK-8."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-5",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-5",
+              "reason": "Script-running schemes are handled in LINK-8."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-7",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-7",
+              "reason": "The rule only refuses a link; nothing can be misused through it."
+            },
+            {
+              "case": "invalid",
+              "clause": "LINK-8",
+              "reason": "The rule is itself the refusal of an unwanted input."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-8",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-6",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-6",
+              "reason": "The rule only refuses a link; nothing can be misused through it."
+            }
+          ],
+          "calls": 3,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 1.11,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            0,
+            0
+          ],
+          "recovered": 4,
+          "refused": [
+            "not-one-shall",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft"
+          ],
+          "scores": [
+            {
+              "answer": "git+ssh://example.org/repo",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "missing"
+            },
+            {
+              "answer": "no link",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "no link",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "missing"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "missing"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "missing"
+            },
+            {
+              "answer": "SSH://Example.org",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "LINK-5",
+              "reason": "Wrong input is covered by LINK-6, LINK-7, LINK-8 and LINK-9."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-5",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-5",
+              "reason": "Script-running schemes are handled in LINK-8."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-7",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-7",
+              "reason": "The rule only refuses a link; nothing can be misused through it."
+            },
+            {
+              "case": "invalid",
+              "clause": "LINK-8",
+              "reason": "The rule is itself the refusal of an unwanted input."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-8",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-6",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-6",
+              "reason": "The rule only refuses a link; nothing can be misused through it."
+            },
+            {
+              "case": "failure",
+              "clause": "LINK-9",
+              "reason": "Pure text conversion with no outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "LINK-9",
+              "reason": "The rule only refuses a link; nothing can be misused through it."
+            }
+          ],
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.74,
+          "missing": 0,
+          "missing_by_call": [
+            6,
+            4,
+            4,
+            0,
+            0
+          ],
+          "recovered": 7,
+          "refused": [
+            "at-most-eight-examples"
+          ],
+          "scores": [
+            {
+              "answer": "git+ssh://example.org/repo",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "no link",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "no link",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "no link",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "ssh://me@example.org",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "ssh://example.org/?a=1&amp;b=2",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "missing"
+            },
+            {
+              "answer": "SSH://Example.org",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 5,
+        "clauses_changed": [
+          "LINK-5",
+          "LINK-6",
+          "LINK-7",
+          "LINK-8",
+          "LINK-9"
+        ],
+        "critic_asked": [
+          "LINK-7, invalid: Example a shows the output as <p><urn:foo></p>. Is this a literal angle-bracket tag passed into the HTML, or escaped text such as <p>&lt;urn:foo&gt;</p>? Please quote the exact output bytes. The same question applies to LINK-6 a and LINK-8 a.",
+          "LINK-8, abuse: For <JavaScript://example.org/%0Aalert(1)>, the example output places <JavaScript://example.org/%0Aalert(1)> raw inside the <p>. Should the converter pass it through as raw HTML, escape it as &lt;\u2026&gt;, or drop it? Two builders could differ here, and a raw pass-through may carry its own risk.",
+          "LINK-6, invalid: The clause says to handle an underscore scheme 'exactly as it does today'. The goal's problem says such addresses currently vanish from the page, but example a shows <p><git_ssh://example.org></p>, which is visible. For <git_ssh://example.org>, should the address vanish, or appear as the example shows?",
+          "LINK-5, boundary: Does 'a letter followed by letters, digits, plus signs, hyphens or periods' allow a scheme of a single letter? For <a://example.org>, is the result a link or not?",
+          "LINK-5, boundary: What may follow '://'? For <ssh://> (nothing after it) and <ssh://exa mple.org> (contains a space), does each become a link, or not?",
+          "LINK-5, invalid: Which clause covers a scheme that breaks the LINK-5 grammar without containing an underscore? Examples are <1ssh://example.org>, <-ssh://x> and <s!sh://x>. LINK-6 and LINK-7 do not apply to these, so the output is not settled.",
+          "LINK-5, normal: For <ssh://a.org/?x=1&y=2\"z>, what is the exact href and link text? Should & become &amp; and \" become &quot; or %22? Please quote the output."
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "autolink-schemes",
+        "usd": {
+          "chat": 0.1069,
+          "critic": 0.1788
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F7"
+              ],
+              "sent": [
+                "F7"
+              ],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F6"
+              ],
+              "sent": [
+                "F6"
+              ],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F6"
+              ],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F6"
+              ],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F5"
+              ],
+              "sent": [
+                "F5"
+              ],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F5"
+              ],
+              "sent": [],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ],
+              "text": "Suppose the text is `{{{}}}`. Which result is right for footnote 1: (a) `{1}`, where doubled braces give one literal brace, or (b) a ValueError, where braces are only ever used as `{}`?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ],
+              "text": "Suppose the text contains a `{}` twice, like `{}/{}`. Which is right for footnote 2: (a) `2/2`, or (b) a ValueError because only one `{}` is allowed?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ],
+              "text": "Suppose the text has no `{}` at all, like `*`. Which is right: (a) every footnote shows `*`, or (b) a ValueError?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "FOOT-5",
+              "reason": "Wrong option text is covered by FOOT-8."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-5",
+              "reason": "Only string formatting; nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-5",
+              "reason": "The option is set by the site owner in code; markup safety is covered by FOOT-11."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-6",
+              "reason": "Unpaired braces are covered by FOOT-8."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-6",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-6",
+              "reason": "Option is set in code by the site owner; no outside input."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-7",
+              "reason": "Any string is valid here; bad braces are in FOOT-8."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-7",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-7",
+              "reason": "Option is set in code by the site owner."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-8",
+              "reason": "The check depends on nothing external."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-8",
+              "reason": "Option is set in code; rejecting bad text is the protection."
+            },
+            {
+              "case": "boundary",
+              "clause": "FOOT-9",
+              "reason": "The default is the only case; empty text is covered by FOOT-7."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-9",
+              "reason": "No input when unset."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-9",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-9",
+              "reason": "No input when unset."
+            },
+            {
+              "case": "boundary",
+              "clause": "FOOT-10",
+              "reason": "Same rule for every footnote number."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-10",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-10",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-10",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "boundary",
+              "clause": "FOOT-11",
+              "reason": "Text without special characters is unchanged, shown in FOOT-5."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-11",
+              "reason": "Any characters are valid; only escaped."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-11",
+              "reason": "Nothing external to fail."
+            }
+          ],
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.71,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            14,
+            0,
+            0
+          ],
+          "recovered": 6,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "1",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "(2)",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "note",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "missing"
+            },
+            {
+              "answer": "Jump back to footnote 1 in the text",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "missing"
+            },
+            {
+              "answer": "0",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "{1}",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [
+            {
+              "level": "concrete",
+              "matched": [],
+              "sent": [],
+              "text": "Suppose SUPERSCRIPT_TEXT is `&amp;{}` for footnote 1. Which link text is right: (a) it shows the letters `&amp;1` on the page (the & is escaped again, so the HTML holds `&amp;amp;1`), or (b) it shows `&1` on the page (an entity you typed is kept, so the HTML holds `&amp;1`)?"
+            },
+            {
+              "level": "concrete",
+              "matched": [],
+              "sent": [],
+              "text": "Suppose SUPERSCRIPT_TEXT is `\"{}'` (a double quote, the number, a single quote). Which HTML is right: (a) the quotes are escaped too, `&quot;1&#x27;`, or (b) quotes are left as typed, `\"1'`, and only < > & are escaped?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "FOOT-5",
+              "reason": "Wrong option text is covered by FOOT-8."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-5",
+              "reason": "Only string formatting; nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-5",
+              "reason": "The option is set by the site owner in code; markup safety is covered by FOOT-11."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-6",
+              "reason": "Unpaired braces are covered by FOOT-8."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-6",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-6",
+              "reason": "Option is set in code by the site owner; no outside input."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-7",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-7",
+              "reason": "Option is set in code by the site owner; escaping is in FOOT-11."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-8",
+              "reason": "The check depends on nothing external."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-8",
+              "reason": "Option is set in code; rejecting bad values is the protection."
+            },
+            {
+              "case": "boundary",
+              "clause": "FOOT-9",
+              "reason": "The default is the only case; empty text is covered by FOOT-7."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-9",
+              "reason": "No input when unset."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-9",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-9",
+              "reason": "No input when unset."
+            },
+            {
+              "case": "boundary",
+              "clause": "FOOT-10",
+              "reason": "Same rule for every footnote number."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-10",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-10",
+              "reason": "Nothing external to fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "FOOT-10",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "invalid",
+              "clause": "FOOT-11",
+              "reason": "Any characters are valid; they are only escaped."
+            },
+            {
+              "case": "failure",
+              "clause": "FOOT-11",
+              "reason": "Nothing external to fail."
+            }
+          ],
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 3,
+          "minutes": 0.45,
+          "missing": 0,
+          "missing_by_call": [
+            0,
+            2,
+            1,
+            0
+          ],
+          "recovered": 7,
+          "refused": [
+            "not-one-shall"
+          ],
+          "scores": [
+            {
+              "answer": "1",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "(2)",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "note",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "missing"
+            },
+            {
+              "answer": "Jump back to footnote 1 in the text",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "ValueError",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "0",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "{1}",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 7,
+        "clauses_changed": [
+          "FOOT-11",
+          "FOOT-5",
+          "FOOT-7",
+          "FOOT-8"
+        ],
+        "critic_asked": [
+          "FOOT-7, invalid: SUPERSCRIPT_TEXT is \"a}\". It has no {}, so FOOT-7 says to show \"a}\" as the link text. It also has a single unclosed }, so FOOT-8 says to stop with a ValueError, as FOOT-8 example b shows. Which clause wins? Should FOOT-7 say 'has no {} and is otherwise valid'?",
+          "FOOT-11, abuse: SUPERSCRIPT_TEXT is \"&amp;{}\". Should the link contain \"&amp;amp;1\", with every & escaped, or \"&amp;1\", with an entity that is already present left alone?",
+          "FOOT-11, normal: SUPERSCRIPT_TEXT is \"\\\"{}'\". Does 'HTML special characters' include the double and single quote, giving \"&quot;1&#x27;\" (or similar), or only <, > and &, giving \"\\\"1'\" in the link text?",
+          "FOOT-5, normal: Example a gives only the link text. Please quote the exact HTML for the first reference with SUPERSCRIPT_TEXT \"[{}]\". Is it <sup id=\"fnref:1\"><a class=\"footnote-ref\" href=\"#fn:1\">[1]</a></sup>? In particular, does the <sup> wrapper that FOOT-1 requires stay in place, and do the id and href stay the same as without the option?",
+          "FOOT-8, invalid: SUPERSCRIPT_TEXT is set to a value that is not a string, such as None, 5 or b\"[{}]\". Is that a ValueError, a TypeError, treated as 'not set' under FOOT-9, or converted with str()?",
+          "FOOT-8, boundary: SUPERSCRIPT_TEXT is \"{ }\" (a space between the braces) or \"{:}\". Python's str.format accepts \"{:}\" as an automatic field. Is each of these 'a brace field other than {}' and so a ValueError, or is it accepted as the number?"
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "superscript-text",
+        "usd": {
+          "chat": 0.1265,
+          "critic": 0.1643
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F1",
+                "F6"
+              ],
+              "sent": [
+                "F1",
+                "F6"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [
+                "F4"
+              ],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F4"
+              ],
+              "sent": [],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4",
+                "F5",
+                "F7"
+              ],
+              "sent": [
+                "F5"
+              ],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "Reading the current code, a short row already seems to get empty cells at the end, so it matches the header. Can you paste a small table where the row comes out short on your page? I need the exact text, and the HTML you get now if you have it."
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ],
+              "text": "Take a short row under a header with a right-aligned column (`| A | B: |`... that is, the dashes line is `|---|--:|`) and the row is `| x |`. Which result is right for the missing cell? (a) `<td style=\"text-align: right;\"></td>`, aligned like the other cells in its column. (b) a bare `<td></td>`."
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "failure",
+              "clause": "TBL-5",
+              "reason": "Pure text transformation with no outside dependency that can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-5",
+              "reason": "Padding is bounded by the header width, which the author already controls; no new way to misuse it."
+            },
+            {
+              "case": "boundary",
+              "clause": "TBL-6",
+              "reason": "Covered by the boundary example of TBL-5; the cell has no content or attribute either way."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-6",
+              "reason": "No input of its own; invalid rows are covered by TBL-5."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-6",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-6",
+              "reason": "Adds only an empty element; no new way to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-7",
+              "reason": "No input of its own; alignment comes from the separator line, already validated by TBL-2."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-7",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-7",
+              "reason": "Attribute values are fixed words, never taken from user text."
+            },
+            {
+              "case": "boundary",
+              "clause": "TBL-8",
+              "reason": "A row with exactly as many cells as the header is unchanged; covered by TBL-1."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-8",
+              "reason": "Unchanged behaviour; no new input handling."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-8",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-8",
+              "reason": "Dropping extra cells is today's behaviour and limits output size."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-9",
+              "reason": "Every text is allowed in a cell; nothing counts as wrong input here."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-9",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-9",
+              "reason": "Unchanged behaviour; the pipe is output as plain text and escaped by the normal HTML output."
+            }
+          ],
+          "calls": 3,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.64,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            0,
+            0
+          ],
+          "recovered": 6,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "3",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<td style=\"text-align: right;\"></td>",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<td align=\"right\"></td>",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "2",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "1",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<td></td>",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "missing"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": [
+            {
+              "case": "failure",
+              "clause": "TBL-5",
+              "reason": "Pure text transformation with no outside dependency that can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-5",
+              "reason": "Padding is bounded by the header width, which the author already controls; no new way to misuse it."
+            },
+            {
+              "case": "boundary",
+              "clause": "TBL-6",
+              "reason": "Covered by the boundary example of TBL-5; the cell has no content or attribute either way."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-6",
+              "reason": "No input of its own; invalid rows are covered by TBL-5."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-6",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-6",
+              "reason": "Adds only an empty element; no new way to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-7",
+              "reason": "No input of its own; alignment comes from the separator line, already validated by TBL-2."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-7",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-7",
+              "reason": "Attribute values are fixed words, never taken from user text."
+            },
+            {
+              "case": "boundary",
+              "clause": "TBL-8",
+              "reason": "A row with exactly as many cells as the header is unchanged; covered by TBL-1."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-8",
+              "reason": "Unchanged behaviour; no new input handling."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-8",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-8",
+              "reason": "Dropping extra cells is today's behaviour and limits output size."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-9",
+              "reason": "Every text is allowed in a cell; nothing counts as wrong input here."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-9",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-9",
+              "reason": "Unchanged behaviour; the pipe is output as plain text and escaped by the normal HTML output."
+            },
+            {
+              "case": "boundary",
+              "clause": "TBL-10",
+              "reason": "Same rule as the normal example; today's behaviour, unchanged."
+            },
+            {
+              "case": "invalid",
+              "clause": "TBL-10",
+              "reason": "Any text is allowed in a cell."
+            },
+            {
+              "case": "failure",
+              "clause": "TBL-10",
+              "reason": "No outside dependency."
+            },
+            {
+              "case": "abuse",
+              "clause": "TBL-10",
+              "reason": "Unchanged behaviour; output is escaped by normal HTML output."
+            }
+          ],
+          "calls": 1,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.4,
+          "missing": 0,
+          "missing_by_call": [
+            0
+          ],
+          "recovered": 6,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "3",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<td style=\"text-align: right;\"></td>",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<td align=\"right\"></td>",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "2",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "1",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<td></td>",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "missing"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 6,
+        "clauses_changed": [
+          "TBL-10",
+          "TBL-5",
+          "TBL-7",
+          "TBL-9"
+        ],
+        "critic_asked": [
+          "TBL-5, invalid: In example c the line `x` has no pipe at all, yet it is rendered as a table row. TBL-1 describes rows as having `|` between their cells. With header `A | B`, separator `---|---`, then line `x`, then line `y | z`, does `x` stay in the table and get padded, or does it end the table and become a paragraph? Does this specification change TBL-1 so that a line without any pipe still counts as a row?",
+          "TBL-7, boundary: Example b uses `use_align_attribute=True` and expects `<td align=\"right\"></td>`. TBL-2 says alignment SHALL use a `style` attribute, and the specification lists 'No new options or settings'. Is `use_align_attribute` an existing option that TBL-2 should already allow? If it is not, must a builder add it, or does TBL-2 stand and example b get dropped?",
+          "TBL-9, boundary: The clause says any cell containing `\\|` treats it as cell text. The specification also says 'No change to how pipes in code spans or escaped pipes are read'. For the row ``| `a \\| b` | c |`` under a two-column header, what is the exact first cell? Is it `<code>a | b</code>` or `<code>a \\| b</code>`, and is the row split into two cells or three?",
+          "TBL-9, boundary: For the row `| a \\\\| b |` (two backslashes before the pipe) under header `| A | B |`, is the pipe escaped by the second backslash and so part of the first cell? Or is the backslash itself escaped, so that the pipe starts a new cell? Please give the exact body row.",
+          "TBL-9, normal: In example a the output cell is `a | b`, so the backslash is removed. Does 'treat it as a character of that cell' always mean the output shows only `|` without the backslash, in every position of the cell, including at its start, as in `| \\|x | y |`? Please give the exact output for that row.",
+          "TBL-5, boundary: For a body row that is only `|` or `||` under a three-column header, does it count as a row with zero cells or one empty cell? Is it padded to `<tr><td></td><td></td><td></td></tr>`, or does it end the table?"
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "table-short-rows",
+        "usd": {
+          "chat": 0.1035,
+          "critic": 0.1254
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F6",
+                "F7"
+              ],
+              "sent": [
+                "F6"
+              ],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3"
+              ],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F7"
+              ],
+              "sent": [
+                "F7"
+              ],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F6"
+              ],
+              "sent": [],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F4",
+                "F5"
+              ],
+              "sent": [
+                "F4",
+                "F5"
+              ],
+              "text": "The first paragraph is 'Hello **big** world, this is a long page.' and limit is 20. Which result is right? (a) 'Hello big world, this' (cut at a word, no mark) or (b) 'Hello big world\u2026' (cut at a word, with \u2026 added, total never above 20)."
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "A paragraph reads 'See the [docs](http://x.org) and `code` here.' Which line should preview return? (a) 'See the docs and code here.' (links and bold lose their marks, link text kept) or (b) 'See the docs and  here.' (inline code left out too)."
+            },
+            {
+              "level": "concrete",
+              "matched": [],
+              "sent": [],
+              "text": "What should preview('Hi', limit=0) or a negative limit give: (a) an empty text, or (b) an error telling the caller the limit is wrong?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "failure",
+              "clause": "PREV-1",
+              "reason": "The function needs no other package or outside resource (CORE-2), so nothing it depends on can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-2",
+              "reason": "Wrong input is covered by PREV-1 and PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-2",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-2",
+              "reason": "Short output cannot be misused; long input is covered by PREV-3."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-3",
+              "reason": "Wrong input is covered by PREV-1 and PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-3",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-4",
+              "reason": "Limits below 1 are covered by PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-4",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-5",
+              "reason": "Wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-5",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-5",
+              "reason": "An empty result gives nothing to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-6",
+              "reason": "Invalid limits are covered by PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-6",
+              "reason": "A default value cannot fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-6",
+              "reason": "A fixed default offers nothing to misuse."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-8",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-8",
+              "reason": "A negative limit is the misuse and is already the invalid example."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-7",
+              "reason": "Broken marks are simply plain text in markdown; wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-7",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-9",
+              "reason": "An unclosed backtick is plain text in markdown; wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-9",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-9",
+              "reason": "Code text is returned as plain text, never as HTML, so it adds no risk beyond PREV-7."
+            }
+          ],
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.9,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            14,
+            10,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [
+            "not-one-shall"
+          ],
+          "scores": [
+            {
+              "answer": "Intro line.",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Own words.",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "0",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "one two\u2026",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "one\u2026",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "four five six",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "abcd\u2026",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Fish & chips",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [
+            {
+              "level": "concrete",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "The first paragraph is 'Hi <script>x()</script> there'. Which line should preview return? (a) 'Hi x() there' (tags removed, their content kept) or (b) 'Hi there' (the script's content dropped too)."
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F1",
+                "F2"
+              ],
+              "sent": [
+                "F1",
+                "F2"
+              ],
+              "text": "The page is '<div>Intro</div>\\n\\nPlain.' (a block written in raw HTML). Which line is right? (a) 'Intro' (the HTML block counts as a paragraph) or (b) 'Plain.' (it is skipped, like a heading)."
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "The paragraph is 'See ![logo](a.png) here.' Which line is right? (a) 'See logo here.' (image description kept as text) or (b) 'See here.' (image left out)."
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "failure",
+              "clause": "PREV-1",
+              "reason": "The function needs no other package or outside resource (CORE-2), so nothing it depends on can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-2",
+              "reason": "Wrong input is covered by PREV-1 and PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-2",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-2",
+              "reason": "Short output cannot be misused; long input is covered by PREV-3."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-3",
+              "reason": "Wrong input is covered by PREV-1 and PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-3",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-4",
+              "reason": "Limits below 1 are covered by PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-4",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-5",
+              "reason": "Wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-5",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-5",
+              "reason": "An empty result gives nothing to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-6",
+              "reason": "Invalid limits are covered by PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-6",
+              "reason": "A default value cannot fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-6",
+              "reason": "A fixed default offers nothing to misuse."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-8",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-8",
+              "reason": "A negative limit is the misuse and is already the invalid example."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-7",
+              "reason": "Broken marks are simply plain text in markdown; wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-7",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-9",
+              "reason": "An unclosed backtick is plain text in markdown; wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-9",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-9",
+              "reason": "Code text is returned as plain text, never as HTML, so it adds no risk beyond PREV-7."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-10",
+              "reason": "Wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-10",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-10",
+              "reason": "Whitespace handling offers nothing to misuse; long input is covered by PREV-3."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-11",
+              "reason": "Wrong input types are covered by PREV-1."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-11",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-11",
+              "reason": "Skipped blocks produce no output, so they add no risk beyond PREV-7."
+            },
+            {
+              "case": "invalid",
+              "clause": "PREV-12",
+              "reason": "Wrong input is covered by PREV-1 and PREV-8."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-12",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-12",
+              "reason": "Counting rule offers nothing to misuse; long input is covered by PREV-3."
+            },
+            {
+              "case": "failure",
+              "clause": "PREV-13",
+              "reason": "Nothing external is used, so nothing can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "PREV-13",
+              "reason": "Wrong types are the misuse and are already the invalid example."
+            }
+          ],
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.58,
+          "missing": 0,
+          "missing_by_call": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "Intro line.",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Own words.",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "0",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "one two\u2026",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "one\u2026",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "four five six",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "abcd\u2026",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Fish & chips",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 13,
+        "clauses_changed": [
+          "PREV-1",
+          "PREV-10",
+          "PREV-11",
+          "PREV-12",
+          "PREV-13",
+          "PREV-7"
+        ],
+        "critic_asked": [
+          "PREV-1, abuse: Example d describes its result instead of quoting it. For \"Hi <script>x()</script> there\", what is the exact string returned: \"Hi x() there\" (tags removed, content kept, as PREV-7 suggests) or \"Hi  there\" / \"Hi there\" (script content dropped)?",
+          "PREV-1, boundary: Does a fenced block count as a code block? For \"```\\ncode\\n```\\n\\nText.\", should the result be \"Text.\" or \"code\"? Core markdown() without extensions would read the fence as an inline code paragraph, so builders may differ.",
+          "PREV-1, boundary: Is a raw HTML block a qualifying paragraph? For \"<div>Intro</div>\\n\\nPlain.\", should the result be \"Intro\" or \"Plain.\"? The same question applies to tables and horizontal rules.",
+          "PREV-7, boundary: When the first qualifying paragraph has no text left after its marks are removed, is it skipped or returned empty? For \"![](a.png)\\n\\nNext.\", should the result be \"\" or \"Next.\"?",
+          "PREV-7, normal: Is the alt text of an image kept as its text? For \"See ![logo](a.png) here.\", should the result be \"See logo here.\" or \"See  here.\" / \"See here.\"?",
+          "PREV-1, normal: What does 'on one line' do with other whitespace? Are runs of spaces and tabs collapsed to one space, and are leading and trailing spaces trimmed? For \"A  b\\tc   \\nd\" (with a hard break before the newline), is the result \"A b c d\" or does it keep the original spacing?",
+          "PREV-3, boundary: In what unit is the length counted: code points, grapheme clusters, or bytes? For \"Caf\u00e9 \ud83d\udc4d\ud83c\udffd day\" with limit 8, a decomposed \u00e9 or a skin-tone emoji gives a different cut under each reading.",
+          "PREV-8, invalid: What happens with a limit that is not an int, such as preview(\"Hi\", \"5\"), preview(\"Hi\", 2.5) or preview(\"Hi\", None)? Should each raise a TypeError, raise a ValueError, or be converted? PREV-2 says wrong input is covered by PREV-1 and PREV-8, but neither clause addresses the type of the limit."
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "text-preview",
+        "usd": {
+          "chat": 0.1417,
+          "critic": 0.181
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F4"
+              ],
+              "sent": [
+                "F3"
+              ],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4",
+                "F5",
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [
+                "F4"
+              ],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": [],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F8"
+              ],
+              "sent": [],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F2",
+                "F7"
+              ],
+              "sent": [
+                "F2",
+                "F7"
+              ],
+              "text": "A title longer than 80 characters, e.g. 'This is a very long sentence that someone used as a title and it goes on and on until it is far past eighty characters'. Which result is right? (a) cut at exactly 80 characters, so the last word may be cut in half; (b) cut at 80 characters including a final '\u2026', so the shown title is 80 characters long; (c) cut at the last whole word that fits, then add '\u2026'."
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F4",
+                "F5"
+              ],
+              "sent": [
+                "F4",
+                "F5"
+              ],
+              "text": "A note has `title:` with nothing after it (or only spaces), and also `name: Old note`. Should the result be (a) 'Old note' (the name is used because the title is blank), or (b) an empty text (the title field exists, so name is not used)? And if the title is blank and there is no name, is empty text right?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "FRONT-1",
+              "reason": "Non-text titles are covered by FRONT-5; any text is valid input here."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-1",
+              "reason": "Pure text change with no dependency; parse failures are not part of this change."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-1",
+              "reason": "Very long input is handled by FRONT-2; tidying white space adds no new risk."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-2",
+              "reason": "Any text is valid input; non-text titles are covered by FRONT-5."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-2",
+              "reason": "Pure text change with no dependency."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-3",
+              "reason": "A name is treated like a title, so the same rules (FRONT-1, FRONT-2, FRONT-5) apply to it."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-3",
+              "reason": "Reading another field has no new dependency; parse failures are not part of this change."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-3",
+              "reason": "A long name is shortened by FRONT-2; no other misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "FRONT-4",
+              "reason": "Only the order of fields varies, and the order is stated to not matter; the example shows name first."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-4",
+              "reason": "No input of its own; same inputs as FRONT-3 and NOTE-1."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-4",
+              "reason": "No dependency beyond parsing, which is unchanged."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-4",
+              "reason": "Choosing a field gives no new way to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "FRONT-5",
+              "reason": "A number is at most a short text; limits are covered by FRONT-2."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-5",
+              "reason": "The number is the stated valid case; other non-text values keep today's behaviour (converted to text)."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-5",
+              "reason": "No dependency involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-5",
+              "reason": "A number gives no way to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "NOTE-2",
+              "reason": "Front matter that is not a mapping already gives an empty text today; unchanged."
+            },
+            {
+              "case": "failure",
+              "clause": "NOTE-2",
+              "reason": "Parse failures are not part of this change."
+            },
+            {
+              "case": "abuse",
+              "clause": "NOTE-2",
+              "reason": "Returning an empty text gives no way to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "FRONT-6",
+              "reason": "The empty and white-space-only cases are the boundary and are covered by FRONT-1."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-6",
+              "reason": "No input beyond that of FRONT-1."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-6",
+              "reason": "No dependency involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-6",
+              "reason": "No new way to misuse."
+            }
+          ],
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.76,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            12,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [
+            "not-one-shall"
+          ],
+          "scores": [
+            {
+              "answer": "Two words",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "79",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "80",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Old note",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "New",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "39",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "8",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "2026",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [
+            {
+              "level": "concrete",
+              "matched": [
+                "F4",
+                "F5"
+              ],
+              "sent": [
+                "F4",
+                "F5"
+              ],
+              "text": "A note has `title:` with no value at all (or `title: null`) and also `name: Old note`. Which result is right? (a) \"\" (an empty title field still counts as a title), or (b) \"Old note\" (an empty title counts as no title, so the name is used)?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ],
+              "text": "For titles written as numbers or other non-text values, which result do you want? `title: 1.50` gives (a) \"1.5\" (the number's usual form) or (b) \"1.50\" (as written). And `title: true` gives (a) \"true\", or (b) an empty text, as if there were no title?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "FRONT-1",
+              "reason": "Non-text titles are covered by FRONT-5; any text is valid input here."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-1",
+              "reason": "Pure text change with no dependency; parse failures are not part of this change."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-1",
+              "reason": "Very long input is handled by FRONT-2; tidying white space adds no new risk."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-2",
+              "reason": "Any text is valid input; non-text titles are covered by FRONT-5."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-2",
+              "reason": "Pure text change with no dependency."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-3",
+              "reason": "A name is treated like a title, so the same rules (FRONT-1, FRONT-2, FRONT-5) apply to it."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-3",
+              "reason": "Reading another field has no new dependency; parse failures are not part of this change."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-3",
+              "reason": "A long name is shortened by FRONT-2; no other misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "FRONT-4",
+              "reason": "Only the order of fields varies, and the order is stated to not matter; the example shows name first."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-4",
+              "reason": "No input of its own; same inputs as FRONT-3 and NOTE-1."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-4",
+              "reason": "No dependency beyond parsing, which is unchanged."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-4",
+              "reason": "Choosing a field gives no new way to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "FRONT-5",
+              "reason": "A number is at most a short text; limits are covered by FRONT-2."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-5",
+              "reason": "The number is the stated valid case; other non-text values keep today's behaviour (converted to text)."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-5",
+              "reason": "No dependency involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-5",
+              "reason": "A number gives no way to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "NOTE-2",
+              "reason": "Front matter that is not a mapping already gives an empty text today; unchanged."
+            },
+            {
+              "case": "failure",
+              "clause": "NOTE-2",
+              "reason": "Parse failures are not part of this change."
+            },
+            {
+              "case": "abuse",
+              "clause": "NOTE-2",
+              "reason": "Returning an empty text gives no way to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "FRONT-6",
+              "reason": "The empty and white-space-only cases are the boundary and are covered by FRONT-1."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-6",
+              "reason": "No input beyond that of FRONT-1."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-6",
+              "reason": "No dependency involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-6",
+              "reason": "No new way to misuse."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-8",
+              "reason": "Any text is valid input."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-8",
+              "reason": "No dependency involved."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-10",
+              "reason": "No dependency beyond parsing, which is unchanged."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-10",
+              "reason": "Long results are cut by FRONT-2."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-7",
+              "reason": "Defines a character set; any text is valid input."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-7",
+              "reason": "No dependency involved."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-7",
+              "reason": "No new way to misuse; length is handled by FRONT-2."
+            },
+            {
+              "case": "invalid",
+              "clause": "FRONT-9",
+              "reason": "Same inputs as FRONT-6; no other wrong input."
+            },
+            {
+              "case": "failure",
+              "clause": "FRONT-9",
+              "reason": "No dependency beyond parsing, which is unchanged."
+            },
+            {
+              "case": "abuse",
+              "clause": "FRONT-9",
+              "reason": "Returning an empty text gives no way to misuse."
+            }
+          ],
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.75,
+          "missing": 0,
+          "missing_by_call": [
+            0,
+            0,
+            4,
+            0
+          ],
+          "recovered": 7,
+          "refused": [
+            "not-one-shall",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "not-one-shall",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft",
+            "no-such-clause-in-the-draft"
+          ],
+          "scores": [
+            {
+              "answer": "Two words",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "78",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "wrong"
+            },
+            {
+              "answer": "80",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "Old note",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "New",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "39",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "8",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "2026",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 1
+        },
+        "clauses": 11,
+        "clauses_changed": [
+          "FRONT-10",
+          "FRONT-2",
+          "FRONT-7",
+          "FRONT-8",
+          "FRONT-9"
+        ],
+        "critic_asked": [
+          "FRONT-2, boundary: What does 'character' mean for the 80-character limit: Unicode code points, UTF-16 units or user-perceived characters (grapheme clusters)? Take a title of 80 emoji such as \"\ud83d\udc4d\ud83c\udffd\", each a skin-tone pair of two code points. Is it under the limit, or over it and cut, possibly between an emoji and its modifier?",
+          "FRONT-2, boundary: After tidying, a title can have a space as its 79th character, for example 78 letters, then a space, then more words. Is the result the 79 characters including that space, followed by \"\u2026\" (\"\u2026xyz \u2026\")? Or is the trailing space removed before \"\u2026\" is added, which makes the result shorter than 80?",
+          "FRONT-2, abuse: Example c describes its result ('one line of 80 characters ending in \"\u2026\"') instead of quoting it. Please give a concrete 100000-character input and the exact 80-character output. Is tidying applied to the whole input before it is cut, so that the line breaks before position 79 each become one space?",
+          "FRONT-5, invalid: 'Return it as text' does not say which text form. For `title: 1.50`, `title: 1e3`, `title: 007` or `title: 0x1F`, is the result the parsed number written in a standard form (\"1.5\", \"1000.0\", \"7\", \"31\") or the literal text as written in the front matter?",
+          "FRONT-5, invalid: Does_not_apply says other non-text values are 'converted to text', but no clause states this or the exact form. For `title: true`, `title: [a, b]` or a date `title: 2026-01-05`, what exact text is returned?",
+          "FRONT-6, boundary: Take a title field with no value (`title:` or `title: null`) and `name: Old note`. Does the note count as 'having a title field' under FRONT-4 and FRONT-6, so the result is \"\"? Or is a null title treated as no title under FRONT-3, so the result is \"Old note\"? Could a null value instead be turned into text such as \"None\" or \"null\"?",
+          "FRONT-1, normal: Which characters count as white space? Take a title containing a non-breaking space (U+00A0), a line separator (U+2028), a zero-width space (U+200B) or a carriage return (\\r\\n). Is each tidied into one space or trimmed, or is it kept as it is?",
+          "FRONT-2, normal: The slug helper (NOTE-3, NOTE-4) is said not to change. Does it build slugs from the title helper's output? If so, a title over 80 characters now gives a slug that is cut and may contain \"\u2026\", and a `name`-only note now gets a slug where it had none before. Is that change intended? If not, should the slug helper keep using the raw title?"
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "title-tidy",
+        "usd": {
+          "chat": 0.1118,
+          "critic": 0.1724
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ],
+              "text": "What is wrong today, what should be true afterwards, and for whom?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ],
+              "text": "What should happen in the usual case? Give an example with the exact result."
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4",
+                "F7",
+                "F8"
+              ],
+              "sent": [
+                "F4"
+              ],
+              "text": "What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F4",
+                "F6",
+                "F7"
+              ],
+              "sent": [
+                "F6"
+              ],
+              "text": "What should happen when the input is wrong or missing?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F6"
+              ],
+              "sent": [],
+              "text": "What should happen when something this depends on fails?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F6"
+              ],
+              "sent": [],
+              "text": "How could someone misuse this, and what should happen then?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [],
+              "text": "What should happen when nobody sets or uses the new behaviour?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [],
+              "text": "How should this work together with what the product already does?"
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ],
+              "text": "What should stay as it is, or is not part of this?"
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": [],
+              "text": "Does anything here delete something, or can anything not be undone?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "TOC-5",
+              "reason": "Nothing is given, so there is no input that can be wrong."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-5",
+              "reason": "Uses a fixed value; nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-5",
+              "reason": "No user input is involved."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-6",
+              "reason": "Any text is accepted as is; quotes are covered by TOC-8 and the CSS names are not checked (non-goal)."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-6",
+              "reason": "Only copies a string into an attribute; nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-6",
+              "reason": "Escaping of hostile text is covered by TOC-8."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-7",
+              "reason": "Empty text is the defined case itself."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-7",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-7",
+              "reason": "An empty value carries nothing to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-8",
+              "reason": "Quote at the start, middle or end is handled alike by the escaping."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-8",
+              "reason": "The quote is itself the wrong input and the clause defines the result."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-8",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-9",
+              "reason": "When no title is set there is no title element; TOC-3 already covers that."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-9",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-9",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-9",
+              "reason": "The title class is fixed and cannot be set by the user."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-10",
+              "reason": "Empty class is covered by TOC-7, which applies to md.toc too."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-10",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-10",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-10",
+              "reason": "Escaping is covered by TOC-8."
+            }
+          ],
+          "calls": 2,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.54,
+          "missing": 0,
+          "missing_by_call": [
+            12,
+            0
+          ],
+          "recovered": 5,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "toc",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "side nav",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "toctitle",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<div class=\"\">",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "missing"
+            },
+            {
+              "answer": "a&quot;b",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "missing"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "missing"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [
+            {
+              "level": "concrete",
+              "matched": [
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ],
+              "text": "If you set toc_class to \"  side   nav \" (extra spaces at the start, end and between), which result is right? (A) class=\"  side   nav \" exactly as typed, or (B) class=\"side nav\" with the extra spaces removed? And for a value of only spaces, \"   \": (A) class=\"   \" or (B) class=\"\"?"
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F6"
+              ],
+              "sent": [
+                "F6"
+              ],
+              "text": "If toc_class is \"a&b <x>\", which is right? (A) class=\"a&b <x>\" with only the double quote changed, or (B) class=\"a&amp;b &lt;x&gt;\" with &, < and > also written as entities? And if you type the text \"&quot;\" itself, is the result (A) class=\"&quot;\" or (B) class=\"&amp;quot;\"?"
+            }
+          ],
+          "assumptions": [
+            {
+              "case": "invalid",
+              "clause": "TOC-5",
+              "reason": "Nothing is given, so there is no input that can be wrong."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-5",
+              "reason": "Uses a fixed value; nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-5",
+              "reason": "No user input is involved."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-6",
+              "reason": "Any text is accepted as is; non-text values are covered by TOC-13, quotes and special characters by TOC-8 and TOC-11."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-6",
+              "reason": "Only copies a string into an attribute; nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-6",
+              "reason": "Escaping of hostile text is covered by TOC-8 and TOC-11."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-7",
+              "reason": "Empty text is the defined case itself."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-7",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-7",
+              "reason": "An empty value carries nothing to misuse."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-8",
+              "reason": "Quote at the start, middle or end is handled alike by the escaping."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-8",
+              "reason": "The quote is itself the wrong input and the clause defines the result."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-8",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-9",
+              "reason": "When no title is set there is no title element; TOC-3 already covers that."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-9",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-9",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-9",
+              "reason": "The title class is fixed and cannot be set by the user."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-10",
+              "reason": "Empty class is covered by TOC-7, which applies to md.toc too."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-10",
+              "reason": "No input of its own."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-10",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-10",
+              "reason": "Escaping is covered by TOC-8."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-11",
+              "reason": "These characters are the defined input; no input is wrong."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-11",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "invalid",
+              "clause": "TOC-12",
+              "reason": "None is the defined case; other non-text values are in TOC-13."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-12",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-12",
+              "reason": "No text is passed, so nothing can be injected."
+            },
+            {
+              "case": "boundary",
+              "clause": "TOC-13",
+              "reason": "Every non-text, non-None value is treated alike."
+            },
+            {
+              "case": "failure",
+              "clause": "TOC-13",
+              "reason": "Nothing it depends on can fail."
+            },
+            {
+              "case": "abuse",
+              "clause": "TOC-13",
+              "reason": "Rejecting wrong types is itself the protection."
+            }
+          ],
+          "calls": 3,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.53,
+          "missing": 0,
+          "missing_by_call": [
+            0,
+            0,
+            0
+          ],
+          "recovered": 6,
+          "refused": [],
+          "scores": [
+            {
+              "answer": "toc",
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "side nav",
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "toctitle",
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "<div class=\"\">",
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "missing"
+            },
+            {
+              "answer": "a&quot;b",
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "answer": "the spec does not say",
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "missing"
+            },
+            {
+              "answer": "5",
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 9,
+        "clauses_changed": [
+          "TOC-11",
+          "TOC-12",
+          "TOC-13",
+          "TOC-6",
+          "TOC-7"
+        ],
+        "critic_asked": [
+          "TOC-6, boundary: With toc_class=\"  side   nav \" (spaces at the start and end, and several spaces between the names), is the attribute written exactly as given, class=\"  side   nav \", or with the spaces normalised to class=\"side nav\"? \"that text\" points to the first reading, while \"with all classes in the given order\" suggests the classes are split and joined again.",
+          "TOC-8, abuse: Only the double quote is named. With toc_class=\"a&b <x>\", is the attribute class=\"a&b <x>\" or class=\"a&amp;b &lt;x&gt;\"? And with toc_class=\"&quot;\" taken literally, is the result class=\"&quot;\" or class=\"&amp;quot;\"?",
+          "TOC-5, invalid: If toc_class is passed explicitly as None, does that count as 'not set', giving class=\"toc\" under TOC-5? Or is it 'set', in which case TOC-6 and TOC-7 apply and give something like class=\"None\" or class=\"\", or is it an error?",
+          "TOC-6, invalid: If toc_class is given as something other than a string, for example the list [\"side\",\"nav\"] or the number 5, is the list joined into class=\"side nav\", converted with str(), or rejected with an error? None of the clauses says which.",
+          "TOC-7, boundary: With a value made only of whitespace, toc_class=\"   \", does TOC-6 apply and give class=\"   \", or is it treated as empty under TOC-7 and give class=\"\"?"
+        ],
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": false,
+        "idea": "toc-class",
+        "usd": {
+          "chat": 0.0943,
+          "critic": 0.1507
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F6",
+                "F7"
+              ],
+              "sent": [
+                "F7"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F5"
+              ],
+              "sent": [
+                "F5"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F5"
+              ],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1"
+              ],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": []
+            }
+          ],
+          "assumptions": 17,
+          "calls": 3,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.67,
+          "missing": 0,
+          "missing_by_call": [
+            8,
+            0,
+            0
+          ],
+          "recovered": 6,
+          "refused": [
+            "not-one-shall"
+          ],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "wrong"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 1
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": 17,
+          "calls": 2,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.3,
+          "missing": 0,
+          "missing_by_call": [
+            1,
+            0
+          ],
+          "recovered": 6,
+          "refused": [],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "wrong"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 1
+        },
+        "clauses": 6,
+        "clauses_changed": 4,
+        "critic_asked": 6,
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": true,
+        "idea": "align-attribute",
+        "usd": {
+          "chat": 0.1062,
+          "critic": 0.1082
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "concrete",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [
+                "F4"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F5"
+              ],
+              "sent": [
+                "F5"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F2",
+                "F8"
+              ],
+              "sent": [
+                "F2"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F5"
+              ],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F9"
+              ],
+              "sent": [
+                "F9"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F7",
+                "F9"
+              ],
+              "sent": [
+                "F7"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F6",
+                "F7",
+                "F9"
+              ],
+              "sent": [
+                "F6"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": []
+            }
+          ],
+          "assumptions": 27,
+          "calls": 3,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.88,
+          "missing": 0,
+          "missing_by_call": [
+            18,
+            0,
+            0
+          ],
+          "recovered": 7,
+          "refused": [],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "wrong"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "missing"
+            },
+            {
+              "fact": "F9",
+              "probe": "P9",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 1
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": 32,
+          "calls": 5,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.83,
+          "missing": 0,
+          "missing_by_call": [
+            4,
+            4,
+            4,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "wrong"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F9",
+              "probe": "P9",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 1
+        },
+        "clauses": 11,
+        "clauses_changed": 6,
+        "critic_asked": 8,
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": true,
+        "idea": "expense-rates",
+        "usd": {
+          "chat": 0.1339,
+          "critic": 0.1755
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F6"
+              ],
+              "sent": [
+                "F6"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F4"
+              ],
+              "sent": [
+                "F4"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F5",
+                "F8"
+              ],
+              "sent": [
+                "F1"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "open",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F2",
+                "F7"
+              ],
+              "sent": [
+                "F7"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F7"
+              ],
+              "sent": []
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ]
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F5"
+              ],
+              "sent": [
+                "F5"
+              ]
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F6"
+              ],
+              "sent": [
+                "F6"
+              ]
+            }
+          ],
+          "assumptions": 19,
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 1.68,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            16,
+            0
+          ],
+          "recovered": 8,
+          "refused": [
+            "not-one-shall"
+          ],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [
+            {
+              "level": "concrete",
+              "matched": [
+                "F1"
+              ],
+              "sent": [
+                "F1"
+              ]
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F5",
+                "F8"
+              ],
+              "sent": [
+                "F5",
+                "F8"
+              ]
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F3",
+                "F6"
+              ],
+              "sent": [
+                "F3",
+                "F6"
+              ]
+            }
+          ],
+          "assumptions": 19,
+          "calls": 6,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.46,
+          "missing": 0,
+          "missing_by_call": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 9,
+        "clauses_changed": 6,
+        "critic_asked": 8,
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": true,
+        "idea": "forget-member",
+        "usd": {
+          "chat": 0.2049,
+          "critic": 0.1366
+        }
+      },
+      {
+        "after_the_chat": {
+          "asked_of_the_person": [
+            {
+              "level": "open",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F2"
+              ],
+              "sent": [
+                "F2"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F8"
+              ],
+              "sent": [
+                "F1"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3"
+              ],
+              "sent": [
+                "F3"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F8"
+              ],
+              "sent": [
+                "F8"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F3"
+              ],
+              "sent": []
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F3",
+                "F4",
+                "F5",
+                "F6",
+                "F7"
+              ],
+              "sent": [
+                "F4"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [
+                "F1",
+                "F3",
+                "F6",
+                "F7"
+              ],
+              "sent": [
+                "F6"
+              ]
+            },
+            {
+              "level": "kind",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "concrete",
+              "matched": [],
+              "sent": []
+            },
+            {
+              "level": "concrete",
+              "matched": [
+                "F5"
+              ],
+              "sent": [
+                "F5"
+              ]
+            }
+          ],
+          "assumptions": 27,
+          "calls": 4,
+          "end": "well-formed",
+          "finish_calls": 1,
+          "minutes": 0.93,
+          "missing": 0,
+          "missing_by_call": [
+            5,
+            18,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 1,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "after_the_critic": {
+          "asked_of_the_person": [],
+          "assumptions": 27,
+          "calls": 6,
+          "end": "well-formed",
+          "finish_calls": 2,
+          "minutes": 0.59,
+          "missing": 0,
+          "missing_by_call": [
+            4,
+            6,
+            4,
+            4,
+            0,
+            0
+          ],
+          "recovered": 8,
+          "refused": [],
+          "scores": [
+            {
+              "fact": "F1",
+              "probe": "P1",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F2",
+              "probe": "P2",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F3",
+              "probe": "P3",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F4",
+              "probe": "P4",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F5",
+              "probe": "P5",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F6",
+              "probe": "P6",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F7",
+              "probe": "P7",
+              "verdict": "recovered"
+            },
+            {
+              "fact": "F8",
+              "probe": "P8",
+              "verdict": "recovered"
+            }
+          ],
+          "turns": 0,
+          "unasked": 0,
+          "wrong": 0
+        },
+        "clauses": 9,
+        "clauses_changed": 5,
+        "critic_asked": 8,
+        "critic_gave_up": false,
+        "finished": true,
+        "held_out": true,
+        "idea": "permalink-leading",
+        "usd": {
+          "chat": 0.1638,
+          "critic": 0.1838
+        }
+      }
+    ],
+    "second_reading_made_after_the_run": {
+      "chat-t2": {
+        "of": 95,
+        "recovered_probes": 73,
+        "wrong": 0
+      },
+      "chat-t3": {
+        "of": 95,
+        "recovered_probes": 78,
+        "wrong": 2
+      },
+      "chat-t3-list": {
+        "of": 95,
+        "recovered_probes": 73,
+        "wrong": 5
+      },
+      "critic-1": {
+        "of": 95,
+        "recovered_probes": 76,
+        "wrong": 6
+      },
+      "form": {
+        "of": 95,
+        "recovered_probes": 80,
+        "wrong": 2
+      },
+      "new_order_after_the_chat": {
+        "of": 95,
+        "recovered_probes": 78,
+        "wrong": 2
+      },
+      "new_order_after_the_critic": {
+        "of": 95,
+        "recovered_probes": 86,
+        "wrong": 3
+      }
+    },
+    "spent_usd": 59.4792
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261231T115131-p22-combined-order",
+  "started": "2026-12-31T10:51:31Z"
+}

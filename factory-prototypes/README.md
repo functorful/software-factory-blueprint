@@ -67,7 +67,7 @@ line; the catalogue lists P1 to P19 in full.
 | P14 | [Gate runner core](prototypes/p14-gate-core/) | Built: corpus 10 cases, `make p14`; see [summary](docs/measurements/p14-gate-core/SUMMARY.md) |
 | P15 | [Test result integrity](prototypes/p15-test-integrity/) | Built: 2 ecosystems, corpus cases 13-21, `make p15`; see the [records](docs/measurements/p15-test-integrity/) |
 | P18 | [Red Zone confirmation flow](prototypes/p18-confirmation-flow/) | Built: factory state repository, presence-key verifier, corpus cases 22-31, `make p18`; the operator steps (`make p18-operator`) are the operator's to run |
-| P22 | [Spec chat and the checks on a spec](prototypes/p22-spec-intake/) | Run: the designed chat recovers 74 % of what a person left unsaid, a form of ten questions 84 %, the chat without the script's list 81 %; see [summary](docs/measurements/p22-spec-intake/SUMMARY.md) |
+| P22 | [Spec chat and the checks on a spec](prototypes/p22-spec-intake/) | Run: the designed chat recovers 74 % of what a person left unsaid, a form of ten questions 84 %, the chat without the script's list 81 %; form, chat and one critic round together 85 %; see [summary](docs/measurements/p22-spec-intake/SUMMARY.md) |
 | P18 | Red Zone confirmation flow | Planned |
 
 Decision records are immutable, and some written before the catalogue use
