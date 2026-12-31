@@ -125,6 +125,33 @@ def sources_at(commit, roots, folder):
     return "/".join(ids)
 
 
+# jsoup marks nullness with annotations of two small libraries. They carry no behaviour, so the cell declares them itself
+# instead of fetching the libraries (0274). Only the ones a source names are compiled, from the source path.
+STUBS = {
+    "javax/annotation/Nonnull.java": "package javax.annotation; public @interface Nonnull {}",
+    "javax/annotation/Nullable.java": "package javax.annotation; public @interface Nullable {}",
+    "javax/annotation/ParametersAreNonnullByDefault.java": "package javax.annotation; public @interface ParametersAreNonnullByDefault {}",
+    "javax/annotation/meta/TypeQualifierDefault.java":
+        "package javax.annotation.meta; public @interface TypeQualifierDefault { java.lang.annotation.ElementType[] value() default {}; }",
+    "org/jspecify/annotations/Nullable.java": "package org.jspecify.annotations; "
+        "@java.lang.annotation.Target(java.lang.annotation.ElementType.TYPE_USE) public @interface Nullable {}",
+    "org/jspecify/annotations/NonNull.java": "package org.jspecify.annotations; "
+        "@java.lang.annotation.Target(java.lang.annotation.ElementType.TYPE_USE) public @interface NonNull {}",
+    "org/jspecify/annotations/NullMarked.java": "package org.jspecify.annotations; public @interface NullMarked {}",
+    "org/jspecify/annotations/NullUnmarked.java": "package org.jspecify.annotations; public @interface NullUnmarked {}",
+}
+STUBS_AT = "/tmp/stubs"
+
+
+def stubs():
+    if not os.path.isdir(STUBS_AT):
+        for name, text in STUBS.items():
+            os.makedirs(os.path.dirname(os.path.join(STUBS_AT, name)), exist_ok=True)
+            with open(os.path.join(STUBS_AT, name), "w") as handle:
+                handle.write(text + "\n")
+    return STUBS_AT
+
+
 def javac(folder, out):
     """Does every Java source below `folder` compile, with the JDK's compiler alone and no library?"""
     files = sorted(os.path.join(base, name) for base, _dirs, names in os.walk(folder) for name in names if name.endswith(".java"))
@@ -135,7 +162,7 @@ def javac(folder, out):
     said = ""
     for release in RELEASES:
         classes = os.path.join(out, f"classes-{release}")
-        proc = subprocess.run(["javac", "--release", release, "-proc:none", "-nowarn", "-encoding", "UTF-8", "-d", classes,
+        proc = subprocess.run(["javac", "--release", release, "-proc:none", "-nowarn", "-encoding", "UTF-8", "-sourcepath", stubs(), "-d", classes,
                                f"@{os.path.join(out, 'files.txt')}"], capture_output=True, text=True, timeout=600)
         if proc.returncode == 0:
             return True, release
