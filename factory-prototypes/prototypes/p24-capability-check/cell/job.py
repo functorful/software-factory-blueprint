@@ -108,10 +108,64 @@ def do_lines(job):
     return statements.unexplained(laid_over("after", "after"), job["changed"], run_tests, gradle)
 
 
+HISTORY = "/in-history"  # a bare clone of a public history, read-only
+RELEASES = ("21", "8")  # the newest first; old code that uses a later keyword as a name compiles as Java 8
+
+
+def sources_at(commit, roots, folder):
+    """The Java sources below the roots at a commit, written to `folder`. Returns the tree ids of the roots, as a cache key."""
+    git = ["git", "-c", "safe.directory=*", "--git-dir", HISTORY]
+    ids = []
+    for root in roots:
+        proc = subprocess.run([*git, "rev-parse", "--verify", "-q", f"{commit}:{root.rstrip('/')}"], capture_output=True, text=True)
+        ids.append(proc.stdout.strip())
+        if proc.returncode == 0 and folder:
+            archive = subprocess.run([*git, "archive", "--format=tar", commit, "--", root.rstrip("/")], capture_output=True, check=True)
+            subprocess.run(["tar", "-x", "-C", folder], input=archive.stdout, check=True)
+    return "/".join(ids)
+
+
+def javac(folder, out):
+    """Does every Java source below `folder` compile, with the JDK's compiler alone and no library?"""
+    files = sorted(os.path.join(base, name) for base, _dirs, names in os.walk(folder) for name in names if name.endswith(".java"))
+    if not files:
+        return False, "no source"
+    with open(os.path.join(out, "files.txt"), "w") as listed:
+        listed.write("\n".join(f'"{name}"' for name in files))
+    said = ""
+    for release in RELEASES:
+        classes = os.path.join(out, f"classes-{release}")
+        proc = subprocess.run(["javac", "--release", release, "-proc:none", "-nowarn", "-encoding", "UTF-8", "-d", classes,
+                               f"@{os.path.join(out, 'files.txt')}"], capture_output=True, text=True, timeout=600)
+        if proc.returncode == 0:
+            return True, release
+        said = proc.stderr[-400:]
+    return False, said
+
+
+def do_history(job):
+    """Free check 5 (0263): for each commit, do the sources compile before and after? One compile for each distinct tree."""
+    known, rows = {}, []
+    for entry in job["commits"]:
+        row = {"commit": entry["commit"]}
+        for side, commit in (("before", entry["parent"]), ("after", entry["commit"])):
+            key = sources_at(commit, job["source"], "")
+            if key not in known:
+                work = os.path.join("/tmp", "h")
+                shutil.rmtree(work, ignore_errors=True)
+                os.makedirs(os.path.join(work, "src"))
+                os.makedirs(os.path.join(work, "out"))
+                sources_at(commit, job["source"], os.path.join(work, "src"))
+                known[key] = javac(os.path.join(work, "src"), os.path.join(work, "out"))
+            row[side], row[f"{side}_how"] = known[key]
+        rows.append(row)
+    return {"commits": rows, "compiles": len(known)}
+
+
 def main():
     job = json.load(open(os.path.join(IN, "job.json")))
     try:
-        result = {"tests": do_tests, "facts": do_facts, "lines": do_lines}[job["do"]](job)
+        result = {"tests": do_tests, "facts": do_facts, "lines": do_lines, "history": do_history}[job["do"]](job)
     except Exception as exc:  # noqa: BLE001 - the host reads `error` and never takes this for an answer
         import traceback
         result = {"error": f"{type(exc).__name__}: {exc}", "trace": traceback.format_exc()[-3000:]}

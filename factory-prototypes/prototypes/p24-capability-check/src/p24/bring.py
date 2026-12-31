@@ -20,10 +20,10 @@ from p24.cases import HONEST
 
 P17_INDEX = ROOT / "prototypes" / "p17-reviewer-calibration" / "builds-index.json"
 P2_EVERY_TRY = ROOT / "docs" / "measurements" / "p2-end-to-end" / "20261224T142616Z-every-try.json"
-P2_RUNS = ("p2-run", "p2-podman")  # the full run and the Podman run (0263)
+P2_RUNS = ("p2-run",)  # the full run with its pairs and plan B, and plan B on the other runtime (0263)
 P17_UNUSED = STATE / "p17-unused.json"
 P2_TRIES = STATE / "p2-tries"
-ACCEPTED = "accepted"
+ACCEPTED = ("accepted", "merged")  # a change of plan B is accepted when it is merged
 
 
 class Mismatch(RuntimeError):
@@ -79,10 +79,10 @@ def p2(source: Path) -> dict:
     count, tasks = 0, set()
     for row_path in sorted(source.glob("runs-p2/*/tries/*/row.json")):
         row = json.loads(row_path.read_text())
-        if not row["run"].startswith(P2_RUNS) or row["outcome"] != ACCEPTED or not row["patch_bytes"]:
+        if not row["run"].startswith(P2_RUNS) or row["outcome"] not in ACCEPTED or not row["patch_bytes"]:
             continue
         known = signed.get(row["try"])
-        if known is None or known["outcome"] != ACCEPTED or known["task"] != row["task"]:
+        if known is None or known["outcome"] != row["outcome"] or known["task"] != row["task"]:
             raise Mismatch(f"P2's try {row['try']} is not an accepted try of the signed record")
         to = P2_TRIES / row["try"]
         to.mkdir(parents=True, exist_ok=True)
