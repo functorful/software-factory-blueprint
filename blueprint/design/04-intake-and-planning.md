@@ -140,8 +140,8 @@ What P22 ran is the first row with the chat agent on the mid tier: $0.29 a spec,
 | Option | For | Against | Verdict |
 | --- | --- | --- | --- |
 | Ten fixed questions, then a chat | Recovered 85% with one critic round and the chat on the mid tier, and every spec was finished | Needs the person’s time | **Chosen**, with the chat on the best tier |
-| The same, with the chat on the mid tier for small specs | The only version that was run as a whole. Saves about $0.50 a spec | The saving is too small to matter beside a wrong spec | Rejected |
 | The ten questions alone, and an agent that writes | Recovered 84% before any check | Five of twelve specs stopped at a limit, unfinished. $0.42 a spec, with the best tier writing | Kept as the first step |
+| Ten questions, then a chat, with the chat on the mid tier for small specs | The only version that was run as a whole. Saves about $0.50 a spec | The saving is too small to matter beside a wrong spec | Rejected |
 | A chat alone | Can ask about what no form foresees | Recovered 74% to 81%, with more questions | Replaced |
 | One prompt in, full spec out | Fast | Recovered 63%, with 18% wrong. The person reviews a long text full of silent choices | Rejected for new behaviour |
 | Several agents debate, then ask the person | More angles | Several times the cost, and it finds ambiguity no better than independent reader agents do (guess) | Rejected |
