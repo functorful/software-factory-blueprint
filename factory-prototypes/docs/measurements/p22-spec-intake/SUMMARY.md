@@ -10,9 +10,10 @@ planted clause of four passed the signing page. Intake costs about eleven times 
 **Conditions.** T3 is Claude Opus 5.5, T2 is Claude Sonnet 5.5, both at effort `medium`; the stand-in for the person and the comparison of answers are
 Claude Haiku 5.5. Twelve small ideas (3 to 10 clauses each) with 95 hidden requirements, eight of them known to the build session while it worked on prompts and four held out.
 Six ideas are real changes to Markdown, which the models have probably seen. Intervals are 90 %, from resampling ideas. With fewer than five there is none.
+Section 11 was added on 31 Dec 2026: the order the design has now, run as a whole.
 Corrected after review on 30 Dec 2026 ([0218](../../decisions/0218-p22-what-the-review-corrected.md)): M1 and M8 were signed again.
 
-**Spend.** $55.38 of the $60 cap: $52.38 for pilot and run (264 of 264 units), $3.00 for Miguel's two chats.
+**Spend.** $55.38 of the $60 cap: $52.38 for pilot and run (264 of 264 units), $3.00 for Miguel's two chats. Section 11 cost another $4.10, under a cap raised to $65: $59.48 in all.
 
 **Read with care.** The person is a small model in all but two chats. One session wrote the ideas, the faults, the scripts and the labels
 ([0217](../../decisions/0217-p22-how-the-labels-were-made.md)). P22 was built by Opus 5.6, though the brief names Fable 5.2.
@@ -176,5 +177,54 @@ T2 in place of T3 writes a spec for 25 to 37 % of the money †.
 ## 10. Not measured
 
 - Whether a better spec gives better code.
-- Readers after a single critic round, and the form followed by a critic. Both follow from the findings, and neither was run.
+- Readers after a single critic round. The form followed by a chat and a critic was run later (section 11).
 - More than one person, specs of size L, new products, resuming a chat days later.
+
+## 11. The new order, run as a whole
+
+Run on 31 Dec 2026: ten fixed questions, a T2 chat that asks what is still open, a script check when the agent says it is done, one T3 critic round, a T2 follow-up. Twelve ideas,
+once each. The person confirms no "does not apply", the agent recommends nothing ([0219](../../decisions/0219-p22-the-new-order-as-one-path.md)). The rules below were fixed before
+the run ([0220](../../decisions/0220-p22-cap-and-rules-for-the-new-order.md)).
+
+**The order works from start to end, recovers 85 % and costs $0.29 a spec. By its rule it is adopted. It fails the rule on wrong answers, 8 of 95 where 4 are allowed. Read one by one, six of the eight are the scorer's and two are real †.**
+
+| Id | Rule | Result | Verdict |
+|---|---|---|---|
+| C1 finishes | 11 of 12 well-formed, no limit reached | 12 of 12, and all twelve already before the critic | **Holds** |
+| C2 recovers enough | 80 % or more: adopt it | **85 % [77, 92]**, 81 of 95. Before the critic 81 % [72, 89] | **Adopt it** |
+| C3 is cheap enough | At most $0.60 | **$0.29 [0.27, 0.31]**: form and chat $0.13, critic and follow-up $0.16 | **Holds** |
+| C4 what brings facts out | No threshold | Form 54, chat 13, follow-up 1, of 95. At two facts for a broad question 69, 7 and 0 | |
+| C5 writes few wrong things | At most 5 % | 8.4 % [2.1, 17.9], 8 of 95. Before the critic 3 | **Does not hold** |
+
+**Against the stored arms,** the new order after step 5 minus the other, in points:
+
+| Other | Recovered | Difference |
+|---|---|---|
+| The designed chat (`chat-t3-list`) | 74 % | +12 [5, 19] |
+| T2 without the list | 77 % | +8 [2, 15] |
+| The designed chat after one critic round (`critic-1`) | 80 % | +5 [−4, +14] |
+| T3 without the list | 81 % | +4 [−1, +10] |
+| The form alone | 84 % | +1 [−6, +9] |
+
+- **It is not shown to recover more than the form alone.** It gives what the form's specs lacked: all twelve are well-formed, where five of the form's twelve had stopped at a limit. Its price is lower too, because T2 writes ($0.29 against $0.42 †).
+- **The form does most of the asking.** The chat asked 17 questions over twelve ideas, and none at all for four of them. The chats before asked 8 to 11 each.
+- **What a person has told is kept:** 65 of the 68 facts that came out are in the specs †. The other 16 recovered requirements were never told. The agent settled them by itself, from the code or by a choice of its own. A real person has to check those.
+- **The critic and follow-up add 4 points [−1, +11].** They asked the person 12 questions and got one new fact. The rest is the agent's own choice, in clauses marked `proposed`: 34 of 103 at the end †.
+- **Without confirmations a spec holds about 24 "does not apply" marks,** all listed as the agent's assumptions †.
+- **No agent recorded a decision,** in any of the twelve specs. T2 rarely did before. So the rule that the script writes decisions is tested by corpus case 108 and by no real chat.
+
+**The wrong answers** ([0221](../../decisions/0221-p22-c5-stands-as-scored.md)). The verdict stays as scored.
+
+| | Probes |
+|---|---|
+| The right word, with the `<p>` of the spec's example around it | 5, all in `abbr-glossary` |
+| The scorer miscounts: 78 for a clause that says 79 | 1 |
+| The spec is wrong | 2, both on held-out ideas and both wrong before the critic |
+
+- Counting a `<p>` around the right answer as right, for every arm alike, the new order has 3 wrong and 86 recovered (91 %). The form then has 2 and 80, T3 without the list 2 and 78, the designed chat 5 and 73, `critic-1` 6 and 76. **This reading was made after the results were known.**
+- **The two real errors were settled without asking.** On both ideas the chat asked nothing beyond the form. In one the agent chose what happens on a failure. In the other a clause marked "said" covers a case the person never spoke of.
+- The shares of wrong answers in sections 1 and 2 hold the same kind of noise.
+
+**Read with care.** Many things differ from each stored arm at once: the form, the model, the list at the end, no confirmations and no recommendations. The run cannot say which one did what. The person is a small model that always answers the form with care; Miguel recovered half as much as it did (section 6). The eight known ideas were known when the path was built.
+
+The record is `20261231T105131Z-p22-combined-order.json`. The prompt did not change between the pilot and the run.

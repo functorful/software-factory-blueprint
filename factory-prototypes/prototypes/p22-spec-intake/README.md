@@ -6,7 +6,7 @@ Throwaway prototype. Work in the factory starts with a chat that turns two sente
 2. Do the critic and the independent readers find what is unclear in a finished spec?
 3. Does the person see a clause they never asked for, on the page they sign?
 
-The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0218.
+The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.md); decision records 0200 to 0218. A follow-up runs the order the design has now, as one path: [brief](../../docs/briefs/p22-combined-order.md), records from 0219.
 
 **Status: done and reviewed.** The answers in short, from the [summary](../../docs/measurements/p22-spec-intake/SUMMARY.md):
 
@@ -14,7 +14,11 @@ The brief is [docs/briefs/p22-spec-intake.md](../../docs/briefs/p22-spec-intake.
 2. **Mostly.** The critic caught 22 of 25 planted faults, and with the rule on exact form it catches the one P2 signed. Readers add one or two.
 3. **Not always.** Miguel saw 3 of 4 planted clauses and refused neither clean page.
 
-What this means for the design is in [DESIGN-CHANGES.md](DESIGN-CHANGES.md). It cost $55.38 of $60.
+What this means for the design is in [DESIGN-CHANGES.md](DESIGN-CHANGES.md). It cost $55.38 of $60, and the follow-up $4.10 more.
+
+**The new order, run as a whole on 31 December 2026.** Form, T2 chat, check at `finish`, one critic round, follow-up. All twelve specs are well-formed, 85 % of what was left unsaid is recovered, and a spec costs $0.29.
+By the rules of [0220](../../docs/decisions/0220-p22-cap-and-rules-for-the-new-order.md) C1 to C3 hold and C5 does not: 8 of 95 answers are wrong, six of them by the scorer's fault
+([section 11](../../docs/measurements/p22-spec-intake/SUMMARY.md#11-the-new-order-run-as-a-whole)).
 
 ## Guesses tested
 
@@ -59,6 +63,14 @@ make p22-help
 
 Each step from 2 to 4 takes `DRY=1`.
 
+**The new order.** It needs the first run's results on the same machine: the stand-in's test, the ideas' admission and the stored arms.
+
+1. **Operator, paid.** `make p22-gateway` in the shell with the key (cap $65 over all of P22). In another shell `make p22-combined-pilot`: two ideas and a projection.
+2. If it says that the run may start: `make p22-combined-run`, the other ten. Exit codes as above.
+3. **Build session:** `make p22-combined-report RECORD=1` from a clean tree.
+
+The paid steps take `DRY=1`.
+
 ## Where things are
 
 | Path | What |
@@ -66,6 +78,7 @@ Each step from 2 to 4 takes `DRY=1`.
 | `src/p22/form.py`, `draft.py`, `chat.py` | The form script, the draft operations, the chat and the two baselines |
 | `src/p22/checks.py`, `page.py`, `clear.py` | Critic, readers, comparison of answers; the first signing page and the one that replaced it |
 | `src/p22/person.py`, `scorer.py`, `planner.py` | The stand-in, the probes, plans |
+| `src/p22/combined.py`, `combined_run.py`, `combined_report.py` | The new order, with its own store and hash; its pilot and run; C1 to C5 |
 | `src/p22/run.py`, `live.py`, `judge.py`, `report.py` | Pilot and run, the operator's chats and pages, M1 to M8 |
 | `schemas/` | Copies of the design's schemas, with one new field |
 | `ideas/`, `specs/`, `form.json`, `stand-in-labels.json` | The test material |

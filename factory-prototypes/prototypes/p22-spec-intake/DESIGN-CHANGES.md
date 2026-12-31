@@ -6,7 +6,7 @@ All are for the intake doc unless a line says otherwise.
 
 | # | Proposal | Evidence |
 |---|---|---|
-| 1 | Start with the form's ten questions, then let the chat ask what is still open | They cost almost nothing and gain with a talkative person. The combination is untested |
+| 1 | Start with the form's ten questions, then let the chat ask what is still open | They cost almost nothing and gain with a talkative person. **Run as a whole on 31 Dec 2026:** 85 %, twelve of twelve well-formed |
 | 2 | The list of missing items is a check, not a guide, and "complete" gets another name | "Complete": strong for this material. The list as a guide: fair |
 | 3 | An example the person did not see is marked as such | One real chat, seen clearly |
 | 4 | "Does not apply" is never put to the person in those words | Both real chats |
@@ -14,7 +14,7 @@ All are for the intake doc unless a line says otherwise.
 | 6 | No recommendation where the answer changes what the product does | Weak: one answer in one real chat |
 | 7 | "Said" shows its quote beside the clause, and needs a second look when the clause says more | Fair |
 | 8 | The signing page starts with examples and sets apart what adds behaviour | One person |
-| 9 | A lighter path for XS and S | Strong on cost |
+| 9 | A lighter path for XS and S | Strong on cost. **Run on 31 Dec 2026:** $0.29 a spec |
 | 10 | Schema changes | From the free checks and the run |
 
 **1 and 2 rest largely on one effect.** The form's 11 points are against the chat with the list. Against T3 without the list the form is ahead by 3 [−4, +11], which is no difference that this run can show.
@@ -34,6 +34,7 @@ All are for the intake doc unless a line says otherwise.
 | 9 | Accepted by Miguel | For XS and S: T2 writes, one critic round, no readers. It changes "a capable agent" |
 | 10 | Accepted in part | All but paths in a spec: the component map turns names into paths, so that no chat agent sets a scope. A fix whose behaviour no clause covers may add that clause, shown as proposed |
 | From review | Accepted | The script writes a decision, not the agent. It copies the recommendation the person accepted, or the person's own answer |
+| 11 | Accepted by Miguel on 31 December 2026 | The script records every answer to a chat question as a decision. The agent does not have to ask for it. Not tried in a run |
 | No product spec | Accepted as a guess | Clauses are written area by area from what the code does, marked "observed". Only those a change touches are confirmed |
 
 The sections below are the proposals as they were made, with the numbers corrected after review.
@@ -44,6 +45,12 @@ The sections below are the proposals as they were made, with the numbers correct
 What speaks for it is that its questions cost almost nothing, and that it brings out 72 % when a broad question earns two facts.
 **Proposed.** The first turn of every intake is the ten questions, on one page, with "skip" allowed. The chat then asks only what the answers leave open.
 **Against it.** The form left five of twelve specs unfinished by the script's rules, so it does not replace the chat. New behaviour of size M or more was not tested apart.
+
+**Corrected on 31 December 2026, after the order ran as a whole** ([summary, section 11](../../docs/measurements/p22-spec-intake/SUMMARY.md#11-the-new-order-run-as-a-whole)).
+- It recovers 85 % [77, 92] with one critic round, and all twelve specs are well-formed. By the rule fixed before the run it is adopted.
+- **The gain over the form alone is that specs get finished, not that more is found:** +1 point [−6, +9].
+- **The chat adds less than this proposal says.** The form brought out 54 facts, the chat 13, the follow-up 1. For four of twelve ideas the chat asked nothing.
+- **It fails the rule on wrong answers** as scored, 8 of 95 where 4 are allowed. Six of the eight are the scorer's. The two real ones are things the agent settled without asking.
 
 ## 2. The list is a check
 
@@ -96,6 +103,18 @@ A single approval for the whole page let one through.
 | High risk, or anything that cannot be undone | The same with a second critic round | $1.45 |
 
 The brief's rule for this result drops the critic at XS and S. H3 asks for it at every size. This table follows H3. Prices are added up from the parts; no such path was run.
+
+**Corrected on 31 December 2026.** The first row was run on twelve ideas, without the signature: **$0.29 a spec** [0.27, 0.31] and not $0.55. The guess was too high because T2 also does the follow-up, where P22 had paid T3.
+The rows for M and high risk were not run, and their prices still come from T3's follow-ups: they are likely too high as well. Building the same kind of spec costs $0.09 to $0.21, so intake still costs more than the build.
+
+## After the run of the whole order
+
+Two proposals from 31 December 2026. Miguel accepted 11 the same day; 12 is not decided.
+
+| # | Proposal | Seen |
+|---|---|---|
+| 11 | The script records every answer to a chat question as a decision, without waiting for the agent to ask for it | No T2 agent recorded one in twelve specs. A rule that depends on the agent's call is then never used, and the signing page has no decisions to show |
+| 12 | What the agent settles about a failure is put to the person as a question about that situation, before the spec is well-formed | One of the two real errors. The agent chose what happens on a failure and asked nothing. The person sees the clause as `proposed` on the page, where one of four planted clauses got through. Weak: one case |
 
 ## 10. Schemas
 
