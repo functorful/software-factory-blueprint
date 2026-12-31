@@ -236,7 +236,7 @@ The zones and contracts stay the same at every level; only where each part runs 
 
 | Component | L1: operators' machines | L2: mixed | L3: remote |
 | --- | --- | --- | --- |
-| Policy root and factory setup (Z0) | Shared through git; each operator's confirmation key on their own machine | Same | Same, with two-person confirmation for sensitive Red Zones |
+| Policy root and factory setup (Z0) | Shared through git; each operator's confirmation key on their own machine | Same | Same, and every sensitive Red Zone needs two operators. At L1 and L2, a factory with two or more operators needs two for the changes chapter 3 lists |
 | Control plane (Z1) | Local processes on each operator's machine; one full factory per operator | Local and remote parts | Remote service |
 | Scheduled routines | Remote, on the git host's workflow service, writing only notes | Same, or a remote scheduler | Remote |
 | Agent cells (Z2) | Local sandboxes with no network route | Local plus remote cells and vendor-hosted agents for burst capacity | Remote cells |
@@ -249,7 +249,7 @@ The zones and contracts stay the same at every level; only where each part runs 
 
 **What L1 needs:** a sandbox per agent cell whose network reaches only the resource broker and the model gateway, a quarantine zone that holds the only general egress, and claim commits in the shared work state so two operators' factories never take the same task. A product the factory operates needs a platform that restarts it, undoes an unconfirmed release, raises alerts and calls a person by itself, because operators’ laptops sleep. Prototype P1 showed that the cell part works on macOS with three layers: a network per run with no route beyond the host, set outside the cell; a guard inside the cell that allows only the gateway, the broker and the factory's DNS sink and logs every other packet; and a DNS sink that answers no name. Where the network alone would reach the host's other ports, an operator-run host firewall rule closes them outside the cell. The rule is required: the factory refuses to start agent cells without it. No general egress proxy is needed for cells. The isolation level is a choice per risk class: one VM per cell (own kernel, about 0.9 s to start, 340 to 560 MiB per agent cell) or containers in one shared VM (shared kernel, about 0.3 s, under 50 MiB per cell plus the VM). Cells that read low-label content get their own kernel.
 
-**Moving from L1 to L2** requires workload identity for cells running off an operator's machine, a broker spanning two trust domains, and attestation that a remote cell is the sandbox the factory asked for. **Moving to L3** adds multi-tenant isolation, two-person confirmation for sensitive Red Zones, and remote key custody. At every level, the scheduled routines hold the only credential that is used with no operator present. It can write only the routine notes, and the routine definitions are a Red Zone.
+**Moving from L1 to L2** requires workload identity for cells running off an operator's machine, a broker spanning two trust domains, and attestation that a remote cell is the sandbox the factory asked for. **Moving to L3** adds multi-tenant isolation, two-person confirmation for every sensitive Red Zone, and remote key custody. At every level, the scheduled routines hold the only credential that is used with no operator present. It can write only the routine notes, and the routine definitions are a Red Zone.
 
 ## Testing the factory
 

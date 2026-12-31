@@ -131,7 +131,7 @@ The amount follows size and risk, because intake can cost more than the build. P
 | M and L, or R2 | Best tier | 1 | Three | At most about $1.00 (guess) |
 | R3, or anything irreversible | Best tier | 2 | Three | At most about $1.45 (guess) |
 
-The price for XS and S was measured on specs of 3 to 10 clauses. The critic agent is on the best tier everywhere. For small specs the mid tier recovered about as much as the best tier, at about a third of the price. The two lower rows are added up from parts and were never run as a whole.
+The $0.29 was measured on twelve specs of 5 to 13 clauses, about nine on average. By the sizes in use most of those are nearer to M than to S, so the stricter row for M is caution and not a measured need. The critic agent is on the best tier everywhere. For small specs the mid tier recovered about as much as the best tier, at about a third of the price. The two lower rows are added up from parts and were never run as a whole.
 
 ### Alternatives considered
 
@@ -445,7 +445,7 @@ P22 measured these. They are the reasons to keep the first specs small.
 - **Some of what it settles is wrong.** 8 of 95 answers read from the specs were wrong, where the limit set beforehand was 5%. Six of the eight were faults of the scoring and two were real. Both real ones were settled without a question.
 - **A missing example is hard to see,** for the critic agent, the reader agents and the script alike.
 - **Intake costs more than a small build:** $0.29 against $0.09 to $0.21. It pays only if better specs save failed builds, and whether they do was not measured.
-- **Specs of more than 10 clauses, new products, high risk and a chat resumed days later were not tried.**
+- **Specs of more than 13 clauses, new products, high risk and a chat resumed days later were not tried.**
 
 ## What rests on guesses
 

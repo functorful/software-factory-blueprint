@@ -44,7 +44,7 @@ G94, G95 and the 30% below which the rule is dropped are settings of each produc
 P22 showed that ten questions, a short chat and one critic round give a usable small spec ([evidence](evidence/README.md#p22-does-intake-find-what-the-person-wants)). These points are still open:
 
 - what real people get out of it. One person tried two chats and six signing pages;
-- specs of size M and L, new products, and high risk;
+- specs of more than 13 clauses, new products, and high risk;
 - whether a better spec gives better code;
 - rules that were added because of P22 and not tried: the script records every answer, a failure is asked about unless the agent rules it out, each proposed clause gets its own yes or no, and the critic agent may lower an origin.
 

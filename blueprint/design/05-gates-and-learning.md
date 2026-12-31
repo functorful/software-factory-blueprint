@@ -50,7 +50,7 @@ flowchart TB
     G6["G6 Judge agents<br/><i>can only block</i>"] --> G7["G7 Adversary agents<br/><i>count once reproduced</i>"]
   end
   F["<b>Merge function</b><br/>all required gates pass, no block;<br/>results bound to patch hash, base commit,<br/>gate-set version and task scope"]
-  R["<b>Rejection report to the worker agent</b><br/><i>clause ids only for held-out tests;<br/>after 2, the task parks</i>"]
+  R["<b>Rejection report to the worker agent</b><br/><i>held-out tests: only the clause<br/>and the kind of case;<br/>after 2, the task parks</i>"]
   C --> D --> M --> F
   D & M -.->|any failure or block| R
 ```
