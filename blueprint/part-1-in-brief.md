@@ -86,6 +86,12 @@ Set an amount per month, split it over building, intake, tests and operation, an
 
 Every component inherits it. Choose one you can review, with as few packages as possible.
 
+## How you will sign
+
+You approve specs and factory changes with a key. A touch key is the strongest, because software alone cannot use it. **It is not required:** a password manager that asks every time, or a key file with a passphrase, also works. With those two, the factory cannot tell that a person approved. You accept that in writing, and the advice is to use them for specs at R0 and R1 only. Neither is tested.
+
+More: [three kinds of operator key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key).
+
 ## The ten gaps
 
 Ten known attacks have no working control. You accept them in writing, and each gets [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). Until then the feature that opens it stays off. Two matter before all others: real keys wait for a tested account of the factory’s own, and the first merge of code waits for a script that flags what a change newly uses.

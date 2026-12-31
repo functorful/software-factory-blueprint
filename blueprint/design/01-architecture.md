@@ -94,7 +94,7 @@ A Red Zone is an area where agents may help but only a human can make a change t
 How a confirmation works:
 
 1. An agent's proposal arrives with evidence that Z1 produced deterministically: the exact diff or change set, dry-run output, and the policy rules it touches. The agent's own summary is shown as untrusted, because a summary can mislead the person confirming.
-2. The operator confirms with a key from Z0. The confirmation is bound to the hash of that exact change; any later edit voids it.
+2. The operator confirms with their key from Z0, of a [kind](03-setup-and-agent-contract.md#three-kinds-of-operator-key) that policy allows for this change. The confirmation is bound to the hash of that exact change; any later edit voids it.
 3. Z1 applies the change and records the confirmation in the evidence ledger.
 4. Where more than one operator exists, two of them confirm any weakening and any change to the operator list, the Red Zone list or the gate definitions. Policy can add other Red Zones, and at L3 two confirmations are mandatory for all sensitive ones.
 
@@ -131,7 +131,7 @@ Two capabilities sit outside the per-change flow:
 
 **The life of a change**
 
-1. **Intake.** A person answers ten questions, an agent writes the spec and asks what is still open, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their presence key, and no work starts before that.
+1. **Intake.** A person answers ten questions, an agent writes the spec and asks what is still open, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their operator key, and no work starts before that.
 2. **Plan.** The planner agent, in its own cell, reads the spec and the relevant repository context, and proposes a task graph. For a large spec or a new product it plans only the next milestone. For small work with a fixed pattern, a script writes the graph instead.
 3. **Schedule.** The scheduler checks the graph against schema, policy and budget, and that every clause is covered. It sets each task’s risk level and prices it from measured history. A plan that fails goes back to the planner agent, at most three times (the book's bound), then it parks.
 4. **Build.** For each ready task, the context assembler builds a pack, the provisioner creates a sandbox, and the adapter starts a worker agent. The worker agent can ask the resource broker for remote content; the request is answered asynchronously with vetted content or a refusal. The worker agent runs cheap local checks (format, lint, type check, affected unit tests) inside its sandbox. If the spec leaves a gap, the task parks, a factory agent asks the operator in a chat, and the signed answer amends the spec. Other work continues.

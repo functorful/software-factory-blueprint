@@ -38,13 +38,13 @@ This chapter covers a factory at maturity level L1: everything runs on operators
 | Agent in a cell | Everything its cell can read, and code of its choice inside the cell | Always hostile, from its first token |
 | Hostile or hijacked remote service | A model provider, git host or tool server the factory depends on | Possible |
 | Uncontained process with the operator’s rights | The operator’s files, keys and screen | Not covered until the factory has an account of its own |
-| Operator | Policy and presence key | Trusted, but can be tired, rushed or misled |
+| Operator | Policy and operator key | Trusted, but can be tired, rushed or misled |
 
 ### Assumptions the model rests on
 
 - **The operator’s machine is clean** (decision D7 in chapter 1). This chapter narrows what that has to mean.
 - **The virtual machine boundary and the host’s own kernel hold.** No prototype attacked either one.
-- **The hardware key store does what its maker says.** P18 tested its behaviour, not its internals.
+- **The hardware key store does what its maker says.** P18 tested its behaviour, not its internals. An operator with [another kind of key](03-setup-and-agent-contract.md#three-kinds-of-operator-key) relies on a password manager, or on a passphrase that nobody captured.
 - **Operators do not collude.** Two-person rules protect against one bad or hijacked operator, not two.
 
 ## Label scheme
@@ -55,7 +55,7 @@ Every piece of content carries two labels: who could have written it, and who ma
 
 | Label | Content | Untrusted input? |
 | --- | --- | --- |
-| Policy | Factory setup confirmed with a presence key | No |
+| Policy | Factory setup confirmed with an operator key | No |
 | Intent | Clauses of a signed spec | No |
 | Record | Typed values the control plane produced itself: gate results, codes, counts | No |
 | Repository | Merged product code, its history and its documents | Yes |
@@ -81,7 +81,7 @@ A trust label rises in four places, and none of them is a model’s judgement:
 
 1. **Pipeline.** Raw content that went through every quarantine stage becomes Vetted. It is smaller and inert, and still untrusted input.
 2. **Merge.** A patch that passed every required gate becomes Repository. It stays untrusted input for the next cell.
-3. **Signature.** An operator’s presence key turns a draft spec into Intent, or a proposed setup change into Policy.
+3. **Signature.** An operator’s key turns a draft spec into Intent, or a proposed setup change into Policy.
 4. **Extraction.** Control plane code reads a fixed field, such as an exit code or a count, and writes it as a Record. Free text never becomes a Record.
 
 A scan result, a classifier score or a reader model’s extract never raises a label on its own. Lowering sensitivity, such as publishing private code, is a Red Zone action.
@@ -148,7 +148,7 @@ flowchart LR
   C --> K1["K1 Take the merge key · no control"]:::none
   C --> K6["K6 Switch host rules off · no control"]:::none
   C --> B10["B10 Attack the build · no control"]:::none
-  C --> S3["S3 Steal a touch · no control"]:::none
+  C --> S3["S3 Steal an approval · no control"]:::none
   classDef measured fill:#d5f0dd,stroke:#2b7a4b,color:#111
   classDef partly fill:#fdf0c8,stroke:#9a7400,color:#111
   classDef design fill:#e3e6ee,stroke:#5a6275,color:#111
@@ -230,13 +230,13 @@ Root: the attacker gets an operator’s signature, or does without it.
 
 | Path | Control that stops it | Evidence |
 | --- | --- | --- |
-| **S1.** Forges, reuses or edits a confirmation | Signature over the exact change, base and expiry | **Measured.** P18: 84 of 88 attacks stopped; the four that got through all need K1 |
+| **S1.** Forges, reuses or edits a confirmation | Signature over the exact change, base and expiry | **Measured.** P18: 84 of 88 attacks stopped; the four that got through all need K1. Measured with touch keys only |
 | **S2.** Makes a weakening look harmless | Weakenings listed first, with the attacks that would now pass | **Partly.** P18 showed the listing works. Whether a person then refuses is not measured |
-| **S3.** Raises its own touch prompt and gets the operator’s finger | One touch per confirmation; a prompt nobody asked for is an alarm | **None.** P18: a background job got a signature, and the prompt does not say what is signed |
+| **S3.** Gets an approval the operator did not mean: raises its own prompt, or captures the password or passphrase of a key without a touch | One touch or approval per confirmation; a prompt nobody asked for is an alarm. Nothing shows a captured password | **None.** P18: a background job got a signature, and the prompt does not say what is signed. The two kinds without a touch are not tested |
 | **S4.** Gets the operator to approve a hostile package | The question is not asked; a rule refuses | **Measured.** P12: with full information the operator approved 3 of 3 hostile packages, so the rule replaced the prompt |
 | **S5.** Slips a clause into a spec | Each clause the person did not ask for needs its own yes. A script records the person’s answers | **Partly.** P22: scripts refused eight kinds of trick, and one person saw 3 of 4 planted clauses. The two controls in this row came out of that and are not tried |
 | **S6.** One operator acts alone where two are needed | Two signatures, refused when they cannot be given | **Measured.** P18: 10 of 10 stopped |
-| **S7.** Uses a lost or stolen key | Second key, revocation, offline reset | **Partly.** P18: dry run only |
+| **S7.** Uses a lost or stolen key | Second key, revocation, offline reset. A copied passphrase key leaves no trace, so nobody may know to revoke it | **Partly.** P18: dry run only |
 | **S8.** Wears the operator down with requests | Few, bundled requests; a signal when signing is too fast | **Partly.** P18 built the signal; its limits are guesses |
 
 ### Shipping and operating
@@ -277,7 +277,7 @@ The factory’s own tests ([chapter 10](10-testing-the-factory.md)) remove each 
 | Factories never go back, and the narrow routine credential | K4, K5, Q10 |
 | Daily read of the host’s rules | K6 |
 | Typed signals in the learning loop | K8 |
-| Presence signature, two signatures and request limits | S1, S2, S3, S6, S7, S8 |
+| Operator signature and the kind of its key, two signatures and request limits | S1, S2, S3, S6, S7, S8 |
 | Delivery controller, kit permissions and telemetry cleaning | O1 to O9 |
 
 ## Red Zones
@@ -286,7 +286,7 @@ Agents may prepare a change in a Red Zone, and only an operator’s signature ma
 
 | Red Zone | What is in it | Signatures, with two or more operators | Enforced by |
 | --- | --- | --- | --- |
-| Rules about the rules | Operator list, Red Zone list, gate definitions, any weakening | Two | Verifier and state hook, measured in P18 |
+| Rules about the rules | Operator list, the kinds of key and what each may approve, Red Zone list, gate definitions, any weakening | Two | Verifier and state hook, measured in P18 |
 | Factory setup | Harnesses, policies, budgets, adapters, routines, data classes per path, exception lists for packages and network tests, a component’s risk level when it goes down, standing permissions | One, or two for a weakening | Release procedure, measured in P18 for the gate store |
 | Platforms | Accounts, networks, deployment targets, the git host’s protection settings, the operator machine’s firewall rule | One | Nothing in the factory: the change happens at the host |
 | Credentials | Issue, scope, rotate and revoke keys | One | Key procedure, dry run only in P18 |
@@ -307,7 +307,7 @@ Ten paths have no working control today. They are listed with the most serious f
 | **C9, C8.** Scout agents and private data | Split the scout agents. Cap, scan and count each question to a web scout agent (guess G77) | Shorter questions, perhaps weaker research | Canary cases in P21 |
 | **K6.** Host rules switched off | Read the host’s rules at start and daily, and refuse to merge when they differ (guess G78). Check that the merge identity signed every commit on main | One read-only host permission | A scratch repository with the rule removed |
 | **Q10.** Documentation routine with a write key | At L1 there is no such routine: each factory builds its documentation corpus in its own quarantine, and a remote routine writes only notes. A later remote build uses two jobs: one fetches and parses without a key, the other checks and publishes with it, and the result enters each factory as unvetted content | Each factory fetches the same documentation | A hostile document that looks for the key |
-| **S3.** Stolen touch | The separate account keeps other programs away from the signer. An unrequested prompt stops the factory. A signer that shows what it signs would close the path | Possibly a hardware purchase | P23 for the account |
+| **S3.** Stolen approval | The separate account keeps other programs away from the signer, the key file and the passphrase. An unrequested prompt stops the factory. A signer that shows what it signs would close the path. The path is wider for a key without a touch, and the operator accepts that in writing | Possibly a hardware purchase | P23 for the account, and for a password manager key |
 | **K7.** Hidden revocation | A new machine compares its state with a second operator, or with a signed checkpoint kept elsewhere | One manual step per new machine | P13 |
 
 Three of these stay partly open at L1. The capability check for B5 sees new abilities only, so harm done with what a component may already use gets past it. A referee outside the operator’s machine closes K1 fully, and that needs L2. With a single operator, K7 rests on the checkpoint alone.
@@ -316,7 +316,7 @@ Three of these stay partly open at L1. The capability check for B5 sees new abil
 
 **The factory gets its own account on each operator’s machine, if a test shows that it works.** Without it, a coding agent that an operator runs outside the factory has the same rights as the factory, so it could use the merge key.
 
-The test is prototype P23, which has not run: install the factory in its own account, then try to reach its keys, state and touch prompt from the operator’s normal account. **A factory makes no real keys before this test has passed.** If it fails, the factory gets a machine of its own that the operator uses for nothing else. One rule applies in every case: **no coding agent runs outside a cell in the account that holds factory keys.**
+The test is prototype P23, which has not run: install the factory in its own account, then try to reach its keys, state and signing prompt from the operator’s normal account. **A factory makes no real keys before this test has passed.** If it fails, the factory gets a machine of its own that the operator uses for nothing else. One rule applies in every case: **no coding agent runs outside a cell in the account that holds factory keys.**
 
 The agent that builds or repairs the factory needs a place too. It works in [an account of its own](03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) that can read nothing of the factory’s, and an operator confirms each release. P23 would test that account in the same run. The six tries in setup step 5 repeat the check on each machine.
 

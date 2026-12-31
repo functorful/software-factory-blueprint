@@ -239,7 +239,7 @@ Every candidate is checked against the level the factory build targets and score
 
 At L1, two kinds of candidate matter most: those that run well unattended on a laptop or workstation (sandbox runtime, egress proxy, agents), and the few remotes that hold shared state (git host and its workflow service). The remotes are graded I4 and get a Deep evaluation, because their credentials are the only ones that write factory state with no operator present.
 
-**Attestation at L1.** Attestation answers two questions: can the place be trusted, and what exactly ran there under which conditions. At L1 the operator's machine answers the first, but the second still matters, most of all for evaluations: two results are only comparable if both record the same conditions. The evidence key signs, and not the operator’s presence key, because a presence key needs a touch and runs happen with nobody there.
+**Attestation at L1.** Attestation answers two questions: can the place be trusted, and what exactly ran there under which conditions. At L1 the operator's machine answers the first, but the second still matters, most of all for evaluations: two results are only comparable if both record the same conditions. The evidence key signs, and not the operator’s key, because that one needs a person each time and runs happen with nobody there.
 
 ### The run manifest
 

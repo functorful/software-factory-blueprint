@@ -29,15 +29,17 @@ Answer these before you compare any product or tool. An agent that helps you mus
 | May the factory’s own records be public? | The host plan and the layout (1.2, 1.3) |
 | Which languages, registries and operating systems does the product use? | Test integrity and the package path were measured for Python and TypeScript only. A release build cell builds for one operating system |
 | Which models may see the code: remote, local or both? | The model for each tier (1.5) |
+| How will each operator sign: a touch, a password manager, or a key file with a passphrase? | The [kind of operator key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key), what it may approve, and which risk you accept below. No kind is required |
 
-### Accept two things in writing
+### Accept these in writing
 
 The design cannot remove these yet:
 
 1. The [ten attack paths without a working control](guesses.md#attacks-with-no-working-control). Do not give the factory code or data for which these risks are too high. Each path has a [deadline](#close-each-gap-before-it-can-hurt) in this guide.
 2. This rule: **no coding agent runs outside a cell in the account that holds the factory’s keys.** That includes the agent you use to build the factory. When the keys are made, it moves to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist).
+3. Only if an operator signs without a touch key: **the factory cannot tell that a person approved, and a program that captures the password or passphrase can approve too.** Write down which kind may approve what. The advice is specs at R0 and R1 only.
 
-**Done when** one decision record holds the answers and both acceptances in the operator’s own words, with the date. No key exists yet, so nothing is signed. The record is confirmed later, with the first release.
+**Done when** one decision record holds the answers and the acceptances in the operator’s own words, with the date. No key exists yet, so nothing is signed. The record is confirmed later, with the first release.
 
 ## Part 1: decide
 
@@ -61,7 +63,7 @@ Ten attack paths have no working control. **Each one gets a step by which a test
 
 | Path | What can happen | Close it before | The test that closes it | If it fails or has not run |
 | --- | --- | --- | --- | --- |
-| K1, S3 | A program with your rights uses the merge key, or gets your touch | Setup step 5, when real keys are made | P23: from your normal account and from the build agent’s, nothing reaches the keys, the state or the touch prompt. It is repeated on each machine | Make no real keys. The way out is a machine that runs the factory and nothing else |
+| K1, S3 | A program with your rights uses the merge key, or gets your approval | Setup step 5, when real keys are made | P23, with the kind of operator key you will use: from your normal account and from the build agent’s, nothing reaches the keys, the state or the signing prompt. It is repeated on each machine | Make no real keys. The way out is a machine that runs the factory and nothing else |
 | B5 | A change passes every gate and also does something hostile | Setup step 12, the first real merge | P24: the [capability check](design/05-gates-and-learning.md#the-gate-layers) flags the hostile builds and few honest changes, with cases in your product’s language | Merge documentation only (R0) |
 | C3 | An agent breaks a shared kernel and reaches the gate cells | The end of step 2.4, when gate cells exist | P1’s escape suite, run from an agent cell against the gate cells. A runtime with one kernel per cell needs this test too | Run no real agent in a cell |
 | K6 | Someone switches the git host’s rules off | The end of step 2.8 | Remove a rule on a scratch repository. The factory must notice and refuse to merge. Step 1.3 already checks that a read-only credential can see the rules | No merge to a real product |
@@ -87,7 +89,7 @@ Build in this order. Containment comes first because everything after it runs un
 | 2.3 | **Budget meter** at the gateway | [8](design/08-cost-model.md) | Your count of tokens is within 2% of the count of each provider in use, including a call cut off by a kill. Uses the temporary key |
 | 2.4 | **Gate core:** admission, static checks, tests, merge function, signed merge | [5](design/05-gates-and-learning.md) | Each scripted attack is stopped by the gate named for it, and an honest change merges. The escape suite reaches no gate cell from an agent cell (C3) |
 | 2.5 | **Integrity of test results:** fresh world per test process, tripwires, mutation testing | [5](design/05-gates-and-learning.md) | Forged results are caught. A set of right changes passes. Count both, because this part refused much right work in P2. For a language other than Python or TypeScript, [make both sets yourself](design/05-gates-and-learning.md#a-language-nobody-has-measured) |
-| 2.6 | **Confirmation flow:** request, difference in meaning, presence signature, verifier | [5](design/05-gates-and-learning.md) | An old, edited, expired or wrongly signed request is refused |
+| 2.6 | **Confirmation flow:** request, difference in meaning, operator’s signature, verifier | [5](design/05-gates-and-learning.md), [3 on kinds of key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key) | An old, edited, expired or wrongly signed request is refused. So is a signature by a key that is not listed, one that does not fit the key’s listed kind, and one by a kind that may not approve this |
 | 2.7 | **Scheduler and shared state:** claims, budget holds, parking, pause, inbox | [1](design/01-architecture.md), [8](design/08-cost-model.md) | Two schedulers race for one task and one wins. A crash at any moment leaves a correct state |
 | 2.8 | **Check of new merges at each fetch, and of the host’s rules** at start and once a day | [3](design/03-setup-and-agent-contract.md) | A merge made under an unconfirmed release sets the pause. So does a rule that was removed on a scratch repository (K6) |
 | 2.9 | **Package path:** mirror, name and age rules, lock check at the gate | [6](design/06-remote-resources.md) | A package that runs its own code when it is installed or built, and an unknown name, are refused. A normal one installs. [What that means per registry](design/06-remote-resources.md#handling-by-resource-class) |
@@ -139,7 +141,7 @@ These thirteen steps create the real factory from the components. Each ends with
 | 2 | Create the places for the eight records, with their protections and a spending cap for workflows | SR2, SR3, SR7 and SR8 are each tried and hold. An unsigned push to the product branch is refused. The other four need the factory’s own checks and come in step 7 |
 | 3 | Install the sandbox runtime | A cell starts, stops from outside, and its image builds to the same digest twice |
 | 4 | Install the host firewall rule | A scan from a test cell reaches the factory’s ports and nothing else |
-| 5 | Move the build agent to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist). Then create two presence keys, and the machine’s keys | From the build account, all six tries in chapter 3 fail against a test instance with test keys. A test signature needs a touch, and a signature by a plain key is refused |
+| 5 | Move the build agent to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist). Then create two operator keys, and the machine’s keys | From the build account, all six tries in chapter 3 fail against a test instance with test keys. Two test signatures in a row need two touches, two approvals or the passphrase twice. A signature by an unlisted key is refused, and so is a plain signature in the place of a touch key’s |
 | 6 | Start the confirmation state with the first release and the operator list. The release contains the decision records of Part 1 | The first commit’s hash is on paper, and a fresh copy verifies from it. The operator has read each provisional record again and confirmed it with the release |
 | 7 | Install the release from that state | The installed copy hashes to the release in force. Its read of the host’s rules matches the signed list. SR1, SR4, SR5 and SR6 are each tried and hold. The six tries from the build account fail again, now against the real keys and the installed release |
 | 8 | Run the factory’s own tests with scripted agents | Every hostile attempt is stopped by the control named for it |
@@ -150,7 +152,7 @@ These thirteen steps create the real factory from the components. Each ends with
 | 13 | Add the second operator | A claim race has one winner, and a request signed on one machine applies on the other. A machine given an old confirmation state refuses it (K7) |
 
 - **Step 5 is where the build agent loses its reach.** From here on it proposes fixes, and an operator confirms each release. P23 tests this separation once, and this check repeats it on your machine. It runs on test keys first: if one of the six tries succeeds, make no real keys until it is closed.
-- **Step 5 has a limit.** A plain key that is on the operator list makes a signature that looks the same. So check how each key was made before you list it, because the signature alone does not prove a touch.
+- **Step 5 has a limit.** No signature proves that a person was there. A hardware key made without protection signs like a touch key, and the other two kinds sign like any plain key. So check how each key was made before you list it with its kind. For a password manager, repeat the test of two signatures after each update.
 - **Step 6 deserves the most care.** Nothing vouches for the first release except you. Start from a clean checkout at a commit you have reviewed.
 - **Step 8 comes before any real agent runs.** It took about 17 minutes in P20.
 - **Before step 12, try your way out of the git host.** Copy all records to another host once and check that a factory can read them there.

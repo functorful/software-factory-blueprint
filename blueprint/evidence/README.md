@@ -84,7 +84,9 @@ Most mistakes were planted, the 8 natural ones come from three specs, and all ch
 
 ### P18, confirming a change with a touch
 
-88 scripted attacks on the confirmation flow gave 84 stops and 4 known gaps. Ten real confirmations took about six minutes. Two risks stay: the signature does not prove that someone was present, and a background program can raise the prompt, which does not show what is signed. [Records](../../factory-prototypes/docs/measurements/p18-confirmation-flow/)
+88 scripted attacks on the confirmation flow gave 84 stops and 4 known gaps. Ten real confirmations took about six minutes. Two risks stay: the signature does not prove that someone was present, and a background program can raise the prompt, which does not show what is signed. Only touch keys were tried; P18’s verifier refuses every other kind. [Records](../../factory-prototypes/docs/measurements/p18-confirmation-flow/)
+
+**Read and not tried:** the 1Password SSH agent can ask for approval every time a key is used, but one approval lasts 8 hours for a whole program by default. Its prompt names the program and the key, not what is signed ([documentation](https://www.1password.dev/ssh/agent/authorization), read on 31 December 2026).
 
 ### P20, the scheduler
 
@@ -150,7 +152,7 @@ Ids are never reused.
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
 | P21 | Egress inspection | 7 | Not run |
 | P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
-| P23 | An account of its own for the factory, and one for the agent that builds it | 2, 3 | Not run |
+| P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | Not run |
 | P24 | Capability check | 2, 5 | Not run |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |

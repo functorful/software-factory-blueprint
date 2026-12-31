@@ -97,9 +97,9 @@ The blueprint says which records must be kept apart and what the separation has 
 | Record | Holds | Who writes | What makes an entry count |
 | --- | --- | --- | --- |
 | Factory setup | Source of policy, gates, harnesses, adapters, routine scripts, capability cards and decision records | Operators. The control plane, for proposals | Nothing. It is source, and a change takes effect only as a confirmed release |
-| Confirmation state | Operator list, Red Zone list, full copies of releases, requests, signatures, revocations | Each operator’s control plane, with its own writer key | An operator’s presence signature, checked by every factory from the first commit on |
+| Confirmation state | Operator list with each key and its kind, Red Zone list, full copies of releases, requests, signatures, revocations | Each operator’s control plane, with its own writer key | An operator’s signature, checked by every factory from the first commit on |
 | Work state | Work items, claims, budget holds, inbox, pause file, the short evidence record of each merge | Each operator’s control plane, with its own writer key | The rules for reading, below |
-| Specs | Draft and signed specs, amendments, plans | Each operator’s control plane, with its own writer key | An operator’s presence signature on the exact spec |
+| Specs | Draft and signed specs, amendments, plans | Each operator’s control plane, with its own writer key | An operator’s signature on the exact spec |
 | Routine code | The workflow file and a pinned copy of the release’s routine scripts | An operator, by hand, after a confirmed release | Its hash matches the release in force |
 | Routine notes | What the routines report | The routine’s credential | The records of the factory that reads it agree with it |
 | Product, one or more | The software being built | The merge identity only | A signed merge that names its gate results |
@@ -111,7 +111,7 @@ A layout is acceptable when all eight hold. The last column says what the requir
 
 | Id | Requirement | Why | Rests on |
 | --- | --- | --- | --- |
-| SR1 | Write access grants no authority. Confirmations and specs count only with a presence signature | Whoever can push must not be able to approve | Every factory’s own check. Nothing from the host |
+| SR1 | Write access grants no authority. Confirmations and specs count only with a signature by a listed operator key, of a [kind](#three-kinds-of-operator-key) that policy allows for them | Whoever can push must not be able to approve | Every factory’s own check. Nothing from the host |
 | SR2 | The routine’s credential can write notes and nothing else | It is used with no person present, on a machine the operators do not own | The reach of the credential: one repository, or one branch if the host can limit it |
 | SR3 | A change proposed by an agent can never start a job on the git host | Such a job would run outside every cell | Workflows switched off wherever proposals land |
 | SR4 | The confirmation state has a commit history of its own | Every factory checks every commit from the first one, so foreign commits would stop or slow it | The layout |
@@ -172,11 +172,11 @@ The third rule is not built yet. In the prototypes a check on the local stand-in
 
 ## Keys and credentials
 
-Only the presence key grants authority, and it is the only key that software on the operator’s machine cannot use alone. Every other key is a file or a token that proves which machine acted, and nothing more. No key ever enters a cell.
+Only an operator key grants authority. There are [three kinds](#three-kinds-of-operator-key), and only a touch key is out of reach of software that acts alone. Every other key is a file or a token that proves which machine acted, and nothing more. No key ever enters a cell.
 
 | Key | One per | Lives in | Used for | If stolen |
 | --- | --- | --- | --- | --- |
-| Presence key | Operator, two enrolled | Hardware that needs a touch | Confirming releases, approving specs, clearing a pause | Useless without the person. Marked compromised through a request |
+| Operator key | Operator, two enrolled | Hardware that needs a touch, a password manager, or a file with a passphrase | Confirming releases, approving specs, clearing a pause | A touch key is useless without the person. With the other two kinds, the thief can approve whatever policy lets that kind approve. Marked compromised through a request |
 | Writer key | Machine | Control plane | Signing commits to the confirmation state, work state and specs | Can add claims and pauses, or roll back one release. Cannot confirm anything |
 | Merge key | Machine | Integrator | Signing merges to a product branch | Can merge code that no gate saw, until another factory’s fetch check notices it |
 | Evidence key | Machine | Evidence ledger | Signing run records | Can forge a record of what ran |
@@ -193,9 +193,34 @@ Only the presence key grants authority, and it is the only key that software on 
 
 **A merge key per machine.** P14 used one merge key, which was enough for one machine. With several operators a shared key would have to be copied, and removing one person would mean replacing it everywhere. P18 already lists writer keys per operator in the confirmation state, so merge keys can sit beside them. On the host, every machine’s push credential belongs to the same merge identity.
 
-**Losing a key.** With a second presence key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every presence key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the presence key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
+**Losing a key.** With a second operator key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every operator key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
 
 **A separate account for the factory, once a test shows it works.** The factory gets its own account on each operator’s machine if a test shows that it works. The factory’s programs and keys then sit out of reach of anything the operator runs in their normal account, at the cost of a harder installation. The test is P23, described in the [threat model](02-threat-model.md), and has not run. No real keys are made before it has passed; if it fails, the factory gets a machine of its own. One rule applies in every case: no coding agent runs outside a cell in the account that holds the factory’s keys.
+
+### Three kinds of operator key
+
+Nobody needs a touch sensor to run a factory. An operator signs with one of three kinds of key. They are not equally strong, so the operator list records the kind of each key, and policy says what each kind may approve.
+
+| Kind | What one signature needs | What the factory can see | Who else could sign |
+| --- | --- | --- | --- |
+| **Touch key.** Held in hardware, in the machine or on a separate security key | A touch | The signature says that the key is in hardware and that someone was present. A hardware key made without that protection says the same (P18) | A program that raises the prompt at the right moment and gets the touch (S3) |
+| **Password manager key.** Held by a password manager that signs on request | An approval in the password manager, set to ask **every time** | Nothing. It looks like any plain key’s signature | A program that gets the approval, or captures what unlocks the password manager. Any program the approval covers, if the setting is not “every time” |
+| **Passphrase key.** An encrypted file | The passphrase, typed into the factory’s own signing command | Nothing. It looks like any plain key’s signature | A program that reads the file and captures the passphrase. It can then sign anywhere, at any time, without the operator |
+
+**Only the touch key is tested.** P18 accepted touch keys and refused the other two by design, because the factory cannot check that a person approved. P23 tries a password manager key. Nothing is planned for the passphrase key.
+
+These rules hold for the two kinds without a touch:
+
+- **The operator accepts the risk in writing,** in the record that accepts the ten open attack paths. Whoever can sign as an operator can change every other rule of the factory.
+- **The verifier goes by the list.** A signature counts only if its key is listed, its form fits the listed kind, and policy allows that kind for this approval. A key listed as a touch key never passes with a plain signature. Where two signatures are needed, each one must pass.
+- **A weaker kind is a weakening.** So is letting a kind approve more than before. Both are changes to the rules about the rules, and need two signatures where there are two operators.
+- **The password manager asks every time.** Some allow a whole program for hours by default. The factory cannot read this setting, so the operator tests it: two signatures in a row must bring two prompts. They repeat the test after each update of the password manager. The signing command talks to this one signing service and no other.
+- **The passphrase is typed each time.** It is never stored, never passed as an argument or a setting, and the key is never loaded into a service that keeps it open.
+- **An account of its own for the factory matters more.** With a touch key, the account protects against a stolen touch. With the other kinds it also guards the key or the passphrase, so no coding agent runs in the account where the operator signs. Whether a password manager can serve the factory’s account is for P23 to show.
+
+**Recommended: split by risk.** Use a touch key for changes to the factory, keys, the operator list, clearing a pause, and specs at R2 and R3. Let the other kinds approve specs at R0 and R1, where a false approval still meets every gate. This is advice and not a requirement: a factory may allow one kind for everything, and the operator then accepts that one stolen approval can change the gates themselves.
+
+**The second key may be of another kind,** if policy lets it replace the first. Where only touch keys may change the operator list, both keys must be touch keys, or losing one means seeding the state again.
 
 ### Who fixes the factory once its keys exist
 
@@ -215,7 +240,7 @@ A build agent in an account of its own writes the fix, and an operator confirms 
 | Change the installed release or its configuration | It could skip the confirmation |
 | Call the model gateway or the broker on the machine’s own address | It could spend money. The gateway must answer known cells only, by address and token |
 | List, start or enter the factory’s cells | It could pass for an agent, or read its work |
-| Raise the presence prompt for a factory signature | It could steal a touch (path S3) |
+| Raise the signing prompt for a factory signature, or read the operator’s key file | It could get an approval (path S3) |
 | Get administrator rights | It could undo all of the above |
 
 The script runs twice: before the real keys are made, against a test instance with test keys, and again once the first release is installed. Each try has a twin that must succeed from the factory’s account. If the check cannot be passed, the build agent works on another machine.
@@ -403,6 +428,7 @@ Removing an agent takes a new release without it, which needs a confirmation lik
 | Question | Chosen | Why | Not chosen |
 | --- | --- | --- | --- |
 | Who holds the merge key when there are several operators? | One key per machine, listed in the confirmation state | One machine can be shut out without touching the others, and every merge shows which machine made it. Shutting one out takes two signatures, and the pause covers the wait | One key copied to every machine |
+| How does an operator sign? | One of three kinds of key, recorded per key, with policy on what each may approve | A factory should not depend on buying hardware, and the difference in strength stays visible | Touch keys only, as P18 had it. Treating every kind as equal |
 | Which evidence is shared through git? | A short record per merge. Transcripts stay local | Any operator can check why a merge was allowed, even after a laptop is lost | Sharing everything, which would put prompts and code in a repository for good. Sharing nothing |
 | Repositories or branches? | Each factory chooses, as long as SR1 to SR8 hold | Hosts and plans differ in what they can enforce | One fixed layout |
 | Is vetted content shared between operators? | No, each factory keeps its own | A shared verdict is also a shared way in | One factory checks for everyone. P13 would measure it |

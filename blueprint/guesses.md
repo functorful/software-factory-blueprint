@@ -72,7 +72,7 @@ Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested,
 | C8, C9 | A scout agent carries private data to the open web | Two kinds of scout agent; questions capped, scanned and counted | P21 |
 | K6 | The git host’s rules are switched off | Read them at start and daily, and refuse to merge when they differ | A scratch repository |
 | Q10 | A documentation routine leaks its write key | No such routine at L1 | A hostile document |
-| S3 | A background program steals a touch | An account of its own; an unrequested prompt stops the factory | P23 |
+| S3 | A background program steals an approval: a touch, or the password or passphrase of a key without one | An account of its own; an unrequested prompt stops the factory | P23, but not for a passphrase key |
 | K7 | A revocation is hidden from a new machine | Compare its state with a second operator or a signed checkpoint | P13 |
 
 ## Mechanisms that have never run
@@ -89,6 +89,7 @@ Each is designed in full and rests on reasoning alone.
 | Labels on content that follow a cell and change what it may do | [2](design/02-threat-model.md) | Nothing planned |
 | A local model behind the gateway | [8](design/08-cost-model.md#local-models) | P28 |
 | An account of its own for the agent that builds or repairs the factory | [3](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) | P23 |
+| Operator keys without a touch: in a password manager, or in a file with a passphrase | [3](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key) | P23 for a password manager. Nothing planned for the passphrase |
 | Integration tests against a service inside the gate cell | [5](design/05-gates-and-learning.md#tests-that-need-a-service) | The first product that needs one |
 | Test integrity and package rules for languages other than Python and TypeScript | [5](design/05-gates-and-learning.md#a-language-nobody-has-measured), [6](design/06-remote-resources.md) | The first such product |
 | The factory’s release path taking over from a product’s own pipeline | [9](design/09-operations-kit.md#a-product-that-already-releases-by-itself) | The first product that has one |
@@ -112,7 +113,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess | P24, over P2’s 119 accepted changes |
 | G77 | Longest question to a web scout agent | 300 characters | Guess | P21 |
 | G78 | How often the git host’s rules are read | At start and once a day | Guess. The gap is at most one day of merges | Operation |
-| G79 | The factory’s own account works with both container runtimes, the firewall rule, notifications and the presence key | Yes | Guess | P23 |
+| G79 | The factory’s own account works with both container runtimes, the firewall rule, notifications and the operator key | Yes | Guess | P23 |
 | G87 | Fetch, claim and renewal times | Fetch every 60 s, claims last 10 minutes, renewal every 200 s | Guess. Used in P20 on simulated time and in one operator session | First factory with two real operators |
 | G88 | Cadence and billed time of the routine job | Hourly, about 720 billed minutes a month | Guess, calculated from per-minute rounding | First month of a real factory |
 | G89 | The fetch check on product merges is enough on a host that runs no custom checks | Yes | Guess. The check is not built | A short test beside the factory’s own tests |

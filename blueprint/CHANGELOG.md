@@ -6,7 +6,7 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 
 **Build guide**
 
-- Seven questions come before the first decision, such as how much of the life cycle is automatic today and whether records may be public.
+- Eight questions come before the first decision, such as how much of the life cycle is automatic today and whether records may be public.
 - [Part 1 in brief](part-1-in-brief.md) replaces reading seven documents before the first decision.
 - Decisions in Part 1 are provisional: desk stages only, with a list of the checks still owed.
 - The separation test of the git host moves from Part 3 into step 1.3. Setup step 1 now settles what is still owed.
@@ -20,6 +20,7 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 
 - Local models: one more provider behind the gateway, for any tier. Not measured.
 - The agent that builds or repairs the factory gets an account of its own, without access to keys, and an operator confirms each release. Not tested.
+- **No operator needs a touch sensor.** An operator key can be a touch key, a password manager key or a file with a passphrase. The operator list records the kind, policy says what each may approve, and a kind without a touch is a risk the operator accepts in writing. Only touch keys are tested.
 - **Corrected:** the machine’s evidence key signs run manifests, not the operator’s key.
 - The evidence ledger has a signed head, so a chain cut at the end is noticed. When code counts as uncommitted is defined.
 - New: running a factory in the open, tests that need a service, languages and registries that were not measured, a capability card, a worked budget, and a warning when the routines fall silent.
