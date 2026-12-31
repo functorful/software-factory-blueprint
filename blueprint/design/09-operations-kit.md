@@ -199,8 +199,8 @@ While the old pipeline runs:
 
 - **A merge is a release.** So a change that merges must be safe to ship at once. The limits on what a new factory may change (R0 and R1) do that work.
 - **The pipeline is out of reach of agents.** Its files are protected paths that only a person changes. It starts from the main branch only, never from a proposal.
-- **Its known weak spots are closed first.** Outside actions are pinned to an exact version, the job token can read only, except in the job that publishes, and no stored secret is used where a short-lived token will do.
-- **What it does not check is written down.** The pipeline builds merged code beside its own right to publish, which is path B10 in the [threat model](02-threat-model.md). Nothing in this chapter is rehearsed for its releases, and nothing rolls them back unless it does so itself.
+- **Its known weak spots are closed first.** Outside actions are pinned to an exact version, the job token can read only, except in the job that publishes, and no stored secret is used where a short-lived token will do. The build runs in one job, and the right to publish is in another job that never runs the product’s code. This narrows path B10 and does not close it, because the build can still change what gets published.
+- **What it does not check is written down.** A pipeline that builds merged code beside its own right to publish has path B10 of the [threat model](02-threat-model.md) open. Nothing in this chapter is rehearsed for its releases, and nothing rolls them back unless it does so itself.
 
 **The factory takes over when its own path does at least as much.** An operator signs that switch, and checks four things before it:
 

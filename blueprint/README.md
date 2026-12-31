@@ -25,7 +25,7 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 
 - **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, the reviewer agent on small test changes, and the intake of small specs, mostly with a model in the person’s place.
 - **Designed and never run:** local models, an account for the agent that builds the factory, adversary agents, inspection at the gateway, the operations kit, the learning loop.
-- **Known holes:** ten attack paths have no working control. The most serious is a change that passes every gate and also does something hostile.
+- **Known holes:** ten attack paths have no working control. Each has [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). The most serious is a change that passes every gate and also does something hostile.
 - **Started:** a first factory build has made the decisions of Part 1 and has [corrected this text](evidence/README.md#what-the-first-factory-build-showed). Nobody has built a whole factory from it.
 
 Since version 1.0.0 the design for L1 is complete, and the prototype results it waited for are in. It does not mean proven: [what is still a guess](guesses.md) is part of this version.

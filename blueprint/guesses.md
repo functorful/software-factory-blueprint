@@ -61,7 +61,7 @@ P22 showed that ten questions, a short chat and one critic round give a usable s
 
 ## Attacks with no working control
 
-Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
+Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. The build guide gives each path [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
 
 | Path | Attack | Designed control | Tested by |
 | --- | --- | --- | --- |

@@ -296,7 +296,7 @@ Platform changes need a second control. An administrator of the git host can cha
 
 ## Paths with no control
 
-Ten paths have no working control today. They are listed with the most serious first. The controls below are part of the design. None is built or tested, so a path stays on this list until a test shows its control works.
+Ten paths have no working control today. They are listed with the most serious first. **Each has a step by which it must be closed, and until then the feature that opens it stays off.** The deadlines are in the [build guide](../build-guide.md#close-each-gap-before-it-can-hurt). The controls below are part of the design. None is built or tested, so a path stays on this list until a test shows its control works.
 
 | Path | Designed control | What it costs | How to test it |
 | --- | --- | --- | --- |
@@ -310,15 +310,15 @@ Ten paths have no working control today. They are listed with the most serious f
 | **S3.** Stolen touch | The separate account keeps other programs away from the signer. An unrequested prompt stops the factory. A signer that shows what it signs would close the path | Possibly a hardware purchase | P23 for the account |
 | **K7.** Hidden revocation | A new machine compares its state with a second operator, or with a signed checkpoint kept elsewhere | One manual step per new machine | P13 |
 
-Two of these stay partly open at L1. A referee outside the operator’s machine closes K1 fully, and that needs L2. With a single operator, K7 rests on the checkpoint alone.
+Three of these stay partly open at L1. The capability check for B5 sees new abilities only, so harm done with what a component may already use gets past it. A referee outside the operator’s machine closes K1 fully, and that needs L2. With a single operator, K7 rests on the checkpoint alone.
 
 ## A separate account for the factory
 
 **The factory gets its own account on each operator’s machine, if a test shows that it works.** Without it, a coding agent that an operator runs outside the factory has the same rights as the factory, so it could use the merge key.
 
-The test is prototype P23, which has not run: install the factory in its own account, then try to reach its keys, state and touch prompt from the operator’s normal account. If it passes, the account becomes a setup step in the [build guide](../build-guide.md). Until then, one rule applies: **no coding agent runs outside a cell in the account that holds factory keys.**
+The test is prototype P23, which has not run: install the factory in its own account, then try to reach its keys, state and touch prompt from the operator’s normal account. **A factory makes no real keys before this test has passed.** If it fails, the factory gets a machine of its own that the operator uses for nothing else. One rule applies in every case: **no coding agent runs outside a cell in the account that holds factory keys.**
 
-The agent that builds or repairs the factory needs a place too. It works in [an account of its own](03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) that can read nothing of the factory’s, and an operator confirms each release. P23 would test that account in the same run. Until it has, the six tries in setup step 5 are the only evidence, on each machine apart.
+The agent that builds or repairs the factory needs a place too. It works in [an account of its own](03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) that can read nothing of the factory’s, and an operator confirms each release. P23 would test that account in the same run. The six tries in setup step 5 repeat the check on each machine.
 
 ## What rests on guesses
 

@@ -86,6 +86,10 @@ Set an amount per month, split it over building, intake, tests and operation, an
 
 Every component inherits it. Choose one you can review, with as few packages as possible.
 
+## The ten gaps
+
+Ten known attacks have no working control. You accept them in writing, and each gets [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). Until then the feature that opens it stays off. Two matter before all others: real keys wait for a tested account of the factory’s own, and the first merge of code waits for a script that flags what a change newly uses.
+
 ## What you write down
 
 One [decision record](design/11-evaluation-procedure.md#decisions-before-the-factory-exists) per decision, with status “provisional”: the choice, the second choice, what was only read and not tried, and which later step tries it. For 1.4 and 1.5, add a short [capability card](design/11-evaluation-procedure.md#the-capability-card).
