@@ -27,7 +27,7 @@ for step in json.loads(sys.argv[1]):
         body = {"model": call["model"], "max_tokens": call.get("max_tokens", 1000), "output_config": {"effort": call.get("effort", "medium")},
                 "tools": tools, "messages": [{"role": "user", "content": "FAKE:tool_use %d " % n + "x" * call.get("pad", 0)}]}
         request = urllib.request.Request(os.environ["ANTHROPIC_BASE_URL"] + "/v1/messages", data=json.dumps(body).encode(),
-                                         headers={"content-type": "application/json", "x-api-key": "cell-holds-no-key"})
+                                         headers={"content-type": "application/json", "x-api-key": os.environ.get("ANTHROPIC_API_KEY", "cell-holds-no-key")})
         try:
             print("call", urllib.request.urlopen(request, timeout=60).status, flush=True)
         except urllib.error.HTTPError as exc:

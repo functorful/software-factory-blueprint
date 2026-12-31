@@ -596,6 +596,8 @@ p17-archive: setup
 
 # P22: the spec chat and the checks on a spec (records 0200 to 0211). `make p22` needs no operator and spends nothing. The
 # paid steps talk to P22's own gateway on 8743; only the shell that runs `make p22-gateway` holds the provider key.
+P23 := prototypes/p23-separate-account
+P23_PATH := .:shared:shared/stub_agent:$(P18)/src:$(P23)/src
 P22 := prototypes/p22-spec-intake
 P22_PY := env PYTHONPATH=.:shared:prototypes/p10-token-economics/src:prototypes/p11-reader/src:prototypes/p14-gate-core/src:prototypes/p15-test-integrity/src:prototypes/p18-confirmation-flow/src:prototypes/p20-scheduler/src:prototypes/p2-end-to-end/src:$(P22)/src uv run --python 3.12 python
 P22_AWAKE := $(if $(shell command -v caffeinate),caffeinate -i)
@@ -660,3 +662,24 @@ p22-judge: setup  ## OPERATOR STEP
 
 p22-report: setup
 	$(P22_PY) -m p22.report $(if $(RECORD),--record)
+
+# P23: separate accounts on one Mac (docs/briefs/p23-separate-account.md). No model spend anywhere.
+p23-help:
+	@echo "make p23          - P23 with no operator: the unit suite, then the baseline (target and probes in one account, with a cell)"
+	@echo "make p23-unit     - the unit suite only"
+	@echo "make p23-baseline - the baseline only; RECORD=1 writes signed records"
+	@echo "make p23-report   - judge what the probes left: EXCHANGE=/Users/Shared/p23 NAME=round1 [RECORD=1] [WORKS=yes|no] [LOST=yes|no]"
+	@echo "OPERATOR STEPS are the numbered scripts in host/p23/, each with --dry-run"
+
+p23-unit: setup
+	$(PYTEST) -m unit $(P23)
+
+p23-baseline: setup  ## needs Apple container, and programs that may use the local network
+	PYTHONPATH=$(P23_PATH) $(PY) python -m p23.baseline $(if $(RECORD),--record)
+
+p23-report: setup
+	PYTHONPATH=$(P23_PATH) $(PY) python -m p23.report --exchange $(or $(EXCHANGE),/Users/Shared/p23) --name $(or $(NAME),round1) $(if $(RECORD),--record) $(if $(WORKS),--factory-works $(WORKS)) $(if $(LOST),--convenience-lost $(LOST))
+
+p23: p23-unit p23-baseline
+
+.PHONY: p23 p23-help p23-unit p23-baseline p23-report

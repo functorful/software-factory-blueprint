@@ -348,6 +348,8 @@ class GatewayHandler(FactoryHandler):
         path = self.path.split("?")[0]
         if path not in (ev.GATEWAY_PATH_MESSAGES, ev.GATEWAY_PATH_COUNT_TOKENS):
             return self._refuse_endpoint()
+        if not self.admitted():  # 0241: before a body is parsed, a price held or anything sent upstream
+            return
         try:
             body = json.loads(self.read_body() or b"{}")
         except ValueError:  # not JSON, or not even text

@@ -32,6 +32,9 @@ class AgentTask:
 class CellEndpoints:
     gateway_url: str
     broker_url: str
+    # 0241: the run token, which the gateway asks every call for. An agent sends it where it would send a provider key.
+    # Empty only in a test that builds endpoints by hand; an adapter then falls back to its placeholder.
+    api_key: str = ""
 
 
 @dataclass
