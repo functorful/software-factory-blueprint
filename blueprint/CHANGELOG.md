@@ -12,7 +12,7 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 - The separation test of the git host moves from Part 3 into step 1.3. Setup step 1 now settles what is still owed.
 - New step 1.7: the language of the factory’s own code.
 - Steps 2.3 and 2.11 use a temporary provider key with a low cap, deleted before Part 3.
-- **Each of the eight attack paths without a control gets a step by which it must be closed,** or the feature that opens it stays off. The capability check is now step 2.13, before the first merge of code.
+- **Each of the eight attack paths without a control gets a deadline,** a step or the first use of a feature. Until its test passes, that feature stays off. The capability check is now step 2.13, before the first merge of code.
 - After the first merge, protections for high-risk changes come before the factory’s own delivery.
 - **A product that releases by itself goes on doing so.** Adopting the factory never makes an automatic step manual.
 

@@ -22,8 +22,8 @@ More: [architecture](design/01-architecture.md).
 | R2 | Public interfaces, personal data | Not before its protections exist |
 | R3 | Sign-in, payments, deleting data | Not before its protections exist |
 
-- Mark as “person only” whatever runs during a build or a release: build scripts, workflow files, installers. Take R3 for a path that you have not judged.
-- **Add up what is left.** In the first factory build, a tool of 3,300 lines left the documentation and about 8% of the code. That is a slow start, and it is better to know it before you choose.
+- The factory may not change whatever runs during a build or a release: build scripts, workflow files, installers. Take R3 for a path that you have not judged.
+- **Add up what is left.** In the [first factory build](evidence/README.md#what-the-first-factory-build-showed), that was the documentation and about 8% of the code. That is a slow start, and it is better to know it before you choose.
 - Run the product’s tests without a network. Tests that start a service in a container need [another form](design/05-gates-and-learning.md#tests-that-need-a-service).
 - Look at what a push to the main branch starts, and keep it.
 
@@ -94,7 +94,7 @@ More: [three kinds of operator key](design/03-setup-and-agent-contract.md#three-
 
 ## The open gaps
 
-Eight known attacks have no working control. You accept them in writing, and each gets [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). Until then the feature that opens it stays off. One matters before all others: the first merge of code waits for a script that flags what a change newly uses. You also accept [the risks of trusting your machine](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), which block nothing.
+Eight known attacks have no working control. You accept them in writing, and each gets [a deadline](build-guide.md#close-each-gap-before-it-can-hurt). Until its test passes, the feature that opens it stays off. One matters before all others: the first merge of code waits for a script that flags what a change newly uses. You also accept [the risks of trusting your machine](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), which block nothing.
 
 ## What you write down
 

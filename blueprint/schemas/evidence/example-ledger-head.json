@@ -2,7 +2,7 @@
  "schema": "ledger-head/1",
  "ledger": "ledger-7f3a",
  "seq": 41,
- "hash": "268e5e58829693ddf6849dfbb52674afcfe511106d0d91bf7453027d262b0bd8",
+ "hash": "4809fe711ec6cbf2718d704f4101581cb94e550bfd4553c55d0d79d99b461806",
  "signature": {
   "key": "evidence-machine-1",
   "purpose": "factory-ledger-head",

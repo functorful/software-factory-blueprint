@@ -164,6 +164,7 @@ A first factory is being built from version 1.0.0, by one operator with a coding
 - **All six decisions could be made,** and the design needed one correction: chapter 11 had the wrong key sign the run manifest.
 - **The guide was the weak part.** It asked for evaluations that need parts built later, tested the git host after everything was built on it, and needed paid model calls before a key existed.
 - **All three corrections by the operator had one cause:** a question that nobody asked first. They were about the choice of product, manual steps in a life cycle that should be automatic, and whether records are public.
+- **Little was left for a new factory to change.** In the chosen product, a backup tool of 3,283 lines, it was the documentation and 251 lines, about 8%.
 - **It found 37 points.** Version 1.1.0 answers them.
 
 ## Prototype catalogue

@@ -16,7 +16,7 @@ These are ordered by how much would have to change if the guess is wrong.
 | A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
 | A check for undeclared capabilities stops few honest changes | The most serious attack path (B5) stays open | P24, not finished |
 | The operator’s machine is clean, and no agent runs in the account with the keys | Whoever gets in can act as the factory (K1, S3) | Nothing. It is [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) |
-| A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | The seven tries in setup steps 5 and 7. [P23](evidence/README.md#p23-separate-accounts-on-one-machine) saw keys, cells and gateway refused, with the factory in an account of its own |
+| A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | The seven tries in setup steps 5 and 7. [P23](evidence/README.md#p23-separate-accounts-on-one-machine) saw the keys and every call to the gateway refused, with the factory in an account of its own. Stopping a cell and joining the factory’s network were not settled |
 | A local model does T1 and T2 work well enough | A factory that relies on one pays in failed tries and waiting time | [Two builds](evidence/README.md#two-builds-with-a-local-model) give a first hint. P28, not run, and each factory’s golden tasks |
 | Costs of small tasks say something about larger ones | Prices, tier choice and budgets need new values | The first real product |
 | Golden tasks detect a harmful factory change | Factory upgrades are a matter of faith | E2, not run |
@@ -61,7 +61,7 @@ P22 showed that ten questions, a short chat and one critic round give a usable s
 
 ## Attacks with no working control
 
-Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only, 8 have none that works and 2 are accepted. A control is designed for each of the eight, and none is built. The build guide gives each path [a step by which it must be closed](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
+Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only, 8 have none that works and 2 are accepted. A control is designed for each of the eight, and none is built. The build guide gives each path [a deadline](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
 
 | Path | Attack | Designed control | Tested by |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess | P24, over P2’s 119 accepted changes |
 | G77 | Longest question to a web scout agent | 300 characters | Guess | P21 |
 | G78 | How often the git host’s rules are read | At start and once a day | Guess. The gap is at most one day of merges | Operation |
-| G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Yes | Guess for the firewall rule, the self-test and where notifications appear. The rest is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
+| G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Assumed. One runtime works. Notifications did not reach the operator (0 of 3) | Guess for the second runtime, the firewall rule and the self-test. The rest is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
 | G87 | Fetch, claim and renewal times | Fetch every 60 s, claims last 10 minutes, renewal every 200 s | Guess. Used in P20 on simulated time and in one operator session | First factory with two real operators |
 | G88 | Cadence and billed time of the routine job | Hourly, about 720 billed minutes a month | Guess, calculated from per-minute rounding | First month of a real factory |
 | G89 | The fetch check on product merges is enough on a host that runs no custom checks | Yes | Guess. The check is not built | A short test beside the factory’s own tests |

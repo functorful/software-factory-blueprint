@@ -289,7 +289,7 @@ Agents may prepare a change in a Red Zone, and only an operator’s signature ma
 
 | Red Zone | What is in it | Signatures, with two or more operators | Enforced by |
 | --- | --- | --- | --- |
-| Rules about the rules | Operator list, the kinds of key and what each may approve, Red Zone list, gate definitions, any weakening | Two | Verifier and state hook, measured in P18 |
+| Rules about the rules | Operator list, the kinds of key and what each may approve, Red Zone list, gate definitions, any weakening | Two | Verifier and state hook, measured in P18. The rules on kinds of key are not built |
 | Factory setup | Harnesses, policies, budgets, adapters, routines, data classes per path, exception lists for packages and network tests, a component’s risk level when it goes down, standing permissions | One, or two for a weakening | Release procedure, measured in P18 for the gate store |
 | Platforms | Accounts, networks, deployment targets, the git host’s protection settings, the operator machine’s firewall rule | One | Nothing in the factory: the change happens at the host |
 | Credentials | Issue, scope, rotate and revoke keys | One | Key procedure, dry run only in P18 |
@@ -299,7 +299,7 @@ Platform changes need a second control. An administrator of the git host can cha
 
 ## Paths with no control
 
-Eight paths have no working control today. In each, the attacker is an agent, code that an agent wrote, or something outside the machine, so trust in the machine does not cover them. They are listed with the most serious first. **Each has a step by which it must be closed, and until then the feature that opens it stays off.** The deadlines are in the [build guide](../build-guide.md#close-each-gap-before-it-can-hurt). The controls below are part of the design. None is built or tested, so a path stays on this list until a test shows its control works.
+Eight paths have no working control today. In each, the attacker is an agent, code that an agent wrote, or something outside the machine, so trust in the machine does not cover them. They are listed with the most serious first. **Each has a deadline: a step of the guide, or the first use of a feature. Until its test has passed, that feature stays off.** The deadlines are in the [build guide](../build-guide.md#close-each-gap-before-it-can-hurt). The controls below are part of the design. None is built or tested, so a path stays on this list until a test shows its control works.
 
 | Path | Designed control | What it costs | How to test it |
 | --- | --- | --- | --- |
@@ -340,10 +340,19 @@ A hostile program in the operator’s own account can do what the operator can d
 | It reads the credential of the eval set | K1 | Reveal the golden tasks, so that scores mean nothing | An account of its own for the factory |
 | It takes production credentials | O9 | Release or restart in production | An account of its own, or releases from a place outside the machine |
 
-What limits the damage without defending the machine: each machine has its own merge key and can be shut out, every factory checks new merges at each fetch, and an operator who sees a prompt they did not ask for sets the pause.
+What limits the damage without defending the machine: each machine has its own merge key and can be shut out by a colleague, and every factory checks new merges at each fetch. An operator who sees a prompt they did not ask for sets the pause. **The pause does not hold against someone who captured a key,** because one signature clears it. Then the operator stops the factory by hand and revokes the key from another machine or with the second key.
+
+### An agent that breaks out of its cell
+
+**This is not an accepted risk.** It ends in the same place as the list above, because the control plane and its cells run in the account with the keys. But the attacker is an agent, and agents are not trusted.
+
+- **Containment is then the only barrier.** With the factory in the operator’s own account and a key without a touch, an agent that breaks out can become the operator: it can take the keys, approve a change to the gates and clear the pause.
+- **What is known:** 22 kinds of attempt by a hostile script and two real agents did not get out (C1). Breaking the kernel of a cell was not tried (C2), and a shared kernel is an open path (C3).
+- **What makes it smaller:** a runtime with one kernel per cell, a touch key, and an account of its own for the factory. The first is the least work. **With the factory in the operator’s account and a key without a touch, use a runtime with one kernel per cell.**
+- **What is required anyway:** the escape suite passes in steps 2.2 and 2.4 before any real key exists, and again after each change of the runtime.
 
 **An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started.
 
 ## What rests on guesses
 
-Guesses G25, G76 to G79 and G111 to G115 belong to this chapter. They are in [what is still a guess](../guesses.md), with the prototypes that would settle them.
+Guesses G25, G76 to G79 and G111 to G115 belong to this chapter. They are in [what is still a guess](../guesses.md), with what would settle them, or in the [measurements](../evidence/measurements.md).

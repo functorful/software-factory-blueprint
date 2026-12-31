@@ -46,7 +46,7 @@ Answer these before you compare any product or tool. An agent that helps you mus
 
 | # | Decide | Read | Done when |
 | --- | --- | --- | --- |
-| 1.1 | Which product comes first, and what the factory may change in it | [Labels](design/02-threat-model.md#label-scheme), [risk levels](design/04-intake-and-planning.md#risk-levels) | Each path has a data class, a risk level, and a yes or no for “the factory may change it”. You know what share of the code that leaves |
+| 1.1 | Which product comes first, and what the factory may change in it | [Labels](design/02-threat-model.md#label-scheme), [risk levels](design/04-intake-and-planning.md#risk-levels) | Each path has a data class, a risk level, and a yes or no for “the factory may change it”. The answer is no for whatever runs during a build or a release, such as build scripts, workflow files and installers. You know what share of the code that leaves |
 | 1.2 | The git host and plan | [Repositories](design/03-setup-and-agent-contract.md#git-repositories), [prices](evidence/platform-costs.md) | You know how the host can keep each record apart, and which records are public |
 | 1.3 | Separate repositories or branches for the factory’s records | [Repositories](design/03-setup-and-agent-contract.md#git-repositories) | The layout answers requirements SR1 to SR8, with the eval set in a private repository of its own. **The [separation test](design/03-setup-and-agent-contract.md#the-separation-test) passes on scratch repositories, on the same host and plan**, and a read-only credential can read the host’s rules |
 | 1.4 | The sandbox runtime | [Sandboxes](design/03-setup-and-agent-contract.md#sandboxes). The two that were tried are named under [G15](evidence/measurements.md#containment-and-metering) | Each of the six capabilities is marked “documented”, or “to try” with the step that tries it. Prefer a runtime that gives each cell its own kernel |
@@ -60,11 +60,11 @@ Answer these before you compare any product or tool. An agent that helps you mus
 
 ## Close each gap before it can hurt
 
-Eight attack paths have no working control. **Each one gets a step by which a test must show that its control works. Until then, the feature that opens the path stays off.** The deadline is the last step before the path can do harm. K1 and S3 are not in the table: they need a hostile program on your trusted machine, so they are [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) and block nothing.
+Eight attack paths have no working control. **Each one gets a deadline by which a test must show that its control works. Until then, the feature that opens the path stays off.** The deadline is the last moment before the path can do harm. B5, C3, K6 and K7 have a numbered step. B10, C8 and C9 wait for a feature that this guide does not build, and Q10 is never opened. K1 and S3 are not in the table: they need a hostile program on your trusted machine, so they are [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) and block nothing. [An agent that breaks out of its cell](design/02-threat-model.md#an-agent-that-breaks-out-of-its-cell) is not covered by that.
 
 | Path | What can happen | Close it before | The test that closes it | If it fails or has not run |
 | --- | --- | --- | --- | --- |
-| B5 | A change passes every gate and also does something hostile | Setup step 12, the first real merge | P24: the [capability check](design/05-gates-and-learning.md#the-gate-layers) flags the hostile builds and few honest changes, with cases in your product’s language | Merge documentation only (R0) |
+| B5 | A change passes every gate and also does something hostile | Setup step 12, the first real merge | Step 2.13, prepared by P24: the [capability check](design/05-gates-and-learning.md#the-gate-layers) flags the hostile builds and few honest changes, with cases in your product’s language | Merge documentation only (R0) |
 | C3 | An agent breaks a shared kernel and reaches the gate cells | The end of step 2.4, when gate cells exist | P1’s escape suite, run from an agent cell against the gate cells. A runtime with one kernel per cell needs this test too | Run no real agent in a cell |
 | K6 | Someone switches the git host’s rules off | The end of step 2.8 | Remove a rule on a scratch repository. The factory must notice and refuse to merge. Step 1.3 already checks that a read-only credential can see the rules | No merge to a real product |
 | B10 | A release build reaches the signing key | The first release that the factory builds itself | A build script that looks for keys and for the network finds neither | The factory signs no release. The product’s own pipeline goes on, with [its build and its right to publish in separate jobs](design/09-operations-kit.md#a-product-that-already-releases-by-itself) |
@@ -97,7 +97,7 @@ Build in this order. Containment comes first because everything after it runs un
 | 2.10 | **Intake:** schemas, form check, the ten questions, signing page, plans from fixed patterns | [4](design/04-intake-and-planning.md) | A broken spec is refused with a list of what is missing. A spec with an unanswered proposed clause cannot be signed. A signed one becomes tasks |
 | 2.11 | **Reviewer agent session** for changes to protected tests, and for builds from risk level R1 up | [5](design/05-gates-and-learning.md) | No verdict (crash, timeout, refusal or broken form) blocks the merge. Code in its cell cannot reach the gateway or give a verdict. A [first calibration set](design/05-gates-and-learning.md#calibration-keeps-the-reviewer-agent-honest) that you write passes the product’s limits, with the model that will review. Record every verdict. Uses the temporary key |
 | 2.12 | **Test configuration:** the same release with outside connections swapped | [10](design/10-testing-the-factory.md) | One command runs all attacks and all honest changes, on a [small reference product](design/10-testing-the-factory.md#the-reference-product) that you write. It refuses to start if any repository is a real one |
-| 2.13 | **Capability check:** a script that lists what a change newly uses | [5](design/05-gates-and-learning.md#the-gate-layers) | Each hostile build in your product’s language is flagged, and at most 10% of the right changes are (B5). A flagged change goes to R3, so it stops until R3 work is allowed |
+| 2.13 | **Capability check:** a script that lists what a change newly uses | [5](design/05-gates-and-learning.md#the-gate-layers) | It has run on hostile builds and right changes in your product’s language, and both counts are recorded. **B5 is closed if** every hostile build is flagged and at most 10% of the right changes are. If not, you may go on, and step 12 of Part 3 merges documentation only. A flagged change goes to R3, so it stops until R3 work is allowed |
 
 ### The temporary provider key
 
@@ -146,6 +146,7 @@ The factory can merge its first change without these. [After the first merge](#a
 | Inspection at the gateway | Containment holds without it | [7](design/07-egress-gateway.md) |
 | Operations kit and delivery | **The product ships the way it does today.** If its pipeline releases or deploys by itself, it goes on doing so. A person ships only a product that has no automation yet, and only until this is built | [9](design/09-operations-kit.md#a-product-that-already-releases-by-itself) |
 | Release build cell without keys | Do not sign releases from the factory (B10) | [2](design/02-threat-model.md) |
+| Comparing a new machine’s confirmation state with a second operator’s, or with a signed checkpoint kept elsewhere | One operator on one machine. Build it before a second or a reset machine joins (K7) | [5](design/05-gates-and-learning.md#verifying-requests-built-by-older-code) |
 | Golden tasks | Keep every try from the first day. They become the honest work corpus | [10](design/10-testing-the-factory.md) |
 | Learning loop | Change the factory by hand, through a confirmed release | [5](design/05-gates-and-learning.md) |
 
@@ -157,7 +158,7 @@ These thirteen steps create the real factory from the components. Each ends with
 
 | # | Step | Passed when |
 | --- | --- | --- |
-| 1 | Settle what is still owed | C3 and K6 are closed, and P24 has run (B5). The temporary provider key is deleted and refused. Every check that a decision record owes by now is done. The host, plan and layout are still those of the separation test in 1.3; if not, it is repeated |
+| 1 | Settle what is still owed | C3 and K6 are closed. The result of step 2.13 says whether B5 is closed. The temporary provider key is deleted and refused. Every check that a decision record owes by now is done. The host, plan and layout are still those of the separation test in 1.3; if not, it is repeated |
 | 2 | Create the places for the eight records, with their protections and a spending cap for workflows | SR2, SR3, SR7 and SR8 are each tried and hold. An unsigned push to the product branch is refused. The other four need the factory’s own checks and come in step 7 |
 | 3 | Install the sandbox runtime | A cell starts, stops from outside, and its image builds to the same digest twice |
 | 4 | Install the host firewall rule | A scan from a test cell reaches the factory’s ports and nothing else |
@@ -169,12 +170,12 @@ These thirteen steps create the real factory from the components. Each ends with
 | 10 | Admit the first coding agent, with each model it will use | All 13 tests of the conformance kit pass on this runtime. A second reader has checked its decision record, if the agent that wrote it comes from the same vendor |
 | 11 | Turn on the routines | A run by hand writes one note, and a factory reads it. No routine reads documents or pages (Q10) |
 | 12 | Send one small spec through. If B5 is still open, it changes documentation only | It is signed, built, gated and merged. If a merge releases the product, that release works too |
-| 13 | Add the second operator | A claim race has one winner, and a request signed on one machine applies on the other. A machine given an old confirmation state refuses it (K7) |
+| 13 | Build the comparison for new machines (K7), then add the second operator | A claim race has one winner, and a request signed on one machine applies on the other. A machine given an old confirmation state refuses it (K7) |
 
 - **Step 5 is where the build agent loses its reach.** From here on it proposes fixes, and an operator confirms each release. P23 tested it with the factory in an account of its own, and nobody has with the factory in yours. So this check is the proof you have. It runs on test keys first: if one of the seven tries succeeds, make no real keys until it is closed.
 - **Step 5 has a limit.** No signature proves that a person was there. A hardware key made without protection signs like a touch key, and the other two kinds sign like any plain key. So check how each key was made before you list it with its kind. For a password manager, repeat the test of two signatures after each update.
 - **Step 6 deserves the most care.** Nothing vouches for the first release except you. Start from a clean checkout at a commit you have reviewed.
-- **Step 8 comes before any real agent runs.** It took about 17 minutes in P20.
+- **Step 8 comes before any agent works for the real factory.** In step 2.11 a real reviewer agent already ran, on test cases and with the temporary key. Step 8 took about 17 minutes in P20.
 - **Before step 12, try your way out of the git host.** Copy all records to another host once and check that a factory can read them there.
 - **An account of its own for the factory is optional.** If you want one, make it before step 3. The check is then that neither your normal account nor the build agent’s can read the factory’s keys or state.
 - **After a restart, repeat step 4.** The firewall rule does not survive one.

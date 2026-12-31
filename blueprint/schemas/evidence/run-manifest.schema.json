@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "Run manifest, draft 1",
- "description": "What ran, and under which conditions. A script checks that the commit exists with that tree, that it was clean at the start and before signing, and that the signature is good.",
+ "description": "What ran, and under which conditions. A script checks that the commit exists with that tree, that it was clean at the start and before signing, that the run ended after it started, and that the signature is good.",
  "type": "object",
  "additionalProperties": false,
  "properties": {
@@ -40,8 +40,8 @@
      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
     },
     "clean": {
-     "type": "boolean",
-     "description": "The signer refuses to sign false, and the verifier refuses to accept it"
+     "const": true,
+     "description": "A run from uncommitted code gets no manifest"
     }
    },
    "required": [
@@ -269,7 +269,7 @@
     "purpose",
     "value"
    ],
-   "description": "Made with the machine's evidence key over the file's hash without this field"
+   "description": "Made with the machine's evidence key over the hash of the file without this field, as 64 hexadecimal characters"
   }
  },
  "required": [

@@ -18,7 +18,8 @@
   },
   "hash": {
    "type": "string",
-   "pattern": "^[0-9a-f]{64}$"
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "Hash of the last entry, copied from it"
   },
   "signature": {
    "type": "object",
@@ -42,7 +43,7 @@
     "purpose",
     "value"
    ],
-   "description": "Made with the machine's evidence key over the file's hash without this field"
+   "description": "Made with the machine's evidence key over the hash of the file without this field, as 64 hexadecimal characters"
   }
  },
  "required": [

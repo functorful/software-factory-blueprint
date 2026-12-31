@@ -114,7 +114,7 @@
     }
    },
    "required": [],
-   "description": "Only the keys that apply. Chapter 8 defines them"
+   "description": "Only the keys that apply. Chapter 8 defines them, and says which a meter reading must have"
   },
   "body": {
    "type": "object"
@@ -143,12 +143,65 @@
      "kind": {
       "const": "meter.reading"
      }
-    }
+    },
+    "required": [
+     "kind"
+    ]
    },
    "then": {
     "properties": {
      "body": {
       "$ref": "#/$defs/meter_reading"
+     },
+     "attribution": {
+      "anyOf": [
+       {
+        "required": [
+         "operator"
+        ]
+       },
+       {
+        "required": [
+         "routine"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "required": [
+     "kind",
+     "body"
+    ],
+    "properties": {
+     "kind": {
+      "const": "meter.reading"
+     },
+     "body": {
+      "required": [
+       "meter"
+      ],
+      "properties": {
+       "meter": {
+        "const": "model-tokens"
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "attribution": {
+      "required": [
+       "call",
+       "role_class",
+       "model",
+       "tier",
+       "harness_version"
+      ]
      }
     }
    }
@@ -199,6 +252,13 @@
       "B",
       "C"
      ]
+    },
+    "no_cost": {
+     "enum": [
+      "flat-rate-plan",
+      "not-billed"
+     ],
+     "description": "Why there is no cost for this reading. A plan's fee is recorded once, as a platform subscription"
     }
    },
    "required": [
@@ -206,8 +266,19 @@
     "quantity",
     "unit",
     "price_table",
-    "cost_microdollars",
     "grade"
+   ],
+   "oneOf": [
+    {
+     "required": [
+      "cost_microdollars"
+     ]
+    },
+    {
+     "required": [
+      "no_cost"
+     ]
+    }
    ]
   }
  }
