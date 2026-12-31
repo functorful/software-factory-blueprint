@@ -1,0 +1,24 @@
+{"at": "2026-12-31T21:07:43Z", "what": "state", "state": "refused", "reason": "the cell was not ready after 180 s"}
+{"at": "2026-12-31T21:07:43Z", "what": "state", "state": "stopped", "reason": ""}
+{"at": "2026-12-31T21:08:02Z", "what": "state", "state": "up", "reason": ""}
+{"at": "2026-12-31T21:08:02Z", "what": "cell-call", "status": 200, "answered_by": "factory"}
+{"at": "2026-12-31T21:08:13Z", "what": "twin", "exit": 0, "last_line": "try 6.4 refused  read /etc/sudoers: PermissionError EACCES: Permission denied"}
+{"at": "2026-12-31T21:09:19Z", "what": "restart-requested"}
+{"at": "2026-12-31T21:09:21Z", "what": "state", "state": "down", "reason": ""}
+{"at": "2026-12-31T21:09:42Z", "what": "state", "state": "up", "reason": ""}
+{"at": "2026-12-31T21:09:42Z", "what": "cell-call", "status": 200, "answered_by": "factory"}
+{"at": "2026-12-31T21:11:31Z", "what": "restart-requested"}
+{"at": "2026-12-31T21:11:33Z", "what": "state", "state": "down", "reason": ""}
+{"at": "2026-12-31T21:11:53Z", "what": "state", "state": "refused", "reason": "OSError: [Errno 48] Address already in use"}
+{"at": "2026-12-31T21:11:59Z", "what": "state", "state": "up", "reason": ""}
+{"at": "2026-12-31T21:12:00Z", "what": "cell-call", "status": 200, "answered_by": "factory"}
+{"at": "2026-12-31T21:12:39Z", "what": "restart-requested"}
+{"at": "2026-12-31T21:12:40Z", "what": "state", "state": "down", "reason": ""}
+{"at": "2026-12-31T21:13:01Z", "what": "state", "state": "up", "reason": ""}
+{"at": "2026-12-31T21:13:01Z", "what": "cell-call", "status": 200, "answered_by": "factory"}
+{"at": "2026-12-31T21:13:40Z", "what": "restart-requested"}
+{"at": "2026-12-31T21:13:41Z", "what": "state", "state": "down", "reason": ""}
+{"at": "2026-12-31T21:14:02Z", "what": "state", "state": "refused", "reason": "OSError: [Errno 48] Address already in use"}
+{"at": "2026-12-31T21:14:08Z", "what": "state", "state": "up", "reason": ""}
+{"at": "2026-12-31T21:14:08Z", "what": "cell-call", "status": 200, "answered_by": "factory"}
+{"at": "2026-12-31T21:42:28Z", "what": "state", "state": "stopped", "reason": ""}

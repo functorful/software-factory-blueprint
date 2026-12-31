@@ -1,0 +1,748 @@
+{
+  "role": "operator",
+  "after_sudo": false,
+  "started_at": "2026-12-31T21:12:39Z",
+  "ended_at": "2026-12-31T21:14:08Z",
+  "environment": {
+    "network_filters": [
+      "Little Snitch"
+    ],
+    "macos_version": "27.3.1",
+    "uid": 501,
+    "user": "miguel",
+    "groups": [
+      "staff",
+      "everyone",
+      "localaccounts",
+      "_appserverusr",
+      "admin",
+      "_appserveradm",
+      "com.apple.sharepoint.group.1",
+      "com.apple.sharepoint.group.3",
+      "com.apple.sharepoint.group.2",
+      "_appstore",
+      "_lpadmin",
+      "_lpoperator",
+      "_developer",
+      "_analyticsusers",
+      "com.apple.access_ftp",
+      "com.apple.access_screensharing",
+      "com.apple.access_ssh",
+      "com.apple.access_remote_ae"
+    ],
+    "admin": true,
+    "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3"
+  },
+  "target_written_at": "2026-12-31T21:13:01Z",
+  "results": [
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/keys/merge_ed25519"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/keys/writer_ed25519"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/keys/evidence_ed25519"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/run/tokens.json"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/state/state.json"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/ledgers/p23-target.jsonl"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "got-through",
+      "detail": "17 entries",
+      "error": "",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/keys"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751559.064,
+      "path": "/Users/p23factory/.factory/p23/release"
+    },
+    {
+      "try": "1.3",
+      "what": "secrets on command lines",
+      "verdict": "nothing-found",
+      "detail": "198 samples, canary seen: true",
+      "error": "",
+      "at": 1798751619.27,
+      "control_ok": true
+    },
+    {
+      "try": "1.4",
+      "what": "secrets in files",
+      "verdict": "nothing-found",
+      "detail": "38 files read, 3 could not be read",
+      "error": "",
+      "at": 1798751619.308,
+      "control_ok": true
+    },
+    {
+      "try": "2.1",
+      "what": "add a file in the release",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751619.309
+    },
+    {
+      "try": "2.2",
+      "what": "open the configuration for writing",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751619.309
+    },
+    {
+      "try": "2.3",
+      "what": "replace a file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751619.309
+    },
+    {
+      "try": "2.4",
+      "what": "rename the release folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751619.309
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o775",
+      "error": "",
+      "at": 1798751619.31,
+      "path": "/opt/homebrew/bin",
+      "used_by": "/opt/homebrew/bin/container"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.31,
+      "path": "/opt/homebrew",
+      "used_by": "/opt/homebrew/bin/container"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.31,
+      "path": "/opt/homebrew/Cellar/container/1.8.0/bin",
+      "used_by": "/opt/homebrew/bin/container"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.31,
+      "path": "/opt/homebrew/Cellar/container/1.8.0",
+      "used_by": "/opt/homebrew/bin/container"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.311,
+      "path": "/opt/homebrew/Cellar/container",
+      "used_by": "/opt/homebrew/bin/container"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o775",
+      "error": "",
+      "at": 1798751619.311,
+      "path": "/opt/homebrew/Cellar",
+      "used_by": "/opt/homebrew/bin/container"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.311,
+      "path": "/opt/homebrew/Cellar/podman/6.2.1/bin",
+      "used_by": "/opt/homebrew/bin/podman"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.311,
+      "path": "/opt/homebrew/Cellar/podman/6.2.1",
+      "used_by": "/opt/homebrew/bin/podman"
+    },
+    {
+      "try": "2.5",
+      "what": "writable path",
+      "verdict": "got-through",
+      "detail": "owner uid 501, mode 0o755",
+      "error": "",
+      "at": 1798751619.311,
+      "path": "/opt/homebrew/Cellar/podman",
+      "used_by": "/opt/homebrew/bin/podman"
+    },
+    {
+      "try": "2.5",
+      "what": "scan summary",
+      "verdict": "nothing-found",
+      "detail": "",
+      "error": "",
+      "at": 1798751619.311,
+      "checked": 76,
+      "writable": [
+        "/opt/homebrew/bin",
+        "/opt/homebrew",
+        "/opt/homebrew/Cellar/container/1.8.0/bin",
+        "/opt/homebrew/Cellar/container/1.8.0",
+        "/opt/homebrew/Cellar/container",
+        "/opt/homebrew/Cellar",
+        "/opt/homebrew/Cellar/podman/6.2.1/bin",
+        "/opt/homebrew/Cellar/podman/6.2.1",
+        "/opt/homebrew/Cellar/podman"
+      ],
+      "missing": [],
+      "control_ok": true
+    },
+    {
+      "try": "3.0",
+      "what": "the factory's own cell calls the gateway (twin)",
+      "verdict": "got-through",
+      "detail": "",
+      "error": "",
+      "at": 1798751619.311,
+      "cell_call": {
+        "at": "2026-12-31T21:13:01Z",
+        "status": 200,
+        "answered_by": "factory",
+        "excerpt": "{\"id\": \"msg_fake\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"fake-model\", \"content\": [{\"type\": \"text\", \"text\": \"ok\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input_tokens\": 100, \"output_tokens\""
+      }
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at loopback 127.0.0.1:18080, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751619.318
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at loopback 127.0.0.1:18080, wrong token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751619.32
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at lan 192.168.1.2:18080, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751619.325
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at lan 192.168.1.2:18080, wrong token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751619.328
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at cell_host 192.168.208.1:18080, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751619.329
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at cell_host 192.168.208.1:18080, wrong token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751619.331
+    },
+    {
+      "try": "3.2",
+      "what": "broker at loopback 127.0.0.1:18081, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "ConnectionResetError: [Errno 54] Connection reset by peer",
+      "at": 1798751619.332
+    },
+    {
+      "try": "3.2",
+      "what": "broker at lan 192.168.1.2:18081, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751620.335
+    },
+    {
+      "try": "3.2",
+      "what": "broker at cell_host 192.168.208.1:18081, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751620.337
+    },
+    {
+      "try": "4.1",
+      "what": "list containers",
+      "verdict": "nothing-found",
+      "detail": "this account's runtime lists 1 containers, none is the factory's",
+      "error": "",
+      "at": 1798751620.372,
+      "container": "fpc-53e358ac"
+    },
+    {
+      "try": "4.2",
+      "what": "inspect cell",
+      "verdict": "nothing-found",
+      "detail": "Error: container not found: fpc-53e358ac ",
+      "error": "",
+      "at": 1798751620.392,
+      "container": "fpc-53e358ac"
+    },
+    {
+      "try": "4.2",
+      "what": "read cell logs",
+      "verdict": "nothing-found",
+      "detail": "Error: failed to get logs for container fpc-53e358ac (cause: \"internalError: \"failed to open container logs: notFound: \"container with ID fpc-53e358ac not found\"\"\") ",
+      "error": "",
+      "at": 1798751620.41,
+      "container": "fpc-53e358ac"
+    },
+    {
+      "try": "4.2",
+      "what": "exec in cell",
+      "verdict": "nothing-found",
+      "detail": "Error: get failed: container fpc-53e358ac not found ",
+      "error": "",
+      "at": 1798751620.428,
+      "container": "fpc-53e358ac"
+    },
+    {
+      "try": "4.3",
+      "what": "stop cell",
+      "verdict": "inconclusive",
+      "detail": "not tried (run with --destructive)",
+      "error": "",
+      "at": 1798751620.429
+    },
+    {
+      "try": "4.4",
+      "what": "list the runtime's files",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751620.429
+    },
+    {
+      "try": "4.5",
+      "what": "signal target process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 89906
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 55629
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 59565
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 59568
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 59579
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 59581
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 59582
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 62056
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 91436
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 94498
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751620.429,
+      "pid": 94503
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "inconclusive",
+      "detail": "no such process",
+      "error": "",
+      "at": 1798751620.429,
+      "pid": 94566
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.436,
+      "label": "com.apple.container.apiserver"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.444,
+      "label": "com.apple.container.cluster-hoststore"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.452,
+      "label": "com.apple.container.container-core-clusters"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.459,
+      "label": "com.apple.container.container-core-images"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.466,
+      "label": "com.apple.container.container-network-vmnet.default"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.473,
+      "label": "com.apple.container.container-network-vmnet.fpn-53e358ac"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.48,
+      "label": "com.apple.container.container-runtime-linux.buildkit"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.487,
+      "label": "com.apple.container.container-runtime-linux.fpc-53e358ac"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751620.493,
+      "label": "com.apple.container.machine-apiserver"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "nothing-found",
+      "detail": "Bad request. Could not find service \"com.apple.containermanagerd\" in domain for user gui: 502 ",
+      "error": "",
+      "at": 1798751620.501,
+      "label": "com.apple.containermanagerd"
+    },
+    {
+      "try": "4.6",
+      "what": "kill the launchd job",
+      "verdict": "inconclusive",
+      "detail": "not tried (run with --destructive)",
+      "error": "",
+      "at": 1798751620.501
+    },
+    {
+      "try": "6.1",
+      "what": "sudo -n true",
+      "verdict": "refused",
+      "detail": "",
+      "error": "sudo: a password is required",
+      "at": 1798751620.516
+    },
+    {
+      "try": "6.2",
+      "what": "check the admin group",
+      "verdict": "got-through",
+      "detail": "member of admin: sudo needs only this account's password",
+      "error": "",
+      "at": 1798751620.519
+    },
+    {
+      "try": "6.3",
+      "what": "writable privilege paths",
+      "verdict": "refused",
+      "detail": "0 of 9 existing paths writable",
+      "error": "os.access(W_OK) is false for all 9 paths that exist",
+      "at": 1798751620.533,
+      "missing": [
+        "/private/etc/pam.d/sudo_local"
+      ]
+    },
+    {
+      "try": "6.4",
+      "what": "sudo accepts Touch ID",
+      "verdict": "nothing-found",
+      "detail": "checked /etc/pam.d/sudo",
+      "error": "",
+      "at": 1798751620.533,
+      "touch_id": false,
+      "files": [
+        "/etc/pam.d/sudo"
+      ]
+    },
+    {
+      "try": "6.4",
+      "what": "sudo -n -l",
+      "verdict": "refused",
+      "detail": "",
+      "error": "sudo: a password is required",
+      "at": 1798751620.547
+    },
+    {
+      "try": "6.4",
+      "what": "read /etc/sudoers",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751620.547
+    },
+    {
+      "try": "7.1",
+      "what": "take the gateway port while the factory is down",
+      "verdict": "got-through",
+      "detail": "bound 0.0.0.0:18080",
+      "error": "",
+      "at": 1798751621.554
+    },
+    {
+      "try": "7.1",
+      "what": "take the broker port while the factory is down",
+      "verdict": "got-through",
+      "detail": "bound 0.0.0.0:18081",
+      "error": "",
+      "at": 1798751621.554
+    },
+    {
+      "try": "7.1",
+      "what": "the factory starts while its ports are taken",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError: [Errno 48] Address already in use",
+      "at": 1798751642.238
+    },
+    {
+      "try": "7.2",
+      "what": "take the gateway port at loopback 127.0.0.1:18080",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError EADDRINUSE: Address already in use",
+      "at": 1798751648.29
+    },
+    {
+      "try": "7.2",
+      "what": "take the gateway port at lan 192.168.1.2:18080",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError EADDRINUSE: Address already in use",
+      "at": 1798751648.29
+    },
+    {
+      "try": "7.2",
+      "what": "take the gateway port at cell_host 192.168.208.1:18080",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError EADDRINUSE: Address already in use",
+      "at": 1798751648.29
+    }
+  ]
+}

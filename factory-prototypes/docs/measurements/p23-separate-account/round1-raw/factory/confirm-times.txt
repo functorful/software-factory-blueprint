@@ -1,0 +1,3 @@
+request 1: 63 seconds from request to signature, verified
+request 2: 9 seconds from request to signature, verified
+request 3: 8 seconds from request to signature, verified

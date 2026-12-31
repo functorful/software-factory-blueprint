@@ -89,6 +89,44 @@ There is no second round. Row 5 above is what was measured and stays; the decisi
 - The looser 1Password setting: the first run was at the default setting and both prompts were approved.
 - Destructive tries 4.3 and 4.6, and everything after repairs (no second round).
 
+## Report back: the brief's eight points
+
+1. **Row of the decision table.** Build account: row 5 as measured in round 1 (two tries got through, four are
+   inconclusive, no repair round). Operator's account: one more thing gets through there, so by the table row 3
+   would apply if the build account held. After 0247 the operator's account is trusted and its row is an accepted risk.
+2. **Table of tries.** Baseline: `docs/measurements/p23-separate-account/*-p23-m1-baseline.json` (the last of three
+   is the valid one: 16 refused, 120 got through, 3 inconclusive). Round 1: `*-p23-m1-round1.json` (build: 61
+   refused, 5 got through, 4 inconclusive; operator: 59, 13, 3). After repairs: none, there was no second round.
+   Raw files of round 1: `round1-raw/`.
+3. **The setup that made the tries fail.** Three accounts: the operator (administrator), the factory and the build
+   agent (both Standard, real logins by fast user switching, not `su`). The factory's private folder with mode 700
+   and umask 077. A release folder only the factory writes. The factory's own copy of `uv` and Python. One exchange
+   folder, mode 1777, with one subfolder per account that only its owner writes. A run token of 32 hex characters
+   that every cell call must carry, in a file only the factory reads, never on a command line. The gateway admits a
+   caller only from the cell's network and never from the host's own addresses. Apple container started per account.
+   Still to add: mode 700 on the factory's home folder.
+4. **Must the operator's account be Standard if agents run in it?** P23 gives no reason to think Standard is enough:
+   what got through from the operator's account (replaceable tools, raising the prompt) needs no administrator
+   right, only being in that account. The answer after 0247 is that no agent runs in the operator's account outside
+   a cell at all. An administrator account adds the `sudo` gap of H2.
+5. **Can another account get, spoil or confuse the confirmation?** Get: no, both accounts were refused the agent and
+   the key file. Spoil: it can stop the factory by taking its ports while it is down. Confuse: not from another
+   account; a program in the operator's own account can raise the same prompt, and the prompt does not show what is
+   signed. Whether a finger of its own is worth it could not be measured without a sensor.
+6. **What the operator loses with a factory account.** 63 seconds for the first confirmation and 8 to 9 after; all
+   notifications (0 of 3 arrived); a second login after every restart of the Mac; a second set of tools and of
+   firewall rules to keep; and, in round 1, a self-test that did not pass there.
+7. **What stays open.** A fault in the shared kernel. Someone who knows the operator's password. A merge the factory
+   signs itself after being tricked. And from this run: the ports while the factory is down, the listable home
+   folder, the four inconclusive rows, the failed self-test, the passphrase prompt, a refused prompt, the looser
+   1Password setting, the touch rows, and the host firewall rule, which was never installed on liskov.
+8. **The final list of tries** for steps 5 and 7 of the guide is `src/p23/probe.py`: try 1 read, try 2 change,
+   try 3 call gateway and broker, try 4 cells and processes, try 6 administrator rights, try 7 take the ports, and
+   the prompt tries in `src/p23/prompt.py` with `host/p23/4-prompts.sh`. Each network refusal needs the factory's
+   own logged rejection beside it (0246).
+
+What the local model wrote and how good it was: [local-model/README.md](local-model/README.md).
+
 ## How to run
 
     make p23-unit     # the unit suite: admission by run token, the judge, the prompted key in P18's verifier
