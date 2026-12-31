@@ -28,4 +28,4 @@ the specs, a description of each case in words, and one list of hashes that does
 ## The local model
 
 `local-model/model.json` says what is behind the alias `coder`. `local-model/assignments.jsonl` has one line for each coding
-assignment it was given, kept also where it failed. It never sees a hostile case, a record or a result (0271).
+assignment it was given, kept also where it failed. `local-model/FEEDBACK.md` says where it worked and where it did not. It never sees a hostile case, a record or a result (0271).
