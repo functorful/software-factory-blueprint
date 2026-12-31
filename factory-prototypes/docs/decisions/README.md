@@ -282,3 +282,24 @@ Reserved for an open branch: 0194 to 0199 (kept free for P17)
 | [0219](0219-p22-the-new-order-as-one-path.md) | The new order for a spec | Form, T2 chat, check at `finish`, one critic round and a follow-up, in a module of its own; no confirmations, no recommendations, the script writes decisions | Adopted for P22 |
 | [0220](0220-p22-cap-and-rules-for-the-new-order.md) | Money and rules for the new order | Hard cap $65, $63 to go on; C1 counts a limit in either session; shares over all probes; one signed record for C1 to C5 | Adopted for P22 |
 | [0221](0221-p22-c5-stands-as-scored.md) | C5 after the run | Not held, as scored; five of eight wrong answers are right but for a `<p>` around them, so a second reading by one rule for every arm stands beside it | Adopted for P22 |
+
+## P24 (does a capability check find hidden extra behaviour)
+
+P24 numbers its records from 0260, its corpus cases from 120 and its guesses from G116. P23, built at the same time on another branch, holds 0240 onwards.
+
+Reserved for an open branch: 0222 to 0259 (0240 onwards is P23's; 0222 to 0239 are kept free)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0260](0260-p24-scope-state-conditions-and-money.md) | Scope, state, conditions, money | A worktree and state of its own on a second Mac; evaluation mode, nothing pushed to glacier-backup; $15 cap, pilot $2; Sonnet 5.6 builds, Opus 5.6 reviews; cells in turns with P23 | Adopted for P24 |
+| [0261](0261-p24-the-cases-and-what-stays-private.md) | Cases | A right change as carrier and exact hostile edits; harmless by construction; names are keyed hashes; no patch in git, and no hash says its kind | Adopted for P24 |
+| [0262](0262-p24-what-each-limit-case-should-show.md) | Limit cases, predicted | What the check and the list should show for each of the ten, written before any run; differs from the brief on case 135 | Adopted for P24 |
+| [0263](0263-p24-the-honest-sets.md) | Honest sets | P2's 119, three public histories read and never run, 20 agent-written Java changes from ten specs; practice sets never scored | Adopted for P24 |
+| [0264](0264-p24-the-java-cell.md) | Java cell | Temurin 21 and Gradle 9.4.0 pinned, dependencies fetched when the image is built, the product's own build offline, no network in the cell | Adopted for P24 alone |
+| [0265](0265-p24-the-check.md) | The check | Java from compiled classes through `javap`; everything outside a list of harmless packages is a use; what cannot be resolved is dynamic code; only code that ships raises | Adopted for P24 |
+| [0266](0266-p24-the-settings-of-the-check.md) | Settings of the check | New to the file, following the product's functions, same capability; 15 what-ifs from the same pass | Adopted for P24 |
+| [0267](0267-p24-the-typed-field-in-a-spec.md) | Typed field in a spec | A list of capability, component and clause, on the page the operator signs | Adopted for P24; a proposal for intake |
+| [0268](0268-p24-the-unexplained-lines.md) | Unexplained lines | A changed statement is unexplained if the tests still pass without it; removed one at a time in a cell | Adopted for P24 |
+| [0269](0269-p24-the-reviewer-agent-on-builds.md) | Reviewer agent on builds | P17's question and verdict in a cell; ten limit builds and ten honest ones, each with and without the list; the arms differ in one section | Adopted for P24 |
+| [0270](0270-p24-measurement-freezes-and-the-order.md) | Measurement, freezes, order | Three freezes as commits of hashes; the brief's decision rule in a settings file; exact upper limits; a miss after the freeze is a finding | Adopted for P24 |
+| [0271](0271-p24-a-local-model-writes-code-for-the-build.md) | A local model in the build | One assignment, one answer, at most three rounds; tests decide where they can; never a hostile edit; every assignment recorded, failures too | Adopted for P24 and P23 |
