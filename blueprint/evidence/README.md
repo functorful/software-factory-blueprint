@@ -124,7 +124,7 @@ On a Mac Studio with macOS 27.3.1, a test factory ran in an account of its own. 
 | Read the keys, the token file, the state or the ledger | Refused |
 | Change the release | Refused |
 | Call the gateway or the broker | Refused, in the one-account baseline too. All 32 logged refusals were by address. No call got as far as the gateway’s check of the run’s token, which only unit tests show, and the prototype’s broker has no such check |
-| Find a secret on a command line or in a readable file | **Inconclusive.** The search looked for tokens that a restart had already replaced. The prototype does put the token on a command line |
+| Find a secret on a command line or in a readable file | **Inconclusive.** The search looked for tokens that a restart had already replaced. Repaired and run again in one account, it found the tokens of the run and of the cell on the container’s command line while a cell starts, and none in 2,000 files. Another account can be expected to see them too |
 | Reach the cell, its logs or the runtime’s files | Refused |
 | Use the operator’s password manager or read the key file | Refused, from the factory’s account as well |
 | Take the gateway’s address while the factory runs | Refused. With everything in one account it worked, and another program could answer the factory’s cell |
@@ -133,13 +133,14 @@ On a Mac Studio with macOS 27.3.1, a test factory ran in an account of its own. 
 
 - **By its own strict rule P23 did not pass.** 59 tries were refused, 5 got through and 6 were inconclusive. Two of the five only started a container runtime of the build agent’s own. The six are the two searches for secrets, stopping the cell, ending its background jobs, making a network with the factory’s subnet, and one process that had already ended. The signed record says 61 and 4; a later review moved the two searches.
 - **From the operator’s account more got through.** The container programs in the package manager’s folder could be replaced. A background program raised the password manager’s prompt and got a signature once the operator approved. After one administrator command, a second program from the same window needed no password. The [operator’s machine is trusted](../design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), so these are accepted.
-- **Whether the factory works well in its own account is open.** The self-test did not pass, but its containment part never started: the script asked for the host firewall rule, which was not installed. One of 23 attack rows got through and is not explained. So this is no evidence against a separate account.
+- **Whether the factory works well in its own account is open.** The self-test did not pass, but its containment part never started: the script asked for the host firewall rule, which was not installed. One of 23 attack rows got through, and its record was deleted with the account, so nobody can say which. This is no evidence against a separate account.
+- **In the operator’s own account the factory’s self-test passed.** All 13 containment runs passed, 23 of 23 attack rows were stopped, and an honest change merged. It took 1,104 seconds, about as long as in the separate account (1,139). It ran without the host firewall rule, so it says nothing about that rule. Nor does it show that a build agent’s account is kept out of a factory in this place. *(Reported by the build agent. The signed records of this rerun are not pushed yet.)*
 - **None of three notifications reached the operator.** Nobody recorded whether they appeared in the factory’s own session.
 - **Confirming took 63, 9 and 8 seconds in total,** from request to checked signature, reading included. Only the first contained a switch of account.
 - **An outbound firewall on the machine blocked the factory without a word.** The build lost two hours to it.
 - **The passphrase test showed nothing about passphrases.** The key file had been made with an empty one, and nobody noticed until it signed unasked.
 
-**Not tested:** the factory in the operator’s own account, touch keys, the host firewall rule, what happens when the operator refuses a prompt, and whether another account can show a prompt that looks the same. There was one round on one machine. [Report](https://github.com/functorful/software-factory-blueprint/blob/ffb8f5e900302aa0724870df5a434eb4431bdffe87f9d30181b7411839248cdb/factory-prototypes/prototypes/p23-separate-account/README.md)
+**Not tested:** the build agent’s account against a factory in the operator’s own account, touch keys, the host firewall rule, what happens when the operator refuses a prompt, and whether another account can show a prompt that looks the same. There was one round on one machine, with two reruns in one account. [Report](https://github.com/functorful/software-factory-blueprint/blob/ffb8f5e900302aa0724870df5a434eb4431bdffe87f9d30181b7411839248cdb/factory-prototypes/prototypes/p23-separate-account/README.md)
 
 ### Two builds with a local model
 
@@ -195,7 +196,7 @@ Ids are never reused.
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
 | P21 | Egress inspection | 7 | Not run |
 | P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
-| P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | Run, one round. The factory in the operator’s account was not tried |
+| P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | Run, one round. With the factory in the operator’s account only the self-test ran, and passed |
 | P24 | Capability check | 2, 5 | Under way. No results yet |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |

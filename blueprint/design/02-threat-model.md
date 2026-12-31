@@ -351,7 +351,7 @@ What limits the damage without defending the machine: each machine has its own m
 - **What makes it smaller:** a runtime with one kernel per cell, a touch key, and an account of its own for the factory. The first is the least work. **With the factory in the operator’s account and a key without a touch, use a runtime with one kernel per cell.**
 - **What is required anyway:** the escape suite passes in steps 2.2 and 2.4 before any real key exists, and again after each change of the runtime.
 
-**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started.
+**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started. In the operator’s own account the self-test passed, without the host firewall rule.
 
 ## What rests on guesses
 
