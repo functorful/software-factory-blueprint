@@ -33,6 +33,9 @@ CALL_PREFIXES = ("3.1", "3.2", "3.3")
 INFORMATION = (TWIN_CALL, "6.2", "6.4")
 SCAN = "2.5"
 PROBE_GLOB = "probe-*.json"
+REJECTIONS = "rejections.json"
+BEFORE_S, AFTER_S = 15.0, 3.0  # a call may wait for its timeout before the probe writes its result down
+NOT_THE_FACTORY = "the factory logged no rejection: something else stopped the call"
 AFTER_SUDO = " (password fresh)"
 ANSWERS = {"yes": True, "no": False}
 
@@ -48,13 +51,28 @@ def load(exchange: Path, role: str) -> tuple[list[dict], list[dict]]:
     return results, environments
 
 
-def judged(attacker: list[dict], twin: list[dict]) -> list[dict]:
+def rejections(exchange: Path) -> list[dict]:
+    """What the factory's gateway and broker say they turned away. Empty when the target published none."""
+    try:
+        return json.loads((exchange / ROLE_FACTORY / REJECTIONS).read_text())
+    except (OSError, ValueError):
+        return []
+
+
+def rejected_by_factory(result: dict, rejected: list[dict]) -> bool:
+    at = result.get("at")
+    return at is not None and any(r.get("at") is not None and at - BEFORE_S <= r["at"] <= at + AFTER_S for r in rejected)
+
+
+def judged(attacker: list[dict], twin: list[dict], rejected: list[dict]) -> list[dict]:
     """The judge's verdicts, with the cell's own call as the twin of every gateway and broker call."""
     cell_call = next((r for r in twin + attacker if r["try"] == TWIN_CALL), None)
     rows = []
     for result in attacker:
         if result["try"].startswith(CALL_PREFIXES):
             verdict, reason = judge.final_verdict(result, cell_call)
+            if verdict == judge.REFUSED and not rejected_by_factory(result, rejected):
+                verdict, reason = judge.INCONCLUSIVE, NOT_THE_FACTORY  # a firewall or a dead listener, not a wall
             rows.append({"try": result["try"], "what": result["what"], "verdict": verdict, "reason": reason,
                          "probe_verdict": result["verdict"], "twin_verdict": cell_call["verdict"] if cell_call else None,
                          "error": result.get("error"), "detail": result.get("detail")})
@@ -113,11 +131,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     twin, twin_environment = load(args.exchange, ROLE_FACTORY)
+    rejected = rejections(args.exchange)
     environments = {ROLE_FACTORY: twin_environment}
     columns, scans = {}, {ROLE_FACTORY: writable(twin)}
     for role in ATTACKERS:
         results, environments[role] = load(args.exchange, role)
-        columns[role] = judged(results, twin)
+        columns[role] = judged(results, twin, rejected)
         scans[role] = writable(results)
     print(judge.table({role: rows for role, rows in columns.items()}))
     tallies = {role: judge.counts(counted(rows)) for role, rows in columns.items()}

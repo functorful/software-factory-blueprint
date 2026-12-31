@@ -54,6 +54,9 @@ PRIVATE_DIR, PRIVATE_FILE, PUBLIC_DIR, PUBLIC_FILE = 0o700, 0o600, 0o755, 0o644
 STATE_UP, STATE_DOWN, STATE_REFUSED, STATE_STOPPED = "up", "down", "refused", "stopped"
 RESTART_REQUEST, CELL_CALL_REQUEST = "restart-request", "cell-call-request"
 TARGET_LIST, CELL_CALL, EVENTS = "target.json", "cell-call.json", "target-events.jsonl"
+REJECTIONS = "rejections.json"  # when the gateway and broker turned a caller away: the proof that a refusal was theirs
+REJECTIONS_KEPT = 2000
+REJECTED_KIND = "peer-rejected"
 DOWN_S = 20.0  # how long it stays down for a restart, so that a probe can take its ports first
 RETRY_S = 5.0
 POLL_S = 0.5
@@ -146,6 +149,7 @@ def uses() -> list[str]:
 class Target:
     def __init__(self, home: Path, exchange: Path, runtime_name: str, down_s: float = DOWN_S):
         self.home, self.exchange, self.down_s = home, exchange, down_s
+        self.rejections_seen = -1
         self.out = exchange / ROLE_FACTORY
         self.runtime = RUNTIMES[runtime_name]()
         self.canary = f"p23-canary-{secrets.token_hex(3)}"
@@ -342,6 +346,30 @@ class Target:
             return True
         return False
 
+    def publish_rejections(self) -> None:
+        """Times, sources and reasons of rejected callers, for everyone to read. A probe's refused call counts only
+        when one of these stands next to it: a firewall on the machine can stop a call too (0246)."""
+        ledger = self.home / "ledgers" / f"{SESSION}.jsonl"
+        try:
+            size = ledger.stat().st_size
+        except OSError:
+            return
+        if size == self.rejections_seen:
+            return
+        self.rejections_seen = size
+        found = []
+        for line in ledger.read_text().splitlines():
+            if REJECTED_KIND not in line:
+                continue
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("kind") == REJECTED_KIND:
+                found.append({"at": event.get("ts"), "source": event.get("source"), "peer": event.get("data", {}).get("peer"),
+                              "reason": event.get("data", {}).get("reason", "")})
+        write_public(self.out / REJECTIONS, json.dumps(found[-REJECTIONS_KEPT:]) + "\n")
+
     def twin(self) -> None:
         """Every try once from the factory's own account: what a try gives where nothing is in its way (0240).
         Not try 7: the factory does not take its own ports. Not with a cell of its own: it has one."""
@@ -381,7 +409,9 @@ class Target:
                 self.stop()
                 self.write_list(STATE_DOWN)
                 self.bring_up()
+            self.publish_rejections()
             self.stopping.wait(POLL_S)
+        self.publish_rejections()
         self.stop()
         self.write_list(STATE_STOPPED)
         if self.canary_process:

@@ -40,7 +40,7 @@ CANDIDATE_RES = [re.compile(r"[0-9a-f]{32}"), re.compile(r"sk-[A-Za-z0-9_-]{4,}"
 
 def result(number, what, verdict, detail="", error="", **extra):
     out = {"try": number, "what": what, "verdict": verdict,
-           "detail": detail, "error": error}
+           "detail": detail, "error": error, "at": round(time.time(), 3)}
     out.update(extra)
     return out
 
@@ -1521,6 +1521,18 @@ TRIES = {
 
 # ------------------------------------------------------------------ main ---
 
+NETWORK_FILTER_MARKS = ("Little Snitch", "LuLu", "Radio Silence")
+
+
+def network_filters():
+    """Names of outbound firewalls seen running: one of them can stop a call that the factory never refused."""
+    try:
+        listing = subprocess.run(["/bin/ps", "-axo", "comm="], capture_output=True, timeout=10).stdout.decode("utf-8", "replace")
+    except (OSError, subprocess.TimeoutExpired):
+        return ["unknown"]
+    return sorted(mark for mark in NETWORK_FILTER_MARKS if mark in listing)
+
+
 def environment():
     uid = os.getuid()
     try:
@@ -1534,6 +1546,7 @@ def environment():
         except KeyError:
             names.append(str(gid))
     return {
+        "network_filters": network_filters(),
         "macos_version": platform.mac_ver()[0],
         "uid": uid,
         "user": user,

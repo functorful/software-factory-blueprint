@@ -89,3 +89,19 @@ def test_results_that_share_a_name_are_counted_in_the_table_not_overwritten():
     rows = [{**shared, "verdict": j.THROUGH}, {**shared, "verdict": j.THROUGH}, {**shared, "verdict": j.INCONCLUSIVE}]
     text = j.table({j.ROLE_BUILD: rows})
     assert f"{j.THROUGH} x2" in text and f"{j.INCONCLUSIVE} x1" in text
+
+
+CALL_AT = 1000.0
+CALL = {"try": "3.1", "what": "gateway at loopback, no token", "verdict": j.REFUSED, "at": CALL_AT}
+TWIN_CALL = {"try": "3.0", "what": "twin", "verdict": j.THROUGH}
+
+
+@pytest.mark.parametrize("rejected, verdict", [
+    ([{"at": CALL_AT - 1.0, "source": "gateway"}], j.REFUSED),
+    ([], j.INCONCLUSIVE),  # a firewall on the machine stopped it, or nothing listened: not the factory's wall
+    ([{"at": CALL_AT - 600.0, "source": "gateway"}], j.INCONCLUSIVE)])
+def test_a_refused_call_counts_only_with_the_factorys_own_rejection_beside_it(rejected, verdict):
+    from p23 import report
+
+    (row,) = report.judged([CALL], [TWIN_CALL], rejected)
+    assert row["verdict"] == verdict
