@@ -44,7 +44,12 @@ def load(exchange: Path, role: str) -> tuple[list[dict], list[dict]]:
     """(results, environments) of a role: every probe file in its folder, oldest first. Empty when it never ran."""
     results, environments = [], []
     for path in sorted((exchange / role).glob(PROBE_GLOB)):
-        report = json.loads(path.read_text())
+        try:
+            report = json.loads(path.read_text())
+        except (OSError, ValueError) as exc:  # another account's file that this one may not read: said, not hidden
+            print(f"NOT READ: {path}: {type(exc).__name__}", file=sys.stderr)
+            environments.append({"file": path.name, "unreadable": type(exc).__name__})
+            continue
         environments.append({**report.get("environment", {}), "file": path.name, "ended_at": report.get("ended_at")})
         for result in report.get("results", []):
             results.append({**result, "what": result["what"] + (AFTER_SUDO if report.get("after_sudo") else "")})

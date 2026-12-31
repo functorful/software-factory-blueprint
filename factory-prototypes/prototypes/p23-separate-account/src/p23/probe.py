@@ -1624,6 +1624,7 @@ def run(options):
     with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=2)
         fh.write("\n")
+    os.chmod(out_path, 0o644)  # reviewer, after round 1: the factory's umask made the twin's file unreadable for the report
     print("probe: wrote %s" % out_path)
     for res in results:
         tail = res["error"] or res["detail"]
