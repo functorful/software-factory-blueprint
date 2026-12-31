@@ -126,6 +126,12 @@ def test_a_fact_counts_once_where_it_first_came_out():
     assert combined_report.first_brought_out(logs, order, 2) == {"form": 2, "chat": 1, "follow-up": 0}
 
 
+def test_the_second_reading_forgives_a_paragraph_and_nothing_else():
+    probe = ideas.Probe("P1", "F1", "What does the word become?", "HTML", (), {})
+    read = lambda answer: combined_report.read_again(probe, {"answer": answer, "verdict": scorer.verdict(probe, answer)})["verdict"]  # noqa: E731
+    assert [read(a) for a in ("HTML", "<p>HTML</p>", "<p>HTML5</p>", "<div>HTML</div>")] == [scorer.RECOVERED, scorer.RECOVERED, scorer.WRONG, scorer.WRONG]
+
+
 # -- the whole path on scripted models --------------------------------------------------------------------------------------------
 
 
