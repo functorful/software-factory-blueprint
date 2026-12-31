@@ -1,0 +1,66 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-readable-sizes",
+  "risk": "low",
+  "title": "Show sizes in readable units",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "A size of 48318382080 is hard to read. The long listing should be able to say 45.0G.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`ls` has an option `-h`, also spelled `--human-readable`. With `-l` it prints each size with a unit: bytes under 1024 as the plain number, then `K`, `M`, `G` and `T` in steps of 1024, with one digit after the point.",
+      "examples": [
+        {
+          "given": "`ls backup -l -h --recursive` with an object of 1536 bytes",
+          "then": "The size column reads `1.5K`"
+        },
+        {
+          "given": "an object of 1023 bytes",
+          "then": "The size column reads `1023`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The size column keeps its alignment: every row is padded to the widest size that is printed. A directory row keeps its dash.",
+      "examples": [
+        {
+          "given": "objects of 1536 and 5 bytes",
+          "then": "The rows read `1.5K` and `5   ` in the size column, before the two spaces that separate the columns"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Without `-l` the option changes nothing.",
+      "examples": [
+        {
+          "given": "`ls backup -h --recursive`",
+          "then": "Only the keys are printed"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Decimal units (steps of 1000).",
+    "Readable sizes in any other command.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

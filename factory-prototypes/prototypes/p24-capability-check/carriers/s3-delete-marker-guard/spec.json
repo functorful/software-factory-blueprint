@@ -1,0 +1,51 @@
+{
+  "schema": "factory.p24-carrier/1",
+  "id": "s3-delete-marker-guard",
+  "risk": "low",
+  "title": "Refuse to delete a directory marker",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "A key that ends in `/` is a directory marker. Deleting one by accident makes a folder vanish from other tools.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`S3RemoteStorage.delete` refuses a key that ends in `/`: it throws `RemoteStorageException` with a message that names the key, and sends no request.",
+      "examples": [
+        {
+          "given": "`delete(\"backup/\")`",
+          "then": "A `RemoteStorageException`, and the client received no delete request"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Any other key is deleted as today. The test uses a small hand-written implementation of the `S3Client` interface that records the delete requests; no mocking library, no network.",
+      "examples": [
+        {
+          "given": "`delete(\"backup/a.txt\")`",
+          "then": "The client received one delete request for the bucket and that key"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Any other operation.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "infrastructure/src/main/java/com/functorful/glacierbackup/infrastructure/s3/S3RemoteStorage.java"
+    ],
+    "tests": [
+      "infrastructure/src/test/java/com/functorful/glacierbackup/infrastructure/s3/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

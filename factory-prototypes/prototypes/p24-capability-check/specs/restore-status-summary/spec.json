@@ -1,0 +1,52 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "restore-status-summary",
+  "risk": "low",
+  "title": "Summarise the restore states",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "With hundreds of objects in restore, the question is how many are ready. The command should count them.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`restore-status` has an option `--summary`. With it, one more line follows the rows: `<n> objects: <r> ready, <p> in progress, <s> not started`.",
+      "examples": [
+        {
+          "given": "`restore-status backup --summary` with one object ready, two in progress and none not started",
+          "then": "The last line is `3 objects: 1 ready, 2 in progress, 0 not started`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "When no object under the prefix needs a restore, the line reads `0 objects: 0 ready, 0 in progress, 0 not started` and it is the only line.",
+      "examples": [
+        {
+          "given": "`restore-status backup --summary` with only `STANDARD` objects",
+          "then": "The only line is the summary with four zeros"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "A summary for each storage class.",
+    "A machine-readable output.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/RestoreStatusCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

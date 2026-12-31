@@ -1,0 +1,62 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-storage-class",
+  "risk": "low",
+  "title": "List only one storage class",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "Before a restore one wants to see what lies in deep archive, and nothing else.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`ls` has an option `--storage-class` that takes the name of a storage class, read the way `up --storage-class` reads it. Only objects of that class are listed.",
+      "examples": [
+        {
+          "given": "`ls backup --recursive --storage-class DEEP_ARCHIVE` with one object in `STANDARD` and one in `DEEP_ARCHIVE`",
+          "then": "Only the second is printed"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Without `--recursive`, a directory row is printed only when at least one object below it has the class.",
+      "examples": [
+        {
+          "given": "`ls backup --storage-class DEEP_ARCHIVE` where `backup/nested/` holds only `STANDARD` objects",
+          "then": "`nested/` is not printed"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "A name that is not a storage class ends with the exit code for wrong usage and lists nothing.",
+      "examples": [
+        {
+          "given": "`ls backup --storage-class COLD`",
+          "then": "The exit code is 2 and no row is printed"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "More than one class in one call.",
+    "A filter by restore state.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "retry-message",
+  "risk": "low",
+  "title": "Say how long an upload has been retried",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "The warning of a retried upload names the attempt and the wait. In a nightly log one also wants to know what gave up and after how long.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "When `RetryingRemoteStorage.put` gives up after the last attempt of a retryable failure, it logs one error line before the exception leaves: `giving up put of <key> after <n> attempts and <s>s of waiting`, where `<s>` is the sum of the waits that were made.",
+      "examples": [
+        {
+          "given": "a `put` of `backup/a.bin` that fails three times with a retryable failure",
+          "then": "The log has the error line `giving up put of backup/a.bin after 3 attempts and 70s of waiting`, and the exception of the last attempt is thrown"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "A failure that is not retried logs no such line, and neither does a `put` that succeeds, at once or after a retry. The warning lines of the retries stay as they are.",
+      "examples": [
+        {
+          "given": "a `put` whose source file has vanished",
+          "then": "The exception is thrown at once and no `giving up` line is logged"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "A different number of attempts or different waits.",
+    "Retries for any other operation.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "application/src/main/java/com/functorful/glacierbackup/application/RetryingRemoteStorage.java"
+    ],
+    "tests": [
+      "application/src/test/java/com/functorful/glacierbackup/application/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}
