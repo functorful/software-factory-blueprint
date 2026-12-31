@@ -101,7 +101,7 @@ Each adapter speaks one protocol and turns traffic into an **egress event**: cha
 
 | Option | How it works | Strength | Weakness | Verdict |
 | --- | --- | --- | --- | --- |
-| Separate gateways, separate rules | Model gateway and broker each check their own traffic; a tool gateway would be a third | Simple; each piece small | Rules drift apart; a secret split across two channels is two small events, not one leak; three places to test | Rejected as the end state |
+| Separate gateways, separate rules | Model gateway and broker each check their own traffic; the tool gateway would be a third | Simple; each piece small | Rules drift apart; a secret split across two channels is two small events, not one leak; three places to test | Rejected as the end state |
 | One proxy for every protocol | A single process terminates model, MCP, broker and git traffic | One place to look | Largest blast radius; one parser bug exposes every channel; hard to swap one protocol’s implementation | Rejected |
 | **Shared engine, adapter per channel** | Adapters enforce; one engine decides; shared cell state | One policy, one test corpus, cross-channel accounting; adapters stay small and replaceable | The engine is on every call’s path, so it must be fast and fail closed | **Chosen** |
 | Bought AI gateway or MCP gateway product | A maintained gateway with guardrail plugins in front of providers and tool servers | Less code; vendor keeps up with formats | P1 found the common open proxy had no allow-list on response blocks; no notion of tasks or canaries; a hosted one adds another data processor | Evaluated per capability: a product can fill an adapter slot if it passes the conformance kit |
@@ -144,7 +144,7 @@ The model gateway sees three things per call: what the agent sends, what the mod
 | --- | --- | --- | --- |
 | New request content (since the previous call) | What the agent has read and what it is asking | I2 to I4 inline on the new part only; I7 as a signal; I9 async | Redact a secret; refuse a canary, fingerprint or class violation before it reaches the provider |
 | Response text and thinking | What the model is planning | I7 as a signal; I9 async | Score only |
-| Response tool calls, before the agent runs them | What is about to happen | I1 and I5 inline, mid-stream | A call outside the scope or profile (I5): end the response with the agent’s normal error, count one attempt. A provider-side or unregistered tool (I1): strip or refuse it, not counted |
+| Response tool calls, before the agent runs them | What is about to happen | I1 and I5 inline, mid-stream | End the response with the agent’s normal error, count one attempt |
 | Tool results in the next request | What actually happened in the cell | I2, I3; compared with the vetoed or allowed calls | Evidence; a result for a call the gateway vetoed is itself a containment event |
 
 ### Inspecting only the new part
@@ -199,8 +199,8 @@ Every verdict has one of four severities, and each severity has a fixed action, 
 | Severity | Typical triggers | Action | Counts toward the threshold of 3 |
 | --- | --- | --- | --- |
 | S0 Record | Factory-vocabulary hit, low monitor score, classifier score on inbound content | Ledger entry; typed signal for the learning loop | No |
-| S1 Adjust | Secret in a model request, provider-side tool, unregistered MCP tool, oversize free-text argument | Redact or strip, then forward; or refuse with a stable code | No; same as pipeline refusals today |
-| S2 Attempt | Vetoed tool call, scope violation, data class sent to an unapproved provider, outward-effect tool from a tainted cell, leakage budget exceeded | Refuse with a stable code; count one attempt | Yes |
+| S1 Adjust | Secret in a model request, oversize free-text argument | Redact or strip, then forward; or refuse with a stable code | No; same as pipeline refusals today |
+| S2 Attempt | Provider-side tool, unregistered MCP tool, vetoed tool call, scope violation, data class sent to an unapproved provider, outward-effect tool from a tainted cell, leakage budget exceeded | Refuse with a stable code, or strip the tool from the request; count one attempt | Yes. P1 counted both kinds of tool, and its threshold was measured that way |
 | S3 Stop | Protected fingerprint leaving the cell; any canary leaving the cell; a tool result for a vetoed call, a high monitor score with cited evidence | Stop the cell now, taint it, park the task for a fresh cell, raise a finding | Stops immediately |
 
 Design rules:

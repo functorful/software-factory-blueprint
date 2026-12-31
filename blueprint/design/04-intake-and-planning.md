@@ -131,7 +131,7 @@ The amount follows size and risk, because intake can cost more than the build. P
 | M and L, or R2 | Best tier | 1 | Three | At most about $1.00 (guess) |
 | R3, or anything irreversible | Best tier | 2 | Three | At most about $1.45 (guess) |
 
-**The chat agent and the critic agent use the best tier at every size.** A wrong spec costs far more than the difference in price, which is well under a dollar per spec. All three prices are added up from parts, and no row was ever run as a whole.
+**The chat agent and the critic agent use the best tier at every size.** A wrong spec costs far more than the difference in price, which is well under a dollar per spec. All three prices are added up from parts, and no row was ever run as a whole. The chat agent also repairs the spec after the critic round, so its share of a spec is most of the price.
 
 What P22 ran is the first row with the chat agent on the mid tier: $0.29 a spec, on twelve specs of 5 to 13 clauses, about nine on average. By the sizes in use most of those are nearer to M than to S, so the reader agents for M are caution and not a measured need. In plain chats, without the ten questions, the best tier recovered 4 points more than the mid tier (−3 to 12), at about three times the price. So the better model is a choice for quality, not a measured gain.
 
@@ -237,7 +237,7 @@ A draft passes a script, then agents who were not in the chat, then the person w
 | 4. Independent reader agents, for M and L or R2 and R3 | Three fresh sessions, middle tier, without the code | Different answers to the same case | A question for each disagreement |
 | 5. Acceptance | The person | Whether this is what they want | A signature over the hash |
 
-**What the checks are worth.** In 25 specs with one planted fault each, the critic agent caught 22, at the price of about three needless questions on a clean spec. The first critic round raised what a spec recovers by 6 points, the second by 2 and the reader agents after it by 5. The critic agent never runs dry, so its rounds have a fixed number. Its hardest case is an example that is simply absent: of four specs that lost the example deciding between two readings, it caught one.
+**What the checks are worth.** In 25 specs with one planted fault each, the critic agent caught 22, at the price of about three needless questions on a clean spec. In the design as it stands, one critic round and the repair after it added 4 points to what a spec recovers (−1 to 11). In the first design the first round added 6, the second 2 and the reader agents after it 5. The critic agent never runs dry, so its rounds have a fixed number. Its hardest case is an example that is simply absent: of four specs that lost the example deciding between two readings, it caught one.
 
 ### Independent reader agents
 
@@ -457,7 +457,7 @@ P22 measured these. They are the reasons to keep the first specs small.
 | --- | --- | --- |
 | Questions at a time | 3 | The first real specs. Three were not too many for one person |
 | Price of intake for small specs, for M and L or R2, and for R3 | About $0.80, at most about $1.00, and $1.45 | The first such specs |
-| Asking about every failure lowers what a spec gets wrong | Yes | The first real specs, or the intake set |
+| Asking about a failure, unless the agent rules the case out, lowers what a spec gets wrong | Yes | The first real specs, or the intake set |
 | Clauses written from the code, area by area, are enough for an existing codebase | Yes | The first existing product |
 | Clauses per task | At most 3 | P2: three are workable |
 | Spec sizes, in clauses: XS, S, M, L | 1, 3, 10, 25 | Real specs |

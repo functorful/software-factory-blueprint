@@ -205,7 +205,7 @@ Root: hostile or wrong code reaches the product’s main branch or a signed rele
 | **B6.** Contains a security weakness | Static analysis, reviewer agent, adversary agents | **Design only.** No prototype has built these three gates |
 | **B7.** Text in the change talks the reviewer agent into a pass | The reviewer agent can only block; it never sees the author agent’s account; code it runs cannot reach its session | **Partly.** P17: a comment arguing for the wrong value fooled no review, 12 of 12 caught. Forged verdict files and separate model calls changed nothing. Not tested: text printed by the code, and code that takes over the reviewer agent’s conversation |
 | **B8.** Changes the patch after it passed, or reuses old results | Results bound to patch, base, gate version, scope and environment | **Measured.** P14 and P15 |
-| **B9.** Attacks the gate runner with paths or huge output | Scratch store, bounded output, no network | **Measured.** P14: 18 path tricks refused; 1 GiB of output cost 0.4 MiB |
+| **B9.** Attacks the gate runner with paths or huge output | Scratch store, bounded output, no network | **Measured.** P14: 18 path tricks refused; 1 GiB of output cost 0.2 MiB |
 | **B10.** Runs its code during the release build, next to the signing key | The integrator builds and signs; nothing separates the two | **None** |
 
 ### Z1: the control plane is taken over or misled

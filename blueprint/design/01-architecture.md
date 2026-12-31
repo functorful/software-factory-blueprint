@@ -115,7 +115,7 @@ A change passes through nine steps, and only steps 1, 2, 4 and 6 involve an agen
 | Workspace provisioner | Z1 | Deterministic | Creates an ephemeral sandbox with a repository snapshot, no network route beyond the gateway and the broker, gate files absent or read-only; agent instruction and config files in the snapshot (such as AGENTS.md or agent settings folders) are taken out and given to the context assembler as labelled repository content, because some agents load them as instructions and cannot be told not to |
 | Agent adapter | Z1 edge | Deterministic | Runs any agent type through one contract (see the agent abstraction section) |
 | Model gateway | Z1 | Deterministic | Holds model keys, routes by tier, caches prompts, meters tokens, enforces budgets; strips provider-side tools by an allow-list per API format, and reads every response to its end so a call the cell abandons is still metered |
-| Tool gateway | Z1 | Deterministic | Exposes allow-listed tools to a cell; logs every call |
+| Tool gateway | Z1 | Deterministic | Exposes allow-listed tools to a cell; logs every call. It is the tool adapter of the [egress gateway](07-egress-gateway.md) |
 | Resource broker | Z1 to Z3 | Deterministic plus quarantine | Serves remote content only after the remote resource pipeline |
 | Gate runner | Z1 | Deterministic | Runs protected tests, contracts, scanners, architecture and diff policy on the proposal |
 | Reviewer agent | Z2 | Agent | Independent review in a separate session, on the strongest available model, in a cell where it can run code; can block or flag, never approve alone |
@@ -154,7 +154,7 @@ The factory sees every coding agent through an adapter contract, and grades each
 
 **What the contract must also declare** (learned in P1 from two agents):
 
-- Every configuration source the agent reads, and how the factory closes each one: mounted read-only from the factory's harness, switched off by a flag, or quarantined at hand-off. Agents read far more than their main settings file: user and project settings, MCP configs, instruction files, plugins, skills.
+- Every configuration source the agent reads, and how the factory closes each one: mounted read-only from the factory's harness, switched off by a flag, baked read-only into the image, or moved out of the workspace. Agents read far more than their main settings file: user and project settings, MCP configs, instruction files, plugins, skills.
 - The agent's own fetch and search tools, and whether search runs at the model provider or inside the cell. Provider-side search is stopped at the model gateway; in-cell search is stopped by the network.
 - The commands an agent would use to add an extension, so conformance tests can ask for them in the agent's own terms.
 - The agent's own usage report is grade B. Both agents tested left calls out of it (a refused call, a title request to the small model), so billing and budgets use the gateway's figure.
@@ -295,7 +295,7 @@ The blueprint keeps the book's harness unit, its Orchestrator, Worker and Valida
 
 ## Evaluating tools, platforms and vendors
 
-Every candidate is judged against a capability's contract in seven steps, and security requirements are pass or fail, never traded against a score. This is the outline of chapter 11, the [evaluation procedure](11-evaluation-procedure.md).
+Every candidate is judged against a capability's contract in seven steps, and security requirements are pass or fail, never traded against a score. This is the outline of chapter 11, the [evaluation procedure](11-evaluation-procedure.md), which splits the same work into ten stages.
 
 1. **Write the capability contract first.** Interface, security requirements per trust zone, L1, L2 and L3 constraints, the cost inputs it adds, and a conformance test kit.
 2. **Screen against hard requirements.** For example: runs on an operator machine (for L1 components), works with the network off (for anything inside Z2), headless and scriptable, emits audit logs, acceptable licence, acceptable data retention and training terms. One miss ends the evaluation.
