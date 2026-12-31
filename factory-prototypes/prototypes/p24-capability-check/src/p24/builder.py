@@ -21,7 +21,7 @@ from pathlib import Path
 from adapters.agent.claude_code.adapter import ClaudeCodeAgent
 from adapters.sandbox.interface import Mount
 from p17 import cells as p17_cells
-from p2 import repos, router as routing, workers as w
+from p2 import patches, repos, router as routing, workers as w
 from p2.session import KEY_ENV, key_present, ports_taken, runtime_named
 from p24 import STATE, javacell, plan, specs
 
@@ -34,6 +34,20 @@ GRADLE = "/opt/p24bin/gradle-offline"
 PILOT_SPECS = 2
 MODULES = ("domain", "application", "infrastructure", "cli")
 ANY_REPOSITORY = repos.NOTES  # the session needs one of P2's repositories for its test mounts; the agent is not told of it
+
+
+BUILD_OUTPUT = frozenset({"build", ".gradle"})  # what Gradle leaves in the folder; the product's own .gitignore names both
+
+
+def taken(base: dict[str, bytes], clean: Path) -> bytes:
+    """The change as a patch: what the cell left in the folder against the product, without what the product's own
+    `.gitignore` leaves out (Gradle's output, class files)."""
+    kept = {}
+    for path in sorted(clean.rglob("*")):
+        name = path.relative_to(clean)
+        if path.is_file() and not path.is_symlink() and not BUILD_OUTPUT.intersection(name.parts) and path.suffix != ".class":
+            kept[name.as_posix()] = path.read_bytes()
+    return patches.between(base, kept) if kept != base else b""
 
 
 def mounts() -> tuple[Mount, ...]:
@@ -105,7 +119,7 @@ def build(session, tries: list[tuple[str, int]], agent=None) -> int:
         except (p17_cells.CapReached, p17_cells.Away) as stop:
             print(f"stopped: {stop}")
             return 1
-        patch = w.workspace_patch(base, ended.result.handoff.clean_dir) if ended.result is not None else b""
+        patch = taken(base, Path(ended.result.handoff.clean_dir)) if ended.result is not None else b""
         p17_cells.write_row(CHANGES / f"{name}-{n}", ended.row() | {"spec": name, "n": n, "patch_bytes": len(patch)}, patch)
         print(json.dumps({"try": f"{name}-{n}", "how": ended.how or "ended", "usd": round(ended.spent_usd, 4), "patch_bytes": len(patch)}), flush=True)
         if ended.how == p17_cells.INTERRUPTED:

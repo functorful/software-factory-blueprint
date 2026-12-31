@@ -73,7 +73,7 @@ def missing(folder: Path = APPROVALS) -> list[str]:
 
 
 def run(key: Path, operator: str, ask=input, folder: Path = APPROVALS) -> int:
-    public_line = Path(f"{key}.pub").read_text().strip()
+    public_line = (key if key.suffix == ".pub" else Path(f"{key}.pub")).read_text().strip()  # a .pub: the private half is in an agent
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     for spec in specs.load_all():
         if not any(spec.id in line for line in missing(folder)):
@@ -94,7 +94,7 @@ def run(key: Path, operator: str, ask=input, folder: Path = APPROVALS) -> int:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="p24-approve")
-    parser.add_argument("--key", type=Path, help="an SSH private key file of yours; its .pub lies beside it")
+    parser.add_argument("--key", type=Path, help="an SSH private key file of yours with its .pub beside it, or the .pub of a key your SSH agent holds")
     parser.add_argument("--operator", help="your name, as it goes into the approval")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
