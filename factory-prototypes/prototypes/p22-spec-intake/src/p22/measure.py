@@ -25,9 +25,10 @@ def conditions() -> dict:
             "api_version": client.API_VERSION, "price_table": PriceTable().version}
 
 
-def sign_and_write(name: str, metrics: dict) -> Path:
+def sign_and_write(name: str, metrics: dict, more: dict | None = None) -> Path:
+    """`more`: conditions that only this measurement has."""
     session = time.strftime("%Y%m%dT%H%M%S") + f"-p22-{name}"
-    record = {"session": session, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "measurement": name, "conditions": conditions(), "metrics": metrics,
+    record = {"session": session, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "measurement": name, "conditions": conditions() | (more or {}), "metrics": metrics,
               "ledgers": {}}
     for path in (budget.gateway_ledger(), p22_state() / "ledgers" / "harness.jsonl"):
         if path.exists():

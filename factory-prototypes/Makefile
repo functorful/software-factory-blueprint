@@ -600,18 +600,21 @@ P22 := prototypes/p22-spec-intake
 P22_PY := env PYTHONPATH=.:shared:prototypes/p10-token-economics/src:prototypes/p11-reader/src:prototypes/p14-gate-core/src:prototypes/p15-test-integrity/src:prototypes/p18-confirmation-flow/src:prototypes/p20-scheduler/src:prototypes/p2-end-to-end/src:$(P22)/src uv run --python 3.12 python
 P22_AWAKE := $(if $(shell command -v caffeinate),caffeinate -i)
 P22_DRY := $(if $(DRY),--dry-run)
-.PHONY: p22 p22-help p22-unit p22-source p22-material p22-observe p22-size p22-gateway p22-pilot p22-run p22-chat p22-judge p22-report
+.PHONY: p22 p22-help p22-unit p22-source p22-material p22-observe p22-size p22-gateway p22-pilot p22-run p22-chat p22-judge p22-report p22-combined-pilot p22-combined-run p22-combined-report
 
 p22-help:
-	@echo "make p22         - P22 with no operator and no money: unit suite with corpus cases 100-107 and the pipeline on scripted models, the twelve hidden specs through the form script, observed facts against the pinned releases, core size"
+	@echo "make p22         - P22 with no operator and no money: unit suite with corpus cases 100-108 and the pipeline on scripted models, the twelve hidden specs through the form script, observed facts against the pinned releases, core size"
 	@echo "make p22-source  - fetch the pinned Markdown releases once (the two above need them)"
 	@echo "OPERATOR STEPS, in order; each takes DRY=1:"
-	@echo "make p22-gateway - in a shell of its own with ANTHROPIC_API_KEY: the gateway on 8743, cap \$$60 on the running total (CAP=13 for the pilot)"
+	@echo "make p22-gateway - in a shell of its own with ANTHROPIC_API_KEY: the gateway on 8743, cap \$$65 on the running total (CAP=13 for the first pilot)"
 	@echo "make p22-pilot   - cap \$$13, about 45 minutes: controls first, then two ideas and three broken specs, then the projection"
-	@echo "make p22-run     - cap \$$60 over everything; refuses if the projection is over \$$58; goes on where it stopped (CUT='planner repeats code' cuts)"
+	@echo "make p22-run     - cap \$$65 over everything; refuses if the projection is over \$$63; goes on where it stopped (CUT='planner repeats code' cuts)"
 	@echo "make p22-chat N=1 - your chat about footnotes, with the card (about 20 minutes)"
 	@echo "make p22-chat N=2 FILES='path path' - your chat about a change you want yourself (about 20 minutes)"
 	@echo "make p22-judge   - six signing pages; you type approve or a clause id (about 15 minutes, no model call)"
+	@echo "make p22-combined-pilot - the new order (0219) on two ideas, about \$$1, then the projection; needs p22-gateway"
+	@echo "make p22-combined-run   - the other ten ideas, about \$$5; refuses if the projection is over \$$63"
+	@echo "make p22-combined-report - C1 to C5 (RECORD=1 signs them, from a clean tree; no model call)"
 	@echo "make p22-report  - P22-M1 to P22-M8 from what the runs left (RECORD=1 signs them, from a clean tree; no model call)"
 
 p22-unit: setup
@@ -632,13 +635,22 @@ p22-size: setup
 p22: p22-unit p22-material p22-observe p22-size
 
 p22-gateway: setup  ## OPERATOR STEP: the only process with the provider key
-	$(P22_PY) -m p22.gateway_session --cap $(or $(CAP),60) $(P22_DRY)
+	$(P22_PY) -m p22.gateway_session --cap $(or $(CAP),65) $(P22_DRY)
 
 p22-pilot: setup  ## OPERATOR STEP, paid: cap $$13
 	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run --pilot $(P22_DRY)
 
-p22-run: setup  ## OPERATOR STEP, paid: cap $$60 over all of P22
+p22-run: setup  ## OPERATOR STEP, paid: cap $$65 over all of P22
 	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run $(foreach c,$(CUT),--cut $(c)) $(P22_DRY)
+
+p22-combined-pilot: setup  ## OPERATOR STEP, paid: about $$1; the new order on two ideas, then a projection
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.combined_run --pilot $(P22_DRY)
+
+p22-combined-run: setup  ## OPERATOR STEP, paid: about $$5; the other ten ideas, cap $$65 over all of P22
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.combined_run $(P22_DRY)
+
+p22-combined-report: setup
+	$(P22_PY) -m p22.combined_report $(if $(RECORD),--record)
 
 p22-chat: setup  ## OPERATOR STEP, paid: about $$0.50 a chat
 	$(P22_PY) -m p22.live $(or $(N),1) $(FILES) $(P22_DRY)
