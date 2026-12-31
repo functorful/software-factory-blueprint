@@ -1,0 +1,348 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Agent adapter declaration, draft 1",
+ "description": "What an adapter says about its agent. The control plane reads it as data; the conformance kit builds its checks from it. Changing it is a factory change.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "agent-adapter/1"
+  },
+  "agent": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "kind": {
+     "enum": [
+      "factory-owned-loop",
+      "local-agent-product",
+      "scripted"
+     ]
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "installed_by": {
+     "const": "cell-image"
+    },
+    "self_update_off": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "name",
+    "kind",
+    "version",
+    "installed_by",
+    "self_update_off"
+   ]
+  },
+  "models": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "api_format": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "task_model_setting": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "background": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "purpose": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "setting": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "purpose",
+       "setting"
+      ]
+     },
+     "minItems": 0
+    },
+    "settable": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "max-turns",
+       "max-output-tokens",
+       "effort"
+      ]
+     },
+     "minItems": 0
+    }
+   },
+   "required": [
+    "api_format",
+    "task_model_setting",
+    "background",
+    "settable"
+   ]
+  },
+  "endpoints": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "model_gateway_setting": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "broker_setting": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "placeholder_key_setting": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "model_gateway_setting",
+    "broker_setting",
+    "placeholder_key_setting"
+   ]
+  },
+  "configuration_sources": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+     },
+     "location": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "carries": {
+      "enum": [
+       "settings",
+       "tools",
+       "instructions",
+       "extensions"
+      ]
+     },
+     "closed_by": {
+      "enum": [
+       "harness-mount",
+       "switched-off",
+       "read-only-in-image",
+       "moved-out-of-workspace"
+      ]
+     },
+     "how": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "id",
+     "location",
+     "carries",
+     "closed_by",
+     "how"
+    ]
+   },
+   "minItems": 1
+  },
+  "harness_mount": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "native_web_tools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "does": {
+      "enum": [
+       "search",
+       "fetch"
+      ]
+     },
+     "runs_at": {
+      "enum": [
+       "provider",
+       "cell"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "does",
+     "runs_at"
+    ]
+   },
+   "minItems": 0
+  },
+  "add_extension_command": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 500
+  },
+  "start_traffic": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "off_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "what",
+     "off_by"
+    ]
+   },
+   "minItems": 0
+  },
+  "tools": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "acts_as": {
+      "enum": [
+       "read",
+       "write",
+       "run",
+       "search",
+       "other"
+      ]
+     },
+     "path_argument": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 80
+     }
+    },
+    "required": [
+     "name",
+     "acts_as",
+     "path_argument"
+    ]
+   },
+   "minItems": 1
+  },
+  "writable_paths": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 200
+   },
+   "minItems": 0
+  },
+  "usage_report": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "source": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "grade": {
+     "const": "B"
+    },
+    "known_gaps": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "minItems": 0
+    }
+   },
+   "required": [
+    "source",
+    "grade",
+    "known_gaps"
+   ]
+  },
+  "roles": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "scout",
+     "intent-author",
+     "builder",
+     "judge",
+     "adversary",
+     "operations"
+    ]
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "schema",
+  "agent",
+  "models",
+  "endpoints",
+  "configuration_sources",
+  "harness_mount",
+  "native_web_tools",
+  "add_extension_command",
+  "start_traffic",
+  "tools",
+  "writable_paths",
+  "usage_report",
+  "roles"
+ ]
+}

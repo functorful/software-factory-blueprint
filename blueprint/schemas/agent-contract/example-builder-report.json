@@ -1,0 +1,17 @@
+{
+ "schema": "builder-report/1",
+ "outcome": "done",
+ "clauses": [
+  {
+   "clause": "TEXT-4",
+   "claimed": true
+  }
+ ],
+ "conflicting_tests": [
+  {
+   "test": "tests/test_text.py::SlugTest::test_empty",
+   "clause": "TEXT-4"
+  }
+ ],
+ "summary": "Added slug()."
+}

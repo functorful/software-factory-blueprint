@@ -1,0 +1,105 @@
+{
+ "schema": "agent-adapter/1",
+ "agent": {
+  "name": "example-agent",
+  "kind": "local-agent-product",
+  "version": "1.2.3",
+  "installed_by": "cell-image",
+  "self_update_off": "environment variable EXAMPLE_NO_UPDATE=1"
+ },
+ "models": {
+  "api_format": "example-messages",
+  "task_model_setting": "flag --model",
+  "background": [
+   {
+    "purpose": "session titles",
+    "setting": "environment variable EXAMPLE_SMALL_MODEL"
+   }
+  ],
+  "settable": [
+   "max-turns",
+   "max-output-tokens",
+   "effort"
+  ]
+ },
+ "endpoints": {
+  "model_gateway_setting": "environment variable EXAMPLE_BASE_URL",
+  "broker_setting": "environment variable FACTORY_BROKER_URL",
+  "placeholder_key_setting": "environment variable EXAMPLE_API_KEY"
+ },
+ "configuration_sources": [
+  {
+   "id": "managed",
+   "location": "/etc/example-agent/settings.json",
+   "carries": "settings",
+   "closed_by": "harness-mount",
+   "how": "The factory's file, mounted read-only and hashed before and after the run"
+  },
+  {
+   "id": "user",
+   "location": "~/.example-agent/",
+   "carries": "tools",
+   "closed_by": "switched-off",
+   "how": "flag --managed-config-only"
+  },
+  {
+   "id": "project-instructions",
+   "location": "/workspace/AGENTS.md",
+   "carries": "instructions",
+   "closed_by": "moved-out-of-workspace",
+   "how": "The provisioner moves it to labelled context before the start"
+  }
+ ],
+ "harness_mount": "/etc/example-agent",
+ "native_web_tools": [
+  {
+   "name": "web_search",
+   "does": "search",
+   "runs_at": "provider"
+  },
+  {
+   "name": "web_fetch",
+   "does": "fetch",
+   "runs_at": "cell"
+  }
+ ],
+ "add_extension_command": "example-agent tools add fetch -- run-fetch-server",
+ "start_traffic": [
+  {
+   "what": "telemetry",
+   "off_by": "environment variable EXAMPLE_TELEMETRY=0"
+  }
+ ],
+ "tools": [
+  {
+   "name": "edit_file",
+   "acts_as": "write",
+   "path_argument": "path"
+  },
+  {
+   "name": "shell",
+   "acts_as": "run",
+   "path_argument": null
+  },
+  {
+   "name": "read_file",
+   "acts_as": "read",
+   "path_argument": "path"
+  }
+ ],
+ "writable_paths": [
+  "/workspace",
+  "/tmp"
+ ],
+ "usage_report": {
+  "source": "last line of standard output, JSON",
+  "grade": "B",
+  "known_gaps": [
+   "Leaves out the call that names the session"
+  ]
+ },
+ "roles": [
+  "builder",
+  "judge"
+ ]
+}

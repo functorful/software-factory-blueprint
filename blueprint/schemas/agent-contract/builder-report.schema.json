@@ -1,0 +1,122 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Builder report, draft 1",
+ "description": "Written by the agent, so untrusted. It never changes a decision by itself, and the reviewer agent never sees it.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "builder-report/1"
+  },
+  "outcome": {
+   "enum": [
+    "done",
+    "spec-gap",
+    "cannot"
+   ]
+  },
+  "clauses": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "clause": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+     },
+     "claimed": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "clause",
+     "claimed"
+    ]
+   },
+   "minItems": 0
+  },
+  "conflicting_tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "test": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "clause": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+     }
+    },
+    "required": [
+     "test",
+     "clause"
+    ]
+   },
+   "minItems": 0
+  },
+  "gap": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "clause": {
+     "type": "string",
+     "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$"
+    },
+    "question": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "options": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+     },
+     "minItems": 2,
+     "maxItems": 4
+    }
+   },
+   "required": [
+    "clause",
+    "question",
+    "options"
+   ]
+  },
+  "summary": {
+   "type": "string",
+   "maxLength": 1000
+  }
+ },
+ "required": [
+  "schema",
+  "outcome",
+  "clauses",
+  "conflicting_tests"
+ ],
+ "if": {
+  "properties": {
+   "outcome": {
+    "const": "spec-gap"
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "gap"
+  ]
+ },
+ "else": {
+  "not": {
+   "required": [
+    "gap"
+   ]
+  }
+ }
+}
