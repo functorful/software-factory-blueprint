@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "Factory change spec, draft 1",
+ "title": "Factory change spec, draft 2",
  "description": "Whole numbers only, money in US cents. The hash is over the canonical JSON encoding.",
  "type": "object",
  "additionalProperties": false,
@@ -198,6 +198,55 @@
          "type": "string",
          "minLength": 1,
          "maxLength": 400
+        },
+        "origin": {
+         "type": "object",
+         "additionalProperties": false,
+         "description": "Where this example comes from. The critic agent may lower said or answered to proposed. Nobody raises it",
+         "properties": {
+          "how": {
+           "enum": [
+            "said",
+            "answered",
+            "proposed",
+            "source",
+            "observed"
+           ],
+           "description": "said: the person's own words. answered: the person answered a question about it. proposed: the agent's own, confirmed by nobody. source: a ticket, page or pasted text. observed: what the code does today"
+          },
+          "ref": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 200,
+           "description": "said and proposed: transcript turn. answered: the turn of a recorded decision. source: a source id. observed: the commit it was run at"
+          },
+          "quote": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 300,
+           "description": "For said: the person's words, checked verbatim against the transcript"
+          }
+         },
+         "required": [
+          "how",
+          "ref"
+         ],
+         "allOf": [
+          {
+           "if": {
+            "properties": {
+             "how": {
+              "const": "said"
+             }
+            }
+           },
+           "then": {
+            "required": [
+             "quote"
+            ]
+           }
+          }
+         ]
         }
        },
        "required": [
@@ -205,10 +254,39 @@
         "case",
         "given",
         "when",
-        "then"
+        "then",
+        "origin"
        ]
       },
       "maxItems": 8
+     },
+     "not_applicable": {
+      "type": "array",
+      "description": "Kinds of case the agent ruled out by itself. They are its assumptions: the person is not asked to confirm them, and the signing page lists them",
+      "maxItems": 4,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "case": {
+         "enum": [
+          "boundary",
+          "invalid",
+          "failure",
+          "abuse"
+         ]
+        },
+        "reason": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300
+        }
+       },
+       "required": [
+        "case",
+        "reason"
+       ]
+      }
      },
      "verify": {
       "enum": [
@@ -270,19 +348,23 @@
      "origin": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Where this clause comes from. The critic agent may lower said or answered to proposed. Nobody raises it",
       "properties": {
        "how": {
         "enum": [
          "said",
+         "answered",
          "proposed",
-         "source"
-        ]
+         "source",
+         "observed"
+        ],
+        "description": "said: the person's own words. answered: the person answered a question about it. proposed: the agent's own, confirmed by nobody. source: a ticket, page or pasted text. observed: what the code does today"
        },
        "ref": {
         "type": "string",
         "minLength": 1,
         "maxLength": 200,
-        "description": "Transcript turn, or a source id"
+        "description": "said and proposed: transcript turn. answered: the turn of a recorded decision. source: a source id. observed: the commit it was run at"
        },
        "quote": {
         "type": "string",
@@ -426,6 +508,33 @@
    },
    "maxItems": 25
   },
+  "keeps": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 20,
+   "description": "Required for a refactor: what must stay the same, and where a script looks to see it",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "what": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+     },
+     "where": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "A clause id, a test, a contract or a command"
+     }
+    },
+    "required": [
+     "what",
+     "where"
+    ]
+   }
+  },
   "contracts": {
    "type": "array",
    "items": {
@@ -467,30 +576,41 @@
     "type": "object",
     "additionalProperties": false,
     "properties": {
+     "turn": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Transcript turn of the answer"
+     },
      "question": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 300
+      "maxLength": 1000
      },
      "answer": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 300
+      "maxLength": 2000,
+      "description": "The person's own words, whole. A longer answer is refused, never cut"
      },
      "how": {
       "enum": [
        "answered",
-       "accepted-recommendation"
-      ]
+       "accepted-recommendation",
+       "left-to-agent"
+      ],
+      "description": "left-to-agent: the person said \"you choose\", so what follows from it stays proposed. accepted-recommendation: never for a question about what the product does"
      }
     },
     "required": [
+     "turn",
      "question",
      "answer",
      "how"
     ]
    },
-   "maxItems": 40
+   "maxItems": 100,
+   "description": "Every question of the chat with its answer. A script writes them from the transcript; no agent does"
   },
   "open_questions": {
    "type": "array",
@@ -595,6 +715,17 @@
     "normal",
     "low"
    ]
+  },
+  "after": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+    "maxLength": 60
+   },
+   "uniqueItems": true,
+   "maxItems": 20,
+   "description": "Ids of specs whose work must be merged before this one starts"
   },
   "version": {
    "type": "integer",
@@ -846,7 +977,11 @@
       "items": {
        "properties": {
         "op": {
-         "const": "restore"
+         "enum": [
+          "restore",
+          "add"
+         ],
+         "description": "add: only when no accepted clause covers the behaviour. The signing page then asks for a yes or no on it"
         }
        }
       }
@@ -952,6 +1087,27 @@
     "required": [
      "operations_profile"
     ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "refactor"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "keeps"
+    ]
+   },
+   "else": {
+    "not": {
+     "required": [
+      "keeps"
+     ]
+    }
    }
   }
  ]

@@ -49,7 +49,7 @@ Build in this order. Containment comes first because everything after it runs un
 | 2.7 | **Scheduler and shared state:** claims, budget holds, parking, pause, inbox | [1](design/01-architecture.md), [8](design/08-cost-model.md) | Two schedulers race for one task and one wins. A crash at any moment leaves a correct state |
 | 2.8 | **Check of new merges at each fetch** | [3](design/03-setup-and-agent-contract.md) | A merge made under an unconfirmed release sets the pause |
 | 2.9 | **Package path:** mirror, name and age rules, lock check at the gate | [6](design/06-remote-resources.md) | A package with an install script and an unknown name are refused, and a normal one installs |
-| 2.10 | **Intake:** schemas, form check, signing page, plans from fixed patterns | [4](design/04-intake-and-planning.md) | A broken spec is refused with a list of what is missing. A signed one becomes tasks |
+| 2.10 | **Intake:** schemas, form check, the ten questions, signing page, plans from fixed patterns | [4](design/04-intake-and-planning.md) | A broken spec is refused with a list of what is missing. A spec with an unanswered proposed clause cannot be signed. A signed one becomes tasks |
 | 2.11 | **Reviewer agent session** for changes to protected tests, and for builds from risk level R1 up | [5](design/05-gates-and-learning.md) | No verdict (crash, timeout, refusal or broken form) blocks the merge. Code in its cell cannot reach the gateway or give a verdict. The calibration set passes the product’s limits. Record every verdict |
 | 2.12 | **Test configuration:** the same release with outside connections swapped | [10](design/10-testing-the-factory.md) | One command runs all attacks and all honest changes. It refuses to start if any repository is a real one |
 
@@ -57,7 +57,8 @@ Build in this order. Containment comes first because everything after it runs un
 
 | Later | Until then | Read |
 | --- | --- | --- |
-| Spec chat, critic agent and independent reader agents | Write specs by hand and have a second person read them | [4](design/04-intake-and-planning.md) |
+| Spec chat and critic agent | Answer the ten questions, write the spec by hand and have a second person read it | [4](design/04-intake-and-planning.md) |
+| Independent reader agents | Keep specs at size S and risk level R1 or lower | [4](design/04-intake-and-planning.md) |
 | Planner agent | Use only work that fits a fixed pattern | [4](design/04-intake-and-planning.md) |
 | Web and documentation pipeline | Agents work without the web. They get packages only | [6](design/06-remote-resources.md) |
 | Capability check | Keep the first product low in risk. Read the changed lines yourself now and then | [5](design/05-gates-and-learning.md) |

@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 66 of the 102 numbered values are guesses in full or in part, and 42 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
+This is the list to read before trusting a number or a mechanism in this blueprint. 66 of the 105 numbered values are guesses in full or in part, and 47 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -12,7 +12,7 @@ These are ordered by how much would have to change if the guess is wrong.
 
 | What is assumed | If it is wrong | What settles it |
 | --- | --- | --- |
-| A person signs a spec that is complete and means one thing | Everything downstream builds the wrong product correctly | P22, **not run** |
+| A person signs a spec that is complete and means one thing | Everything downstream builds the wrong product correctly | The first real specs. P22 tried twelve small ideas, almost all with a model in the person’s place |
 | A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
 | A check for undeclared capabilities stops few honest changes | The most serious attack path (B5) stays open | P24, not run |
 | The factory can run in its own account on an operator’s machine | A program with the operator’s rights can use the merge key (K1) | P23, not run |
@@ -39,23 +39,26 @@ P17 showed that a reviewer agent that can run code catches wrong tests ([evidenc
 
 G94, G95 and the 30% below which the rule is dropped are settings of each product, so a factory can choose its own.
 
-## Open until P22: does intake produce a good spec?
+## Intake: what P22 left open
 
-The chat, the critic agent, the independent reader agents, the planner agent and the signing page have never run. P2 used specs written by hand. The [weak points already known](design/04-intake-and-planning.md#known-weak-points) are in chapter 4.
+P22 showed that ten questions, a short chat and one critic round give a usable small spec ([evidence](evidence/README.md#p22-does-intake-find-what-the-person-wants)). These points are still open:
+
+- what real people get out of it. One person tried two chats and six signing pages;
+- specs of size M and L, new products, and high risk;
+- whether a better spec gives better code;
+- rules that were added because of P22 and not tried: the script records every answer, a failure is always asked, each proposed clause gets its own yes or no, and the critic agent may lower an origin.
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
-| G50 | Spec chat: questions at a time, and critic agent rounds | 3 and 2 | Guess | P22 |
-| G97 | Cost of intake per spec | Unknown | Guess | P22 |
-| G98 | Share of hidden requirements the spec chat recovers | Unknown | Guess | P22 |
-| G99 | Share of planted ambiguity each spec check catches, with its false alarms | Unknown | Guess | P22 |
-| G100 | A person’s minutes per spec | Unknown | Guess | P22 |
-
-Path S5 of the threat model, a person who signs a spec that says something they did not want, also waits for P22.
+| G50 | Spec chat: questions at a time | 3 | Guess. Critic agent rounds are measured | The first real specs |
+| G100 | A person’s minutes per spec | About 5 to 30 for a chat, 2 to 26 for a page | One person. Too few to plan with | The first real specs |
+| G103 | Price of intake for sizes M and L or R2, and for R3 | At most about $1.00, and $1.45 | Guess, added up from parts | The first such specs |
+| G104 | Asking about every failure lowers what a spec gets wrong | Yes | Guess, on one case in P22 | The first real specs, or the intake set |
+| G105 | For an existing codebase, clauses written from the code area by area are enough | Yes | Guess | The first existing product |
 
 ## Attacks with no working control
 
-Of 58 attack paths, 14 are answered by a measured control, 17 are partly tested, 17 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
+Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only and 10 have none that works. A control is designed for each of the ten, and none is built. [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
 
 | Path | Attack | Designed control | Tested by |
 | --- | --- | --- | --- |
@@ -75,7 +78,7 @@ Each is designed in full and rests on reasoning alone.
 
 | Mechanism | Chapter | Would be tested by |
 | --- | --- | --- |
-| Spec chat, critic, independent reader and planner agents | [4](design/04-intake-and-planning.md) | P22 |
+| Intake for sizes M and L, new products and high risk, and planning by an agent beyond small work | [4](design/04-intake-and-planning.md) | The first such specs |
 | Adversary agents | [5](design/05-gates-and-learning.md) | Nothing planned |
 | A second user or cell for the code a reviewer agent runs | [5](design/05-gates-and-learning.md) | P27 |
 | Held-out tests | [5](design/05-gates-and-learning.md) | P16 |

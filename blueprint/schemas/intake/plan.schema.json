@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "Factory plan, draft 1",
- "description": "What a planner agent proposes. It holds no budget, model or gate choice: the scheduler computes those.",
+ "title": "Factory plan, draft 2",
+ "description": "What a planner agent proposes, completed by a script. The script fills in schema, spec, version and base, and refuses a proposal that holds them. It holds no budget, model or gate choice: the scheduler computes those.",
  "type": "object",
  "additionalProperties": false,
  "properties": {

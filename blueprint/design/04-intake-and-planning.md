@@ -1,17 +1,17 @@
 # 4. Spec intake and planning
 
-A person and a capable agent write a spec together in a chat, and the result is a structured file that a script can check. Work starts only after the person signs that exact file. A planner agent then proposes tasks, and deterministic code checks them and sets each task’s risk level and budget.
+A person answers ten fixed questions, an agent turns the answers into a spec and asks what is still open, and the result is a structured file that a script can check. Work starts only after the person signs that exact file. A planner agent then proposes tasks, and deterministic code checks them and sets each task’s risk level and budget.
 
 Four rules carry the design:
 
-- **The chat writes a draft and nothing else.** The chat agent is as untrusted as any other agent. Whether a spec is complete is decided by a script and by separate reader agent sessions, never by the agent that wrote it.
+- **The chat writes a draft and nothing else.** The chat agent is as untrusted as any other agent. A script decides whether a draft is well-formed, separate agent sessions look for what is unclear, and the person decides whether it is what they want. The agent that wrote it decides none of this.
 - **Only a person adds, changes or removes a requirement.** Agents may draft specs, and an operator approves every spec before work starts, fixes and maintenance included.
 - **A spec is a change to a lasting product spec.** Each requirement, called a clause, keeps its id for life, so tests, tasks and review findings can all point to it.
 - **The planner agent never sets money, model or gates.** It proposes tasks and a rough size. The scheduler prices them from measured history.
 
 Numbers marked (guess) are starting values to measure.
 
-**What is tested.** P2 ran eight specs written by hand in this format, and seven went from approval to their last merge with no human step. The chat, the critic agent, the independent reader agents and the planner agent have never run. Prototype P22 tests them and is still open, so treat those parts as the least proven of this blueprint. The [known weak points](#known-weak-points) come from running the draft schema and reading P2’s specs.
+**What is tested.** P22 ran this intake on twelve small ideas, with a small model in the person’s place. Specs held 85% of what that person wanted, all twelve were well-formed, and each cost $0.29. A real person was tried on two chats and six signing pages only, and got clearly less out of the chat. P2 ran eight specs written by hand from approval to merge, seven of them with no human step. Specs for larger work, new products and high risk have not been tried. [Known weak points](#known-weak-points) lists what to watch.
 
 ## Where this departs from the book
 
@@ -19,7 +19,7 @@ The book gets the main idea right: intent hardens into a spec in conversation wi
 
 | Book | Problem | Blueprint |
 | --- | --- | --- |
-| The spec is what remains “once no open questions are left” (Ch. 4) | The agent in the chat decides that no questions are left, and models are poor at it. In [ClarifyCodeBench](https://arxiv.org/pdf/2607.00711) the best model scored 0.30 out of 1 on covering the key questions, and most stopped asking too early | The schema asks. A script lists what is missing, and separate sessions look for ambiguity |
+| The spec is what remains “once no open questions are left” (Ch. 4) | The agent in the chat decides that no questions are left, and models are poor at it. In [ClarifyCodeBench](https://arxiv.org/pdf/2607.00711) the best model scored 0.30 out of 1 on covering the key questions, and most stopped asking too early | Ten fixed questions come first. A script checks the form, and separate sessions look for ambiguity |
 | The Orchestrator validates the spec for completeness (Ch. 11) | A model that reads untrusted text decides what may enter | A deterministic check decides. Models can only add questions |
 | Schemas such as OpenAPI are the core of a spec (Ch. 4) | They fix the shape of data, as the book says itself, and not the behaviour | Behaviour comes first, as numbered clauses with examples. Interface schemas are attached files that clauses point to |
 | The issue tracker holds the spec and the state (Ch. 11) | A ticket can be edited by many people and tools after work starts | The signed file in git is the spec. A ticket can start a chat, and never starts work |
@@ -45,76 +45,111 @@ Three agents take part and none of them decides anything. The control plane chec
 ```mermaid
 flowchart TB
   subgraph H["Person"]
-    I["States the intent<br/><i>and answers questions</i>"]
+    I["Answers ten questions<br/><i>and what is still open</i>"]
     S["Signs the exact spec<br/><i>and a budget ceiling</i>"]
   end
   subgraph A["Agents, untrusted"]
-    C["Spec chat agent<br/><i>proposes examples, clauses</i>"]
+    C["Spec chat agent<br/><i>writes examples, clauses</i>"]
     R["Critic and reader agents<br/><i>were not in the chat</i>"]
     P["Planner agent<br/><i>proposes tasks and order</i>"]
   end
   subgraph K["Control plane, no model"]
-    F["Form check<br/><i>lists what is missing</i>"]
-    G["Signing page<br/><i>removed clauses come first</i>"]
+    F["Form check<br/><i>when the agent is done</i>"]
+    G["Signing page<br/><i>a yes or no per proposal</i>"]
     V["Plan checks<br/><i>refuses at most three times</i>"]
     T["Tasks ready to run<br/><i>each with risk and budget</i>"]
   end
   I --> C --> F
   F -->|missing items| C
-  F -->|form complete| R
+  F -->|well-formed| R
   R -->|new questions| C
   R -->|questions answered| G
   G --> S --> P --> V --> T
 ```
 
-With a small fix most of this falls away: one clause, one failing example, the signature, and a plan written by a script.
+With a small fix most of this falls away: most of the ten questions are skipped, and what remains is one clause, one failing example, one critic round, the signature and a plan written by a script.
 
 ## The spec chat
 
-The chat turns what a person wants into a draft, one decision at a time, and stops when the draft passes its checks. At L1 it is one factory command on the operator’s machine.
+The chat turns what a person wants into a draft. Fixed questions do most of the asking, and the agent adds only what they leave open. At L1 it is one factory command on the operator’s machine.
 
 ### How it runs
 
-1. **Intent.** The person says what is wrong today, what should be true afterwards, and for whom. A ticket or an incident report can be the starting text.
-2. **Ground it.** The agent reads the product spec and a map of the code from a code scout agent, and shows which existing clauses the idea touches. This catches “we already have that” and “this contradicts BILLING-7” early.
-3. **Examples before rules.** The agent proposes concrete cases with inputs and results. The person corrects them, and the rule is written from the corrected cases. People spot a wrong example faster than a wrong rule (guess).
-4. **Edges.** For each clause the schema prompts for the cases that apply: boundary, invalid input, failure of something it depends on, and abuse.
-5. **Limits.** What is out of scope, which interfaces must not change, and what cannot be undone.
-6. **Play back.** The person sees the rendered spec, with every recommended answer they accepted listed separately.
+1. **Ten questions.** The person answers a fixed page, and may skip any question. A ticket or an incident report can be the starting text.
+2. **Ground it.** The agent reads the answers, the product spec and a map of the code from a code scout agent, and shows which existing clauses the idea touches. This catches “we already have that” and “this contradicts BILLING-7” early.
+3. **Ask what is still open.** The agent asks about concrete cases with inputs and results, and writes the rule from the answers. It may find nothing to ask: in P22 that happened for four of twelve ideas.
+4. **Check.** When the agent says it is done, a script checks the form and returns what is missing. The agent works through that list, and the draft is then **well-formed**. The word is chosen with care: it does not mean complete.
+5. **Critic round.** A critic agent that was not in the chat asks its questions. The chat agent settles them, and asks the person where only the person can know.
+6. **Sign.** The person reads the [signing page](#signing).
+
+The ten questions are part of the factory’s setup, so a factory can change them:
+
+1. What is wrong today, what should be true afterwards, and for whom?
+2. What should happen in the usual case? Give an example with the exact result.
+3. What should happen at the limits: the smallest, the largest, the first, the last, or nothing at all?
+4. What should happen when the input is wrong or missing?
+5. What should happen when something this depends on fails?
+6. How could someone misuse this, and what should happen then?
+7. What should happen when nobody sets or uses the new behaviour?
+8. How should this work together with what the product already does?
+9. What should stay as it is, or is not part of this?
+10. Does anything here delete something, or can anything not be undone?
+
+They cost almost nothing. In P22 they first brought out 54 of the 95 things the person wanted, and the chat and the critic’s follow-up 14 more.
 
 ### Rules for questions
 
 - **Ask only what changes the spec.** Each question names the clause, example or limit that its answer would change.
-- **Bring a recommended answer.** The person can accept it with one key. The agent never fills a gap silently, and the spec records which answers were accepted recommendations.
+- **Ask about a situation, never about the form.** “Does the failure case apply to TEXT-4?” is not a question a person can answer. In both chats with a real person such questions were the main complaint, and one of them led the agent to make up seven examples. So the agent asks what should happen in a concrete case. What it rules out by itself is listed on the signing page as its assumption.
+- **Show two results, and recommend neither,** when the answer changes what the product does. The easy answer to a recommendation is yes. The person may answer “you choose”, and what follows from it stays marked as proposed.
+- **What happens on a failure is always asked (guess).** An example of a failure that the agent made up keeps the draft from being well-formed until the script finds an answered question about it. “You choose” is an answer.
+- **“I don’t understand” leaves the item open.** It never counts as a yes.
 - **At most three questions at a time (guess).** More questions do not mean better ones. In [Ambig-SWE](https://arxiv.org/html/2502.13069v3), one strong model asked about four questions per task and another about six, for similar results.
-- **The script says when it is done.** After every change it reports what is missing, and the agent works through that list.
+- **The agent does not see the list of missing items while it asks.** It gets the list only when it says it is done. With the list in view, chats in P22 ended sooner and recovered no more.
 
-Talking does pay off. In the same study, answers to questions recovered up to 89% of the performance that a full description gives. Without being told to, models almost never asked.
+### Who records what
+
+**A script writes the decisions, not the agent.** Every question of the chat goes into the spec with the person’s own answer, whole, copied from the transcript. The agent does not have to ask for it, and cannot word it. In P22 an agent that wrote decisions itself could record the opposite of what the person had accepted, and the signing page showed it as agreed. When recording was left to the agent, it recorded nothing in twelve specs.
 
 ### How it is contained
 
 - **The chat agent runs in a cell like any other.** It has a read-only copy of the repository, no network, and no key. Questions about the outside world go to web scout agents through the resource broker, in at most 300 characters and without spec text or code.
-- **It edits the draft only through typed operations** such as “add clause” or “record decision”. The control plane applies them to the draft.
+- **It edits the draft only through typed operations** such as “add clause” or “add example”. The control plane applies them to the draft.
 - **The draft is the memory.** When the context fills up, a fresh session continues from the draft and the list of missing items, not from the old conversation. A chat can stop on Monday and resume on Thursday.
 - **The transcript stays on the operator’s machine.** Planner, builder and reviewer agents never see it, which saves tokens and keeps pasted text away from them. The ledger stores its hash.
 - **Pasted text is labelled as untrusted**, and so is every clause that came from it.
 
-The chat uses the best model tier, because an error here repeats in every task that follows. Its cost is metered to an intake budget, since no spec budget exists yet.
+Its cost is metered to an intake budget, since no spec budget exists yet.
+
+### How much intake a spec gets
+
+The amount follows size and risk, because intake can cost more than the build. P2 built four small specs of this kind for $0.09 to $0.21 each.
+
+| Size and risk | Chat agent | Critic rounds | Reader agents | Price of a spec |
+| --- | --- | --- | --- | --- |
+| XS and S, at R0 or R1 and reversible | Mid tier | 1 | None | $0.29, measured |
+| M and L, or R2 | Best tier | 1 | Three | At most about $1.00 (guess) |
+| R3, or anything irreversible | Best tier | 2 | Three | At most about $1.45 (guess) |
+
+The critic agent is on the best tier everywhere. For small specs the mid tier recovered about as much as the best tier, at about a third of the price. The two lower rows are added up from parts and were never run as a whole.
 
 ### Alternatives considered
 
 | Option | For | Against | Verdict |
 | --- | --- | --- | --- |
-| Chat with a capable agent | Finds what the person did not think to say | Needs the person’s time and a strong model | **Chosen** |
-| A form or template | Cheap and predictable | People fill in the fields and miss the gaps | Kept as the fallback when no model is available |
-| One prompt in, full spec out | Fast | The person reviews a long text full of silent choices | Rejected for new behaviour |
-| Several agents debate, then ask the person | More angles | Several times the cost, and it finds ambiguity no better than independent reader agents do (guess) | Replaced by the reader agent checks below |
+| Ten fixed questions, then a chat | Recovered 85% with one critic round, and every spec was finished | Needs the person’s time | **Chosen** |
+| The ten questions alone, and an agent that writes | Recovered 84% before any check | Five of twelve specs stopped at a limit, unfinished. $0.42 a spec, with the best tier writing | Kept as the first step |
+| A chat alone | Can ask about what no form foresees | Recovered 74% to 81%, with more questions | Replaced |
+| One prompt in, full spec out | Fast | Recovered 63%, with 18% wrong. The person reviews a long text full of silent choices | Rejected for new behaviour |
+| Several agents debate, then ask the person | More angles | Several times the cost, and it finds ambiguity no better than independent reader agents do (guess) | Rejected |
+
+“Recovered” is the share of what the person wanted that another agent could read from the finished spec. The first two rows cannot be told apart by that share. What the chat adds is that specs get finished.
 
 ## What a spec is
 
 A spec is one JSON file that lists changes to a product’s clauses, plus the limits the work must stay inside. People read a rendered page, never the JSON. The file uses the same single byte encoding as confirmation requests, so its hash means one thing.
 
-A [draft JSON Schema](../schemas/intake/) exists for the spec, the plan and the task, with one worked example of each. The examples pass. Of 24 deliberately broken specs and plans, all 24 were refused, by the schemas or by a short script for the rules a schema cannot express.
+A [draft JSON Schema](../schemas/intake/) exists for the spec, the plan and the task, with one worked example of each. The examples pass. Of 24 deliberately broken specs and plans, the first draft of the schemas and a short script refused all 24. This second draft adds what P22 showed to be missing, and only its examples have been checked.
 
 ### The clause
 
@@ -126,10 +161,13 @@ A clause is one sentence of required behaviour with examples. It is the unit tha
 | `op` | add, change, remove or restore | All but add must carry the hash of the clause as it stands today |
 | `text` | One sentence in [EARS](https://en.wikipedia.org/wiki/Easy_Approach_to_Requirements_Syntax) form, such as “WHEN … , the … SHALL …” | Exactly one SHALL. Words like “fast” or “secure” are refused |
 | `examples` | Given, when, then, and the kind of case | At least one, unless the clause is removed. The “then” is the exact value a test can compare with. Builder agents can see them |
+| `not_applicable` | Kinds of case the agent ruled out, each with a reason | Every kind of case besides the normal one has an example or stands here. These are the agent’s assumptions, about 24 in a small spec |
 | `verify` | example, property, contract, measure or judge | `measure` needs a number, a unit and conditions. `judge` needs a reason, because no script can check it |
-| `origin` | said, proposed or source | `said` carries the person’s own words, checked against the transcript letter for letter |
+| `origin` | said, answered, proposed, source or observed | Each clause has one, and so does each example. `said` carries the person’s own words, checked against the transcript letter for letter. `answered` points to a recorded decision. `proposed` is the agent’s own. `observed` is what the code does today |
 
-**Examples give the exact result, not what a person sees.** In P2 a clause asked for “the usual ¶ link”, and its example said “a link that reads ¶”. The program writes that sign as `&para;`. Four test changes looked for the literal sign, passed every gate and were wrong. The clause read well, and no agent reported a gap. So where an output has a written form, such as HTML, JSON or a message, the example quotes it as the program produces it. The critic agent asks for the exact form whenever an example only describes it.
+**Examples give the exact result, not what a person sees.** In P2 a clause asked for “the usual ¶ link”, and its example said “a link that reads ¶”. The program writes that sign as `&para;`. Four test changes looked for the literal sign, passed every gate and were wrong. The clause read well, and no agent reported a gap. So where an output has a written form, such as HTML, JSON or a message, the example quotes it as the program produces it. The critic agent asks for the exact form whenever an example only describes it. With that rule it caught this fault in 5 of 5 specs, and without it in 1 of 5.
+
+**A true quote can be about something else.** In P22, 6 of 51 quotes did not support their clause, and no script can see that. So the critic agent also asks whether the quote asks for this. It may lower a clause or example from `said` or `answered` to `proposed`, and never raise one (not tried).
 
 EARS was made at Rolls-Royce for safety rules. It is plain English with five sentence shapes, so people can read it and a script can check the form. The alternatives were free prose, which a script cannot check, and formal logic, which most people cannot read.
 
@@ -141,10 +179,11 @@ EARS was made at Rolls-Royce for safety rules. It is plain English with five sen
 | Components touched, and new ones | The control plane turns names into file paths, so nobody writes path patterns in a spec |
 | Non-goals | Stops builder and reviewer agents from widening the work |
 | Interface contracts, by hash | The shape of data: API descriptions, data schemas |
-| Decisions, each answered by the person or accepted as recommended | Shows where the person took the agent’s suggestion |
+| Decisions: every question of the chat with the person’s own answer, written by a script | Shows what the person was asked, and where they left the choice to the agent |
 | Open questions | A question that blocks a clause stops acceptance |
 | Sources, with trust labels | Traces a clause back to a ticket, page or pasted text |
 | Risk: may be raised, and whether anything is irreversible | A person can raise the risk level and cannot lower it |
+| Specs that must be merged first | The scheduler holds this one until they are |
 | Size and budget ceiling | See the budget section |
 | Version, and the hash of the version it amends | Carries answers to gaps found after signing back into the spec |
 
@@ -153,8 +192,8 @@ EARS was made at Rolls-Royce for safety rules. It is plain English with five sen
 | Kind | Clauses | What makes it small |
 | --- | --- | --- |
 | Feature | Add, change or remove | One clause is enough for a small one |
-| Fix | Restore only | An existing clause and one failing example. If no clause covers the bug, the behaviour was never specified, so it is a feature |
-| Refactor | None | Existing behaviour must hold, and tests are added first where coverage is thin |
+| Fix | Restore, or add | An existing clause and one failing example. If no clause covers the bug, the fix adds one, and the person says yes or no to it like to any proposed clause |
+| Refactor | None | It names what must stay the same and where a script looks to see it. Tests are added first where coverage is thin |
 | Maintenance | None | Dependency and tool updates, with a deterministic tool first |
 | Product | Add only | A component map, an operations profile and a first milestone, with later milestones left as outlines |
 
@@ -164,17 +203,20 @@ Changes to the factory itself are not a kind of spec. They stay on the confirmed
 
 ```
 TEXT-5  (add, checked by example, proposed by the agent)
+        does not apply, says the agent: invalid, failure, abuse
 
 WHEN a slug is shortened, the slug helper SHALL end it at a word
 boundary if the first word fits.
 
-  a  normal    title 'Hello brave new world', maximum 13  ->  'hello-brave'
-  b  boundary  title 'Incomprehensible', maximum 6        ->  'incomp'
+  a  normal    title 'Hello brave new world', maximum 13  ->  'hello-brave'  (proposed)
+  b  boundary  title 'Incomprehensible', maximum 6        ->  'incomp'       (answered)
 ```
 
 ### The product spec
 
 The product spec is the set of clauses in force plus the component map, built by a script from every accepted change. The component map gives each component its paths, its risk level and the state it shares with others, such as a database schema. Both change only through a signed spec, and lowering a component’s risk is shown to the signer first.
+
+**A codebase that enters without a product spec gets one area by area (guess).** When a spec touches an area, an agent session writes that area’s clauses from what the code does, and checks each one by running it. They are marked `observed`. The person confirms only those the change touches, and the rest stay marked. Nobody writes a whole product spec first.
 
 ### The operations profile
 
@@ -182,31 +224,36 @@ A new product’s spec must include an operations profile. It holds what no agen
 
 ## Checks and acceptance
 
-A draft passes a script, then reader agents who were not in the chat, then the person who signs it. The cheapest check runs first, and only the script and the person can stop a spec for good.
+A draft passes a script, then agents who were not in the chat, then the person who signs it. The cheapest check runs first, and only the script and the person can stop a spec for good.
 
 | Check | Who | Looks for | Result |
 | --- | --- | --- | --- |
 | 1. Form | Script | Schema, sentence shape, vague words, missing examples, unknown ids, open questions, stale clause hashes; for a new product, a missing operations profile or one that asks for more than its platform offers | Refused, with a list |
 | 2. Conflict | Script, then critic agent | Two open specs that change the same clause; clauses that contradict the product spec | Script: refused. Critic agent: a question |
-| 3. Critic agent | Fresh session, best tier | Ambiguity, contradiction, a hidden choice, a clause nobody can test | Questions only, at most two rounds (guess) |
-| 4. Independent reader agents | Two or three fresh sessions, middle tier | Different answers to the same case | A question for each disagreement |
+| 3. Critic agent | Fresh session, best tier | Ambiguity, contradiction, a hidden choice, a clause nobody can test, an example without its exact form, a quote that does not support its clause | Questions only. One round at every size, a second at R3 or for anything irreversible |
+| 4. Independent reader agents, for M and L or R2 and R3 | Three fresh sessions, middle tier, without the code | Different answers to the same case | A question for each disagreement |
 | 5. Acceptance | The person | Whether this is what they want | A signature over the hash |
+
+**What the checks are worth.** In 25 specs with one planted fault each, the critic agent caught 22, at the price of about three needless questions on a clean spec. The first critic round raised what a spec recovers by 6 points, the second by 2 and the reader agents after it by 5. The critic agent never runs dry, so its rounds have a fixed number. Its hardest case is an example that is simply absent: of four specs that lost the example deciding between two readings, it caught one.
 
 ### Independent reader agents
 
-If two careful reader agents predict different results from the same clause, the clause is ambiguous. Each reader agent gets the clauses and the “given” and “when” of each example, without the “then”, plus a few new cases. A script compares their answers with each other and with the person’s examples. Each difference returns to the chat as a concrete question: “for this input, should the result be A or B?”
+If two careful reader agents predict different results from the same clause, the clause is ambiguous. Each reader agent gets the clauses and the “given” and “when” of each example, without the “then”, plus a few new cases. A small model without tools compares their answers with each other and with the person’s examples, because comparing letter for letter brought four times as many needless questions. Each difference returns to the chat as a concrete question: “for this input, should the result be A or B?”
 
-This moves a proven idea earlier. [ClarifyGPT](https://arxiv.org/pdf/2310.10996) spots unclear requirements by generating several programs and comparing what they output, and with answers from people that raised one model from 71% to 81% on a standard benchmark. Comparing predicted results skips writing the programs. It runs for sizes M and L and for risk levels R2 and R3, where a wrong clause costs most. All reader agents may share a blind spot, so agreement proves nothing. Only disagreement is evidence.
+This moves a proven idea earlier. [ClarifyGPT](https://arxiv.org/pdf/2310.10996) spots unclear requirements by generating several programs and comparing what they output, and with answers from people that raised one model from 71% to 81% on a standard benchmark. Comparing predicted results skips writing the programs. It runs for sizes M and L and for risk levels R2 and R3, where a wrong clause costs most. Showing them the code cost twice as much and caught no more. All reader agents may share a blind spot, so agreement proves nothing. Only disagreement is evidence.
 
 ### Signing
 
 The control plane renders the page the person signs, and nothing on it is the agent’s summary. It lists, in this order:
 
-1. Clauses that are removed or changed, each with the number of protected tests it unlocks, because this is how a spec can weaken the gates.
-2. Risk that goes down, and anything irreversible.
-3. Clauses the person did not say: those the agent proposed or took from a source.
-4. Recommended answers the person accepted, and critic agent questions they chose to leave.
-5. The remaining clauses, the forecast and the budget ceiling.
+1. What gets weaker, if anything: clauses that are removed or changed, each with the number of protected tests it unlocks, risk that goes down, and anything irreversible. This is how a spec can weaken the gates.
+2. One ordinary example for each clause, so the person sees what the change does before reading rules.
+3. Each clause the person did not ask for, because the agent proposed it, a source holds it or the code does it today. **Each gets its own yes or no.** A script picks these clauses by their origin, and the spec cannot be signed until each has a yes. A no goes back to the chat.
+4. The questions of the chat with the person’s answers, those left to the agent first.
+5. What nobody has looked at: examples the agent made up, and the kinds of case it ruled out, grouped by reason.
+6. The remaining clauses, each beside its quote, then all examples, critic agent questions left open, the forecast and the budget ceiling.
+
+In P22 one person gave up on a page that put rules among a hundred examples. On pages that began with an example for each clause, the same person saw 3 of 4 planted clauses. The fourth was marked as proposed and passed under one approval for the whole page, which is why each proposed clause now needs its own answer. That change was not tried.
 
 The person signs the hash with the same presence key that confirms factory changes. A signed git commit would be lighter, but any process that can reach the commit key could make one. P18 and P20 built that flow, and the prompt itself took a median of 10 seconds. The signature turns untrusted agent output into accepted intent, and no other step in intake can do that. A later edit needs a new signature.
 
@@ -235,7 +282,9 @@ The order below follows from the gates: tests are written by a separate task and
 
 The interface stub exists because of a finding in P15: a test for a function that does not exist yet fails the static checks, so it never gets the chance to fail for the right reason.
 
-**Small work skips the planner agent.** A fix, a maintenance change or an XS feature in one component fits a fixed pattern, so a script writes the plan. That saves a call to the most expensive tier.
+**Small work skips the planner agent.** A fix, a maintenance change or a feature of size XS or S in one component fits a fixed pattern, so a script writes the plan. In P22 a planner agent’s plans for eight small specs were no better than the pattern, and cost $0.034 each.
+
+**A script completes every plan.** It fills in the spec’s id and hash, the base commit and the version. The planner agent never copies a hash.
 
 ### What a script checks in a plan
 
@@ -318,7 +367,7 @@ Do not estimate a new product. Fund it in steps, with each step paying for the i
 3. **Repeat at each milestone.** The range narrows as tasks finish.
 4. **To keep people out of the loop,** the person can sign once for “continue while the forecast for the whole product stays under this amount”. Then only a forecast above it asks for them.
 
-Before the first task runs, prices come from the golden task set (P2), or from another product in the same factory. P2 gives a first price for small tasks only: about $0.11 for each merged change, with no planner or reviewer agent in it. For larger tasks the factory says “no forecast” and shows only the ceiling.
+Before the first task runs, prices come from the golden task set (P2), or from another product in the same factory. P2 gives a first price for small tasks only: about $0.11 for each merged change, with no planner or reviewer agent in it. Intake adds about $0.29 for each small spec. For larger tasks the factory says “no forecast” and shows only the ceiling.
 
 How many tasks are enough? The table shows how much to fund for the next 60 tasks, as a multiple of the simple forecast, to have enough 9 times out of 10. It comes from a simulation of 20,000 runs per cell.
 
@@ -343,7 +392,7 @@ Work continues around a gap. Agents can draft a spec, and no spec starts work un
 
 A gap is a case where the spec allows two or more answers and the choice would change behaviour, an interface or stored data. A choice nobody outside the code can notice, such as a variable name, is not a gap. If a signed clause already answers the question, the planner agent points to that clause and work continues.
 
-1. **Report.** The builder, test writer or reviewer agent sends a fixed form: the clause, the case, the possible answers and the one it recommends. Its cell then ends, so no cell sits idle while a person is away. The try does not count as failed, and the partial work is kept as an untrusted patch.
+1. **Report.** The builder, test writer or reviewer agent sends a fixed form: the clause, the case and the possible answers, without a recommendation. Its cell then ends, so no cell sits idle while a person is away. The try does not count as failed, and the partial work is kept as an untrusted patch.
 2. **Wait.** The task parks, gives back its claim and unused budget, and so do the tasks that depend on it or cite the same clause. All other work continues. Questions about one spec are grouped into one notice in the operator’s inbox, with the usual reminders. There is no timeout that picks an answer.
 3. **Chat.** The operator opens the chat when it suits them. The spec chat agent runs it, starting from the report and the signed spec. It is a fresh session, not the builder agent, because the builder agent may have read untrusted content and its cell is gone.
 4. **Amend.** The answer becomes an amendment: a changed or added clause with an example of the case. It passes the form check, and the critic and reader agents where the risk level calls for them. The operator signs only the difference, with the same key.
@@ -371,8 +420,10 @@ A spec grants scope, money and permission to change tests, so it is worth attack
 
 | Attack | Answer |
 | --- | --- |
-| Text pasted into the chat steers the agent into adding a clause | Every clause shows its origin, and those the person did not say come first on the signing page |
-| The agent claims “you asked for this” | A quote must match the transcript letter for letter |
+| Text pasted into the chat steers the agent into adding a clause | Every clause shows its origin, and each one the person did not ask for needs its own yes on the signing page |
+| The agent claims “you asked for this” | A quote must match the transcript letter for letter, and the page shows it beside the clause |
+| The agent records another answer than the person gave | A script copies questions and answers from the transcript |
+| The agent settles something and does not say so | It is marked as proposed or as an assumption. What happens on a failure must have been asked |
 | A clause is removed so that its tests can be deleted | Removals are listed first, with the tests they unlock. A test may change only if its clause does |
 | The spec is edited after signing | The signature covers the hash, and each task carries that hash |
 | Hidden or look-alike characters make the page differ from the file | The page renders the exact bytes and flags such characters, as confirmation requests do |
@@ -382,26 +433,28 @@ A spec grants scope, money and permission to change tests, so it is worth attack
 | A flood of tickets or incidents starts work | Tickets and incidents only open drafts, and an operator approves each spec. Preparing drafts draws on a capped weekly budget |
 | So many specs that people sign without reading | The factory tracks signing time and how often a signed spec is changed soon after, as it does for confirmations |
 
-One risk stays open. A person can sign a clause that is precise, tested and wrong. Playing back examples lowers that risk, and no gate can catch it.
+One risk stays open. A person can sign a clause that is precise, tested and wrong. Reading examples first lowers that risk, and no gate can catch it.
 
 ## Known weak points
 
-Running the draft schema and reading P2’s specs showed these. None is fixed yet, and P22 measures them.
+P22 measured these. They are the reasons to keep the first specs small.
 
-- **The script cannot see missing cases.** The schema accepts a clause with one normal example. Nothing says that a boundary or failure case was considered and does not apply, so “the script says it is complete” promises less than it seems to.
-- **A quote can be empty of meaning.** A clause marked `said` passes when the quoted words are just “yes”.
-- **A fix needs an accepted clause.** An existing codebase that enters the factory has no product spec, so its first bug has no clause to restore.
-- **The sentence form is untried.** None of P2’s 19 clauses is in EARS form, and 11 of its 24 examples describe a result instead of quoting it.
-- **Free answers are hard to compare.** A script can compare reader agents’ answers only when the answer has an exact form.
-- **The signing page may lose its focus.** If the agent proposes most clauses, most clauses come first.
-- **Intake may cost more than a small build.** A guess puts intake at about $0.77 a spec, while P2 built small specs for $0.06 to $0.30.
+- **Well-formed is not complete.** After its critic round, a small spec still misses or gets wrong about 15% of what a careful person wanted.
+- **A real person gives less than the stand-in.** One operator’s chat recovered 38% where the small model in that role reached 75% on the same idea. That was before the ten questions, and it is one chat. Every share in this chapter is for a person who answers with care.
+- **The agent settles things by itself.** Of 81 requirements that specs recovered, 16 were never told by the person. The agent took them from the code or chose. A third of all clauses were proposals.
+- **Some of what it settles is wrong.** 8 of 95 answers read from the specs were wrong, where the limit set beforehand was 5%. Six of the eight were faults of the scoring and two were real. Both real ones were settled without a question.
+- **A missing example is hard to see,** for the critic agent, the reader agents and the script alike.
+- **Intake costs more than a small build:** $0.29 against $0.09 to $0.21. It pays only if better specs save failed builds, and whether they do was not measured.
+- **Sizes M and L, new products, high risk and a chat resumed days later were not tried.**
 
 ## What rests on guesses
 
 | Guess | Value | Measured by |
 | --- | --- | --- |
-| Questions at a time | 3 | P22 |
-| Critic agent rounds | 2 | P22 |
+| Questions at a time | 3 | The first real specs. Three were not too many for one person |
+| Price of intake for M and L, R2 and R3 | At most about $1.00 and $1.45 | The first such specs |
+| Asking about every failure lowers what a spec gets wrong | Yes | The first real specs, or the intake set |
+| Clauses written from the code, area by area, are enough for an existing codebase | Yes | The first existing product |
 | Clauses per task | At most 3 | P2: three are workable |
 | Spec sizes, in clauses: XS, S, M, L | 1, 3, 10, 25 | Real specs |
 | Reserve for replanning | 20% | First specs with a planner agent; P2 replanned nothing |
@@ -409,7 +462,7 @@ Running the draft schema and reading P2’s specs showed these. None is fixed ye
 | Tasks in a product’s first step | 10 | First new product |
 | Spread of task costs | About 0.55 between small tasks, on the log scale | Measured by P2; the first real product for mixed sizes |
 
-These are G50 to G56 in [what is still a guess](../guesses.md), and P22’s own are G97 to G100.
+These are G50 to G56 and G103 to G105 in [what is still a guess](../guesses.md). What P22 measured is G50 and G97 to G100 in the [measurements](../evidence/measurements.md#spec-intake).
 
 ## Sources
 

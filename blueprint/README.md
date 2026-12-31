@@ -1,6 +1,6 @@
 # Software factory blueprint
 
-**Version 1.0.0-rc.2**, 30 December 2026 · [changes](CHANGELOG.md)
+**Version 1.0.0**, 31 December 2026 · [changes](CHANGELOG.md)
 
 This is a design for a software factory: a system in which coding agents turn signed specs into merged changes, with no person in the routine work. A person says what is wanted and signs it, and a person confirms every change to the factory itself. Scripts decide everything in between.
 
@@ -23,12 +23,12 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 
 ## How far to trust it
 
-- **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, and the reviewer agent on small test changes.
-- **Designed and never run:** the spec chat, adversary agents, inspection at the gateway, the operations kit, the learning loop.
+- **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, the reviewer agent on small test changes, and the intake of small specs, mostly with a model in the person’s place.
+- **Designed and never run:** adversary agents, inspection at the gateway, the operations kit, the learning loop.
 - **Known holes:** ten attack paths have no working control. The most serious is a change that passes every gate and also does something hostile.
 - **Never done:** building a whole factory from this text.
 
-This is a release candidate. Version 1.0.0 follows when the results of prototype P22, whether the spec chat finds what a person left out, are included. Everything that depends on it is [marked as open](guesses.md).
+Version 1.0.0 means that the design for L1 is complete and that the prototype results it waited for are in. It does not mean proven: [what is still a guess](guesses.md) is part of this version.
 
 ## Who is who
 

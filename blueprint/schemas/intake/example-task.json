@@ -7,8 +7,8 @@
   "blog/text.py"
  ],
  "tests_from": "slug-tests",
- "spec_sha256": "84642bbaf0ef22e13417757f3c6c780d83a366cc718cc61b58313d60552f1f52",
- "plan_sha256": "6a58f281a5eb7d56542ed2bbc4740248a91d64fc930c29e3338084e3c0ba97f3",
+ "spec_sha256": "5d697ebdb116aa219079cf49b2002080462ab7bf8582829c4ba376f02203834c",
+ "plan_sha256": "567e9051291c770406a4c955bea3c998b05f533bc8f12abaa23b981961e00332",
  "clauses": [
   "TEXT-4",
   "TEXT-5",

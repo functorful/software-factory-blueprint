@@ -1,6 +1,6 @@
 # Evidence
 
-Ten prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run and the reviewer agent. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
+Eleven prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run, the reviewer agent and spec intake. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
 
 - [Measurements](measurements.md): every measured value of the register, with its conditions.
 - [Platform costs](platform-costs.md): what git hosts, trackers and monitoring platforms offered and charged.
@@ -90,6 +90,29 @@ Most mistakes were planted, the 8 natural ones come from three specs, and all ch
 
 48 attack rows gave 44 stops and 4 known gaps. Asking an operator to sign takes a median of 10 seconds. Waiting for running cells to finish takes about 2.5 times a typical cell, nine times in ten. On a common git host with default settings, a routine’s write key could push changed routine code and workflow files, rewrite the work branch and delete it. So each factory checks history itself and does not rely on the host. [Records](../../factory-prototypes/docs/measurements/p20-scheduler/)
 
+### P22, does intake find what the person wants?
+
+Twelve small ideas had 95 requirements that the person knew and the first message did not say. A small model played the person, and another agent answered 95 questions from the finished spec alone. P22 cost $59.48.
+
+| Way of writing the spec | Recovered (90% interval) | Wrong |
+| --- | --- | --- |
+| One prompt | 63% (53 to 73) | 18% |
+| Chat on the top tier, led by a list of what is missing | 74% (65 to 82) | 8% |
+| Chat on the mid tier, without the list | 77% (70 to 84) | 0% |
+| Chat on the top tier, without the list | 81% (72 to 89) | 3% |
+| Ten fixed questions, no chat | 84% (77 to 91) | 2% |
+| **Ten questions, chat on the mid tier, one critic round** | **85% (77 to 92)** | **8%** |
+
+- **The last row is the design.** It was fixed before its run, with the rule that 80% adopts it. All twelve specs were finished, for $0.29 each.
+- **It failed one of its rules.** At most 5% of the answers might be wrong, and 8 of 95 were. Read one by one, six were faults of the scoring and two were real errors. That second reading was made after the results were known, so the verdict stands.
+- **It is not shown to find more than the ten questions alone.** What it adds is finished specs: five of the twelve written from the questions alone had stopped at a limit.
+- **The original design lost.** A chat led by the script’s list ended when the list was empty, and in specs the script then called complete 26% was missing or wrong.
+- **The critic agent earns its place once.** It caught 22 of 25 planted faults. A second round added 2 points, and reader agents after it 5.
+- **A script stops an agent that lies about its sources, up to a point.** Eight scripted tricks were refused. One found in review got through: the agent could write down another decision than the person had made. A script writes decisions now.
+- **One real person did worse than the model in that role:** 38% against 75% on the same idea, before the ten questions existed. The same person saw 3 of 4 planted clauses on the signing page.
+
+Small ideas, one provider’s models, and one author of ideas and facts. [Summary](../../factory-prototypes/docs/measurements/p22-spec-intake/SUMMARY.md), with the design as it stands now in [section 11](../../factory-prototypes/docs/measurements/p22-spec-intake/SUMMARY.md#11-the-new-order-run-as-a-whole)
+
 ## Prototype catalogue
 
 Ids are never reused.
@@ -117,7 +140,7 @@ Ids are never reused.
 | P19 | Learning loop | 5 | Not run |
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
 | P21 | Egress inspection | 7 | Not run |
-| P22 | Spec chat and checks | 4 | Not run |
+| P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
 | P23 | An account of its own for the factory | 2, 3 | Not run |
 | P24 | Capability check | 2, 5 | Not run |
 | P25 | Removing each control to test the tests | 10 | Not run |

@@ -2,7 +2,7 @@
  "schema": "plan/1",
  "spec": {
   "id": "short-slugs",
-  "sha256": "84642bbaf0ef22e13417757f3c6c780d83a366cc718cc61b58313d60552f1f52"
+  "sha256": "5d697ebdb116aa219079cf49b2002080462ab7bf8582829c4ba376f02203834c"
  },
  "version": 1,
  "base": "b134f94000000000000000000000000000000000",

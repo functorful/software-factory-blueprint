@@ -5,8 +5,8 @@ Ten of the 58 attack paths in this model have no working control today, and the 
 | What backs the control | Paths |
 | --- | --- |
 | Measured: a prototype ran the attack and it was stopped | 14 |
-| Partly tested | 17 |
-| Design only | 17 |
+| Partly tested | 18 |
+| Design only | 16 |
 | None | 10 |
 
 - **Strongest:** the walls of the cell, protected tests, and forged results or confirmations. Prototypes attacked all of these.
@@ -234,7 +234,7 @@ Root: the attacker gets an operator’s signature, or does without it.
 | **S2.** Makes a weakening look harmless | Weakenings listed first, with the attacks that would now pass | **Partly.** P18 showed the listing works. Whether a person then refuses is not measured |
 | **S3.** Raises its own touch prompt and gets the operator’s finger | One touch per confirmation; a prompt nobody asked for is an alarm | **None.** P18: a background job got a signature, and the prompt does not say what is signed |
 | **S4.** Gets the operator to approve a hostile package | The question is not asked; a rule refuses | **Measured.** P12: with full information the operator approved 3 of 3 hostile packages, so the rule replaced the prompt |
-| **S5.** Slips a clause into a spec | Clauses the person did not say are shown first | **Design only.** P22 |
+| **S5.** Slips a clause into a spec | Each clause the person did not ask for needs its own yes. A script records the person’s answers | **Partly.** P22: scripts refused eight kinds of trick, and one person saw 3 of 4 planted clauses. The two controls in this row came out of that and are not tried |
 | **S6.** One operator acts alone where two are needed | Two signatures, refused when they cannot be given | **Measured.** P18: 10 of 10 stopped |
 | **S7.** Uses a lost or stolen key | Second key, revocation, offline reset | **Partly.** P18: dry run only |
 | **S8.** Wears the operator down with requests | Few, bundled requests; a signal when signing is too fast | **Partly.** P18 built the signal; its limits are guesses |

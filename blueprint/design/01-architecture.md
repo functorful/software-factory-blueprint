@@ -31,7 +31,7 @@ Seven scope decisions shape everything that follows.
 | D2 | Where things run at L1 | Factory components run on operators' machines. Model inference and the git host may be remote. Factory-wide scheduled routines run remotely on the git host's native workflow service, and write only notes, kept in git apart from every other record |
 | D3 | Delivery scope | The factory designs, builds, ships and operates software. When the customer ships or operates it, the factory still produces the operational material that goes with it, in tool-agnostic form |
 | D4 | Several operators at L1 | Each operator runs the whole factory. The factory setup and state are shared between them through git. The blueprint says which records must be kept apart; each factory chooses repositories or branches to do it. Only the golden tasks always need a private repository of their own, which normal work cannot read |
-| D5 | Intake | At L1, intent specs are files in a git repository. A spec follows a schema and is written in an interactive chat between a person and a capable agent. Issue trackers connect through an intake adapter, so the core stays tool-agnostic |
+| D5 | Intake | At L1, intent specs are files in a git repository. A spec follows a schema and is written from ten fixed questions and an interactive chat between a person and an agent. Issue trackers connect through an intake adapter, so the core stays tool-agnostic |
 | D6 | Reviewer agent independence | The reviewer agent always runs in a separate session. It uses a stronger model when one exists; when the author agent already used the best available model, the reviewer agent uses the same model. |
 | D7 | Operator machine | Trusted. Operators keep their machines clean and secure. Agents running on them are still untrusted and sandboxed. The factory gets its own account on each machine if prototype P23 shows that it works. Until then, no coding agent runs outside a cell in the account that holds factory keys |
 
@@ -108,7 +108,7 @@ A change passes through nine steps, and only steps 2, 4 and 6 involve an agent. 
 
 | Component | Zone | Kind | Responsibility |
 | --- | --- | --- | --- |
-| Intake validator | Z1 | Deterministic | Checks a spec against its schema (numbered clauses with examples, components, budget ceiling), lists what is missing during the spec chat, and renders the page the operator signs |
+| Intake validator | Z1 | Deterministic | Checks a spec against its schema (numbered clauses with examples, components, budget ceiling), checks it when the chat agent says it is done, records the person’s answers, and renders the page the operator signs |
 | Planner agent | Z2 | Agent | Proposes a task graph: atomic tasks, dependencies, and the clauses each task covers. It sets no budget, model or gate. Small work with a fixed pattern skips it |
 | Scheduler | Z1 | Deterministic | Validates the plan against schema, policy and budget; sets each task’s risk level and prices it from history; partitions work so tasks sharing state run in series; owns all task state |
 | Context assembler | Z1 | Deterministic | Builds a size-budgeted context pack per task from the repository and the vetted content store, with labels |
@@ -131,7 +131,7 @@ Two capabilities sit outside the per-change flow:
 
 **The life of a change**
 
-1. **Intake.** A person and an agent write a spec in a chat, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their presence key, and no work starts before that.
+1. **Intake.** A person answers ten questions, an agent writes the spec and asks what is still open, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their presence key, and no work starts before that.
 2. **Plan.** The planner agent, in its own cell, reads the spec and the relevant repository context, and proposes a task graph. For a large spec or a new product it plans only the next milestone. For small work with a fixed pattern, a script writes the graph instead.
 3. **Schedule.** The scheduler checks the graph against schema, policy and budget, and that every clause is covered. It sets each task’s risk level and prices it from measured history. A plan that fails goes back to the planner agent, at most three times (the book's bound), then it parks.
 4. **Build.** For each ready task, the context assembler builds a pack, the provisioner creates a sandbox, and the adapter starts a worker agent. The worker agent can ask the resource broker for remote content; the request is answered asynchronously with vetted content or a refusal. The worker agent runs cheap local checks (format, lint, type check, affected unit tests) inside its sandbox. If the spec leaves a gap, the task parks, a factory agent asks the operator in a chat, and the signed answer amends the spec. Other work continues.

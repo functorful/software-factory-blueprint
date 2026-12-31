@@ -30,14 +30,37 @@
      "case": "normal",
      "given": "title 'Hello brave new world'",
      "when": "maximum length is 11",
-     "then": "'hello-brave'"
+     "then": "'hello-brave'",
+     "origin": {
+      "how": "said",
+      "ref": "turn-2",
+      "quote": "Hello brave new world at 11 gives hello-brave"
+     }
     },
     {
      "id": "b",
      "case": "boundary",
      "given": "title 'Hello'",
      "when": "maximum length is 5",
-     "then": "'hello'"
+     "then": "'hello'",
+     "origin": {
+      "how": "proposed",
+      "ref": "turn-3"
+     }
+    }
+   ],
+   "not_applicable": [
+    {
+     "case": "invalid",
+     "reason": "TEXT-6 covers a maximum below 1."
+    },
+    {
+     "case": "failure",
+     "reason": "The helper depends on nothing that can fail."
+    },
+    {
+     "case": "abuse",
+     "reason": "A maximum can only make the slug shorter."
     }
    ],
    "verify": "property",
@@ -57,14 +80,36 @@
      "case": "normal",
      "given": "title 'Hello brave new world'",
      "when": "maximum length is 13",
-     "then": "'hello-brave'"
+     "then": "'hello-brave'",
+     "origin": {
+      "how": "proposed",
+      "ref": "turn-3"
+     }
     },
     {
      "id": "b",
      "case": "boundary",
      "given": "title 'Incomprehensible'",
      "when": "maximum length is 6",
-     "then": "'incomp'"
+     "then": "'incomp'",
+     "origin": {
+      "how": "answered",
+      "ref": "turn-4"
+     }
+    }
+   ],
+   "not_applicable": [
+    {
+     "case": "invalid",
+     "reason": "TEXT-6 covers a maximum below 1."
+    },
+    {
+     "case": "failure",
+     "reason": "The helper depends on nothing that can fail."
+    },
+    {
+     "case": "abuse",
+     "reason": "A maximum can only make the slug shorter."
     }
    ],
    "verify": "example",
@@ -83,27 +128,53 @@
      "case": "invalid",
      "given": "title 'Hello'",
      "when": "maximum length is 0",
-     "then": "ValueError"
+     "then": "ValueError",
+     "origin": {
+      "how": "proposed",
+      "ref": "turn-6"
+     }
+    }
+   ],
+   "not_applicable": [
+    {
+     "case": "boundary",
+     "reason": "A maximum of 1 is allowed, so TEXT-4 covers it."
+    },
+    {
+     "case": "failure",
+     "reason": "The helper depends on nothing that can fail."
+    },
+    {
+     "case": "abuse",
+     "reason": "A maximum can only make the slug shorter."
     }
    ],
    "verify": "example",
    "origin": {
     "how": "proposed",
-    "ref": "turn-4"
+    "ref": "turn-6"
    }
   }
  ],
  "contracts": [],
  "decisions": [
   {
-   "question": "What happens when the first word alone is too long?",
-   "answer": "Cut it at the maximum length.",
+   "turn": "turn-4",
+   "question": "The first word alone can be too long. For 'Incomprehensible' with a maximum of 6, should the result be 'incomp' or an error?",
+   "answer": "incomp, just cut it",
    "how": "answered"
   },
   {
-   "question": "What does a call without a maximum length do?",
+   "turn": "turn-5",
+   "question": "What should a call without a maximum length return: the same slug as today, or one of at most 80 characters?",
    "answer": "The same as today.",
-   "how": "accepted-recommendation"
+   "how": "answered"
+  },
+  {
+   "turn": "turn-6",
+   "question": "With a maximum of 0, should the caller get an error or an empty slug?",
+   "answer": "You choose.",
+   "how": "left-to-agent"
   }
  ],
  "open_questions": [],

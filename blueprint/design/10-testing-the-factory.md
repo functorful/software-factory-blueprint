@@ -91,7 +91,7 @@ The timings come from one laptop, described in the [measurements](../evidence/me
 | Rules, prompts, skills or context recipe of one role | The golden tasks of that role, before and after |
 | Model, or version of a coding agent | The conformance kit, the golden tasks of every role that uses it, and the adversarial tasks |
 | Reviewer agent prompt, model or context recipe | The reviewer agent’s fixed calibration set ([chapter 5](05-gates-and-learning.md#calibration-keeps-the-reviewer-agent-honest)) |
-| Spec chat or its checks | The intake set from P22 |
+| Spec chat or its checks | The intake set from P22: twelve ideas with 95 known requirements, and 25 specs with a planted fault. The held-out part stays in the private eval set |
 | Nothing for a week | A drift check on ten golden tasks, because a hosted model can change without notice |
 
 The conformance kit is designed in [chapter 3](03-setup-and-agent-contract.md). This chapter owns the scripted hostile agent and the self-test that the kit and the setup steps rely on.
@@ -291,7 +291,7 @@ The 2.7 hours come from P2, which ran 108 tries with their gates in 73 minutes.
 
 Batch pays off for work that needs a single answer, such as a reviewer agent that reads a diff without running code. That is an option for the model gateway to add when such evals become a visible cost.
 
-**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). A calibration run of the reviewer agent on test changes adds about $5.70, only when its model, prompt or pack changes. Intake evals come on top and are priced by P22.
+**Budget.** Evals have their own period budget, so they never compete with delivery. Four comparisons a month on the mid tier and a weekly drift check of ten tasks, three runs each, come to about $58 (guess G84). A calibration run of the reviewer agent on test changes adds about $5.70, only when its model, prompt or pack changes. Intake evals come on top: one run of the intake set’s twelve ideas costs about $4 with its scoring, only when the chat, the critic agent or their models change.
 
 ## Who may change the tests
 
