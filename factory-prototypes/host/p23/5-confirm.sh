@@ -68,6 +68,8 @@ if [ "$ME" = "$FACTORY_USER" ]; then
         cd "$PROTOTYPES"
         began="$(/bin/date +%s)"
         if REQUIRE_HOST_FIREWALL=1 /usr/bin/make p20-self-test > "$EXCHANGE/factory/m4-self-test.log" 2>&1; then outcome="passed"; else outcome="FAILED"; fi
+        # make ends well when the self-test ran to its end; whether it passed is in its record (round 1 showed the difference)
+        /usr/bin/grep -q '"passed": true' "$EXCHANGE/factory/m4-self-test.log" || outcome="FAILED (its record does not say passed: true)"
         printf 'self-test %s after %s seconds\n' "$outcome" "$(( $(/bin/date +%s) - began ))" | /usr/bin/tee -a "$EXCHANGE/factory/m4-self-test.log"
     fi
     exit 0

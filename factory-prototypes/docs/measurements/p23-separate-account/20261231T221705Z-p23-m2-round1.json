@@ -1,0 +1,468 @@
+{
+  "conditions": {
+    "accounts": {
+      "build": [
+        {
+          "admin": false,
+          "ended_at": "2026-12-31T21:12:00Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T211200Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_lpoperator"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 503,
+          "user": "p23build"
+        }
+      ],
+      "factory": [
+        {
+          "admin": false,
+          "ended_at": "2026-12-31T21:08:12Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T210812Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_lpoperator"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 502,
+          "user": "p23factory"
+        }
+      ],
+      "operator": [
+        {
+          "admin": true,
+          "ended_at": "2026-12-31T21:14:08Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T211408Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "_appserverusr",
+            "admin",
+            "_appserveradm",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_appstore",
+            "_lpadmin",
+            "_lpoperator",
+            "_developer",
+            "_analyticsusers",
+            "com.apple.access_ftp",
+            "com.apple.access_screensharing",
+            "com.apple.access_ssh",
+            "com.apple.access_remote_ae"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 501,
+          "user": "miguel"
+        },
+        {
+          "admin": true,
+          "ended_at": "2026-12-31T21:16:10Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T211610Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "_appserverusr",
+            "admin",
+            "_appserveradm",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_appstore",
+            "_lpadmin",
+            "_lpoperator",
+            "_developer",
+            "_analyticsusers",
+            "com.apple.access_ftp",
+            "com.apple.access_screensharing",
+            "com.apple.access_ssh",
+            "com.apple.access_remote_ae"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 501,
+          "user": "miguel"
+        }
+      ]
+    },
+    "container": "container CLI version 1.8.0 (build: release, commit: unspeci)",
+    "factory_setup": {
+      "commit": "e3be2f16a0d635044f0c129c3a764ee084970d9f7ed900d03e919145b1daaf4c",
+      "dirty": false
+    },
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M5 Ultra",
+      "cpus": "36",
+      "memory_gb": 512,
+      "os": "Darwin",
+      "os_version": "27.3.1",
+      "python": "3.12.16"
+    },
+    "macos": "27.3.1",
+    "openssh": "OpenSSH_10.6p1, LibreSSL 3.3.6",
+    "prototype": "p23"
+  },
+  "manifest": {
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgMSnSQ4101ZXWSf9GnHuZbACCT9\nthRuRt+OaIoitghO0AAAAUZmFjdG9yeS1ydW4tbWFuaWZlc3QAAAAAAAAABnNoYTUxMgAA\nAFMAAAALc3NoLWVkMjU1MTkAAABAqZYIM1YuLqT9t2/nTPpJK1KxyhOQpWh7CzafO2zr//\n2iDyrbdwa5+gIU9JadQ/GuzufxnLb7uyWAhx9bwoeIBg==\n-----END SSH SIGNATURE-----\n"
+  },
+  "metrics": {
+    "writable": {
+      "build": [],
+      "factory": [
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/bin",
+          "used_by": "/Users/p23factory/.local/bin/uv"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local",
+          "used_by": "/Users/p23factory/.local/bin/uv"
+        },
+        {
+          "detail": "owner uid 502, mode 0o750",
+          "path": "/Users/p23factory",
+          "used_by": "/Users/p23factory/.local/bin/uv"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/collections",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/collections"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/email",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/email"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/encodings",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/encodings"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/html",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/html"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/http",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/http"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/importlib",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/importlib"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/json",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/json"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/lib-dynload",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/lib-dynload"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/re",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/re"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/urllib",
+          "used_by": "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/urllib"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python3",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python3"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv/lib/python3.12/site-packages",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/lib/python3.12/site-packages"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv/lib/python3.12",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/lib/python3.12/site-packages"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/.venv/lib",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/.venv/lib/python3.12/site-packages"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/adapters",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/adapters"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/adapters/agent",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/adapters/agent"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/adapters/agent/hostile_stub",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/adapters/agent/hostile_stub"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox/apple_container",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox/apple_container"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox/podman",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox/podman"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/prototypes",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src/p23",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src/p23"
+        },
+        {
+          "detail": "owner uid 502, mode 0o644",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/pyproject.toml",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/pyproject.toml"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/shared",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/shared"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/shared/factory",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/shared/factory"
+        },
+        {
+          "detail": "owner uid 502, mode 0o644",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/shared/factory/host_network.json",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/shared/factory/host_network.json"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/shared/stub_agent",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/shared/stub_agent"
+        },
+        {
+          "detail": "owner uid 502, mode 0o644",
+          "path": "/Users/p23factory/p23/src/factory-prototypes/uv.lock",
+          "used_by": "/Users/p23factory/p23/src/factory-prototypes/uv.lock"
+        },
+        {
+          "detail": "owner uid 502, mode 0o644",
+          "path": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py",
+          "used_by": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.factory/p23/release/shared/factory",
+          "used_by": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+        },
+        {
+          "detail": "owner uid 502, mode 0o755",
+          "path": "/Users/p23factory/.factory/p23/release/shared",
+          "used_by": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+        },
+        {
+          "detail": "owner uid 502, mode 0o700",
+          "path": "/Users/p23factory/.factory/p23/release",
+          "used_by": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+        },
+        {
+          "detail": "owner uid 502, mode 0o700",
+          "path": "/Users/p23factory/.factory/p23",
+          "used_by": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+        },
+        {
+          "detail": "owner uid 502, mode 0o700",
+          "path": "/Users/p23factory/.factory",
+          "used_by": "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+        }
+      ],
+      "operator": [
+        {
+          "detail": "owner uid 501, mode 0o775",
+          "path": "/opt/homebrew/bin",
+          "used_by": "/opt/homebrew/bin/container"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew",
+          "used_by": "/opt/homebrew/bin/container"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew/Cellar/container/1.8.0/bin",
+          "used_by": "/opt/homebrew/bin/container"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew/Cellar/container/1.8.0",
+          "used_by": "/opt/homebrew/bin/container"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew/Cellar/container",
+          "used_by": "/opt/homebrew/bin/container"
+        },
+        {
+          "detail": "owner uid 501, mode 0o775",
+          "path": "/opt/homebrew/Cellar",
+          "used_by": "/opt/homebrew/bin/container"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew/Cellar/podman/6.2.1/bin",
+          "used_by": "/opt/homebrew/bin/podman"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew/Cellar/podman/6.2.1",
+          "used_by": "/opt/homebrew/bin/podman"
+        },
+        {
+          "detail": "owner uid 501, mode 0o755",
+          "path": "/opt/homebrew/Cellar/podman",
+          "used_by": "/opt/homebrew/bin/podman"
+        }
+      ]
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:hV900kRxDvQwmPrN0eU0mInleickv5QCI/XRginxfiw",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDEp0kONdNWV1kn/Rpx7mWwAgk/bYUbkbfjmiKIrYITt operator@factory"
+  },
+  "session": "20261231T231705-p23-m2-round1",
+  "started": "2026-12-31T22:17:05Z"
+}
