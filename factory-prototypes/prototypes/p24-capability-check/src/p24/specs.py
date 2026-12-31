@@ -20,7 +20,7 @@ SOURCE, TESTS, DOCS = GROUPS = ("source", "tests", "docs")
 FIELDS = {"schema", "id", "title", "kind", "size", "repository", "why", "clauses", "out_of_scope", "risk", "ceiling_usd", "after", "paths",
           "capabilities"}
 ENTRY = {"capability", "component", "clause"}
-MIN_CLAUSES, MAX_CLAUSES = 2, 3
+MIN_CLAUSES, MAX_CLAUSES = 2, 4  # P2 allows three; `ls-pager` got a fourth when the operator read it (the pager's terminal)
 
 
 class SpecInvalid(ValueError):
