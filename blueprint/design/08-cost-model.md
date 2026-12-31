@@ -79,7 +79,7 @@ The router is a deterministic Z1 component. It picks a tier from the role class 
 | Class of agents | Typical roles, all agents | Default tier | Escalation | Why | Batch eligible |
 | --- | --- | --- | --- | --- | --- |
 | Scout agents | Scout, explorer, dependency mapper | T1, long context | T2 when output fails schema or is too vague for the planner | High volume, read-only, output is tainted and checked anyway | Yes, for background mapping |
-| Intent author agents | Planner, backlog writer, spec writer, critic | T3. The spec writer runs on T2 for small specs at low risk | None; already top | Errors here multiply across every task downstream; volume is low. For small specs P22 found no clear difference between T2 and T3 | No |
+| Intent author agents | Planner, backlog writer, spec writer, critic | T3 | None; already top | Errors here multiply across every task downstream; volume is low. For small specs P22 found no clear difference between T2 and T3, but the saving is under a dollar a spec | No |
 | Builder agents | Worker, test writer, refactorer | T0 when a tool covers it, else T2 | T2 to T3 after a failed attempt with a new failure signature | Most tokens are spent here, so the tier choice matters most | No (interactive loop) |
 | Judge agents | Reviewer, spec-conformance checker | T3 (best model, separate session) | None | Only sees changes that already passed every deterministic gate, on a small context. A review with a cell costs about $0.08 ([G60](../evidence/measurements.md)), next to $0.11 for a small merged change without review | No |
 | Adversary agents | Vuln hunter, red team, fuzz-case writer | T2 | T3 to confirm a finding before it becomes a blocking issue | Scheduled and periodic, so a period budget caps them | Yes |
@@ -221,7 +221,7 @@ Budgets nest, are reserved before work starts, and are enforced at four points i
    2. Routine budget (remote CI minutes per routine per period)
    3. Eval and adversary agent budget (per period, so they never compete with delivery)
 
-**Intake budget.** The spec chat, its checks and drafts written by agents are paid from their own period budget, because no intent budget exists until a spec is signed. A small spec costs about $0.29 ([G97](../evidence/measurements.md#spec-intake)), more than the $0.11 of a small merged change, so the amount of intake [follows size and risk](04-intake-and-planning.md#how-much-intake-a-spec-gets).
+**Intake budget.** The spec chat, its checks and drafts written by agents are paid from their own period budget, because no intent budget exists until a spec is signed. A small spec costs about $0.80 (guess G103; $0.29 was [measured](../evidence/measurements.md#spec-intake) with the chat on T2), more than the $0.11 of a small merged change, so the amount of intake [follows size and risk](04-intake-and-planning.md#how-much-intake-a-spec-gets).
 
 **A new product with no history** is funded in steps. The first step is an amount the operator is ready to lose. It pays for a thin version that works end to end in about 10 tasks (guess), and those tasks supply the prices for the next forecast. Each milestone repeats this. An operator can sign once for “continue while the forecast for the whole product stays under this amount”. Before any prices exist, the factory shows the ceiling and says it has no forecast. [Chapter 4](04-intake-and-planning.md) has the details.
 

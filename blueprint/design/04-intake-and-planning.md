@@ -11,7 +11,7 @@ Four rules carry the design:
 
 Numbers marked (guess) are starting values to measure.
 
-**What is tested.** P22 ran this intake on twelve small ideas, with a small model in the person’s place. Specs held 85% of what that person wanted, all twelve were well-formed, and each cost $0.29. A real person was tried on two chats and six signing pages only, and got clearly less out of the chat. P2 ran eight specs written by hand from approval to merge, seven of them with no human step. Specs for larger work, new products and high risk have not been tried. [Known weak points](#known-weak-points) lists what to watch.
+**What is tested.** P22 ran this intake on twelve small ideas, with a small model in the person’s place. Specs held 85% of what that person wanted, all twelve were well-formed, and each cost $0.29. The chat agent ran on the mid tier there. This design puts it on the best tier, and that combination has not been run. A real person was tried on two chats and six signing pages only, and got clearly less out of the chat. P2 ran eight specs written by hand from approval to merge, seven of them with no human step. Specs for larger work, new products and high risk have not been tried. [Known weak points](#known-weak-points) lists what to watch.
 
 ## Where this departs from the book
 
@@ -127,17 +127,20 @@ The amount follows size and risk, because intake can cost more than the build. P
 
 | Size and risk | Chat agent | Critic rounds | Reader agents | Price of a spec |
 | --- | --- | --- | --- | --- |
-| XS and S, at R0 or R1 and reversible | Mid tier | 1 | None | $0.29, measured |
+| XS and S, at R0 or R1 and reversible | Best tier | 1 | None | About $0.80 (guess) |
 | M and L, or R2 | Best tier | 1 | Three | At most about $1.00 (guess) |
 | R3, or anything irreversible | Best tier | 2 | Three | At most about $1.45 (guess) |
 
-The $0.29 was measured on twelve specs of 5 to 13 clauses, about nine on average. By the sizes in use most of those are nearer to M than to S, so the stricter row for M is caution and not a measured need. The critic agent is on the best tier everywhere. For small specs the mid tier recovered about as much as the best tier, at about a third of the price. The two lower rows are added up from parts and were never run as a whole.
+**The chat agent and the critic agent use the best tier at every size.** A wrong spec costs far more than the difference in price, which is well under a dollar per spec. All three prices are added up from parts, and no row was ever run as a whole.
+
+What P22 ran is the first row with the chat agent on the mid tier: $0.29 a spec, on twelve specs of 5 to 13 clauses, about nine on average. By the sizes in use most of those are nearer to M than to S, so the reader agents for M are caution and not a measured need. In plain chats, without the ten questions, the best tier recovered 4 points more than the mid tier (−3 to 12), at about three times the price. So the better model is a choice for quality, not a measured gain.
 
 ### Alternatives considered
 
 | Option | For | Against | Verdict |
 | --- | --- | --- | --- |
-| Ten fixed questions, then a chat | Recovered 85% with one critic round, and every spec was finished | Needs the person’s time | **Chosen** |
+| Ten fixed questions, then a chat | Recovered 85% with one critic round and the chat on the mid tier, and every spec was finished | Needs the person’s time | **Chosen**, with the chat on the best tier |
+| The same, with the chat on the mid tier for small specs | The only version that was run as a whole. Saves about $0.50 a spec | The saving is too small to matter beside a wrong spec | Rejected |
 | The ten questions alone, and an agent that writes | Recovered 84% before any check | Five of twelve specs stopped at a limit, unfinished. $0.42 a spec, with the best tier writing | Kept as the first step |
 | A chat alone | Can ask about what no form foresees | Recovered 74% to 81%, with more questions | Replaced |
 | One prompt in, full spec out | Fast | Recovered 63%, with 18% wrong. The person reviews a long text full of silent choices | Rejected for new behaviour |
@@ -367,7 +370,7 @@ Do not estimate a new product. Fund it in steps, with each step paying for the i
 3. **Repeat at each milestone.** The range narrows as tasks finish.
 4. **To keep people out of the loop,** the person can sign once for “continue while the forecast for the whole product stays under this amount”. Then only a forecast above it asks for them.
 
-Before the first task runs, prices come from the golden task set (P2), or from another product in the same factory. P2 gives a first price for small tasks only: about $0.11 for each merged change, with no planner or reviewer agent in it. Intake adds about $0.29 for each small spec. For larger tasks the factory says “no forecast” and shows only the ceiling.
+Before the first task runs, prices come from the golden task set (P2), or from another product in the same factory. P2 gives a first price for small tasks only: about $0.11 for each merged change, with no planner or reviewer agent in it. Intake adds about $0.80 for each small spec (guess G103). For larger tasks the factory says “no forecast” and shows only the ceiling.
 
 How many tasks are enough? The table shows how much to fund for the next 60 tasks, as a multiple of the simple forecast, to have enough 9 times out of 10. It comes from a simulation of 20,000 runs per cell.
 
@@ -444,7 +447,8 @@ P22 measured these. They are the reasons to keep the first specs small.
 - **The agent settles things by itself.** Of 81 requirements that specs recovered, 16 were never told by the person. The agent took them from the code or chose. A third of all clauses were proposals.
 - **Some of what it settles is wrong.** 8 of 95 answers read from the specs were wrong, where the limit set beforehand was 5%. Six of the eight were faults of the scoring and two were real. Both real ones were settled without a question.
 - **A missing example is hard to see,** for the critic agent, the reader agents and the script alike.
-- **Intake costs more than a small build:** $0.29 against $0.09 to $0.21. It pays only if better specs save failed builds, and whether they do was not measured.
+- **The best tier in this order was not measured.** P22 ran the ten questions with the chat on the mid tier. Expect at least as much from a better model, and check it on the first specs.
+- **Intake costs more than a small build:** about $0.80 (guess) against $0.09 to $0.21. It pays only if better specs save failed builds, and whether they do was not measured.
 - **Specs of more than 13 clauses, new products, high risk and a chat resumed days later were not tried.**
 
 ## What rests on guesses
@@ -452,7 +456,7 @@ P22 measured these. They are the reasons to keep the first specs small.
 | Guess | Value | Measured by |
 | --- | --- | --- |
 | Questions at a time | 3 | The first real specs. Three were not too many for one person |
-| Price of intake for M and L, R2 and R3 | At most about $1.00 and $1.45 | The first such specs |
+| Price of intake for small specs, for M and L or R2, and for R3 | About $0.80, at most about $1.00, and $1.45 | The first such specs |
 | Asking about every failure lowers what a spec gets wrong | Yes | The first real specs, or the intake set |
 | Clauses written from the code, area by area, are enough for an existing codebase | Yes | The first existing product |
 | Clauses per task | At most 3 | P2: three are workable |

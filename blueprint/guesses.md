@@ -44,6 +44,7 @@ G94, G95 and the 30% below which the rule is dropped are settings of each produc
 P22 showed that ten questions, a short chat and one critic round give a usable small spec ([evidence](evidence/README.md#p22-does-intake-find-what-the-person-wants)). These points are still open:
 
 - what real people get out of it. One person tried two chats and six signing pages;
+- the chat agent on the best tier after the ten questions. P22 ran that order with the mid tier;
 - specs of more than 13 clauses, new products, and high risk;
 - whether a better spec gives better code;
 - rules that were added because of P22 and not tried: the script records every answer, a failure is asked about unless the agent rules it out, each proposed clause gets its own yes or no, and the critic agent may lower an origin.
@@ -52,7 +53,7 @@ P22 showed that ten questions, a short chat and one critic round give a usable s
 | --- | --- | --- | --- | --- |
 | G50 | Spec chat: questions at a time | 3 | Guess. Critic agent rounds are measured | The first real specs |
 | G100 | A person’s minutes per spec | About 5 to 30 for a chat, 2 to 26 for a page | One person. Too few to plan with | The first real specs |
-| G103 | Price of intake for sizes M and L or R2, and for R3 | At most about $1.00, and $1.45 | Guess, added up from parts | The first such specs |
+| G103 | Price of intake for small specs at low risk, for sizes M and L or R2, and for R3 | About $0.80, at most about $1.00, and $1.45 | Guess, added up from parts. For small specs: the $0.29 of G97, with the chat agent’s share at three times the price | The first such specs |
 | G104 | Asking about every failure lowers what a spec gets wrong | Yes | Guess, on one case in P22 | The first real specs, or the intake set |
 | G105 | For an existing codebase, clauses written from the code area by area are enough | Yes | Guess | The first existing product |
 

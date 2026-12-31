@@ -9,7 +9,7 @@ The results of prototype P22 are in, and with them the first version for maturit
 - A script records every question of the chat with the person’s own answer.
 - The person is never asked whether a case “does not apply”. What happens on a failure is asked, unless the agent rules the case out and says so on the signing page. No recommendation is given on what the product should do.
 - One critic round at every size, a second at R3 or for anything irreversible. Reader agents for M and L or R2 and R3.
-- Small specs at low risk are written on the mid tier.
+- The spec chat uses the strongest available model at every size. P22 measured the new order with a mid tier model, so the stronger model in this order is not measured.
 - The signing page starts with examples, and each clause the person did not ask for gets its own yes or no.
 - **Schemas, second draft:** an origin on every example, `not_applicable`, `answered` and `observed` as origins, a turn on every decision, `keeps` for a refactor, `after` for order between specs, and a fix may add a clause. Specs of the first draft do not validate.
 - G50 is measured in part and G97 to G100 are measured, G100 on one person. G103 to G105 are new. Attack path S5 moves from “design only” to “partly tested”.
