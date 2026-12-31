@@ -22,7 +22,7 @@ The book treats cost as token spend and answers it with three controls: a time b
 2. **Price the outcome, not the call.** Cost per accepted change is the unit every lever is judged by. A cheaper model that needs three attempts can cost more than a frontier model that needs one.
 3. **No model is the cheapest model.** Formatters, codemods, dependency bots and template generators do routine edits at near-zero cost and full determinism. A task goes to a model only when no deterministic tool covers it.
 4. **Cheapest sufficient check first.** Gate ordering applies to every meter: run what is cheap and most likely to fail before what is expensive.
-5. **Budgets are policy.** Humans set them in Z0. Agents can see their remaining budget, which helps them plan, but cannot change it. The one request they may make is the small extension described above, once per attempt.
+5. **Budgets are policy.** Humans set them in Z0. Agents can see their remaining budget, which helps them plan, but cannot change it. The one request they may make is a small extension, once per attempt, described under [budgets](#budgets-enforcement-and-runaway-detection).
 
 | Book's position | Challenge | Blueprint position |
 | --- | --- | --- |
@@ -39,14 +39,14 @@ Every meter reading is a record in the evidence ledger with a quantity, a unit, 
 
 | Meter | Unit measured | Measured at (Z1) | Billed as | Main driver |
 | --- | --- | --- | --- | --- |
-| Model tokens | Input, cached-input, cache-write and output tokens per call; quota units for flat-rate plans | Model gateway | Per token, per seat with rate-limit windows, or batch and flex discounts | Context size, attempts, reviewer and planner agent calls, evals |
+| Model tokens | Input, cached-input, cache-write and output tokens per call; quota units for flat-rate plans; busy seconds for a local model | Model gateway | Per token, per seat with rate-limit windows, or batch and flex discounts. Machine time for a local model | Context size, attempts, reviewer and planner agent calls, evals |
 | CI and gate compute | Runner minutes as billed (after rounding), plus local gate CPU-seconds | Gate runner; git host usage reports for remote routines | Per minute per runner size; free tiers; local machine time | Full suites per attempt, routine cadence, per-job rounding |
 | Sandbox runtime | vCPU-seconds, GB-seconds, wall-clock seconds per cell | Workspace provisioner | Local capacity at L1; per-second billing at L2 and L3 | Cells left idle, cold starts, heavy isolation |
 | Remote content | Fetches, bytes, scan seconds, cache hits | Resource broker and quarantine pipeline | Egress, scanner licences or compute, mirror storage | Repeated fetches, package installs |
 | Context window (capacity, not money) | Tokens in context at each turn, as a share of the model's window | Model gateway | Not billed directly; drives token cost and output quality | Tool output size, long sessions |
 | Platform subscriptions | Seats per tier, telemetry volume, organisational units per platform | Telemetry broker for volume; monthly routine reading vendor usage APIs and invoices | Per seat per tier, per GB or metric, per team or workspace | Factory feature choices, number of identities, telemetry volume |
 
-**Attribution key.** Each reading carries: product, intent, plan, task, attempt, cell, call, role class, catalog role, model and tier, harness version, agent adapter, operator, and routine (for remote jobs). This lets the same data answer "what did this feature cost", "which harness wastes most" and "is operator B's machine running more retries".
+**Attribution key.** Each reading carries: product, intent, plan, task, attempt, cell, call, role class, catalog role, model and tier, harness version, agent adapter, operator, and routine (for remote jobs). The [draft schema](../schemas/README.md) of a ledger entry has these keys. This lets the same data answer "what did this feature cost", "which harness wastes most" and "is operator B's machine running more retries".
 
 **Trust grades for readings.** Grade A: the gateway saw the call itself (the agent's model traffic was routed through the model gateway). Grade B: parsed from the agent adapter's usage log. Grade C: estimated from wall clock or vendor invoice only. Agents whose model traffic cannot be routed through the gateway get grade B at best and must be reconciled daily against vendor usage data. Whether an agent supports a routed endpoint is a tool-evaluation criterion.
 
@@ -58,9 +58,9 @@ Every meter reading is a record in the evidence ledger with a quantity, a unit, 
 | Currency per call | Exact, from the price table | Not defined. A shadow price (what the tokens would cost on an API) is an estimate, labelled as such |
 | Currency per period | Sum of calls, reconciled with the vendor | The plan fee, a fixed cost spread over accepted changes |
 | Quota used and left | Not applicable | Measured where the plan exposes it (response headers, usage endpoint); otherwise inferred from throttling events, with lower confidence |
-| Factory-set hard cap | Per-key spend caps at the vendor, plus the gateway | Only the gateway, and only when traffic passes through it |
+| Factory-set hard cap | Spend caps at the vendor, per key, project or account, plus the gateway | Only the gateway, and only when traffic passes through it |
 
-**Quota measurement.** The gateway counts calls and tokens per rate-limit window, records every throttling response with its time, and reads any quota data the plan exposes. From that it learns each plan's effective capacity per window, which becomes a measured value with its conditions (plan, client, model, date), and quota headroom becomes a scheduling input. Dashboards show actual spend and shadow-priced estimates side by side and never add them together.
+**Quota measurement.** The gateway counts calls and tokens per rate-limit window, records every throttling response with its time, and reads any quota data the plan exposes. From that it learns each plan's effective capacity per window, which becomes a measured value with its conditions (plan, client, model, date), and quota headroom becomes a scheduling input. Dashboards show actual spend and shadow-priced estimates side by side and never add them together. A [local model](#local-models) has no price per token either, and is treated the same way.
 
 **Derived metrics.**
 
@@ -74,7 +74,7 @@ Every meter reading is a record in the evidence ledger with a quantity, a unit, 
 
 ## Model tiering per role class
 
-The router is a deterministic Z1 component. It picks a tier from the role class floor, the task's risk class, and the task's history, then escalates one tier at a time on failure. Tiers are capability bands, not products: **T0** no model (deterministic tool), **T1** small and fast, **T2** mid-range, **T3** best available. Which product fills each band is decided when a factory is built, by the [evaluation procedure](11-evaluation-procedure.md).
+The router is a deterministic Z1 component. It picks a tier from the role class floor, the task's risk class, and the task's history, then escalates one tier at a time on failure. Tiers are capability bands, not products: **T0** no model (deterministic tool), **T1** small and fast, **T2** mid-range, **T3** best available. Which product fills each band, remote or [local](#local-models), is decided when a factory is built, by the [evaluation procedure](11-evaluation-procedure.md).
 
 | Class of agents | Typical roles, all agents | Default tier | Escalation | Why | Batch eligible |
 | --- | --- | --- | --- | --- | --- |
@@ -106,6 +106,64 @@ P2 measured a T3 attempt at 2.6 times a T2 attempt (90% interval 2.4 to 2.9), wh
 | Best model everywhere | Fewest attempts, least tuning | Highest spend on scout and triage agents, where it buys little | Fallback for intent author and judge agents only |
 
 **Model upgrades** follow the book: pin versions and run the eval suite before adopting a new model. Cost per accepted change is one of the gates of that eval, so a new model that is better but triples cost is a visible policy choice, not an accident.
+
+## Local models
+
+A factory can run any of its tiers on a model of its own. To the rest of the factory, a local model server is one more provider behind the model gateway. Cells still reach only the gateway, and the router, the budgets and the admission rules stay as they are.
+
+**None of this has been built or measured.** Every prototype used remote models. The values are guesses G106 to G108, and prototype P28 would measure them.
+
+### How it is connected
+
+- **The server is outside every cell.** Cells rarely get access to the hardware that makes a model fast. It runs on the operator’s machine or on another machine that the operators run and keep secure.
+- **Only the gateway can call it.** It listens where a cell cannot reach it, and it asks for a token that only the gateway has. The scan in setup step 4 includes its port. A link to another machine is encrypted.
+- **The gateway passes model calls and nothing else.** Many servers can also load models, change settings or run tools of their own. Those functions are switched off, or closed at the gateway.
+- **It has no way out.** The server gets no route to the internet and does not update itself. It runs in an account that holds no factory keys, because it reads untrusted text all day.
+- **The model is pinned like any other component.** Its files come in through the quarantine pipeline and are recorded by hash, in a format that holds data and no code. Adding one is a change to the factory setup, so an operator confirms it.
+- **Its output is as untrusted as any model’s.** It is private, and that says nothing about whether it is right.
+
+### Which tier it gets
+
+A local model enters a tier by its results, and not because it is cheap or private. What qualifies is the exact combination: model file and its compression, prompt template, context size, server version and settings. A change in any of them is a new model.
+
+1. It passes the conformance tests that a [change of model](03-setup-and-agent-contract.md#conformance-kit) asks for, with the agent that will use it.
+2. It runs the golden tasks of each role it should fill, as [chapter 11](11-evaluation-procedure.md#coding-agent-evaluation-harness-and-benchmarks) describes for a model alone.
+3. For the reviewer agent, it passes the calibration set.
+
+A new factory has no golden tasks yet. Until it has, use this order:
+
+| Role | Local model from the start? | Why |
+| --- | --- | --- |
+| Scout and triage agents | Yes | A script checks the form of the answer, and an error costs a retry |
+| Builder and test writer agents, first try | Yes, at R0 and R1 | The gates judge the result, and a failed try moves to the next tier. Watch how many tries fail |
+| Spec chat, critic, planner | Only if it is the best model you have | A mistake here multiplies through every later task |
+| Reviewer agent | Only if it is your strongest model and passes the calibration set | The rules in [chapter 5](05-gates-and-learning.md#model-rules) do not change for a local model |
+| A second reviewer agent session, added to the required ones | Yes | It can only block. A model from another family may see what the first one misses. Count how often it blocks right work |
+
+A factory may run every tier locally. Then the best local model is its T3, and it gets no exception from any limit.
+
+### What it costs
+
+**The price per token is zero, and the machine is the limit.** So a local model is measured in tokens and in seconds that the server was busy.
+
+- **The gateway counts.** It records the tokens that the server reports for each call. No bill exists to compare them with, so a script counts a sample of calls again with the model’s own tokenizer. The two must agree within 2% (guess G108). Then the reading is grade A.
+- **The money is machine time.** The price table can hold a price per machine-hour for power and wear. Zero is allowed, if the record says so. What the same tokens would cost remotely is a shadow price, shown beside the spend and never added to it.
+- **Every budget still applies, in tokens and time.** A runaway agent on a free model costs no money and blocks the machine for everyone. An attempt has the same token limit and the same clocks, and the period budget of a local tier is in hours.
+- **Compare tiers on more than money.** At a price near zero, the formula for the cascade always says “start locally”. So add what a failed try really costs: the gates, the review, and the waiting time.
+
+**Capacity is shared.** The model takes memory that cells need too, and calls that run at once slow each other down. The scheduler gets a limit on calls at once per local model, next to its limit on cells (guess G107). Waiting in the server’s queue is not a sign of a runaway, so the clock for model waits starts when the server begins to work. A model that is not loaded yet gets its own, longer limit.
+
+### When it stands in for a remote model
+
+- **When a budget runs out or a provider is down,** the scheduler may switch to a local model that is approved for that role. The reverse holds too.
+- **Data classes come first.** Private data that never leaves the machine is the strongest reason for a local model, and policy can allow Restricted content to a local model only. Then no outage and no budget may move that task to a remote one: it waits. Secret content goes to no model at all.
+- **It does not replace the shared limits.** Each operator’s machine has its own capacity, so budgets in hours are per machine, while budgets in money stay shared.
+
+| Alternative | Verdict |
+| --- | --- |
+| Cells call the local server directly, since it is free | Refused. The gateway is where calls are counted, limited, stripped of tools and recorded |
+| A local model as a tier of its own, below T1 | Refused. Tiers are bands of ability, and a good local model may belong in a higher one |
+| Local for everything private, remote for the rest | A sound policy for a factory with Restricted data. It is a choice and not a default |
 
 ## Context window budgets
 
@@ -235,9 +293,34 @@ Budgets nest, are reserved before work starts, and are enforced at four points i
 | Workspace provisioner | Warns the agent of the time left | Kills the cell at wall-clock, idle or model-wait limits |
 | Gate runner | Skips optional gates and records the skip | Rejects the candidate with reason "budget" |
 | Resource broker | Serves cache only | Refuses new fetches |
-| Provider and host side | Per-key spend alerts | Per-key spend caps and git host spending limits: the last line if Z1 itself fails |
+| Provider and host side | Spend alerts | Spend caps, per key where the provider offers it, and git host spending limits: the last line if Z1 itself fails |
 
-A separate model key per operator and role class means a provider-side cap can stop one runaway class without stopping the factory.
+**What a provider can cap differs.** Some cap spending per key, others only per project or per account. Where keys or projects can be capped, use one per operator and role class, so the cap can stop one runaway class without stopping the factory. Otherwise put the factory in a project of its own, apart from everything else you use the provider for, with one cap. Then only the gateway can stop a single class. A cap at one provider says nothing about the others, so each paid provider gets one.
+
+### A worked example
+
+This is a month for a factory with one operator, one product and remote models. The amounts are limits and not a forecast.
+
+| Budget | A month | Where it comes from |
+| --- | --- | --- |
+| Building, reviews included | $70 | About 70 changes at $1 each (guess G110) |
+| Intake | $15 | About 15 small specs at $0.80 to $1.00 (guess G103) |
+| Tests of the factory | $45 | Two comparisons of golden tasks on the mid tier ($26), a weekly drift check ($7), one full calibration of the reviewer agent ($8), and a little room |
+| Operation and incidents | $10 | An amount to lose. Nothing is measured |
+| Reserve | $10 | Released by an operator only |
+| **The factory stops at** | **$150** | Held by the gateway |
+| **The provider stops at** | **$200** | Held by the provider, in case the gateway fails |
+
+| Smaller limit | Amount | Why |
+| --- | --- | --- |
+| The first spec of a product | $25 | An amount the operator is ready to lose |
+| Each later spec | $10, until history gives a forecast | The operator signs it with the spec |
+| One try, before there is history | $2 | Afterwards 6 times the median of comparable tries (G53) |
+| One day | $20, then the pause is set | Stands in for “three times the usual spend” until there is a usual spend |
+
+**Why $1 when a small change cost $0.11.** That price is from changes of a few files, in small Python and TypeScript codebases, without a review. A review adds about $0.10. The rest is room for a larger codebase, and nobody has measured how much is needed. Replace it with your own median after the first ten changes.
+
+**With local tiers,** the lines for building and intake shrink and gain a second limit in hours. Keep the money that calibration and the remote tiers need.
 
 **Budget extension requests.** At the soft limit an agent may ask once per attempt for a small extension, up to 15% of that attempt's token or time budget (the exact figure is a guess to tune, G7). The request is a structured proposal: an evidence type from a fixed list and references Z1 can check, such as a running test process or the ids of tests that started passing. Free text is recorded but never used for the decision. Z1 grants it only when all of these hold:
 
@@ -295,7 +378,8 @@ These criteria plug into the evaluation procedure in [chapter 11](11-evaluation-
 | Coding agents | Reports per-call usage (input, cached, output tokens) in a machine-readable log | Parse the log; compare with gateway or vendor totals within 2% |
 | Coding agents | Respects externally set limits: max turns, max output tokens, wall clock | Hostile stub tasks that try to run long |
 | Model providers | Pricing per token, per seat, batch and flex; cache read price, write premium and TTL; whether discounts stack | Price table entry, checked against the vendor's own pages |
-| Model providers | Per-key spend caps and alerts; usage API for reconciliation | Create a capped key; exceed it in a test |
+| Model providers | Spend caps and alerts, and whether they work per key, project or account; usage API for reconciliation | Create a key under a low cap; exceed it in a test |
+| Local model servers | Token counts per call, a limit on calls at once, access by token, no traffic of its own, tools and administration that can be switched off | Compare with a recount of a sample; load test beside running cells; scan from a cell |
 | Model providers | Rate-limit windows and quota visibility for flat-rate plans | Read quota headers or usage endpoint during a load test |
 | Git host workflow service | Per-job rounding, minimum billed unit, runner sizes, free tier, self-hosted fees, cache storage price, concurrency limits | Run the routine set in a scratch repo for a week; compare billed and real minutes |
 | Git host workflow service | Hard spending limit and budget alerts | Set a low limit in a scratch account |

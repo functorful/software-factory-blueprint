@@ -124,7 +124,7 @@ Checks run cheapest and most certain first, and only deterministic checks sit on
 | I8 | Small local classifier | Jailbreak and injection phrasing in inbound text | 20 to 90 ms per 512 tokens on a data-centre GPU (LlamaFirewall); operator Mac unmeasured | Inline or async | Adaptive attacks; trained for injection, not off-task intent | Optional on inbound content; not on outbound intent |
 | I9 | Intent monitor (a model reading each new turn against the task envelope) | Off-task goals: sandbox escape, probing, data gathering, sabotage | Tokens: about 1% of a task’s cost on the cheapest tier (guess, see Cost) | Async | Injection aimed at the monitor itself; obfuscated reasoning | **Chosen**, async, triggered plus sampled |
 | I10 | Provider-side refusals and classifiers | Clear misuse | Free | At the provider | Outside the factory’s control; a refusal may count against the factory’s account | Never relied on; refusals are logged as signals |
-| I11 | Activation probes | Credential-seeking intent, even under encoding | Low | Inside the model | Needs open weights run locally | Not available for API models; note for local models at L2 |
+| I11 | Activation probes | Credential-seeking intent, even under encoding | Low | Inside the model | Needs open weights run locally | Not available for API models. Possible with a local model, not designed |
 
 ### Encodings and splitting
 

@@ -130,6 +130,8 @@ A command-line tool does not need a pager. The product kind sets which parts are
 | Service without its own data | The above, plus signals, alerts, runbooks, restart and scale |
 | Service with data | Everything |
 
+**What a product does decides its kind, not how it is installed.** An installed tool counts as a service if it runs on a schedule with nobody watching. It counts as a service with data if losing what it keeps or guards would do harm. A backup tool that runs every night is both, so it needs signals, alerts, runbooks and a restore test.
+
 ### Keeping it in step with the code
 
 Most changes do not affect operation, so most changes should not touch the kit. A script compares each change with the kit and looks for a new setting, port, outside service, log field, metric, scheduled job or data migration. If one appears without a kit entry, the change is refused. The planner agent’s fixed patterns then add a kit task, next to the docs task, only when the spec touches one of these.
@@ -188,6 +190,26 @@ Everything a customer sends is labelled raw external content, because the factor
 Shipped versions keep needing attention for the whole support period. The factory keeps a register of who received which release. A scheduled routine compares the bill of materials of every supported release with new advisories and writes a note when one matches. That becomes a draft maintenance spec, which an operator approves like any other, and then a new release with its own kit.
 
 **A legal clock may apply.** Since September 11, 2026, the EU Cyber Resilience Act asks manufacturers to [report an actively exploited weakness within 24 hours](https://cms.law/en/int/legal-updates/ready-respond-report-the-cyber-resilience-act-s-reporting-regime-is-here) of learning of it. From December 11, 2027 it also asks for [a bill of materials, security instructions for users and a stated support period](https://bootlin.com/blog/cyber-resilience-act-cra-obligations-for-manufacturers/), normally at least five years. Software used only as a remote service [regularly falls outside it](https://www.orrick.com/en/Insights/2026/09/EU-Cyber-Resilience-Act-New-Guidance-Clarifies-Scope-Reporting). The kit has a place for each of these items. Who counts as the manufacturer when a factory builds for a customer is a legal question to settle in the contract.
+
+## A product that already releases by itself
+
+**Adopting the factory never turns an automatic step back into a manual one.** If the product’s own pipeline tests, releases or deploys today, it goes on doing so, and the factory’s merge starts it like any other push. The factory’s own delivery replaces it later, in one step.
+
+While the old pipeline runs:
+
+- **A merge is a release.** So a change that merges must be safe to ship at once. The limits on what a new factory may change (R0 and R1) do that work.
+- **The pipeline is out of reach of agents.** Its files are protected paths that only a person changes. It starts from the main branch only, never from a proposal.
+- **Its known weak spots are closed first.** Outside actions are pinned to an exact version, the job token can read only, except in the job that publishes, and no stored secret is used where a short-lived token will do.
+- **What it does not check is written down.** The pipeline builds merged code beside its own right to publish, which is path B10 in the [threat model](02-threat-model.md). Nothing in this chapter is rehearsed for its releases, and nothing rolls them back unless it does so itself.
+
+**The factory takes over when its own path does at least as much.** An operator signs that switch, and checks four things before it:
+
+1. Every step that is automatic today is automatic in the new path, for every system the product is built for.
+2. A release through the new path was rehearsed, and rolled back once.
+3. The old pipeline’s right to publish is removed in the same change, so that never two paths can release.
+4. Going back to the old pipeline is one change.
+
+If the new path covers only part, for example one operating system of three, the old pipeline keeps the rest. A person ships only a product that never had an automated release, and only until the factory’s delivery is built.
 
 ## When the factory ships
 

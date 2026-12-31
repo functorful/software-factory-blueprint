@@ -1,5 +1,34 @@
 # Changes
 
+## 1.1.0, 31 December 2026
+
+The first factory build finished Part 1 of the build guide and left 37 points. This version answers them. A factory built from 1.0.0 can stay on it.
+
+**Build guide**
+
+- Seven questions come before the first decision, such as how much of the life cycle is automatic today and whether records may be public.
+- [Part 1 in brief](part-1-in-brief.md) replaces reading seven documents before the first decision.
+- Decisions in Part 1 are provisional: desk stages only, with a list of the checks still owed.
+- The separation test of the git host moves from Part 3 into step 1.3. Setup step 1 now settles what is still owed.
+- New step 1.7: the language of the factory’s own code.
+- Steps 2.3 and 2.11 use a temporary provider key with a low cap, deleted before Part 3.
+- After the first merge, protections for high-risk changes come before the factory’s own delivery.
+- **A product that releases by itself goes on doing so.** Adopting the factory never makes an automatic step manual.
+
+**Design**
+
+- Local models: one more provider behind the gateway, for any tier. Not measured.
+- The agent that builds or repairs the factory gets an account of its own, without access to keys, and an operator confirms each release. Not tested.
+- **Corrected:** the machine’s evidence key signs run manifests, not the operator’s key.
+- The evidence ledger has a signed head, so a chain cut at the end is noticed. When code counts as uncommitted is defined.
+- New: running a factory in the open, tests that need a service, languages and registries that were not measured, a capability card, a worked budget, and a warning when the routines fall silent.
+- An installed tool that runs unattended or guards data counts as a service in the operations kit.
+- Missing network paths added: the delivery controller, and a local model server.
+- Platform costs: public repositories, usage counted in dollars, who can be the merge identity, and schedules that stop.
+- Builds for several operating systems are named as not designed.
+- **Schemas, first draft:** ledger entry, ledger head and run manifest.
+- G106 to G110 and prototype P28 are new.
+
 ## 1.0.0, 31 December 2026
 
 The results of prototype P22 are in, and with them the first version for maturity level 1 is complete.

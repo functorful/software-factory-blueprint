@@ -1,0 +1,214 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Evidence ledger entry, draft 1",
+ "description": "One line of the append-only ledger. A script checks what a schema cannot: that seq has no gaps, that prev and hash are right, and that the body fits its kind.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "ledger-entry/1"
+  },
+  "ledger": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$",
+   "description": "Made once, when the ledger is opened for the first time"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0,
+   "description": "Gives the order. The clock never does"
+  },
+  "prev": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "Hash of the entry before. 64 zeros for the first"
+  },
+  "time": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+   "description": "UTC, for reading only"
+  },
+  "kind": {
+   "type": "string",
+   "pattern": "^[a-z]+(\\.[a-z-]+)+$",
+   "description": "From a closed list that each component adds to, for example ledger.opened, ledger.recovered, run.manifest, run.refused, meter.reading"
+  },
+  "attribution": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "product": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "intent": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "plan": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "task": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "attempt": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "cell": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "call": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "role_class": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "catalog_role": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "model": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "tier": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "harness_version": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "agent_adapter": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "operator": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "routine": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [],
+   "description": "Only the keys that apply. Chapter 8 defines them"
+  },
+  "body": {
+   "type": "object"
+  },
+  "hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$",
+   "description": "Hash of this entry without this field"
+  }
+ },
+ "required": [
+  "schema",
+  "ledger",
+  "seq",
+  "prev",
+  "time",
+  "kind",
+  "attribution",
+  "body",
+  "hash"
+ ],
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "kind": {
+      "const": "meter.reading"
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "body": {
+      "$ref": "#/$defs/meter_reading"
+     }
+    }
+   }
+  }
+ ],
+ "$defs": {
+  "meter_reading": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "meter": {
+     "enum": [
+      "model-tokens",
+      "gate-compute",
+      "sandbox-runtime",
+      "remote-content",
+      "context-window",
+      "platform-subscription"
+     ]
+    },
+    "quantity": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "unit": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "price_table": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "cost_microdollars": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Whole millionths of a dollar. No number in the ledger is a fraction, because two programs can write a fraction differently"
+    },
+    "shadow_microdollars": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "What the same use would cost elsewhere, for flat-rate plans and local models. Never added to the cost"
+    },
+    "grade": {
+     "enum": [
+      "A",
+      "B",
+      "C"
+     ]
+    }
+   },
+   "required": [
+    "meter",
+    "quantity",
+    "unit",
+    "price_table",
+    "cost_microdollars",
+    "grade"
+   ]
+  }
+ }
+}

@@ -113,6 +113,15 @@ Twelve small ideas had 95 requirements that the person knew and the first messag
 
 Small ideas, one provider’s models, and one author of ideas and facts. [Summary](../../factory-prototypes/docs/measurements/p22-spec-intake/SUMMARY.md), with the design as it stands now in [section 11](../../factory-prototypes/docs/measurements/p22-spec-intake/SUMMARY.md#11-the-new-order-run-as-a-whole)
 
+## What the first factory build showed
+
+A first factory is being built from version 1.0.0, by one operator with a coding agent. So far it has done “Before you start” and Part 1 of the [build guide](../build-guide.md), in about 70 minutes, and nothing is built yet. It is evidence about the text and not about the design.
+
+- **All six decisions could be made,** and the design needed one correction: chapter 11 had the wrong key sign the run manifest.
+- **The guide was the weak part.** It asked for evaluations that need parts built later, tested the git host after everything was built on it, and needed paid model calls before a key existed.
+- **All three corrections by the operator had one cause:** a question that nobody asked first. They were about the choice of product, manual steps in a life cycle that should be automatic, and whether records are public.
+- **It found 37 points.** Version 1.1.0 answers them.
+
 ## Prototype catalogue
 
 Ids are never reused.
@@ -141,10 +150,11 @@ Ids are never reused.
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
 | P21 | Egress inspection | 7 | Not run |
 | P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
-| P23 | An account of its own for the factory | 2, 3 | Not run |
+| P23 | An account of its own for the factory, and one for the agent that builds it | 2, 3 | Not run |
 | P24 | Capability check | 2, 5 | Not run |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |
 | P27 | Reviewer agent on builds, and code that attacks its session | 5 | Not run |
+| P28 | Local models behind the gateway: metering, capacity beside running cells, and P2’s tasks and P17’s test changes on a local model | 8 | Not run |
 
 E1 to E4 are extensions of P1, P2, P9 and P6, described in [chapter 11](../design/11-evaluation-procedure.md#what-rests-on-guesses).

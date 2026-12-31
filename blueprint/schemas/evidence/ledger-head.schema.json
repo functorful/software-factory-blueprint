@@ -1,0 +1,55 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Evidence ledger head, draft 1",
+ "description": "Names the last entry, so that a chain cut at the end is noticed. Written again after each entry. A copy kept elsewhere, for example in a merge commit, shows a chain that was rewritten whole or put back.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "ledger-head/1"
+  },
+  "ledger": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "signature": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+    },
+    "purpose": {
+     "const": "factory-ledger-head"
+    },
+    "value": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "key",
+    "purpose",
+    "value"
+   ],
+   "description": "Made with the machine's evidence key over the file's hash without this field"
+  }
+ },
+ "required": [
+  "schema",
+  "ledger",
+  "seq",
+  "hash",
+  "signature"
+ ]
+}

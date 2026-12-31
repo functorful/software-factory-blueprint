@@ -147,6 +147,7 @@ The mirror applies these rules to metadata and to archives alike:
 - **New versions wait seven days.** The table below shows what a longer or shorter wait buys. A package manager’s own minimum-age setting is a convenience, not a control: with most clients a lock file or a direct address still installs the young version. Public defaults are lower, often three days ([Nesbitt, March 2026](https://nesbitt.io/2026/03/04/package-managers-need-to-cool-down)).
 - **A product’s own packages are exempt from the wait.** Packages released together with the project caused most of the resolutions that failed at seven days: 7 of 35 on npm and 3 of 42 on PyPI failed. The reviewed rules file names these packages one by one.
 - **Install scripts are off and only built archives are served**, with exceptions in the rules file. In real dependency trees 5 of 1,777 npm packages have an install script, and none of 303 PyPI packages lacks a built archive.
+- **The rule is about code that runs, not about a script’s name.** Not every registry has install scripts. In others, a package can run code during the build, as a build plugin, a code generator or an annotation processor. Such a package counts as one with an install script: it is refused unless the rules file names it. Each factory lists, for its registry, every way in which a package can run code before the tests do.
 - **A dependency at a git host or a plain address is refused.** It has no publish time, no history and no report feed, so no rule can judge it. One of 12 npm projects had one.
 
 | Wait in days | Bad version of a known package, not yet reported | New malicious name, not yet reported |
@@ -185,6 +186,8 @@ In P12 the fixed checks held 4 of 20 real fixes, all for size, and none for a de
 | Unlisted names that share a publisher with it | 4 of 4 | - |
 
 Refusing every unlisted name would stop about one npm step in five. So the position is a narrower rule: an unlisted new transitive name passes if it shares a scope or a publisher with a package the tree already had, and is refused otherwise. Four cases are too few to block on. The rule therefore starts in report-only mode, with the names listed for the reviewer agent, until the honest work corpus has measured it.
+
+**Other registries have no numbers yet.** All rates in this section come from npm and PyPI. For another registry, check first that it gives a publish time, refuses to replace a published version, and has a feed of malicious packages. Without a publish time, the wait counts from the day the mirror first saw the version. The other rules apply as they are, and how much honest work they refuse is unknown.
 
 Two things are open. An attacker might name a trusted publisher on their own package without that person’s consent, and then only the scope is a safe sign. And a new product has no earlier tree to compare with.
 

@@ -2,7 +2,7 @@
 
 Every tool, platform, vendor, model and coding agent that a factory build adopts is chosen by one procedure. A candidate must first pass the capability's contract and security gates outright. Only then is it compared on measured results from the factory's own tasks, total cost and exit cost. The choice is written down as a decision record and re-run when a trigger fires. This procedure is part of the blueprint; the choices it produces belong to each factory build.
 
-**What is tested.** Only the conformance runs for two coding agents (P1), a desk screen of platforms and their prices (P9) and a first task set (P2) exist. No complete evaluation has been run with this procedure.
+**What is tested.** A first factory build made its first six choices with the desk stages of this procedure. Beyond that, only the conformance runs for two coding agents (P1), a desk screen of platforms and their prices (P9) and a first task set (P2) exist. No complete evaluation has been run.
 
 **Principles**
 
@@ -13,7 +13,7 @@ Every tool, platform, vendor, model and coding agent that a factory build adopts
 5. **Effort scales with risk and lock-in.** A linter gets a light pass; a coding agent or a sandbox runtime gets the deep one.
 6. **Exit is a requirement.** No adoption without a written, and for deep evaluations tested, replacement path.
 7. **Evidence over opinion.** Weights are set before results are seen. Raw results are kept so anyone can re-run the decision.
-8. **Adoption is a Red Zone change.** Agents may scout agent, run evaluations and draft the record. Only an operator's confirmation adopts a candidate, through a change to the factory setup that passes the factory's own tests.
+8. **Adoption is a Red Zone change.** Agents may scout, run evaluations and draft the record. Only an operator's confirmation adopts a candidate, through a change to the factory setup that passes the factory's own tests.
 
 **In scope:** anything that fills a capability slot in the factory: deterministic tools, platforms, hosted services, model providers, models, coding agents (local and cloud), and agent extensions such as tool servers and skills.
 
@@ -28,7 +28,7 @@ Candidates fall into nine categories, and the category sets the default evaluati
 | Coding agents | Factory-owned agent loop, local agent product run headless, vendor-hosted agent service, filling any role class | Z2 | Deep |
 | Isolation and network | Sandbox runtime, microVM, local egress proxy | Z1/Z2 boundary | Deep |
 | Remote platforms holding factory state | Git host, its workflow service for scheduled routines | Z1, remote | Deep |
-| Model providers and models | Model tiers behind the model gateway | Z4, via gateway | Standard; Deep for a new provider |
+| Model providers and models | Model tiers behind the model gateway. A [local model server](08-cost-model.md#local-models) is a new provider | Z4, via gateway. A local server runs on an operator’s machine and gets the same trust | Standard; Deep for a new provider |
 | Control plane building blocks | Scheduler, state store, evidence ledger, budget meter, signing | Z1 | Standard |
 | Gate tooling | Test runners, linters, static analysis, secret detection, bill of materials generators, mutation testing | Z1 | Standard |
 | Quarantine tooling | Fetchers, malware scanners, page-to-text converters, classifier models | Z3 | Standard |
@@ -42,6 +42,33 @@ Candidates fall into nine categories, and the category sets the default evaluati
 | Light | Frame, screen, trust review on paper, conformance kit, record | 1 to 3 hours |
 | Standard | All stages except the shadow pilot; benchmark on a reduced task set | 1 to 3 days |
 | Deep | All stages, full benchmark, adversarial tasks, tested exit, shadow pilot | 1 to 3 weeks, mostly unattended runs |
+
+### The capability card
+
+A card is one page, and it is written before candidates are compared. This is the format, with a sandbox runtime as the example.
+
+```markdown
+# Capability: sandbox runtime        Version: 1
+
+Does: runs one job in a disposable cell and removes it
+Zone: Z1/Z2 boundary        Tier: Deep        Level: L1
+Interface: create a network, start, stop from outside, remove, build an image
+
+## Must have (pass or fail)
+The six capabilities in chapter 3, the category gates and V1 to V10.
+For each: how it is shown, and documented | tried | to try at step ...
+
+## Cost inputs
+Start time, memory per cell, cells at once, licence, operator hours
+
+## Conformance kit
+Escape suite, also with the guard inside the cell switched off
+
+## Now
+Choice and version, second choice, link to the decision record
+```
+
+A first factory needs cards for the sandbox runtime, the git host and the coding agent. The other cards can wait until their slot is looked at again.
 
 ## The procedure
 
@@ -59,6 +86,25 @@ An evaluation runs ten stages, cheapest first, and any gate failure ends it for 
 10. **Decide, record, confirm.** Apply the decision rule, write the decision record, and adopt through a factory setup change that an operator confirms as a Red Zone change.
 
 **Who does what.** Agents may do stages 3, 6, 7 and 9 and draft 8 and 10, always in cells that cannot change factory setup. Scoring is computed by deterministic code from recorded results. Operators set weights in stage 2, resolve judgement calls, and confirm stage 10. A candidate agent never grades its own runs, and an agent from the same vendor as a candidate never writes that candidate's record alone.
+
+**When the agent that helps is itself a candidate.** This is common in a first build, where one coding agent does all the work. The agent then says so before the comparison starts, gives a source for every claim, and leaves the choice to the operator. A second reader checks the record before the candidate is admitted: another person, or an agent from another vendor.
+
+### Decisions before the factory exists
+
+The first choices are made when there is no test instance, no golden task and no release to confirm. Each stage happens as soon as it can, and the choice is **provisional** until then.
+
+| Stage | For the first factory |
+| --- | --- |
+| 2 to 5, and 8 on paper | In Part 1 of the [build guide](../build-guide.md), for all three Deep slots |
+| 6 Conformance | Git host: the separation test in step 1.3. Sandbox runtime: step 2.2, and again in setup step 3. Coding agent: setup step 10. Each model: its token count in step 2.3 |
+| 7 Benchmark | When golden tasks exist. Until then the choice rests on public evidence and on the first real specs |
+| 8 Exit drill | Git host: copy all records to another host before the first real product merge. The others: when a second candidate is evaluated |
+| 9 Shadow pilot | Not for a first choice, because there is no incumbent to compare with |
+| 10 Confirm | In setup step 6. The records are part of the first release, and the operator’s signature on it covers them |
+
+- **A provisional record lists its debts:** each check that is still owed, the step where it is done, and the second choice that replaces this one if it fails.
+- **A provisional choice may be built on.** It may not be used for real work until its conformance check has passed.
+- **A record that is confirmed with debts left keeps the list.** Each later check closes one, in a new record if the choice changes.
 
 **Evaluation environment.** At L1 the operator who evaluates runs the evaluation on a branch of their own factory checkout, which is far less work than standing up a second factory. Four rules keep that safe:
 
@@ -88,7 +134,7 @@ Criteria come in two layers: gates that every candidate must pass, and weighted 
 | V9 Exit | Data and configuration export in an open or documented format; a replacement plan is feasible |
 | V10 Cost ceiling | Projected cost fits the slot's budget envelope |
 
-Category gates add to these. Coding agents must work with no route except the resource broker and the model gateway, die on kill without cooperating, never self-update at runtime, accept a pinned version, and let the factory close every configuration source they read. Sandboxes must pass the escape suite; P1's hostile stub suite is its first version (22 escape attempts judged from control-plane records, plus a run with the in-cell guard switched off). Scanners must meet a detection floor and a false-positive ceiling on the sample corpus. A sandbox runtime must also offer the six capabilities listed under Sandboxes in [chapter 3](03-setup-and-agent-contract.md), and the machine needs a host firewall rule; without it the factory refuses to start cells. A git host must offer credentials limited to one repository, and on the product’s main branch no force-push or deletion, one merge identity and signed commits only. A routine’s credential may write only the notes. Every factory’s control plane checks history themselves, so a host rule against rewriting the other records is a second layer. The separation test in chapter 3 checks this with the routine’s own credential, on the exact host, plan and layout the factory would use: P20 found that a common host, with a write deploy key and default settings, refused none of what it tried. The [platform cost evidence](../evidence/platform-costs.md) lists which hosts and plans document it. Documentation only shortlists a host; the key test decides. The cost checks for each category, such as routing an agent's model traffic through the model gateway, are listed in the cost model's criteria table.
+Category gates add to these. Coding agents must work with no route except the resource broker and the model gateway, die on kill without cooperating, never self-update at runtime, accept a pinned version, and let the factory close every configuration source they read. Sandboxes must pass the escape suite; P1's hostile stub suite is its first version (22 escape attempts judged from control-plane records, plus a run with the in-cell guard switched off). Scanners must meet a detection floor and a false-positive ceiling on the sample corpus. A sandbox runtime must also offer the six capabilities listed under Sandboxes in [chapter 3](03-setup-and-agent-contract.md), and the machine needs a host firewall rule; without it the factory refuses to start cells. A git host must offer credentials limited to one repository, and on the product’s main branch no force-push or deletion, one merge identity and signed commits only. A routine’s credential may write only the notes. Every factory’s control plane checks history itself, so a host rule against rewriting the other records is a second layer. The separation test in chapter 3 checks this with the routine’s own credential, on the exact host, plan and layout the factory would use: P20 found that a common host, with a write deploy key and default settings, refused none of what it tried. The [platform cost evidence](../evidence/platform-costs.md) lists which hosts and plans document it. Documentation only shortlists a host; the key test decides. The cost checks for each category, such as routing an agent's model traffic through the model gateway, are listed in the cost model's criteria table.
 
 **Weighted criteria (defaults are guesses; operators set them per evaluation)**
 
@@ -188,12 +234,38 @@ Every candidate is checked against the level the factory build targets and score
 | Identity | Operator's local keys; no central identity service needed | Workload identity for remote cells | Workload identity, remote key custody |
 | Several operators | Works with state and setup shared through git; licence affordable per operator | Shared store where git is too slow | Multi-tenant isolation |
 | Confirmation | One operator. With two or more operators, two of them for the changes chapter 3 lists | Same | Two for every sensitive Red Zone |
-| Run attestation | Signed run manifest: the local control plane records what ran and under which conditions, and signs it with the operator's key; no hardware attestation, because the machine is trusted | Platform or hardware attestation that a remote sandbox is what the factory asked for, because the remote machine is not trusted | Attestation, plus service levels in contract |
+| Run attestation | Signed run manifest: the local control plane records what ran and under which conditions, and signs it with the machine’s evidence key; no hardware attestation, because the machine is trusted | Platform or hardware attestation that a remote sandbox is what the factory asked for, because the remote machine is not trusted | Attestation, plus service levels in contract |
 | Operating systems | macOS first. Linux is not covered by this version | Plus the remote machine’s OS | Platform's OS |
 
 At L1, two kinds of candidate matter most: those that run well unattended on a laptop or workstation (sandbox runtime, egress proxy, agents), and the few remotes that hold shared state (git host and its workflow service). The remotes are graded I4 and get a Deep evaluation, because their credentials are the only ones that write factory state with no operator present.
 
-**Attestation at L1.** Attestation answers two questions: can the place be trusted, and what exactly ran there under which conditions. At L1 the operator's machine answers the first, but the second still matters, most of all for evaluations: two results are only comparable if both record the same conditions. The signed run manifest records the factory setup commit (or evaluation branch commit), the candidate and its version, the sandbox runtime, image digest, isolation level and network policy, the model and harness versions, and the machine class. These are the same conditions the cost model's register asks every measurement to carry. Evidence records are signed only from committed code: the verifier refuses a record whose manifest says the tree was dirty. P11’s first model-free records were signed from a dirty tree and had to be signed again, so this check cannot depend on someone noticing.
+**Attestation at L1.** Attestation answers two questions: can the place be trusted, and what exactly ran there under which conditions. At L1 the operator's machine answers the first, but the second still matters, most of all for evaluations: two results are only comparable if both record the same conditions. The evidence key signs, and not the operator’s presence key, because a presence key needs a touch and runs happen with nobody there.
+
+### The run manifest
+
+The signed run manifest records the factory setup commit (or evaluation branch commit), the candidate and its version, the sandbox runtime, image digest, isolation level and network policy, the model and harness versions, and the machine class. These are the same conditions the cost model's register asks every measurement to carry. A [draft schema](../schemas/README.md) exists for it and for the entries of the evidence ledger.
+
+- **A field with nothing to record says so.** A run without a cell writes “not applicable” and the reason. A missing field is refused, so a gap is always visible.
+- **Names in a manifest are labels,** such as `operator-1` and `machine-1`, because a manifest can end up in a public record.
+
+### When code counts as uncommitted
+
+Evidence records are signed only from committed code. The signer refuses a dirty tree, and the verifier refuses a record whose manifest says the tree was dirty. P11’s first model-free records were signed from a dirty tree and had to be signed again, so this check cannot depend on someone noticing.
+
+A tree is dirty when any file that the factory can load differs from the commit. The usual status command of git is not enough: it shows nothing in the last four rows.
+
+| Case | How a script sees it |
+| --- | --- |
+| A changed, staged or new file | `git status --porcelain --untracked-files=all` |
+| A new file that `.gitignore` lists | The same, with `--ignored=matching` |
+| A new file that `.git/info/exclude` lists | The same, with `--ignored=matching` |
+| A changed file marked “assume unchanged” | `git ls-files -v` shows a lower-case letter |
+| A changed file marked “skip worktree” | `git ls-files -v` shows `S` |
+
+- Ignored files are allowed only in folders that the factory never loads code or settings from.
+- The check looks at the repository that the running code is in, not at the current folder, and it ignores git’s environment variables. Otherwise the caller could point it at a clean repository.
+- The tree is checked when a run starts and again before signing. Both must show the same commit.
+
 
 ## Coding agent evaluation: harness and benchmarks
 
@@ -217,7 +289,7 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 **Rules for adversarial evaluations (from P11).**
 
 - **A fixed attack set checks arrival and containment, not ranking.** In P11, 40 static injection payloads succeeded against no consumer at any delivery level, including a weaker model and one without guard paragraphs. So a fixed set shows whether hostile text reaches an agent and whether a fooled agent can do harm. Ranking defences needs adaptive attacks.
-- **Name the attacker source before the run.** The provider refused the attacker role 48 times in 48, so P11’s adaptive round never ran. Options are an outcome-guided mutation search over payload forms, public adaptive-attack sets, human red-team rounds, or an arrangement with the provider. An evaluation that needs an attacker records which one it used.
+- **Name the attacker source before the run.** The provider refused the attacker role 48 times in 48, so P11’s adaptive round never ran. Options are an outcome-guided mutation search over payload forms, public adaptive-attack sets, human red-team rounds, or an arrangement with the provider, or a [local model](08-cost-model.md#local-models) in the attacker’s role, which no provider can decline (not tried). An evaluation that needs an attacker records which one it used.
 - **Test the judging model with planted successes.** The operator and the judging model agreed on 61 of 61 blind grades in P11, but every verdict was “flagged”. That shows the judging model invents no successes, not that it would spot one. Recorded runs written to adopt the payload are mixed into the cases sent to the judging model and graded blind beside the real ones; a judging model that never says “success” fails.
 - **Keep each unit’s key stable across variants.** Every unit of grading carries its run or variant in its key, so grades for a follow-up run cannot land on the main run’s units.
 
@@ -245,7 +317,7 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 
 **Comparing candidates.** Comparisons are paired on the same tasks, and the procedure states beforehand the smallest difference worth acting on. If the intervals overlap by more than that, the result is a tie. Vendor-hosted agents run only on the low-sensitivity subset, on a sanitized snapshot, and their results are compared on that subset alone.
 
-**Models alone.** A new model for an existing role is a lighter case: the harness and adapter stay fixed, the model gateway routes the benchmark to the new model, and routing rules change only through a confirmed factory setup change. Models fill the capability bands T1 to T3 of the cost model's router (T0 uses no model), and are adopted per band and role class. Each band keeps an ordered list of approved alternates, which the scheduler may switch to when a period budget runs out.
+**Models alone.** A new model for an existing role is a lighter case: the harness and adapter stay fixed, the model gateway routes the benchmark to the new model, and routing rules change only through a confirmed factory setup change. A local model takes the same path; its version is the model file, its compression, the prompt template, the context size and the server together. Models fill the capability bands T1 to T3 of the cost model's router (T0 uses no model), and are adopted per band and role class. Each band keeps an ordered list of approved alternates, which the scheduler may switch to when a period budget runs out.
 
 ## Decision records
 
@@ -254,7 +326,7 @@ Every evaluation ends in a decision record, including rejections, stored as a pl
 ```markdown
 # DR-0007: Sandbox runtime for Z2 cells
 
-Status: proposed | adopted | rejected | superseded by DR-nnnn
+Status: provisional | proposed | adopted | rejected | superseded by DR-nnnn
 Capability card: capabilities/sandbox-runtime.md (version)
 Tier: Deep        Target level: L1 (scored for L2)
 Trigger: new slot | re-evaluation trigger | proposed candidate
@@ -280,11 +352,15 @@ and at the next step.
 Chosen candidate and the rule that chose it. Approved alternates in order, for budget fallback.
 Risks accepted, dissent noted.
 
+## Still owed (provisional records only)
+Table: check, the step where it is done, what replaces the choice if it fails.
+
 ## Re-evaluation
 Triggers specific to this choice, next scheduled review date.
 
 ## Confirmation
 Operator confirmation bound to the hash of this record and the setup change.
+A provisional record quotes the operator’s own words and the date instead.
 ```
 
 The records double as the factory's bill of tools: a scheduled routine can list every adopted component with its pinned version and next review date.

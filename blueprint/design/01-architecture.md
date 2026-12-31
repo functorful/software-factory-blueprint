@@ -16,7 +16,7 @@ The starting point is the software factory of *Building the Agentic Software Fac
 6. **Gates are out of reach.** Tests, contracts, scanners and policies that judge a change live where no agent can write them.
 7. **Cost is a first-class signal.** Every unit of work has a budget across tokens, compute and CI time, enforced by the platform, not by the agent. The cheapest sufficient check runs first.
 8. **Capabilities have contracts.** Each capability is defined by an interface plus a conformance test kit, so any tool, platform or vendor that passes can be swapped in.
-9. **Local first.** L1 needs only a git host and model APIs from outside the operators' machines. L2 and L3 move components outward without changing their contracts.
+9. **Local first.** L1 needs only a git host and model APIs from outside the operators' machines, and with local models only the git host. L2 and L3 move components outward without changing their contracts.
 10. **Everything leaves evidence.** An append-only, tamper-evident record ties every change to its intent, context, agent, model, cost and gate results.
 
 **Out of scope:** tool choices, and the stack of the product being built.
@@ -241,7 +241,7 @@ The zones and contracts stay the same at every level; only where each part runs 
 | Scheduled routines | Remote, on the git host's workflow service, writing only notes | Same, or a remote scheduler | Remote |
 | Agent cells (Z2) | Local sandboxes with no network route | Local plus remote cells and vendor-hosted agents for burst capacity | Remote cells |
 | Quarantine (Z3) | Local sandbox holding the only general egress | Local or remote | Remote |
-| Model inference | Remote APIs through the model gateway; local models optional | Remote or local | Remote |
+| Model inference | Remote APIs or [local models](08-cost-model.md#local-models), both through the model gateway | Remote or local | Remote |
 | Gate runner | Local, and binding at L1 | Git host pipelines or local | Remote CI |
 | State and evidence | State in git, shared by all operators. A short evidence record per merge in git; the full ledger and transcripts stay on the machine that made them | Git plus a shared store where git is too slow | Remote store |
 | Intake | Spec files in git; tracker adapter optional | Tracker tickets open drafts through the adapter | Same |

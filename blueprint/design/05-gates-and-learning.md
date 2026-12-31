@@ -127,6 +127,25 @@ These rules come from attacks that worked against earlier versions of the protot
 - **A documentation-only task needs a documentation file type as well as a documentation path.** Otherwise it can carry code.
 - **The gates run on a runtime only after the attack corpus passes on it.**
 
+### Tests that need a service
+
+Some integration tests start a database, a queue or a storage emulator in a container. A gate cell has no network and cannot start containers. So the service moves into the cell:
+
+1. A local stand-in for the service is part of the gate cell’s image, at a pinned version.
+2. The gate runner starts it before the tests, as a user of its own, and the tests reach it on the cell’s own loopback address. The cell still has no network.
+3. Each judged process gets a fresh stand-in with the same starting data, so that it cannot tell a check from the real run.
+4. Tests that start their own container are changed once, so that they use a service that already runs. This is a change to protected tests, with its own review.
+
+A stand-in is not the real service. What it does not show is listed in the rehearsal report of the [operations kit](09-operations-kit.md#rules-for-rehearsals). This form has not been tried in a gate.
+
+### A language nobody has measured
+
+The tripwires, the mutation testing and the isolation of test results were attacked in Python and TypeScript only. For another language, a factory does three things before these gates may block or be trusted:
+
+- **It writes the forgeries again.** The ways to fake a result differ per test framework. At least one case each: leave early with success, replace part of the framework, write the report file itself.
+- **It collects right changes** in that language, to see how much honest work the gates refuse. Until the count is known, new blocking rules only report.
+- **It names a mutation tool** for the language, or records that G3 is missing. Then every change to code goes to the reviewer agent with that note.
+
 ### Who runs the tests inside an agent’s cell
 
 An agent needs to run the tests while it works, and an honest test suite may call a public address. If those lookups counted as blocked attempts of the agent, three runs would stop an honest task. So the factory declares one test command per product repository in its own configuration. The agent asks the resource broker, and the control plane runs that command as a separate user in the cell. Lookups by that user are logged and do not count toward the threshold.
@@ -239,6 +258,7 @@ The model ID, version and prompt version of every reviewer agent run go into the
 A reviewer agent that never blocks looks the same as one with nothing to block. So the factory keeps a fixed set of labelled changes, and runs it whenever the reviewer agent’s model, prompt or pack changes, and when the drift check of the golden tasks shows a drop. If the catch rate is below the product’s limit, or the false-block rate above it, the change of reviewer agent is refused.
 
 - **Size.** At least 29 right changes, because with fewer even zero false blocks do not show a rate under 10%. P17’s set has 71 test changes and 22 builds. One run of the test changes costs about $5.70 on the top tier.
+- **The first set is written by hand.** A new factory cannot use P17’s set, because it is published with the prototypes and was made for other code. It writes at least 29 right changes and ten wrong ones for its own product, with an agent’s help. The wrong ones have a planted fault each, and running the code shows it. Ten are enough to see a reviewer agent that misses half, and too few for a finer number.
 - **Private.** The set lives with the golden tasks, where normal work cannot read it. A public part may be known to a later model and does not count.
 - **Growth.** P17’s set is at its ceiling: it shows a drop and cannot show an improvement. Each wrong test that the factory finds later joins the set, above all from new kinds of specs.
 - **Labels come from something that can be run again.** A person is asked only what a clause was meant to say.

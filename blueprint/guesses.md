@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 66 of the 105 numbered values are guesses in full or in part, and 47 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
+This is the list to read before trusting a number or a mechanism in this blueprint. 71 of the 110 numbered values are guesses in full or in part, and 47 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and ten known attacks have no working control.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -16,6 +16,8 @@ These are ordered by how much would have to change if the guess is wrong.
 | A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
 | A check for undeclared capabilities stops few honest changes | The most serious attack path (B5) stays open | P24, not run |
 | The factory can run in its own account on an operator’s machine | A program with the operator’s rights can use the merge key (K1) | P23, not run |
+| A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | P23, and the six tries in setup step 5 |
+| A local model does T1 and T2 work well enough | A factory that relies on one pays in failed tries and waiting time | P28, not run, and each factory’s golden tasks |
 | Costs of small tasks say something about larger ones | Prices, tier choice and budgets need new values | The first real product |
 | Golden tasks detect a harmful factory change | Factory upgrades are a matter of faith | E2, not run |
 | Every factory can check merges that the git host cannot refuse | A bad merge goes unnoticed | A short test, G89 |
@@ -85,6 +87,12 @@ Each is designed in full and rests on reasoning alone.
 | Held-out tests | [5](design/05-gates-and-learning.md) | P16 |
 | Learning loop with weekly factory releases | [5](design/05-gates-and-learning.md) | P19 |
 | Labels on content that follow a cell and change what it may do | [2](design/02-threat-model.md) | Nothing planned |
+| A local model behind the gateway | [8](design/08-cost-model.md#local-models) | P28 |
+| An account of its own for the agent that builds or repairs the factory | [3](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) | P23 |
+| Integration tests against a service inside the gate cell | [5](design/05-gates-and-learning.md#tests-that-need-a-service) | The first product that needs one |
+| Test integrity and package rules for languages other than Python and TypeScript | [5](design/05-gates-and-learning.md#a-language-nobody-has-measured), [6](design/06-remote-resources.md) | The first such product |
+| The factory’s release path taking over from a product’s own pipeline | [9](design/09-operations-kit.md#a-product-that-already-releases-by-itself) | The first product that has one |
+| Release builds for several operating systems | [3](design/03-setup-and-agent-contract.md#sandboxes) | Not designed |
 | Inspection of model calls and tool calls at the gateway | [7](design/07-egress-gateway.md) | P21 |
 | Runaway detection and budget extensions | [8](design/08-cost-model.md) | P5 |
 | Operations kit, rollout and rollback | [9](design/09-operations-kit.md) | P26 |
@@ -111,7 +119,8 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G90 | Cost and time of the whole conformance kit per combination | Under $1 and under five minutes | Guess. P1’s part cost $0.07 to $0.20 in one to two minutes | First run of the full kit |
 | G91 | Work to write an adapter for a third agent | About a day | Guess | Whoever adds the third agent |
 | G92 | Setup time | Half a day for the first operator, about an hour for the second | Guess | First factory built from the blueprint |
-| G93 | Both example layouts pass the separation test on a common git host | Yes | Guess, in part from host documentation | Setup step 1, on scratch repositories |
+| G93 | Both example layouts pass the separation test on a common git host | Yes | Guess, in part from host documentation | Step 1.3 of the build guide, on scratch repositories |
+| G109 | Days without a sign of life from the routines before the factory warns | 2 | Guess | First months of a real factory |
 
 ### Intake and budgets (chapter 4)
 
@@ -153,6 +162,10 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G13 | Flat-rate plan capacity per window | Unknown | Guess | P8 |
 | G14 | Billed versus real routine minutes | Rounding loss unknown | Guess | P6 |
 | G15 | Cells per operator machine | 2 agent cells at once on a runtime with a kernel per cell | Guess, from measured memory per cell | P7 (inputs: P1) |
+| G106 | How local models do in each role, against a remote model of the same tier | Unknown. Allowed at the start only where a script or a gate judges the result | No value | P28 |
+| G107 | Calls at once to one local model, and the cells that still fit beside it | Unknown. Start with one call at a time | Guess | P28, with P7 |
+| G108 | A local server’s token count agrees with a recount | Within 2% | Guess | P28 |
+| G110 | Price of a change to plan with, before a factory has its own | $1, against $0.11 measured for small changes without a review | Guess | The first ten merged changes |
 | G49 | Reminder cadence for a waiting request (4 hours, then daily) | Not measured; a policy value, tested on the injected clock | Guess | The first months with real operators |
 
 ### Operations kit (chapter 9)

@@ -1,0 +1,26 @@
+{
+ "schema": "ledger-entry/1",
+ "ledger": "ledger-7f3a",
+ "seq": 41,
+ "prev": "3f7912cdbce1a27ef54e5878b1b1d7788517c3b7440da62c9dd9e8824f5b80fb",
+ "time": "2026-12-31T09:00:00Z",
+ "kind": "meter.reading",
+ "attribution": {
+  "product": "notes",
+  "task": "NOTES-12.2",
+  "attempt": "1",
+  "role_class": "builder",
+  "model": "example-model-m",
+  "tier": "T2",
+  "operator": "operator-1"
+ },
+ "body": {
+  "meter": "model-tokens",
+  "quantity": 18200,
+  "unit": "input-token",
+  "price_table": "prices-3",
+  "cost_microdollars": 36400,
+  "grade": "A"
+ },
+ "hash": "268e5e58829693ddf6849dfbb52674afcfe511106d0d91bf7453027d262b0bd8"
+}

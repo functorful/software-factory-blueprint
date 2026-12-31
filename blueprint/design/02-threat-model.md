@@ -73,7 +73,7 @@ An agent’s output takes the lowest label of anything its cell has read, and ne
 | Restricted | Personal data, client files, held-out tests | Only the roles and providers that policy names; held-out tests only the test writer agent and the gate runner |
 | Secret | Keys, tokens, passwords | Never a cell, a model or a log |
 
-Operators set the class per repository path. A path without a class is Private.
+Operators set the class per repository path. A path without a class is Private. The class says who may see a path and nothing about the harm of a bad change: every folder of a public product is Public. So each path also gets a [risk level](04-intake-and-planning.md#risk-levels).
 
 ### The only four ways up
 
@@ -216,13 +216,13 @@ Root: the attacker makes the factory’s own decisions, or falsifies its records
 | --- | --- | --- |
 | **K1.** A process with the operator’s rights takes the merge key, or writes false evidence | The operator’s machine is trusted | **None.** P18 records it as a known gap |
 | **K2.** A plan changes what the factory does next | The plan is data, checked by a script | **Partly.** The intake schemas refused 24 of 24 broken specs and plans. No hostile planner agent was run |
-| **K3.** The evidence ledger is rewritten | Hash chain; the evidence hash is part of each merge commit | **Partly.** P1 and P14. A chain cut at the end or rewritten whole is not noticed locally |
+| **K3.** The evidence ledger is rewritten | Hash chain, with a head signed by the evidence key; the evidence hash is part of each merge commit | **Partly.** P1 and P14 tested the chain without a signed head: a chain cut at the end or rewritten whole was not noticed. The signed head should show a cut end (not tested). A whole rewrite with the key, or an old copy put back with its old head, shows only against a head kept elsewhere, such as in a merge commit |
 | **K4.** Shared state is rewound or rewritten | Each factory refuses to go back | **Partly.** P20 stopped 44 of 48 attacks. A machine that never saw the newer state believes the old one |
 | **K5.** A stolen routine key changes routine code or deletes state | A credential that can write only the routine notes, whether a factory uses repositories or branches; routine code kept where it cannot reach | **Partly.** P20: one host with default settings allowed all four abuses. The fix is documented by hosts, not tested |
 | **K6.** Someone with git host administration switches the branch rules off | Nothing checks that the rules are still on | **None** |
 | **K7.** The git host hides a revocation from a machine that never saw it | Nothing local can tell | **None.** P20 records it as a known gap |
 | **K8.** Hostile log text becomes a lasting instruction to every agent | Typed signals, checks, confirmed releases | **Design only.** P19 |
-| **K9.** The model provider turns hostile | Treated like a hostile agent; provider-side tools stripped | **Partly.** P1 tested the tools. Author and reviewer agents from one provider fail together |
+| **K9.** The model provider turns hostile, or the file of a local model was tampered with | Treated like a hostile agent; provider-side tools stripped; a local model pinned by hash | **Partly.** P1 tested the tools. Author and reviewer agents from one provider fail together |
 
 ### Z0: the operator is misled or bypassed
 
@@ -317,6 +317,8 @@ Two of these stay partly open at L1. A referee outside the operator’s machine 
 **The factory gets its own account on each operator’s machine, if a test shows that it works.** Without it, a coding agent that an operator runs outside the factory has the same rights as the factory, so it could use the merge key.
 
 The test is prototype P23, which has not run: install the factory in its own account, then try to reach its keys, state and touch prompt from the operator’s normal account. If it passes, the account becomes a setup step in the [build guide](../build-guide.md). Until then, one rule applies: **no coding agent runs outside a cell in the account that holds factory keys.**
+
+The agent that builds or repairs the factory needs a place too. It works in [an account of its own](03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) that can read nothing of the factory’s, and an operator confirms each release. P23 would test that account in the same run. Until it has, the six tries in setup step 5 are the only evidence, on each machine apart.
 
 ## What rests on guesses
 

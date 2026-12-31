@@ -1,0 +1,11 @@
+{
+ "schema": "ledger-head/1",
+ "ledger": "ledger-7f3a",
+ "seq": 41,
+ "hash": "268e5e58829693ddf6849dfbb52674afcfe511106d0d91bf7453027d262b0bd8",
+ "signature": {
+  "key": "evidence-machine-1",
+  "purpose": "factory-ledger-head",
+  "value": "fictional-signature"
+ }
+}

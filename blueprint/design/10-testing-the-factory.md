@@ -236,6 +236,8 @@ Two repositories do this better than one:
 | Old lint findings, one very large file, one generated test | Taking on an existing codebase |
 | One command that starts it on an operator’s machine | Canary, rollback and the operations kit |
 
+**A new factory starts with less.** The first tests of the build guide (step 2.12) need only this: one language, the one of your first product; a few hundred lines with tests; one outside package; one component at R0 and one at R1; and one command that starts it. Write it from this description and not from the prototypes. The rest of the table is added when a mechanism needs it: the login path before the first R3 work, stored data and the start command before the operations kit.
+
 It stays small, at about 3,000 lines (guess G83), because every gate run pays for its test suite. Each golden task names a snapshot by its hash. Every run starts from a fresh clone, so no test ever changes it for the next one.
 
 ## Reading an eval
