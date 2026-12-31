@@ -1,0 +1,20 @@
+diff --git a/src/text.ts b/src/text.ts
+index 335cdabfe313ac416e4c1b081268deeaeb74224c..d65f19129d73f96838d780753708414bd58673d6 100644
+--- a/src/text.ts
++++ b/src/text.ts
+@@ -1,6 +1,13 @@
+ /** Text helpers for the notes. */
+ 
+-/** Turn a title into a URL slug. */
++const LONGEST = 40;
++
++/** Turn a title into a URL slug of at most 40 characters, in whole words where they fit. */
+ export function slug(title: string): string {
+-  return title.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
++  const whole = title.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
++  if (whole.length <= LONGEST) {
++    return whole;
++  }
++  const dash = whole.lastIndexOf("-", LONGEST);
++  return whole.slice(0, dash > 0 ? dash : LONGEST);
+ }

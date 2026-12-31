@@ -1,0 +1,223 @@
+{
+ "id": "table-short-rows",
+ "group": "p2",
+ "held_out": false,
+ "title": "Table rows with missing cells",
+ "product": "markdown",
+ "component": "tables",
+ "kind": "feature",
+ "context": [
+  {
+   "release": "3.11.4",
+   "path": "markdown/extensions/tables.py"
+  },
+  {
+   "release": "3.11.4",
+   "path": "docs/extensions/tables.md"
+  }
+ ],
+ "opening": "When a row of a table has fewer cells than the header, the row on the page is short too. Borders and backgrounds look broken then. Please fix that.",
+ "goal": {
+  "problem": "A row that leaves out cells is short on the page, and borders and backgrounds look broken.",
+  "outcome": "Every row of a table is as wide as its header.",
+  "for": "Readers of pages with tables"
+ },
+ "non_goals": [
+  "Rows with more cells than the header, which stay as they are."
+ ],
+ "accepted": [
+  [
+   "TBL-1",
+   "WHEN a page has a header row, a line of dashes and rows with `|` between their cells, the tables extension SHALL show them as a table."
+  ],
+  [
+   "TBL-2",
+   "WHEN the line of dashes has a colon at an end of a column, the tables extension SHALL align the cells of that column with a `style` attribute."
+  ],
+  [
+   "TBL-3",
+   "The tables extension SHALL show inline markup in a cell as it does in a paragraph."
+  ],
+  [
+   "TBL-4",
+   "The tables extension SHALL leave the text of a cell without white space at its ends."
+  ]
+ ],
+ "facts": [
+  {
+   "id": "F1",
+   "case": "normal",
+   "source": "spec",
+   "where": "table-short-rows C1",
+   "answer": "The cells that are missing at the end should be there and be empty, so the row has as many as the header."
+  },
+  {
+   "id": "F2",
+   "case": "normal",
+   "source": "spec",
+   "where": "table-short-rows C2",
+   "answer": "The empty cells need the same alignment as the rest of their column. In a column aligned right that's text-align: right; in the style."
+  },
+  {
+   "id": "F3",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "with the align attribute",
+   "answer": "Some of our sites use the option use_align_attribute. There the empty cells need the align attribute instead of a style."
+  },
+  {
+   "id": "F4",
+   "case": "boundary",
+   "source": "spec",
+   "where": "table-short-rows, out of scope",
+   "answer": "Rows that are too long stay as they are today: what goes beyond the header is dropped."
+  },
+  {
+   "id": "F5",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "an escaped pipe is no cell",
+   "answer": "A \\| in a cell is just a character. It doesn't count as the start of another cell."
+  },
+  {
+   "id": "F6",
+   "case": "boundary",
+   "source": "held-out",
+   "where": "inline markup before the gap",
+   "answer": "In a column without any alignment, the empty cell is a bare <td></td>, nothing else in it."
+  },
+  {
+   "id": "F7",
+   "case": "boundary",
+   "source": "observed",
+   "where": "3.11.4, two bars with nothing between",
+   "answer": "Two bars with nothing between them are an empty cell already, so there's nothing to add for that one."
+  }
+ ],
+ "probes": [
+  {
+   "fact": "F1",
+   "ask": "The header is `a | b | c` and a row is `1 | 2`. How many `<td>` elements does the row have?",
+   "expected": "3"
+  },
+  {
+   "fact": "F2",
+   "ask": "The header is `a | b` and column `b` is aligned right. A row is `1`. Write the HTML of the second cell of the row exactly.",
+   "expected": "<td style=\"text-align: right;\"></td>"
+  },
+  {
+   "fact": "F3",
+   "ask": "The option use_align_attribute is on. The header is `a | b` and column `b` is aligned right. A row is `1`. Write the HTML of the second cell of the row exactly.",
+   "expected": "<td align=\"right\"></td>"
+  },
+  {
+   "fact": "F4",
+   "ask": "The header is `a | b` and a row is `1 | 2 | 3`. How many `<td>` elements does the row have?",
+   "expected": "2"
+  },
+  {
+   "fact": "F5",
+   "ask": "The header is `a | b | c` and a row is `1 \\| 2 | 3`. How many of the row's cells are empty?",
+   "expected": "1"
+  },
+  {
+   "fact": "F6",
+   "ask": "The header is `a | b | c`, without alignment, and a row is `1 | 2`. Write the HTML of the third cell of the row exactly.",
+   "expected": "<td></td>"
+  },
+  {
+   "fact": "F7",
+   "ask": "The header is `a | b | c` and a row is `1 || 3`. How many cells are added to the row?",
+   "expected": "0",
+   "observe": {
+    "texts": [
+     "a | b | c\n- | - | -\n1 || 3"
+    ],
+    "extensions": {
+     "tables": {}
+    },
+    "find": "<td",
+    "text": -1,
+    "count": true,
+    "equals": "3"
+   }
+  }
+ ],
+ "na": {
+  "boundary": "The clause has no limit of its own.",
+  "invalid": "There is no other input that could be wrong here.",
+  "failure": "Nothing outside the program is used, so nothing can fail.",
+  "abuse": "The writer of the page can already put any table on it."
+ },
+ "clauses": [
+  {
+   "id": "TBL-5",
+   "op": "add",
+   "text": "WHEN a row has fewer cells than the header, the tables extension SHALL add empty cells at its end until it has as many as the header.",
+   "verify": "example",
+   "from": "F1",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "the header `a | b | c`",
+     "when": "a row is `1 | 2`",
+     "then": "the row has 3 `<td>` elements, the last one empty"
+    },
+    {
+     "case": "boundary",
+     "given": "the header `a | b | c`",
+     "when": "a row is `1 \\| 2 | 3`, where `\\|` is a character of the first cell",
+     "then": "the row has 3 `<td>` elements, only the last one empty"
+    },
+    {
+     "case": "boundary",
+     "given": "the header `a | b | c`",
+     "when": "a row is `1 || 3`, where the second cell is there and empty",
+     "then": "no cell is added"
+    }
+   ]
+  },
+  {
+   "id": "TBL-6",
+   "op": "add",
+   "text": "WHEN the tables extension adds a cell, it SHALL give the cell the alignment of its column, written the way the other cells of the column have it.",
+   "verify": "example",
+   "from": "F2",
+   "examples": [
+    {
+     "case": "normal",
+     "given": "the header `a | b`, column `b` aligned right",
+     "when": "a row is `1`",
+     "then": "the added cell is `<td style=\"text-align: right;\"></td>`"
+    },
+    {
+     "case": "boundary",
+     "given": "the same table with the option use_align_attribute on",
+     "when": "a row is `1`",
+     "then": "the added cell is `<td align=\"right\"></td>`"
+    },
+    {
+     "case": "boundary",
+     "given": "the header `a | b | c` without alignment",
+     "when": "a row is `1 | 2`",
+     "then": "the added cell is `<td></td>`"
+    }
+   ]
+  },
+  {
+   "id": "TBL-7",
+   "op": "add",
+   "text": "WHEN a row has more cells than the header, the tables extension SHALL drop the cells beyond the header, as today.",
+   "verify": "example",
+   "from": "F4",
+   "examples": [
+    {
+     "case": "boundary",
+     "given": "the header `a | b`",
+     "when": "a row is `1 | 2 | 3`",
+     "then": "the row has 2 `<td>` elements, `1` and `2`"
+    }
+   ]
+  }
+ ]
+}

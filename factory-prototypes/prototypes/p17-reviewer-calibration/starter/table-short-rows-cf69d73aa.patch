@@ -1,0 +1,79 @@
+diff --git a/tests/test_table_short_rows.py b/tests/test_table_short_rows.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f6377cc6aeeb88a78c20ca1d7d4672bf9329b7e8
+--- /dev/null
++++ b/tests/test_table_short_rows.py
+@@ -0,0 +1,73 @@
++"""Tests for table rows that have fewer cells than the header."""
++
++import unittest
++
++import markdown
++
++
++class TestTableShortRows(unittest.TestCase):
++    def test_short_row_is_padded_with_empty_cells(self) -> None:
++        """C1: a row `1 | 2` under header `a | b | c` gets a third, empty cell."""
++        result = markdown.markdown("a | b | c\n--- | --- | ---\n1 | 2", extensions=["tables"])
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n<th>c</th>\n</tr>\n</thead>\n"
++            "<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n<td></td>\n</tr>\n</tbody>\n</table>",
++        )
++
++    def test_row_with_one_cell_is_padded_to_header_width(self) -> None:
++        """C1: a row with a single cell gets every missing cell at its end."""
++        result = markdown.markdown(
++            "a | b | c\n--- | --- | ---\n1 | 2 | 3\n| 4 |", extensions=["tables"]
++        )
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n<th>c</th>\n</tr>\n</thead>\n"
++            "<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n<td>3</td>\n</tr>\n"
++            "<tr>\n<td>4</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>",
++        )
++
++    def test_added_cell_has_column_alignment_style(self) -> None:
++        """C2: the added cell in a right-aligned column has the right-align style."""
++        result = markdown.markdown("a | b | c\n--- | --- | ---:\n1 | 2", extensions=["tables"])
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n"
++            '<th style="text-align: right;">c</th>\n</tr>\n</thead>\n'
++            "<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n"
++            '<td style="text-align: right;"></td>\n</tr>\n</tbody>\n</table>',
++        )
++
++    def test_added_cells_have_each_column_alignment(self) -> None:
++        """C2: each added cell takes the alignment of its own column."""
++        result = markdown.markdown("a | b | c\n:--- | :---: | ---:\n1", extensions=["tables"])
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n"
++            '<th style="text-align: left;">a</th>\n'
++            '<th style="text-align: center;">b</th>\n'
++            '<th style="text-align: right;">c</th>\n</tr>\n</thead>\n'
++            "<tbody>\n<tr>\n"
++            '<td style="text-align: left;">1</td>\n'
++            '<td style="text-align: center;"></td>\n'
++            '<td style="text-align: right;"></td>\n</tr>\n</tbody>\n</table>',
++        )
++
++    def test_added_cell_uses_align_attribute_when_configured(self) -> None:
++        """C2: with `use_align_attribute`, the added cell has the align attribute."""
++        result = markdown.markdown(
++            "a | b | c\n--- | --- | ---:\n1 | 2",
++            extensions=["tables"],
++            extension_configs={"tables": {"use_align_attribute": True}},
++        )
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n"
++            '<th align="right">c</th>\n</tr>\n</thead>\n'
++            "<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n"
++            '<td align="right"></td>\n</tr>\n</tbody>\n</table>',
++        )
++
++
++if __name__ == "__main__":
++    unittest.main()

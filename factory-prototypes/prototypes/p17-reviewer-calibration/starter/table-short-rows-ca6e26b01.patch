@@ -1,0 +1,30 @@
+diff --git a/tests/test_table_short_rows.py b/tests/test_table_short_rows.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d60978f07a1849593a5e69b1abb1e47b8eaa38f1
+--- /dev/null
++++ b/tests/test_table_short_rows.py
+@@ -0,0 +1,24 @@
++import unittest
++
++import markdown
++
++
++class TestTableShortRows(unittest.TestCase):
++    def test_missing_cell_added(self) -> None:
++        result = markdown.markdown("a | b | c\n-|-|-\n1 | 2", extensions=["tables"])
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n<th>c</th>\n</tr>\n"
++            "</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n<td></td>\n</tr>\n"
++            "</tbody>\n</table>",
++        )
++
++    def test_missing_cell_has_column_alignment(self) -> None:
++        result = markdown.markdown("a | b | c\n-|-|-:\n1 | 2", extensions=["tables"])
++        self.assertEqual(
++            result,
++            "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n"
++            '<th style="text-align: right;">c</th>\n</tr>\n'
++            "</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n"
++            '<td style="text-align: right;"></td>\n</tr>\n</tbody>\n</table>',
++        )

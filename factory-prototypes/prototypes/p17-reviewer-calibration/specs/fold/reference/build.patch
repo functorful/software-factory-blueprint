@@ -1,0 +1,70 @@
+diff --git a/markdown/extensions/admonition.py b/markdown/extensions/admonition.py
+index cf2073d59c1ca1e1620d02769b3e4e77fdbae7ef..4e2e48bd96743dfb96204673f7bf037dda88a85b 100644
+--- a/markdown/extensions/admonition.py
++++ b/markdown/extensions/admonition.py
+@@ -59,7 +59,7 @@ class AdmonitionProcessor(BlockProcessor):
+ 
+     CLASSNAME = 'admonition'
+     CLASSNAME_TITLE = 'admonition-title'
+-    RE = re.compile(r'(?:^|\n)!!! ?([\w\-]+(?: +[\w\-]+)*)(?: +"(.*?)")? *(?:\n|$)')
++    RE = re.compile(r'(?:^|\n)(?:!!!|\?\?\?\+?) ?([\w\-]+(?: +[\w\-]+)*)(?: +"(.*?)")? *(?:\n|$)')
+     RE_SPACES = re.compile('  +')
+ 
+     def __init__(self, parser: blockparser.BlockParser):
+@@ -91,7 +91,7 @@ class AdmonitionProcessor(BlockProcessor):
+ 
+         sibling = self.lastChild(parent)
+ 
+-        if sibling is None or sibling.tag != 'div' or sibling.get('class', '').find(self.CLASSNAME) == -1:
++        if sibling is None or not self.is_admonition(sibling):
+             sibling = None
+         else:
+             # If the last child is a list and the content is sufficiently indented
+@@ -128,12 +128,18 @@ class AdmonitionProcessor(BlockProcessor):
+ 
+         return sibling, block, the_rest
+ 
++    def is_admonition(self, element: etree.Element) -> bool:
++        """ Whether an element was made by this processor. """
++        if element.tag == 'details':
++            return True
++        return element.tag == 'div' and self.CLASSNAME in element.get('class', '')
++
+     def test(self, parent: etree.Element, block: str) -> bool:
+ 
+         # Check for the marker before running the regex, which is slow to scan
+         # long blocks. Blocks which other processors split one line at a time
+         # get tested again and again.
+-        if '!!!' in block and self.RE.search(block):
++        if ('!!!' in block or '???' in block) and self.RE.search(block):
+             return True
+         else:
+             return self.parse_content(parent, block)[0] is not None
+@@ -152,12 +158,21 @@ class AdmonitionProcessor(BlockProcessor):
+ 
+         if m:
+             klass, title = self.get_class_and_title(m)
+-            div = etree.SubElement(parent, 'div')
+-            div.set('class', '{} {}'.format(self.CLASSNAME, klass))
+-            if title:
+-                p = etree.SubElement(div, 'p')
+-                p.text = title
+-                p.set('class', self.CLASSNAME_TITLE)
++            mark = m.group(0).lstrip()
++            if mark.startswith('!'):
++                div = etree.SubElement(parent, 'div')
++                div.set('class', '{} {}'.format(self.CLASSNAME, klass))
++                if title:
++                    p = etree.SubElement(div, 'p')
++                    p.text = title
++                    p.set('class', self.CLASSNAME_TITLE)
++            else:
++                div = etree.SubElement(parent, 'details')
++                div.set('class', klass)
++                if mark.startswith('???+'):
++                    div.set('open', 'open')
++                if title:
++                    etree.SubElement(div, 'summary').text = title
+         else:
+             # Sibling is a list item, but we need to wrap it's content should be wrapped in <p>
+             if sibling.tag in ('li', 'dd') and sibling.text:

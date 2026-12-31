@@ -1,0 +1,47 @@
+diff --git a/tests/test_wiki_label.py b/tests/test_wiki_label.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..624c9cc785ec6ae89b3d0147ea6bcbf0f3943dd4
+--- /dev/null
++++ b/tests/test_wiki_label.py
+@@ -0,0 +1,41 @@
++"""Wiki links that show a text of their own."""
++
++import unittest
++
++import markdown
++
++
++def convert(text: str) -> str:
++    return markdown.markdown(text, extensions=["wikilinks"])
++
++
++class TestWikiLabel(unittest.TestCase):
++    def test_a_label_is_the_text_of_the_link(self) -> None:
++        self.assertEqual(
++            convert("See [[Home|the start page]]."),
++            '<p>See <a class="wikilink" href="/Home/">the start page</a>.</p>',
++        )
++
++    def test_the_address_is_made_as_without_a_label(self) -> None:
++        self.assertEqual(
++            convert("[[Main Page|start]]"),
++            '<p><a class="wikilink" href="/Main_Page/">start</a></p>',
++        )
++
++    def test_a_label_may_hold_other_characters(self) -> None:
++        self.assertEqual(
++            convert("[[Home|Start here, now!]]"),
++            '<p><a class="wikilink" href="/Home/">Start here, now!</a></p>',
++        )
++
++    def test_white_space_at_the_ends_does_not_count(self) -> None:
++        self.assertEqual(
++            convert("[[ Home | start ]]"),
++            '<p><a class="wikilink" href="/Home/">start</a></p>',
++        )
++
++    def test_an_empty_label_shows_the_page(self) -> None:
++        self.assertEqual(
++            convert("[[Main Page| ]]"),
++            '<p><a class="wikilink" href="/Main_Page/">Main Page</a></p>',
++        )

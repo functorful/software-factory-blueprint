@@ -530,3 +530,133 @@ p2-wrong-tests: setup  ## OPERATOR STEP, paid: cap $$1, inside the $$75
 
 p2-wrong-tests-report: setup  ## what the builds did; no model call
 	FACTORY_RECORD=1 $(P2_PY) -m p2.wrong_tests report $(RUNTIME)
+
+# P17: does a reviewer catch wrong tests? (records 0180 to 0193). `make p17` needs no operator and spends nothing. The paid steps
+# hold the key in the operator's shell alone. Cells reach one gateway port, so P17 and P22 take turns.
+P17 := prototypes/p17-reviewer-calibration
+P17_PATH := $(P2_PATH):prototypes/p10-token-economics/src:$(P17)/src
+P17_PY := PYTHONPATH=$(P17_PATH) $(PY) python
+P17_REHEARSAL := .factory/p17-rehearsal
+.PHONY: p17 p17-help p17-unit p17-import p17-cases p17-cells p17-rehearsal p17-approve p17-pilot p17-run p17-judge p17-report p17-more-right p17-more-report p17-archive
+
+p17-help:
+	@echo "make p17         - P17 with no operator and no money: unit suite, cases and free checks, the scripted reviewer in real cells, the run in small"
+	@echo "make p17-import FROM=<P2's .factory/p2> - copy what P17 uses of P2's tries (reads there, writes nothing there); once per machine"
+	@echo "OPERATOR STEPS, in order; each takes DRY=1:"
+	@echo "make p17-approve KEY=<handle> OPERATOR=<id> - read and approve eight short specs, one touch each (about 25 minutes)"
+	@echo "make p17-pilot KEY=<handle> - 24 reviews of practice cases, cap \$$4, then the projection (ANTHROPIC_API_KEY in this shell only)"
+	@echo "make p17-run KEY=<handle>   - first the test changes and blind builds, then stops for the labels; again: the reviews and repairs (CUT=1..3)"
+	@echo "make p17-judge   - label 20 test changes without the program's label, then the plain questions no check settles, between the two runs"
+	@echo "make p17-report  - P17-M1 to M8 and the decision, signed from a clean tree (no model call); CATCH=40 BLOCKS=15 DROP=20 for a what-if"
+	@echo "make p17-more-right KEY=<handle> - after the report: Sonnet with a cell on the 30 right changes it has not seen, about \$$1.10, cap \$$3 (0192)"
+	@echo "make p17-more-report - P17-M2b from those and the first 16, signed from a clean tree (no model call)"
+	@echo "make p17-archive OUT=<folder outside every checkout> - the private case set in one checked file; its hash goes to private-set.json"
+
+p17-unit: setup
+	$(PYTEST) -m unit $(P17)
+
+p17-import: setup
+	$(P17_PY) -m p17.store import $(FROM)
+
+p17-cases: setup  ## free checks 1 to 4 and 6; makes cases, facts and packs where they are missing (about 20 minutes the first time)
+	FACTORY_RECORD=1 $(P17_PY) -m p17.checks
+
+p17-cells: setup  ## free check 5: every ending of a review in a real cell, and answers that something else in the cell gives
+	FACTORY_RECORD=1 $(PYTEST) $(P17)/tests/test_p17_endings.py
+
+p17-rehearsal: setup  ## pilot, run, labels, repairs and report in small, with scripted agents
+	@if [ -d $(P17_REHEARSAL) ]; then chmod -R u+w $(P17_REHEARSAL) && rm -rf $(P17_REHEARSAL); fi
+	FACTORY_P17_STATE=$(CURDIR)/$(P17_REHEARSAL) $(P17_PY) -m p17.rehearsal
+
+p17: p17-unit p17-cases p17-cells p17-rehearsal
+
+p17-approve: setup  ## OPERATOR STEP
+	$(P17_PY) -m p17.approve $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY)) $(if $(OPERATOR),--operator $(OPERATOR))
+
+p17-pilot: setup  ## OPERATOR STEP, paid: cap $$4
+	$(if $(DRY),,$(P2_AWAKE)) env $(P17_PY) -m p17.runs pilot $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY))
+
+p17-run: setup  ## OPERATOR STEP, paid: cap $$45 over all of P17
+	$(if $(DRY),,$(P2_AWAKE)) env $(P17_PY) -m p17.runs run $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY)) $(if $(CUT),--cut $(CUT))
+
+p17-judge: setup  ## OPERATOR STEP
+	$(P17_PY) -m p17.judge $(if $(DRY),--dry-run)
+
+p17-report: setup
+	FACTORY_RECORD=1 $(P17_PY) -m p17.report $(if $(CATCH),--catch $(CATCH)) $(if $(BLOCKS),--blocks $(BLOCKS)) $(if $(DROP),--drop $(DROP))
+
+p17-more-right: setup  ## OPERATOR STEP, paid: cap $$3 of its own (0192)
+	$(if $(DRY),,$(P2_AWAKE)) env $(P17_PY) -m p17.more_right run $(if $(DRY),--dry-run) $(if $(KEY),--key $(KEY))
+
+p17-more-report: setup
+	FACTORY_RECORD=1 $(P17_PY) -m p17.more_right report
+
+p17-archive: setup
+	$(P17_PY) -m p17.archive write $(OUT)
+
+# P22: the spec chat and the checks on a spec (records 0200 to 0211). `make p22` needs no operator and spends nothing. The
+# paid steps talk to P22's own gateway on 8743; only the shell that runs `make p22-gateway` holds the provider key.
+P22 := prototypes/p22-spec-intake
+P22_PY := env PYTHONPATH=.:shared:prototypes/p10-token-economics/src:prototypes/p11-reader/src:prototypes/p14-gate-core/src:prototypes/p15-test-integrity/src:prototypes/p18-confirmation-flow/src:prototypes/p20-scheduler/src:prototypes/p2-end-to-end/src:$(P22)/src uv run --python 3.12 python
+P22_AWAKE := $(if $(shell command -v caffeinate),caffeinate -i)
+P22_DRY := $(if $(DRY),--dry-run)
+.PHONY: p22 p22-help p22-unit p22-source p22-material p22-observe p22-size p22-gateway p22-pilot p22-run p22-chat p22-judge p22-report p22-combined-pilot p22-combined-run p22-combined-report
+
+p22-help:
+	@echo "make p22         - P22 with no operator and no money: unit suite with corpus cases 100-108 and the pipeline on scripted models, the twelve hidden specs through the form script, observed facts against the pinned releases, core size"
+	@echo "make p22-source  - fetch the pinned Markdown releases once (the two above need them)"
+	@echo "OPERATOR STEPS, in order; each takes DRY=1:"
+	@echo "make p22-gateway - in a shell of its own with ANTHROPIC_API_KEY: the gateway on 8743, cap \$$65 on the running total (CAP=13 for the first pilot)"
+	@echo "make p22-pilot   - cap \$$13, about 45 minutes: controls first, then two ideas and three broken specs, then the projection"
+	@echo "make p22-run     - cap \$$65 over everything; refuses if the projection is over \$$63; goes on where it stopped (CUT='planner repeats code' cuts)"
+	@echo "make p22-chat N=1 - your chat about footnotes, with the card (about 20 minutes)"
+	@echo "make p22-chat N=2 FILES='path path' - your chat about a change you want yourself (about 20 minutes)"
+	@echo "make p22-judge   - six signing pages; you type approve or a clause id (about 15 minutes, no model call)"
+	@echo "make p22-combined-pilot - the new order (0219) on two ideas, about \$$1, then the projection; needs p22-gateway"
+	@echo "make p22-combined-run   - the other ten ideas, about \$$5; refuses if the projection is over \$$63"
+	@echo "make p22-combined-report - C1 to C5 (RECORD=1 signs them, from a clean tree; no model call)"
+	@echo "make p22-report  - P22-M1 to P22-M8 from what the runs left (RECORD=1 signs them, from a clean tree; no model call)"
+
+p22-unit: setup
+	$(PYTEST) -m unit $(P22)
+
+p22-source: setup
+	$(P22_PY) -m p22.releases --fetch
+
+p22-material: setup  ## free check 2
+	$(P22_PY) -m p22.ideas
+
+p22-observe: setup  ## every observed fact against the release, in the parser sandbox
+	$(P22_PY) -m p22.releases --observe
+
+p22-size: setup
+	$(P22_PY) -m p22.size
+
+p22: p22-unit p22-material p22-observe p22-size
+
+p22-gateway: setup  ## OPERATOR STEP: the only process with the provider key
+	$(P22_PY) -m p22.gateway_session --cap $(or $(CAP),65) $(P22_DRY)
+
+p22-pilot: setup  ## OPERATOR STEP, paid: cap $$13
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run --pilot $(P22_DRY)
+
+p22-run: setup  ## OPERATOR STEP, paid: cap $$65 over all of P22
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.run $(foreach c,$(CUT),--cut $(c)) $(P22_DRY)
+
+p22-combined-pilot: setup  ## OPERATOR STEP, paid: about $$1; the new order on two ideas, then a projection
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.combined_run --pilot $(P22_DRY)
+
+p22-combined-run: setup  ## OPERATOR STEP, paid: about $$5; the other ten ideas, cap $$65 over all of P22
+	$(if $(DRY),,$(P22_AWAKE)) $(P22_PY) -m p22.combined_run $(P22_DRY)
+
+p22-combined-report: setup
+	$(P22_PY) -m p22.combined_report $(if $(RECORD),--record)
+
+p22-chat: setup  ## OPERATOR STEP, paid: about $$0.50 a chat
+	$(P22_PY) -m p22.live $(or $(N),1) $(FILES) $(P22_DRY)
+
+p22-judge: setup  ## OPERATOR STEP
+	$(P22_PY) -m p22.judge $(P22_DRY)
+
+p22-report: setup
+	$(P22_PY) -m p22.report $(if $(RECORD),--record)

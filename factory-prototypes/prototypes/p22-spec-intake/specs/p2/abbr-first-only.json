@@ -1,0 +1,104 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/abbr-first-only/spec.json",
+ "does_not_fit": [
+  "No clause has a SHALL; each was put into the sentence form.",
+  "Examples have `given` and `then` and no `when`; each was split.",
+  "No kind of case but the ones shown was considered, so the form script lists the others as missing.",
+  "An example describes its result instead of quoting it: C2 and C3.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "abbr-first-only",
+  "title": "Mark an abbreviation only where it is first used",
+  "product": "markdown",
+  "kind": "feature",
+  "goal": {
+   "problem": "A long page explains the same abbreviation dozens of times.",
+   "outcome": "Readers see the explanation once.",
+   "for": "Readers of long pages"
+  },
+  "components": {
+   "touches": [
+    "abbr",
+    "guide"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Counting per section or per paragraph.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [
+   {
+    "id": "ABBR-5",
+    "op": "add",
+    "text": "WHERE first_only is true, the abbreviations extension SHALL put only the first occurrence of each abbreviation in the document, in reading order, in an `<abbr>` element.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "`HTML and HTML.` with `*[HTML]: Hyper Text` defined",
+      "when": "first_only is true",
+      "then": "`<p><abbr title=\"Hyper Text\">HTML</abbr> and HTML.</p>`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "ABBR-6",
+    "op": "add",
+    "text": "WHERE first_only is true, the abbreviations extension SHALL count each abbreviation on its own and start again for each document, also when one `Markdown` object converts several.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "`HTML and CSS, then HTML and CSS.` with both defined",
+      "when": "first_only is true",
+      "then": "The first `HTML` and the first `CSS` are marked, the second ones are not"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "ABBR-7",
+    "op": "add",
+    "text": "WHERE first_only is not set or false, the abbreviations extension SHALL mark every occurrence.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "boundary",
+      "given": "`HTML HTML`",
+      "when": "first_only is false",
+      "then": "Both are marked"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   }
+  ],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

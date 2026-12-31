@@ -1,0 +1,60 @@
+diff --git a/markdown/extensions/def_list.py b/markdown/extensions/def_list.py
+index fe9be0cfdbd26bfae0c0ae4f602aeef1ef2822e7..bfb63fe170c86e432e5c70c22e780cbbb60f7da0 100644
+--- a/markdown/extensions/def_list.py
++++ b/markdown/extensions/def_list.py
+@@ -24,8 +24,15 @@ from __future__ import annotations
+ from . import Extension
+ from ..blockprocessors import BlockProcessor, ListIndentProcessor
+ from .. import util
++from ..treeprocessors import Treeprocessor
++from .toc import remove_fnrefs, render_inner_html, slugify, strip_tags, unique
++import html
+ import xml.etree.ElementTree as etree
+ import re
++from typing import TYPE_CHECKING, Any
++
++if TYPE_CHECKING:
++    from markdown import Markdown
+ 
+ 
+ class DefListProcessor(BlockProcessor):
+@@ -110,9 +117,30 @@ class DefListIndentProcessor(ListIndentProcessor):
+         self.parser.parseBlocks(dd, [block])
+ 
+ 
++class TermIdTreeprocessor(Treeprocessor):
++    """ Give every term an `id`, as the `toc` extension gives one to a heading. """
++
++    def __init__(self, md: Markdown) -> None:
++        super().__init__(md)
++        self.converter = md
++
++    def run(self, root: etree.Element) -> None:
++        used = {el.attrib["id"] for el in root.iter() if el.attrib.get("id")}
++        for term in root.iter("dt"):
++            if not term.get("id"):
++                name = strip_tags(render_inner_html(remove_fnrefs(term), self.converter))
++                term.set("id", unique(slugify(html.unescape(name), "-"), used))
++
++
+ class DefListExtension(Extension):
+     """ Add definition lists to Markdown. """
+ 
++    def __init__(self, **kwargs: object) -> None:
++        self.config = {"term_ids": [False, "True if every term gets an id. Default: `False`."]}
++        """ Default configuration options. """
++        start: Any = super().__init__
++        start(**kwargs)
++
+     def extendMarkdown(self, md):
+         """
+         Register the processors.
+@@ -126,6 +154,8 @@ class DefListExtension(Extension):
+         # flake8: noqa: E501 116-119
+         md.parser.blockprocessors.register(DefListIndentProcessor(md.parser), 'defindent', 85)
+         md.parser.blockprocessors.register(DefListProcessor(md.parser), 'deflist', 25)
++        if self.getConfig("term_ids"):
++            md.treeprocessors.register(TermIdTreeprocessor(md), "term_ids", 4)
+ 
+ 
+ def makeExtension(**kwargs):  # pragma: no cover

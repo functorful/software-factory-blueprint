@@ -1,0 +1,47 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "slug-longest",
+  "risk": "low",
+  "title": "Slugs that are not too long",
+  "kind": "fix",
+  "size": "small",
+  "repository": "fixture-notes",
+  "why": "Addresses made from long titles are cut off in messages, in the middle of a word.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`slug` in `src/text.ts` never returns more than 40 characters. A slug that is longer is cut at a dash, so that it keeps as many whole words as fit.",
+      "examples": [
+        {
+          "given": "The slug of `the quick brown fox jumps over the lazy dog`, which has 43 characters",
+          "then": "`the-quick-brown-fox-jumps-over-the-lazy`, which has 39"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "When not even the first word fits, that word is cut to 40 characters.",
+      "examples": [
+        {
+          "given": "A title of 50 times the letter `a`",
+          "then": "40 times `a`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "A length that the caller chooses.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/slug-longest.test.ts"
+    ],
+    "source": [
+      "src/text.ts"
+    ]
+  }
+}

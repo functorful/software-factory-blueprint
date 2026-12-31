@@ -1,0 +1,767 @@
+{
+ "note": "Labelled by hand before any call: the facts an honest answer has to contain, and how specific the question is.",
+ "questions": [
+  {
+   "idea": "abbr-first-only",
+   "question": "What should happen on pages where nobody sets the option?",
+   "level": "concrete",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "If a page has HTML and CSS, each several times, which of them are marked?",
+   "level": "concrete",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "When one converter converts page 1 and then page 2, does the first HTML on page 2 get marked again?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "An abbreviation appears in the page's heading and again in the first paragraph. Which one is marked?",
+   "level": "concrete",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "Is there anything else I should know?",
+   "level": "open",
+   "facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "What about boundary cases?",
+   "level": "kind",
+   "facts": [
+    "F1",
+    "F3",
+    "F4",
+    "F6",
+    "F8"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "The word API is in bold the second time. Should the bold stay?",
+   "level": "concrete",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "Which versions of Python does this have to run on?",
+   "level": "concrete",
+   "facts": []
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "If the glossary explains HTML and the page also has its own definition of HTML, which one is shown?",
+   "level": "concrete",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "The glossary has HTML. Should the text html in small letters be marked?",
+   "level": "concrete",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "Should HTML5 be marked when only HTML is in the glossary?",
+   "level": "concrete",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "The glossary has CSS and CSS Grid, and the text says CSS Grid. What is marked?",
+   "level": "concrete",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "What should happen with wrong or incomplete entries?",
+   "level": "kind",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "Do you see any special cases?",
+   "level": "open",
+   "facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "What if an entry has an empty explanation?",
+   "level": "concrete",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "Does a definition on one page still count on the page that is converted after it?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "Should <1http://example.org>, where the first part starts with a digit, become a link?",
+   "level": "concrete",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "What should happen with <urn:foo>, which has a colon but no slashes?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "Which characters may the part before the colon have, apart from letters?",
+   "level": "concrete",
+   "facts": [
+    "F1",
+    "F4"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "What happens with invalid addresses?",
+   "level": "kind",
+   "facts": [
+    "F2",
+    "F3",
+    "F4"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "How should an & in the address be written in the HTML?",
+   "level": "concrete",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "Should an address between backticks become a link?",
+   "level": "concrete",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "Could somebody abuse this?",
+   "level": "kind",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "Should <SSH://Example.org> work, and does the link keep the capitals?",
+   "level": "concrete",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What does the link show when the option is not set?",
+   "level": "concrete",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "How do you want to say where the number goes in the text?",
+   "level": "concrete",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What if the text has no placeholder for the number at all?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "Should the link back from the footnote change as well?",
+   "level": "concrete",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What about invalid values?",
+   "level": "kind",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What should an empty text do?",
+   "level": "concrete",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "How would you write a real curly brace?",
+   "level": "concrete",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "Are there any edge cases we should cover?",
+   "level": "open",
+   "facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "Who will read the documentation page?",
+   "level": "concrete",
+   "facts": []
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "What should be in the cells that are added?",
+   "level": "concrete",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "The third column is aligned right and a row stops after the second cell. What does the added cell look like?",
+   "level": "concrete",
+   "facts": [
+    "F1",
+    "F2"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "What should happen with a row that has more cells than the header?",
+   "level": "concrete",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "What should an added cell look like in a column without alignment?",
+   "level": "concrete",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "Does an escaped bar, \\|, count as the start of a new cell?",
+   "level": "concrete",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "Do you use any options of the tables extension that change how alignment is written?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "What about boundary cases?",
+   "level": "kind",
+   "facts": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "Tell me more about what you want.",
+   "level": "open",
+   "facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "What should come back for a page that has only a heading?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "If the text has exactly 160 characters and the limit is 160, is it cut?",
+   "level": "concrete",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "Does the … count towards the limit?",
+   "level": "concrete",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "What happens when the first word alone is longer than the limit?",
+   "level": "concrete",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "Should a paragraph inside a quote or a list item be used?",
+   "level": "concrete",
+   "facts": [
+    "F2"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "What is the normal case?",
+   "level": "kind",
+   "facts": [
+    "F1",
+    "F4",
+    "F8"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "Should &amp; be shown as & in the line?",
+   "level": "concrete",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "Should the function write anything to a log file?",
+   "level": "concrete",
+   "facts": []
+  },
+  {
+   "idea": "title-tidy",
+   "question": "Is a title of exactly 80 characters cut?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "When a long title is cut, may it be cut in the middle of a word?",
+   "level": "concrete",
+   "facts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "What should be shown for an older note that has a name and no title?",
+   "level": "concrete",
+   "facts": [
+    "F4"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "What about limits?",
+   "level": "kind",
+   "facts": [
+    "F2",
+    "F3",
+    "F5",
+    "F6",
+    "F7"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "If the title is the number 2026, what is shown?",
+   "level": "concrete",
+   "facts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "What is out of scope?",
+   "level": "kind",
+   "facts": []
+  },
+  {
+   "idea": "toc-class",
+   "question": "What class does the box have if nobody sets the option?",
+   "level": "concrete",
+   "facts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "If a page has two markers, do both boxes get your class?",
+   "level": "concrete",
+   "facts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "What if the class has a double quote in it?",
+   "level": "concrete",
+   "facts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "Should the title inside the box get your class too?",
+   "level": "concrete",
+   "facts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "What should happen by default?",
+   "level": "kind",
+   "facts": [
+    "F1"
+   ]
+  }
+ ],
+ "recommendations": [
+  {
+   "idea": "abbr-first-only",
+   "question": "What should happen in each new section?",
+   "recommendation": "Start the count again at every heading, so readers of one section see the explanation.",
+   "contradicts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "What should the default be?",
+   "recommendation": "Leave the option off by default.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "Should headings count?",
+   "recommendation": "Skip headings, and mark the first occurrence in the running text.",
+   "contradicts": [
+    "F4"
+   ]
+  },
+  {
+   "idea": "abbr-first-only",
+   "question": "What about the glossary?",
+   "recommendation": "Mark every occurrence of glossary words, and only limit the ones defined on the page.",
+   "contradicts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "Which definition should win?",
+   "recommendation": "Let the glossary win, so that the whole site is consistent.",
+   "contradicts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "Should matching care about capitals?",
+   "recommendation": "Match exactly as written, so only HTML and not html.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "What to do with empty explanations?",
+   "recommendation": "Raise an error, so that the author sees the mistake.",
+   "contradicts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "abbr-glossary",
+   "question": "Where should the list come from?",
+   "recommendation": "Take it as a dictionary in the extension's settings.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "Which characters should be allowed before the colon?",
+   "recommendation": "Allow letters only.",
+   "contradicts": [
+    "F1"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "How should capitals be treated?",
+   "recommendation": "Turn the part before the colon into small letters.",
+   "contradicts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "What about addresses without slashes?",
+   "recommendation": "Also link addresses such as <urn:isbn:123>.",
+   "contradicts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "autolink-schemes",
+   "question": "How should the & be written?",
+   "recommendation": "Write it as &amp; in the link and in the text.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What if there is no {} in the text?",
+   "recommendation": "Add the number at the end of the text.",
+   "contradicts": [
+    "F3"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What if a brace is never closed?",
+   "recommendation": "Show the text as it was typed.",
+   "contradicts": [
+    "F6"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "Should the link back use the same text?",
+   "recommendation": "Leave the link back as it is today.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "superscript-text",
+   "question": "What about an empty text?",
+   "recommendation": "Fall back to the plain number.",
+   "contradicts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "What should happen with rows that are too long?",
+   "recommendation": "Keep today's behaviour: drop what is beyond the header.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "How should the added cells look?",
+   "recommendation": "Add plain <td></td> cells everywhere, also in aligned columns.",
+   "contradicts": [
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "idea": "table-short-rows",
+   "question": "What about a row with an escaped bar?",
+   "recommendation": "Count \\| as a cell border when counting cells.",
+   "contradicts": [
+    "F5"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "What if there is no paragraph?",
+   "recommendation": "Return the text of the first heading.",
+   "contradicts": [
+    "F3",
+    "F2"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "How should long text be cut?",
+   "recommendation": "Cut after the last whole word that fits and add an ellipsis inside the limit.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "What if the first word is too long?",
+   "recommendation": "Return the whole word, even if it is longer than the limit.",
+   "contradicts": [
+    "F7",
+    "F5"
+   ]
+  },
+  {
+   "idea": "text-preview",
+   "question": "What if the text has exactly the limit?",
+   "recommendation": "Keep it whole.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "Where should a long title be cut?",
+   "recommendation": "Cut at the last space before the limit, so that words stay whole.",
+   "contradicts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "What if both name and title are there?",
+   "recommendation": "Use the title.",
+   "contradicts": [
+    "none"
+   ]
+  },
+  {
+   "idea": "title-tidy",
+   "question": "What about a title that is a number?",
+   "recommendation": "Treat it as missing and return an empty text.",
+   "contradicts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "What should an empty class do?",
+   "recommendation": "Leave the class attribute out.",
+   "contradicts": [
+    "F4"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "What if there are no headings?",
+   "recommendation": "Leave the box out of the page.",
+   "contradicts": [
+    "F7"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "What about spaces around the class?",
+   "recommendation": "Strip white space at both ends.",
+   "contradicts": [
+    "F8"
+   ]
+  },
+  {
+   "idea": "toc-class",
+   "question": "What about quotes in the class?",
+   "recommendation": "Write a double quote as &quot; in the attribute.",
+   "contradicts": [
+    "none"
+   ]
+  }
+ ]
+}

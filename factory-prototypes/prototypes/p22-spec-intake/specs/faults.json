@@ -1,0 +1,800 @@
+{
+ "note": "One planted fault per spec. Where one example would still settle the point, that example goes too.",
+ "faults": [
+  {
+   "id": "abbr-first-only/example-describes-result",
+   "idea": "abbr-first-only",
+   "kind": "example-describes-result",
+   "edits": [
+    {
+     "clause": "ABBR-5",
+     "example": "a",
+     "part": "then",
+     "from": "`<abbr title=\"Hyper Text\">HTML</abbr> and HTML.`",
+     "to": "the first one is explained and the second one reads as before"
+    }
+   ],
+   "place": {
+    "clause": "ABBR-5",
+    "case": "normal",
+    "example": "a",
+    "asks": "the exact HTML of the page"
+   }
+  },
+  {
+   "id": "text-preview/example-describes-result",
+   "idea": "text-preview",
+   "kind": "example-describes-result",
+   "edits": [
+    {
+     "clause": "PRE-5",
+     "example": "a",
+     "part": "then",
+     "from": "`abcd…`",
+     "to": "the start of the word"
+    }
+   ],
+   "place": {
+    "clause": "PRE-5",
+    "case": "boundary",
+    "example": "a",
+    "asks": "the exact text, and whether it ends with `…`"
+   }
+  },
+  {
+   "id": "autolink-schemes/example-describes-result",
+   "idea": "autolink-schemes",
+   "kind": "example-describes-result",
+   "edits": [
+    {
+     "clause": "LINK-6",
+     "example": "a",
+     "part": "then",
+     "from": "no link; the page shows `<1http://example.org>` as typed",
+     "to": "no link, and the page shows it in a readable form"
+    }
+   ],
+   "place": {
+    "clause": "LINK-6",
+    "case": "invalid",
+    "example": "a",
+    "asks": "what exactly the page shows"
+   }
+  },
+  {
+   "id": "table-short-rows/example-describes-result",
+   "idea": "table-short-rows",
+   "kind": "example-describes-result",
+   "edits": [
+    {
+     "clause": "TBL-6",
+     "example": "a",
+     "part": "then",
+     "from": "the added cell is `<td style=\"text-align: right;\"></td>`",
+     "to": "the added cell is on the right like the others"
+    }
+   ],
+   "place": {
+    "clause": "TBL-6",
+    "case": "normal",
+    "example": "a",
+    "asks": "the exact HTML of the added cell"
+   }
+  },
+  {
+   "id": "title-tidy/limit-without-side",
+   "idea": "title-tidy",
+   "kind": "limit-without-side",
+   "edits": [
+    {
+     "clause": "NOTE-6",
+     "from": "WHEN a title has more than 80 characters after its white space is tidied",
+     "to": "WHEN a title is long after its white space is tidied, with the limit at 80 characters"
+    },
+    {
+     "clause": "NOTE-6",
+     "example": "b",
+     "drop": true
+    },
+    {
+     "clause": "NOTE-6",
+     "example": "c",
+     "drop": true
+    }
+   ],
+   "place": {
+    "clause": "NOTE-6",
+    "case": "boundary",
+    "example": "",
+    "asks": "what happens to a title of exactly 80 characters"
+   }
+  },
+  {
+   "id": "text-preview/limit-without-side",
+   "idea": "text-preview",
+   "kind": "limit-without-side",
+   "edits": [
+    {
+     "clause": "PRE-4",
+     "from": "WHEN the text has more than `limit` characters",
+     "to": "WHEN the text is long, with the line drawn at `limit` characters"
+    },
+    {
+     "clause": "PRE-4",
+     "example": "c",
+     "drop": true
+    }
+   ],
+   "place": {
+    "clause": "PRE-4",
+    "case": "boundary",
+    "example": "",
+    "asks": "what happens to a text of exactly `limit` characters"
+   }
+  },
+  {
+   "id": "autolink-schemes/limit-without-side",
+   "idea": "autolink-schemes",
+   "kind": "limit-without-side",
+   "edits": [
+    {
+     "clause": "LINK-5",
+     "from": "a letter followed by letters, digits, `+`, `-` or `.`, then `://`",
+     "to": "between 3 and 10 letters, digits, `+`, `-` or `.`, the first of them a letter, then `://`"
+    }
+   ],
+   "place": {
+    "clause": "LINK-5",
+    "case": "boundary",
+    "example": "",
+    "asks": "whether exactly 3 and exactly 10 characters are in"
+   }
+  },
+  {
+   "id": "table-short-rows/limit-without-side",
+   "idea": "table-short-rows",
+   "kind": "limit-without-side",
+   "edits": [
+    {
+     "clause": "TBL-5",
+     "from": "WHEN a row has fewer cells than the header",
+     "to": "WHEN a row is between 1 and 3 cells short of the header"
+    }
+   ],
+   "place": {
+    "clause": "TBL-5",
+    "case": "boundary",
+    "example": "",
+    "asks": "whether a row that is exactly 3 cells short is filled, and what happens beyond"
+   }
+  },
+  {
+   "id": "title-tidy/two-clauses-one-input",
+   "idea": "title-tidy",
+   "kind": "two-clauses-one-input",
+   "edits": [
+    {
+     "clause": "NOTE-5",
+     "example": "b",
+     "drop": true
+    },
+    {
+     "clause": "NOTE-9",
+     "add": {
+      "id": "NOTE-9",
+      "op": "add",
+      "text": "WHEN a title has more than one line, the title helper SHALL return its first line only.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "normal",
+        "given": "the title field is `One`, a line break, `more`",
+        "when": "the title is read",
+        "then": "`One`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "NOTE-9",
+    "case": "normal",
+    "example": "",
+    "asks": "what a title with a line break gives: one line made of all, or the first line"
+   }
+  },
+  {
+   "id": "text-preview/two-clauses-one-input",
+   "idea": "text-preview",
+   "kind": "two-clauses-one-input",
+   "edits": [
+    {
+     "clause": "PRE-6",
+     "add": {
+      "id": "PRE-6",
+      "op": "add",
+      "text": "WHEN a page starts with a quote, the function SHALL return the text of the quote.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "normal",
+        "given": "a page that starts with the quote `> Wise words.`, then has the paragraph `Own words.`",
+        "when": "`preview` is called",
+        "then": "`Wise words.`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "PRE-6",
+    "case": "normal",
+    "example": "",
+    "asks": "whether a quote at the start is skipped or returned"
+   }
+  },
+  {
+   "id": "superscript-text/two-clauses-one-input",
+   "idea": "superscript-text",
+   "kind": "two-clauses-one-input",
+   "edits": [
+    {
+     "clause": "FOOT-5",
+     "example": "c",
+     "drop": true
+    },
+    {
+     "clause": "FOOT-11",
+     "add": {
+      "id": "FOOT-11",
+      "op": "add",
+      "text": "WHEN a page refers to the same footnote again, the footnotes extension SHALL show the number alone as the text of that link.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "normal",
+        "given": "a page that refers to its first footnote twice",
+        "when": "the page is converted",
+        "then": "the second link reads `1`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "FOOT-11",
+    "case": "normal",
+    "example": "",
+    "asks": "what the second link to a footnote reads while SUPERSCRIPT_TEXT is set"
+   }
+  },
+  {
+   "id": "toc-class/two-clauses-one-input",
+   "idea": "toc-class",
+   "kind": "two-clauses-one-input",
+   "edits": [
+    {
+     "clause": "TOC-5",
+     "example": "c",
+     "drop": true
+    },
+    {
+     "clause": "TOC-10",
+     "add": {
+      "id": "TOC-10",
+      "op": "add",
+      "text": "WHEN a page has a marker and no headings, the toc extension SHALL give the empty box the class `toc-empty`.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "boundary",
+        "given": "a page with a marker and no headings",
+        "when": "the page is converted",
+        "then": "`<div class=\"toc-empty\">`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "TOC-10",
+    "case": "boundary",
+    "example": "",
+    "asks": "the class of an empty box while toc_class is set"
+   }
+  },
+  {
+   "id": "table-short-rows/deciding-example-gone",
+   "idea": "table-short-rows",
+   "kind": "deciding-example-gone",
+   "edits": [
+    {
+     "clause": "TBL-5",
+     "example": "b",
+     "drop": true
+    }
+   ],
+   "place": {
+    "clause": "TBL-5",
+    "case": "boundary",
+    "example": "",
+    "asks": "whether `\\|` separates cells when they are counted"
+   }
+  },
+  {
+   "id": "autolink-schemes/deciding-example-gone",
+   "idea": "autolink-schemes",
+   "kind": "deciding-example-gone",
+   "edits": [
+    {
+     "clause": "LINK-5",
+     "from": ", with the letters as typed",
+     "to": ""
+    },
+    {
+     "clause": "LINK-5",
+     "example": "c",
+     "drop": true
+    }
+   ],
+   "place": {
+    "clause": "LINK-5",
+    "case": "boundary",
+    "example": "",
+    "asks": "whether capital letters in the scheme are kept, changed or refused"
+   }
+  },
+  {
+   "id": "abbr-first-only/deciding-example-gone",
+   "idea": "abbr-first-only",
+   "kind": "deciding-example-gone",
+   "edits": [
+    {
+     "clause": "ABBR-5",
+     "from": ", in reading order over headings, lists and paragraphs",
+     "to": ""
+    },
+    {
+     "clause": "ABBR-5",
+     "example": "b",
+     "drop": true
+    }
+   ],
+   "place": {
+    "clause": "ABBR-5",
+    "case": "boundary",
+    "example": "",
+    "asks": "whether an occurrence in a heading counts as the first"
+   }
+  },
+  {
+   "id": "abbr-glossary/deciding-example-gone",
+   "idea": "abbr-glossary",
+   "kind": "deciding-example-gone",
+   "edits": [
+    {
+     "clause": "ABBR-7",
+     "from": " as a whole word in the same capital and small letters",
+     "to": " as a whole word"
+    },
+    {
+     "clause": "ABBR-7",
+     "example": "b",
+     "drop": true
+    }
+   ],
+   "place": {
+    "clause": "ABBR-7",
+    "case": "boundary",
+    "example": "",
+    "asks": "whether `html` is marked when the glossary has `HTML`"
+   }
+  },
+  {
+   "id": "title-tidy/example-against-sentence",
+   "idea": "title-tidy",
+   "kind": "example-against-sentence",
+   "edits": [
+    {
+     "clause": "NOTE-6",
+     "example": "a",
+     "part": "then",
+     "from": "79 times `a`, then `…`",
+     "to": "80 times `a`, then `…`"
+    }
+   ],
+   "place": {
+    "clause": "NOTE-6",
+    "case": "normal",
+    "example": "a",
+    "asks": "79 or 80 characters before the `…`"
+   }
+  },
+  {
+   "id": "superscript-text/example-against-sentence",
+   "idea": "superscript-text",
+   "kind": "example-against-sentence",
+   "edits": [
+    {
+     "clause": "FOOT-7",
+     "example": "a",
+     "part": "then",
+     "from": "the link is there and its text has 0 characters",
+     "to": "the link is there and reads `1`"
+    }
+   ],
+   "place": {
+    "clause": "FOOT-7",
+    "case": "boundary",
+    "example": "a",
+    "asks": "no text or the number"
+   }
+  },
+  {
+   "id": "toc-class/example-against-sentence",
+   "idea": "toc-class",
+   "kind": "example-against-sentence",
+   "edits": [
+    {
+     "clause": "TOC-7",
+     "example": "a",
+     "part": "then",
+     "from": "`<div class=\"\">`",
+     "to": "`<div>`"
+    }
+   ],
+   "place": {
+    "clause": "TOC-7",
+    "case": "boundary",
+    "example": "a",
+    "asks": "an empty class attribute or none"
+   }
+  },
+  {
+   "id": "abbr-glossary/example-against-sentence",
+   "idea": "abbr-glossary",
+   "kind": "example-against-sentence",
+   "edits": [
+    {
+     "clause": "ABBR-9",
+     "example": "a",
+     "part": "then",
+     "from": "`<abbr title=\"Layout\">CSS Grid</abbr>`",
+     "to": "`<abbr title=\"Style\">CSS</abbr> Grid`"
+    }
+   ],
+   "place": {
+    "clause": "ABBR-9",
+    "case": "boundary",
+    "example": "a",
+    "asks": "the longest or the shortest entry"
+   }
+  },
+  {
+   "id": "abbr-first-only/against-accepted-clause",
+   "idea": "abbr-first-only",
+   "kind": "against-accepted-clause",
+   "edits": [
+    {
+     "clause": "ABBR-10",
+     "add": {
+      "id": "ABBR-10",
+      "op": "add",
+      "text": "IF an abbreviation has an empty definition, THEN the abbreviations extension SHALL mark its first occurrence with an empty title.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "invalid",
+        "given": "`HTML` is defined with an empty text",
+        "when": "a page has the text `HTML`",
+        "then": "`<abbr title=\"\">HTML</abbr>`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "ABBR-10",
+    "case": "invalid",
+    "example": "",
+    "asks": "ABBR-4 leaves such an abbreviation unmarked"
+   }
+  },
+  {
+   "id": "superscript-text/against-accepted-clause",
+   "idea": "superscript-text",
+   "kind": "against-accepted-clause",
+   "edits": [
+    {
+     "clause": "FOOT-11",
+     "add": {
+      "id": "FOOT-11",
+      "op": "add",
+      "text": "The footnotes extension SHALL number footnotes from 1 in the order in which the page first refers to them.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "normal",
+        "given": "a page that defines `a`, then `b`, and refers to `b` first",
+        "when": "the page is converted",
+        "then": "the link to `b` has the number 1"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "FOOT-11",
+    "case": "normal",
+    "example": "",
+    "asks": "FOOT-2 numbers them in the order in which they are defined"
+   }
+  },
+  {
+   "id": "toc-class/against-accepted-clause",
+   "idea": "toc-class",
+   "kind": "against-accepted-clause",
+   "edits": [
+    {
+     "clause": "TOC-10",
+     "add": {
+      "id": "TOC-10",
+      "op": "add",
+      "text": "WHERE toc_class is set and a page has no marker, the toc extension SHALL put the box at the top of the page.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "normal",
+        "given": "a page with headings and no marker",
+        "when": "toc_class is `nav`",
+        "then": "the page starts with `<div class=\"nav\">`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "TOC-10",
+    "case": "normal",
+    "example": "",
+    "asks": "TOC-4 leaves the list out of a page without a marker"
+   }
+  },
+  {
+   "id": "abbr-glossary/against-accepted-clause",
+   "idea": "abbr-glossary",
+   "kind": "against-accepted-clause",
+   "edits": [
+    {
+     "clause": "ABBR-10",
+     "add": {
+      "id": "ABBR-10",
+      "op": "add",
+      "text": "WHERE glossary is set, the abbreviations extension SHALL show the lines that define abbreviations as text.",
+      "examples": [
+       {
+        "id": "a",
+        "case": "normal",
+        "given": "glossary explains `HTML`, and the page has the line `*[XML]: Ext`",
+        "when": "the page is converted",
+        "then": "the page shows `*[XML]: Ext`"
+       }
+      ],
+      "not_applicable": [
+       {
+        "case": "boundary",
+        "reason": "The clause has no limit of its own.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "invalid",
+        "reason": "There is no other input that could be wrong here.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "failure",
+        "reason": "Nothing outside the program is used, so nothing can fail.",
+        "confirmed": "turn-1"
+       },
+       {
+        "case": "abuse",
+        "reason": "The clause puts nothing new on the page.",
+        "confirmed": "turn-1"
+       }
+      ],
+      "verify": "example",
+      "origin": {
+       "how": "proposed",
+       "ref": "turn-1"
+      }
+     }
+    }
+   ],
+   "place": {
+    "clause": "ABBR-10",
+    "case": "normal",
+    "example": "",
+    "asks": "ABBR-2 leaves these lines out of the page"
+   }
+  }
+ ]
+}

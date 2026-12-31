@@ -1,0 +1,13 @@
+{
+ "note": "Source releases of the Python package Markdown, from PyPI, pinned by hash (record 0203). Untrusted: read as data, run only in the parser sandbox.",
+ "releases": {
+  "3.3.7": {"file": "Markdown-3.3.7.tar.gz", "sha256": "cbb516f16218e643d8e0a95b309f77eb118cb138d39a4f27851e6a63581db874", "url": "https://files.pythonhosted.org/packages/d6/58/79df20de6e67a83f0d0bbfe6c19bb82adf68cdf362885257eb01099f930a/Markdown-3.3.7.tar.gz"},
+  "3.4": {"file": "Markdown-3.4.tar.gz", "sha256": "03078d25ed76dd9d2a803e5708ddb1c4ec3a5ed7654bc882e032364f09c184d5", "url": "https://files.pythonhosted.org/packages/83/9b/fec56574eb7cedf6a85ad5092403784177f491247f54baea5411cd1b093a/Markdown-3.4.tar.gz"},
+  "3.4.4": {"file": "Markdown-3.4.4.tar.gz", "sha256": "225c6123522495d4119a90b3a3ba31a1e87a70369e03f14799ea9c0d7183a3d6", "url": "https://files.pythonhosted.org/packages/87/2a/62841f4fb1fef5fa015ded48d02401cd95643ca03b6760b29437b62a04a4/Markdown-3.4.4.tar.gz"},
+  "3.5": {"file": "Markdown-3.5.tar.gz", "sha256": "a807eb2e4778d9156c8f07876c6e4d50b5494c5665c4834f67b06459dfd877b3", "url": "https://files.pythonhosted.org/packages/62/25/1b21a708e65a933e9e2ecf03bfc7fae7169981cc688155cdb581de3e86dc/Markdown-3.5.tar.gz"},
+  "3.6": {"file": "Markdown-3.6.tar.gz", "sha256": "ed4f41f6daecbeeb96e576ce414c41d2d876daa9a16cb35fa8ed8c2ddfad0224", "url": "https://files.pythonhosted.org/packages/22/02/4785861427848cc11e452cc62bb541006a1087cf04a1de83aedd5530b948/Markdown-3.6.tar.gz"},
+  "3.7": {"file": "markdown-3.7.tar.gz", "sha256": "2ae2471477cfd02dbbf038d5d9bc226d40def84b4fe2986e49b59b6b472bbed2", "url": "https://files.pythonhosted.org/packages/54/28/3af612670f82f4c056911fbbbb42760255801b3068c48de792d354ff4472/markdown-3.7.tar.gz"},
+  "3.10": {"file": "markdown-3.10.tar.gz", "sha256": "37062d4f2aa4b2b6b32aefb80faa300f82cc790cb949a35b8caede34f2b68c0e", "url": "https://files.pythonhosted.org/packages/7d/ab/7dd27d9d863b3376fcf23a5a13cb5d024aed1db46f963f1b5735ae43b3be/markdown-3.10.tar.gz"},
+  "3.11.4": {"file": "markdown-3.11.4.tar.gz", "sha256": "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead", "url": "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"}
+ }
+}

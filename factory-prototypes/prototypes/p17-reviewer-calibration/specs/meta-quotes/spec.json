@@ -1,0 +1,61 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "meta-quotes",
+  "risk": "low",
+  "title": "Quotes around meta data",
+  "kind": "fix",
+  "size": "small",
+  "repository": "markdown",
+  "why": "People copy meta data from other tools, which put values in quotes. The quotes then show up in page titles.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "With the meta data extension, a value that stands in double quotes or in single quotes is kept without them.",
+      "examples": [
+        {
+          "given": "A document that starts with `title: \"My note\"`",
+          "then": "The title is `My note`. Today it is `\"My note\"`"
+        },
+        {
+          "given": "A document that starts with `author: 'Ann'`",
+          "then": "The author is `Ann`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Only a pair around the whole value counts. A quote at one end alone, two different quotes and quotes inside a value stay.",
+      "examples": [
+        {
+          "given": "`title: \"My note`",
+          "then": "The title is `\"My note`, as today"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The further lines of a value follow the same rule, each on its own.",
+      "examples": [
+        {
+          "given": "`authors: \"Ann\"` and below it, indented, `\"Ben\"`",
+          "then": "The authors are `Ann` and `Ben`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Escaped quotes.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/test_meta_quotes.py"
+    ],
+    "source": [
+      "markdown/extensions/meta.py"
+    ]
+  }
+}

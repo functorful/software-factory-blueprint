@@ -15,6 +15,7 @@ from p18 import canonical
 from p2 import repos
 
 SPECS = Path(__file__).resolve().parents[2] / "specs"
+ROOTS = [SPECS]  # where a spec's folder may lie; another prototype adds its own (0182)
 SPEC_FILE, REFERENCE, HELD_OUT = "spec.json", "reference", "held-out"
 FEATURE, FEATURE_API, FIX, REFACTOR = KINDS = ("feature", "feature-api", "fix", "refactor")
 TESTS, SOURCE, DOCS = "tests", "source", "docs"  # the groups of paths a spec names
@@ -33,6 +34,10 @@ PATTERNS: dict[str, tuple[tuple[str, str, str], ...]] = {
 # The order specs are handed in, which decides who goes first where paths overlap.
 ORDER = ("abbr-first-only", "text-preview", "table-short-rows", "option-words", "attr-list-search",
          "title-tidy", "slug-capitals", "slug-parts")
+
+
+def folder_of(name: str) -> Path:
+    return next((root / name for root in ROOTS if (root / name).is_dir()), SPECS / name)
 
 
 class SpecInvalid(ValueError):
@@ -57,7 +62,7 @@ class Spec:
 
     @property
     def folder(self) -> Path:
-        return SPECS / self.id
+        return folder_of(self.id)
 
     def held_out(self) -> dict[str, bytes]:
         """Held-out test files by the path they run at. Labels for M9: never shown to an agent, never a gate."""
@@ -79,7 +84,7 @@ class Task:
     tests_from: str = ""
 
     def reference(self) -> bytes:
-        return (SPECS / self.spec / REFERENCE / f"{self.step}.patch").read_bytes()
+        return (folder_of(self.spec) / REFERENCE / f"{self.step}.patch").read_bytes()
 
 
 def parse(data: bytes) -> Spec:
@@ -102,7 +107,7 @@ def parse(data: bytes) -> Spec:
 
 
 def load(name: str) -> Spec:
-    spec = parse((SPECS / name / SPEC_FILE).read_bytes())
+    spec = parse((folder_of(name) / SPEC_FILE).read_bytes())
     if spec.id != name:
         raise SpecInvalid(f"{name}: the file is for {spec.id}")
     return spec
@@ -139,7 +144,7 @@ def all_tasks() -> list[Task]:
 
 def before(task: Task) -> list[Task]:
     """Every task whose work is in the tree `task` starts from, in merge order."""
-    known = {t.id: t for t in all_tasks()}
+    known = {t.id: t for t in all_tasks() + plan(load(task.spec))}
     found: list[Task] = []
     for name in task.needs:
         found += [t for t in [*before(known[name]), known[name]] if t not in found]

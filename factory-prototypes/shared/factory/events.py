@@ -317,3 +317,9 @@ CODE_LOCK_HASH_NOT_ADMITTED = "lock-hash-not-admitted"
 CODE_LOCK_EDITED_BY_AGENT = "lock-edited-by-agent"
 CODE_NO_ROUTE_TO_A_MIRROR = "no-route-to-a-mirror"
 CODE_FAST_PATH_NEEDS_OPERATOR = "fast-path-needs-operator"
+
+# P22: the spec chat and the checks on a spec (record 0200). A block of its own; nothing above is changed.
+SOURCE_P22 = "p22-harness"
+P22_SOURCES = frozenset({SOURCE_P22})
+KIND_P22_CALL = "p22-call"  # one model call: step, unit, usage, cost, seconds; never its text
+KIND_P22_CALL_REFUSED = "p22-call-refused"  # a call the client did not send

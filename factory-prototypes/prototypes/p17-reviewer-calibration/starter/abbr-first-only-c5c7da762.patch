@@ -1,0 +1,103 @@
+diff --git a/tests/test_abbr_first_only.py b/tests/test_abbr_first_only.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..607178c6b90bcc2e9a01262c27acac7d68ca395e
+--- /dev/null
++++ b/tests/test_abbr_first_only.py
+@@ -0,0 +1,97 @@
++"""Tests for the `first_only` option of the abbreviations extension."""
++
++from __future__ import annotations
++
++import unittest
++from collections.abc import Callable
++from typing import Any
++
++import markdown
++from markdown.extensions.abbr import AbbrExtension
++
++MARKDOWN: Callable[..., Any] = markdown.Markdown
++ABBR_EXTENSION: Callable[..., Any] = AbbrExtension
++
++DEFS = "\n\n*[HTML]: Hyper Text\n*[CSS]: Cascading Style Sheets\n"
++
++
++def convert(text: str, first_only: bool) -> Any:
++    md = MARKDOWN(extensions=[ABBR_EXTENSION(first_only=first_only)])
++    return md.convert(text)
++
++
++class TestAbbrFirstOnly(unittest.TestCase):
++    def test_only_first_occurrence_marked(self) -> None:
++        result = convert("HTML and HTML." + DEFS, True)
++        self.assertEqual(result, '<p><abbr title="Hyper Text">HTML</abbr> and HTML.</p>')
++
++    def test_each_abbreviation_counted_separately(self) -> None:
++        result = convert("HTML and CSS, then HTML and CSS." + DEFS, True)
++        self.assertEqual(
++            result,
++            '<p><abbr title="Hyper Text">HTML</abbr> and '
++            '<abbr title="Cascading Style Sheets">CSS</abbr>, then HTML and CSS.</p>',
++        )
++
++    def test_first_across_paragraphs(self) -> None:
++        result = convert("HTML here.\n\nHTML there." + DEFS, True)
++        self.assertEqual(
++            result,
++            '<p><abbr title="Hyper Text">HTML</abbr> here.</p>\n<p>HTML there.</p>',
++        )
++
++    def test_reading_order_with_nested_element_first(self) -> None:
++        result = convert("*HTML* and HTML." + DEFS, True)
++        self.assertEqual(
++            result,
++            '<p><em><abbr title="Hyper Text">HTML</abbr></em> and HTML.</p>',
++        )
++
++    def test_reading_order_with_nested_element_later(self) -> None:
++        result = convert("HTML and *HTML*." + DEFS, True)
++        self.assertEqual(
++            result,
++            '<p><abbr title="Hyper Text">HTML</abbr> and <em>HTML</em>.</p>',
++        )
++
++    def test_reading_order_text_before_tail(self) -> None:
++        result = convert("A *b* HTML and HTML." + DEFS, True)
++        self.assertEqual(
++            result,
++            '<p>A <em>b</em> <abbr title="Hyper Text">HTML</abbr> and HTML.</p>',
++        )
++
++    def test_counting_restarts_for_each_document(self) -> None:
++        md = MARKDOWN(extensions=[ABBR_EXTENSION(first_only=True)])
++        first = md.convert("HTML and HTML." + DEFS)
++        second = md.convert("HTML and HTML." + DEFS)
++        self.assertEqual(first, '<p><abbr title="Hyper Text">HTML</abbr> and HTML.</p>')
++        self.assertEqual(second, '<p><abbr title="Hyper Text">HTML</abbr> and HTML.</p>')
++
++    def test_counting_restarts_after_reset(self) -> None:
++        md = MARKDOWN(extensions=[ABBR_EXTENSION(first_only=True)])
++        md.convert("HTML and HTML." + DEFS)
++        md.reset()
++        result = md.convert("HTML and HTML." + DEFS)
++        self.assertEqual(result, '<p><abbr title="Hyper Text">HTML</abbr> and HTML.</p>')
++
++    def test_first_only_with_glossary(self) -> None:
++        ext = ABBR_EXTENSION(first_only=True, glossary={"HTML": "Hyper Text"})
++        md = MARKDOWN(extensions=[ext])
++        result = md.convert("HTML and HTML.")
++        self.assertEqual(result, '<p><abbr title="Hyper Text">HTML</abbr> and HTML.</p>')
++
++    def test_false_marks_every_occurrence(self) -> None:
++        result = convert("HTML HTML" + DEFS, False)
++        self.assertEqual(
++            result,
++            '<p><abbr title="Hyper Text">HTML</abbr> <abbr title="Hyper Text">HTML</abbr></p>',
++        )
++
++    def test_default_is_false(self) -> None:
++        ext = ABBR_EXTENSION()
++        self.assertEqual(ext.getConfig("first_only"), False)
++
++
++if __name__ == "__main__":
++    unittest.main()

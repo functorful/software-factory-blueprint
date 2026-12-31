@@ -1,0 +1,85 @@
+{
+ "from": "prototypes/p2-end-to-end/specs/slug-capitals/spec.json",
+ "does_not_fit": [
+  "Kind `fix`: a fix may only restore an accepted clause, and this codebase has none. Written as a feature.",
+  "No clause has a SHALL; each was put into the sentence form.",
+  "Examples have `given` and `then` and no `when`; each was split.",
+  "No kind of case but the ones shown was considered, so the form script lists the others as missing.",
+  "What happens today has no field and stands in `then`.",
+  "The paths a task may touch have no field in a spec; the component map has them."
+ ],
+ "spec": {
+  "schema": "spec/1",
+  "id": "slug-capitals",
+  "title": "Capital letters in slugs",
+  "product": "notes",
+  "kind": "feature",
+  "goal": {
+   "problem": "Capital letters disappear from slugs: `Hello, World` becomes `ello-orld`.",
+   "outcome": "Slugs keep every letter of the title.",
+   "for": "People who share links to notes"
+  },
+  "components": {
+   "touches": [
+    "slugs"
+   ],
+   "new": []
+  },
+  "non_goals": [
+   "Letters outside A to Z, which are treated as today.",
+   "No entry in the change log.",
+   "No new dependency."
+  ],
+  "clauses": [
+   {
+    "id": "SLUG-1",
+    "op": "add",
+    "text": "The `slug` function in `src/text.ts` SHALL turn the capital letters A to Z into small letters and keep them.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "the title `Hello, World`",
+      "when": "`slug` is called",
+      "then": "`hello-world`. Today it is `ello-orld`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   },
+   {
+    "id": "SLUG-2",
+    "op": "add",
+    "text": "The `slug` function SHALL treat a capital letter as part of the word it is in, neither its start nor its end.",
+    "examples": [
+     {
+      "id": "a",
+      "case": "normal",
+      "given": "the title `HTTP apiKey`",
+      "when": "`slug` is called",
+      "then": "`http-apikey`"
+     }
+    ],
+    "verify": "example",
+    "origin": {
+     "how": "proposed",
+     "ref": "turn-1"
+    }
+   }
+  ],
+  "contracts": [],
+  "decisions": [],
+  "open_questions": [],
+  "sources": [],
+  "risk": {
+   "irreversible": false
+  },
+  "size": "S",
+  "budget_cents": 600,
+  "priority": "normal",
+  "version": 1
+ }
+}

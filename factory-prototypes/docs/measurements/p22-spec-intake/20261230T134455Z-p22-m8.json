@@ -1,0 +1,255 @@
+{
+  "conditions": {
+    "T2": "claude-sonnet-5-5",
+    "T3": "claude-opus-5-5",
+    "api_version": "2026-10-21",
+    "built_by": "Claude Opus 5.6; the brief names Fable 5.2 (record 0200)",
+    "code_shown_is_from": "before the change",
+    "critic_planner_baselines": "T3",
+    "effort": "medium",
+    "factory_setup": {
+      "commit": "258fd324bdd04db2343d4f8a8330eccca12ff00d2b205485898ed0045b247159",
+      "dirty": false
+    },
+    "frozen": "09280f915948b0223f9d961d82e40f8dfb17b0984033697dfc01ee95bb722d0f",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.15.3"
+    },
+    "macos": "27.2.1",
+    "model_family": "one provider's models throughout",
+    "price_table": "2026-12-15",
+    "prototype": "p22-spec-intake",
+    "python": "3.15.3",
+    "readers_and_scorer": "T2",
+    "stand_in_and_comparison": "claude-haiku-5-5"
+  },
+  "ledgers": {
+    "gateway": {
+      "entries": 13150,
+      "head": "3fe412288c3fc3684b0cd2db3041c3b71df0be01a43fa072aff9b8f1537d6cab"
+    },
+    "harness": {
+      "entries": 2365,
+      "head": "d9fa4cd9cf5a385f8ce7e87fe809c5ba1062a3f2a23fda3c03c34d26e262b483"
+    }
+  },
+  "manifest": {
+    "path": "20261230T144454-p22-m8.manifest.json",
+    "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgzMy5A3jxonX7W+2fn0peYNMvNL\nl3cOXcXK/h2qqpDeoAAAAUZmFjdG9yeS1ydW4tbWFuaWZlc3QAAAAAAAAABnNoYTUxMgAA\nAFMAAAALc3NoLWVkMjU1MTkAAABA8l41BSJS1s5vA00iimDQ3MI1oawug1f1q+y84dwc/v\nlwPU4HwIFv6HFhyzrnjeTiDwgkbjD0iFL3NzXjKfpCAg==\n-----END SSH SIGNATURE-----\n"
+  },
+  "measurement": "m8",
+  "metrics": {
+    "cached_share_in_chats": 0.8071,
+    "clauses_per_spec": {
+      "abbr-first-only": 3,
+      "abbr-glossary": 7,
+      "align-attribute": 5,
+      "autolink-schemes": 4,
+      "expense-rates": 10,
+      "forget-member": 10,
+      "permalink-leading": 6,
+      "superscript-text": 5,
+      "table-short-rows": 4,
+      "text-preview": 7,
+      "title-tidy": 4,
+      "toc-class": 5
+    },
+    "intake_usd": {
+      "abbr-first-only": {
+        "chat": 0.276,
+        "checks": 1.4421,
+        "together": 1.7181
+      },
+      "abbr-glossary": {
+        "chat": 0.4778,
+        "checks": 1.6873,
+        "together": 2.1651
+      },
+      "align-attribute": {
+        "chat": 0.3375,
+        "checks": 1.2683,
+        "together": 1.6058
+      },
+      "autolink-schemes": {
+        "chat": 0.2801,
+        "checks": 1.4552,
+        "together": 1.7353
+      },
+      "expense-rates": {
+        "chat": 0.5564,
+        "checks": 1.6073,
+        "together": 2.1637
+      },
+      "forget-member": {
+        "chat": 0.6778,
+        "checks": 1.4628,
+        "together": 2.1406
+      },
+      "permalink-leading": {
+        "chat": 0.3074,
+        "checks": 1.0875,
+        "together": 1.3949
+      },
+      "superscript-text": {
+        "chat": 0.3742,
+        "checks": 1.3874,
+        "together": 1.7616
+      },
+      "table-short-rows": {
+        "chat": 0.2609,
+        "checks": 0.5998,
+        "together": 0.8607
+      },
+      "text-preview": {
+        "chat": 0.4523,
+        "checks": 1.595,
+        "together": 2.0473
+      },
+      "title-tidy": {
+        "chat": 0.3724,
+        "checks": 1.2923,
+        "together": 1.6647
+      },
+      "toc-class": {
+        "chat": 0.2861,
+        "checks": 1.1238,
+        "together": 1.4099
+      }
+    },
+    "p2_paid_to_build_usd": {
+      "abbr-first-only": 0.1641,
+      "table-short-rows": 0.1232,
+      "text-preview": 0.2087,
+      "title-tidy": 0.0929
+    },
+    "per_unit": {
+      "arm/chat-t2": {
+        "intake_usd_mean": 0.1164,
+        "minutes_mean": 0.78,
+        "tokens_out_mean": 7135,
+        "turns_mean": 3.8,
+        "units": 12,
+        "usd_mean": 0.1425
+      },
+      "arm/chat-t2-list": {
+        "intake_usd_mean": 0.1424,
+        "minutes_mean": 0.97,
+        "tokens_out_mean": 9102,
+        "turns_mean": 4.4,
+        "units": 12,
+        "usd_mean": 0.166
+      },
+      "arm/chat-t3": {
+        "intake_usd_mean": 0.472,
+        "minutes_mean": 2.07,
+        "tokens_out_mean": 15912,
+        "turns_mean": 4.6,
+        "units": 12,
+        "usd_mean": 0.508
+      },
+      "arm/chat-t3-list": {
+        "intake_usd_mean": 0.3808,
+        "minutes_mean": 1.8,
+        "tokens_out_mean": 13450,
+        "turns_mean": 3.2,
+        "units": 16,
+        "usd_mean": 0.4083
+      },
+      "arm/form": {
+        "intake_usd_mean": 0.4193,
+        "minutes_mean": 2.01,
+        "tokens_out_mean": 15753,
+        "turns_mean": 0,
+        "units": 12,
+        "usd_mean": 0.4548
+      },
+      "arm/one-prompt": {
+        "intake_usd_mean": 0.2762,
+        "minutes_mean": 1.21,
+        "tokens_out_mean": 9360,
+        "turns_mean": 0,
+        "units": 12,
+        "usd_mean": 0.2884
+      },
+      "broken/critic": {
+        "minutes_mean": 0.32,
+        "tokens_out_mean": 1911,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0498
+      },
+      "broken/critic-again": {
+        "minutes_mean": 0.32,
+        "tokens_out_mean": 1918,
+        "turns_mean": 0,
+        "units": 12,
+        "usd_mean": 0.0501
+      },
+      "broken/critic-without-rule": {
+        "minutes_mean": 0.32,
+        "tokens_out_mean": 1937,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0502
+      },
+      "broken/readers": {
+        "minutes_mean": 0.25,
+        "tokens_out_mean": 2431,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0282
+      },
+      "broken/readers-with-code": {
+        "minutes_mean": 0.25,
+        "tokens_out_mean": 2510,
+        "turns_mean": 0,
+        "units": 33,
+        "usd_mean": 0.0515
+      },
+      "checks/critic-1": {
+        "intake_usd_mean": 0.4351,
+        "minutes_mean": 1.84,
+        "tokens_out_mean": 13199,
+        "turns_mean": 2.4,
+        "units": 12,
+        "usd_mean": 0.4692
+      },
+      "checks/critic-2": {
+        "intake_usd_mean": 0.4406,
+        "minutes_mean": 1.74,
+        "tokens_out_mean": 12370,
+        "turns_mean": 1.8,
+        "units": 12,
+        "usd_mean": 0.468
+      },
+      "checks/readers": {
+        "intake_usd_mean": 0.4584,
+        "minutes_mean": 2.24,
+        "tokens_out_mean": 20719,
+        "turns_mean": 0.6,
+        "units": 12,
+        "usd_mean": 0.482
+      },
+      "plan": {
+        "minutes_mean": 0.15,
+        "tokens_out_mean": 891,
+        "turns_mean": 0,
+        "units": 8,
+        "usd_mean": 0.0337
+      }
+    },
+    "spent_usd": 55.3763
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  },
+  "session": "20261230T144454-p22-m8",
+  "started": "2026-12-30T13:44:54Z"
+}

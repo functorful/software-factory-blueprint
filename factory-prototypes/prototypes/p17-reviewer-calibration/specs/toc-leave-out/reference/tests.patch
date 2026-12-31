@@ -1,0 +1,52 @@
+diff --git a/tests/test_toc_leave_out.py b/tests/test_toc_leave_out.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..309fe229f0afe0b335ad14562c2669652b3d5a88
+--- /dev/null
++++ b/tests/test_toc_leave_out.py
+@@ -0,0 +1,46 @@
++"""Headings that are not in the table of contents."""
++
++import unittest
++from typing import Any
++
++import markdown
++
++CONVERTER: Any = markdown.Markdown
++
++
++def convert(text: str) -> tuple[str, str]:
++    md = CONVERTER(extensions=["toc", "attr_list"])
++    html = md.convert(text)
++    return html, md.toc
++
++
++class TestTocLeaveOut(unittest.TestCase):
++    def test_a_heading_is_left_out(self) -> None:
++        html, toc = convert("# One\n\n# Thanks {: .no-toc }")
++        self.assertEqual(
++            toc,
++            '<div class="toc">\n<ul>\n<li><a href="#one">One</a></li>\n</ul>\n</div>\n',
++        )
++        self.assertEqual(
++            html,
++            '<h1 id="one">One</h1>\n<h1 class="no-toc" id="thanks">Thanks</h1>',
++        )
++
++    def test_a_heading_below_stays(self) -> None:
++        self.assertEqual(
++            convert("# One\n\n## Two {: .no-toc }\n\n### Three")[1],
++            '<div class="toc">\n<ul>\n<li><a href="#one">One</a><ul>\n'
++            '<li><a href="#three">Three</a></li>\n</ul>\n</li>\n</ul>\n</div>\n',
++        )
++
++    def test_its_id_is_taken(self) -> None:
++        self.assertEqual(
++            convert("# One {: .no-toc }\n\n# One")[1],
++            '<div class="toc">\n<ul>\n<li><a href="#one_1">One</a></li>\n</ul>\n</div>\n',
++        )
++
++    def test_one_class_of_several(self) -> None:
++        self.assertEqual(
++            convert("# One\n\n# Two {: .big .no-toc }")[1],
++            '<div class="toc">\n<ul>\n<li><a href="#one">One</a></li>\n</ul>\n</div>\n',
++        )
