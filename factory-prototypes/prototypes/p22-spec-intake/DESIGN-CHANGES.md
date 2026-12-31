@@ -34,6 +34,7 @@ All are for the intake doc unless a line says otherwise.
 | 9 | Accepted by Miguel | For XS and S: T2 writes, one critic round, no readers. It changes "a capable agent" |
 | 10 | Accepted in part | All but paths in a spec: the component map turns names into paths, so that no chat agent sets a scope. A fix whose behaviour no clause covers may add that clause, shown as proposed |
 | From review | Accepted | The script writes a decision, not the agent. It copies the recommendation the person accepted, or the person's own answer |
+| 11 | Accepted by Miguel on 31 December 2026 | The script records every answer to a chat question as a decision. The agent does not have to ask for it. Not tried in a run |
 | No product spec | Accepted as a guess | Clauses are written area by area from what the code does, marked "observed". Only those a change touches are confirmed |
 
 The sections below are the proposals as they were made, with the numbers corrected after review.
@@ -108,7 +109,7 @@ The rows for M and high risk were not run, and their prices still come from T3's
 
 ## After the run of the whole order
 
-Two proposals from 31 December 2026, not decided.
+Two proposals from 31 December 2026. Miguel accepted 11 the same day; 12 is not decided.
 
 | # | Proposal | Seen |
 |---|---|---|
