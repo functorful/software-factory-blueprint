@@ -249,11 +249,11 @@ In P2, 17 of 20 tasks gave the same result in all three runs on the mid tier. Ru
 | Tasks x runs | Tries per setup | Smallest drop found 8 times in 10 | Cost of both setups |
 | --- | --- | --- | --- |
 | 20 x 3 (P2’s set) | 60 | 24 points | $6 |
-| 30 x 5 | 150 | 17 points | $16 |
+| 30 x 5 | 150 | 16 points | $16 |
 | 60 x 1 | 60 | 14 points | $6 |
 | **60 x 2 (default)** | **120** | **12 points** | **$13** |
 | 60 x 5 | 300 | 10 points | $32 |
-| 100 x 3 | 300 | 7 points | $32 |
+| 100 x 3 | 300 | 8 points | $32 |
 
 Costs use P2’s average of $0.053 per try on the mid tier. On the top tier, at $0.150, the default set costs $36. P2’s tasks were small, so larger tasks will cost more. The simulation is [golden-set-power.py](../tools/golden-set-power.py).
 

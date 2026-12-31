@@ -104,7 +104,7 @@ This replaces the book's Red Zone approval gates for routine work: outside Red Z
 
 ## Components and the life of a change
 
-A change passes through nine steps, and only steps 2, 4 and 6 involve an agent. Each component below is a capability with a contract; a factory build picks an implementation for each.
+A change passes through nine steps, and only steps 1, 2, 4 and 6 involve an agent. Each component below is a capability with a contract; a factory build picks an implementation for each.
 
 | Component | Zone | Kind | Responsibility |
 | --- | --- | --- | --- |

@@ -46,7 +46,7 @@ P22 showed that ten questions, a short chat and one critic round give a usable s
 - what real people get out of it. One person tried two chats and six signing pages;
 - specs of size M and L, new products, and high risk;
 - whether a better spec gives better code;
-- rules that were added because of P22 and not tried: the script records every answer, a failure is always asked, each proposed clause gets its own yes or no, and the critic agent may lower an origin.
+- rules that were added because of P22 and not tried: the script records every answer, a failure is asked about unless the agent rules it out, each proposed clause gets its own yes or no, and the critic agent may lower an origin.
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
@@ -132,10 +132,10 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
-| G40 | Turns an agent carries a fetched page for | Unknown, to be measured by P2’s golden task runs. P10 used T = 10 to 40 as a band. The earlier ledgers hold no run that fits (0 of 250 real-agent runs made a served documentation request) | Guess. P2 fetched no pages. A repository file an agent had read was sent again in 4 later calls at the median, over only 9 reads | P2 |
+| G40 | Turns an agent carries a fetched page for | Unknown. P10 used T = 10 to 40 as a band. The earlier ledgers hold no run that fits (0 of 250 real-agent runs made a served documentation request) | Guess. P2 fetched no pages. A repository file an agent had read was sent again in 4 later calls at the median, over only 9 reads | The first factory whose agents fetch documentation |
 | G63 | What it costs an attacker to buy a place on a most-used list | Unknown. The new-name rule rests on it being expensive | Guess | Nothing planned |
 | G64 | Package names one task may cause an outside request for | 5 with the typed request | Guess. It bounds the leak through chosen names to 14 bytes a task | Real tasks |
-| G65 | Security fixes that need the path around the cooldown, and the price of one review | Differences up to 60,000 characters are reviewed | Guess. 4 of 20 real fixes were larger | P12 |
+| G65 | Security fixes that need the path around the cooldown, and the price of one review | Differences up to 60,000 characters are reviewed | Guess. 4 of 20 real fixes were larger | The first real security fixes that need it |
 
 ### Cost, context and runaway detection (chapter 8)
 
@@ -152,7 +152,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G13 | Flat-rate plan capacity per window | Unknown | Guess | P8 |
 | G14 | Billed versus real routine minutes | Rounding loss unknown | Guess | P6 |
 | G15 | Cells per operator machine | 2 agent cells at once on a runtime with a kernel per cell | Guess, from measured memory per cell | P7 (inputs: P1) |
-| G49 | Reminder cadence for a waiting request (4 hours, then daily) | Not measured; a policy value, tested on the injected clock | Guess | P20 |
+| G49 | Reminder cadence for a waiting request (4 hours, then daily) | Not measured; a policy value, tested on the injected clock | Guess | The first months with real operators |
 
 ### Operations kit (chapter 9)
 
@@ -202,7 +202,6 @@ The chapters mark these as guesses too. They get an id when something is planned
 | Rejections before a task parks | 2 | 5 |
 | Mutation score needed on changed code | 70% | 5 |
 | Kinds of work that use held-out tests | Sign-in, payments, data handling, public interfaces | 5 |
-| Extra review work for calibration jobs | 2 to 5% of review tokens | 5 |
 | How often the factory releases a new version of itself | Weekly | 5 |
 | Time before an unsigned request expires | 7 days | 5 |
 | Requests an operator sees | A few a week | 5 |

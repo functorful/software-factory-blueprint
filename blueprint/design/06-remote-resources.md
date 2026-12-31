@@ -54,20 +54,22 @@ An agent asks for a resource by kind, never by raw network call; each kind has a
 
 | Kind | Agent supplies | Resolved against | Who may ask | Default delivery |
 | --- | --- | --- | --- | --- |
-| Package | Ecosystem, name, version range; for a new name also what it has to do and why it can’t be written here | Registry mirror | Builder agents, judge agents | Installed read-only in the sandbox; never placed in context |
-| Versioned docs | Library, version, topic, question | Curated documentation corpus | Builder agents, judge agents, scout agents | Matching sections as inert text |
-| Catalog URL | Exact URL inside a catalogued source, question | Source catalog | Builder agents, judge agents, scout agents | Inert text or extract |
+| Package | Ecosystem, name, version range; for a new name also what it has to do and why it can’t be written here | Registry mirror | Builder agents | Installed read-only in the sandbox; never placed in context |
+| Versioned docs | Library, version, topic, question | Curated documentation corpus | Builder agents, scout agents | Matching sections as inert text |
+| Catalog URL | Exact URL inside a catalogued source, question | Source catalog | Builder agents, scout agents | Inert text or extract |
 | Registered API | API, operation, typed parameters | API adapter with a response schema | Per adapter policy | Typed fields; free text capped and labelled |
 | Source archive | Repository, commit hash | Catalogued git hosts | Builder and scout agents | Read-only tree, rules and skill files neutralised |
 | Web search | Query, purpose | Search adapter | Web scout agents only | Result list as handles, no page bodies |
 | Open web URL | URL, question | Nothing (unknown source) | Web scout agents only | Quarantined reader extract only |
 | Tool or image | Name, digest | Curated tool store | Nobody on demand | Added only by confirmed factory change |
 
+Judge agents request nothing. The reviewer agent’s cell reaches only the model gateway, so its pack holds all it gets from outside.
+
 Every request also carries the task id, the cell id, the expected content type, a byte and token ceiling, and a short purpose. The purpose and question are free text, so they go only to the factory's own reader model and logs, never to the outside world.
 
 **Answers.** The broker answers asynchronously with one of: a content handle plus a short label header (source, hash, trust grade, verdicts); a refusal with a machine-readable reason (`not-in-catalog`, `cooldown-active`, `budget-exceeded`, `scan-failed`, `kind-not-allowed`) and, where possible, a suggested alternative; or `pending` with an expected wait, for example while an operator decides on a new source. Refusal reasons are stable codes so that agents stop retrying instead of rephrasing.
 
-**Who adds sources.** Humans write the admission rules (Z0 policy). A request to an admitted source proceeds automatically. Any other request from a worker or judge agent returns `pending` and notifies an operator, who approves or denies it; an approval can add a rule so the same source is not asked about again. Notifications are batched to spare operator attention. A new package name is never put to an operator: a rule answers it (see Packages). Web scout agents are the exception: their requests are approved automatically, unknown sources included, and the content passes the full pipeline first. The question that another cell puts to a web scout agent is outward text too. It is at most 300 characters (guess G77), is scanned for private code and secrets, and counts against that cell’s leakage budget.
+**Who adds sources.** Humans write the admission rules (Z0 policy). A request to an admitted source proceeds automatically. Any other request from a worker agent returns `pending` and notifies an operator, who approves or denies it; an approval can add a rule so the same source is not asked about again. Notifications are batched to spare operator attention. A new package name is never put to an operator: a rule answers it (see Packages). Web scout agents are the exception: their requests are approved automatically, unknown sources included, and the content passes the full pipeline first. The question that another cell puts to a web scout agent is outward text too. It is at most 300 characters (guess G77), is scanned for private code and secrets, and counts against that cell’s leakage budget.
 
 **Links inside content.** Links in delivered content are rewritten to handles. Following a handle is a new request that keeps the original request's provenance chain, so the factory can trace any piece of context back to the first fetch.
 
@@ -230,7 +232,7 @@ P10 measured the levels on 229 documentation pages from an operator-approved lis
 | Sections under 2,000 tokens, inert text on request | 1,409 | 91.1% | $0.014 |
 | Small-model reader extract, inert text on request | 142 | 91.1% | $0.013 |
 
-- **The only real loss is hidden content.** On the 17 questions whose answer sits in a hidden region, Markdown answers 16 and the inert levels 1. On the other 220, inert text is right on 219 and Markdown on 216. Labelling aria-hidden text, as the transform stage now does, closes most of the gap.
+- **The only real loss is hidden content.** On the 17 questions whose answer sits in a hidden region, Markdown answers 16 and the inert levels 1. On the other 220, inert text is right on 219 and Markdown on 216. Labelling aria-hidden text, as the transform stage now does, brings back 7 of the 15 lost answers.
 - **Minimal levels ask for more on 35% (sections) and 26% (extract) of requests**, against a break-even of 87% and 89%. A minimal delivery cannot tell “not on this page” from “not in this delivery”: on questions the page does not answer, the extract asked for full text 45 times of 52.
 - **A mid-size reader model buys nothing.** A mid-tier and a small model’s extracts reached the same verdict on 97 of 99 questions, at 20 times the cost.
 - **Carrying a delivery through later turns widens the gap**, at cache-read prices: at 20 turns inert text costs $0.067 per correct answer and an extract $0.022. How many turns a real task carries a page is not measured.

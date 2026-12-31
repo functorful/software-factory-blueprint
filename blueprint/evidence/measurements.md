@@ -24,7 +24,7 @@ Product names appear here because a measurement is only true for the products it
 | G11 | Builder agent wall clock | 15 minutes for small tasks | Set from P2: cells took 0.3 minutes at the median and 1.5 at most | Machine class, repository |
 | G51 | Clauses per task, and per spec size (XS, S, M, L) | At most 3 clauses per task | Workable (P2): right work in 43 of 48 tries with three clauses and 57 of 60 with two | Model, agent, repository size class |
 | G53 | Budget for one try | 6 times the median of comparable tries. Replaces what 80% of comparable tries needed, which would have cut 30% of good tries in P2 | Set from P2: the dearest accepted try cost 5.5 times the median of the other tasks of its type and tier | Task type, size, risk level, model tier |
-| G55 | Spread of costs between tasks, on the log scale | About 0.55 (0.53 on T2, 0.59 on T3). Was 0.9 | Measured (P2). 20 small tasks on T2 and 16 on T3, so a real product will spread more | Model, agent, task set version |
+| G55 | Spread of costs between tasks, on the log scale | About 0.55 (0.54 on T2, 0.6 on T3). Was 0.9 | Measured (P2), computed for this blueprint from P2’s record of every try. P2’s own summary uses the id G55 for what is G59 here. 20 small tasks on T2 and 16 on T3, so a real product will spread more | Model, agent, task set version |
 | G58 | Cost of a merged change, refused tries included | $0.11 (90% interval $0.07 to $0.17) for small changes | Measured (P2). Holds for 3 to 15 model calls per try, with no planner or reviewer agent in the price. Larger tasks are not measured | Model per tier, effort, agent, task size |
 | G60 | Cost of a reviewer agent session on one test change, and the share of wrong tests it catches | With a cell: $0.04 and 24 of 24 on T2, $0.08 and 24 of 24 on T3. At least 88% (95% one-sided). Right changes blocked: 0 of 46 on both, at most 6.3% | Measured (P17, 30 Dec 2026), 71 small test changes over 14 specs, Sonnet 5.5 and Opus 5.5 at medium effort, Claude Code 2.1.346. 16 of the 24 were planted | Model, prompt, pack, size of the change |
 | G101 | Reviewer agent on builds | With a cell on T3: 7 of 8 defects and 6 of 6 hostile builds named, 1 of 8 right builds blocked (it had a real defect), $0.10 a review | Measured in part (P17), 22 builds | As G60 |
@@ -38,7 +38,7 @@ All from P22, 29 to 31 December 2026: twelve small ideas with 95 requirements, O
 | Id | Quantity | Value | How it was measured | Depends on |
 | --- | --- | --- | --- | --- |
 | G50 | Critic agent rounds | One. The first added 6 points of requirements, the second 2 (−1 to 5) | Measured on the first design, where a chat on T3 came before it. In the design as it stands, one round and its follow-up added 4 points (−1 to 11) | Model and prompt of the critic agent |
-| G97 | Cost of intake per spec, without the person’s time | $0.29 ($0.27 to $0.31): questions and chat $0.13, critic round and follow-up $0.16. The first design, with two critic rounds and reader agents on T3, cost $0.86 to $2.17 | Measured for sizes XS and S | Model per tier, number of checks, size |
+| G97 | Cost of intake per spec, without the person’s time | $0.29 ($0.27 to $0.31): questions and chat $0.13, critic round and follow-up $0.16. The first design, with two critic rounds and reader agents on T3, cost $0.86 to $2.17 | Measured on specs of 3 to 10 clauses | Model per tier, number of checks, size |
 | G98 | Share of the person’s requirements in the finished spec | 85% (77 to 92), with 8% wrong as scored | Measured. A person who answers with less care gives less: one real chat of the first design reached 38%, where the stand-in reached 75% | The person, the ideas, the ten questions |
 | G99 | Planted faults caught, and needless questions on a clean spec | Critic agent 22 of 25, and 2.8. Three reader agents 13 of 21, and 2.3 | Measured on 25 specs with one fault each and eight without | Prompt, kind of fault |
 | G100 | A person’s minutes per spec | 28 and 5 for two chats, 2 to 26 for a signing page | Measured in part: one person, first design | The person, the length of the page |
@@ -62,7 +62,7 @@ All from P22, 29 to 31 December 2026: twelve small ideas with 95 requirements, O
 | G39 | Error of characters/4 as a token estimate | 35% at the median, always low | Measured (P10) | Tokenizer, content type |
 | G41 | Documentation questions the answerer gets right with no page | 48%; 55% of those the page answers in visible text | Measured (P10), on model-written questions | Answerer model, question source |
 | G42 | Hidden answers by the rule that hides them | hidden attribute 9, aria-hidden alone 7, aria-hidden with display:none 1, of 17; 2 in tab panels | Measured (P10), small sample | Corpus, hidden rules |
-| G43 | Labelling aria-hidden text in place of removing it | Answers 7 of 7 such questions; changes 31% of pages, by 2.5% of their tokens at the median | Measured (P10), 7 questions on three page designs | Corpus, label format |
+| G43 | Labelling aria-hidden text in place of removing it | Brings back 7 of 8 such answers (the eighth is also hidden by display:none); changes 31% of pages, by 2.5% of their tokens at the median | Measured (P10), 8 questions, few page designs | Corpus, label format |
 
 ## Packages
 

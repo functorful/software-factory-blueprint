@@ -324,7 +324,7 @@
      "builder",
      "judge",
      "adversary",
-     "operator"
+     "operations"
     ]
    },
    "minItems": 1

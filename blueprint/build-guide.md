@@ -77,12 +77,12 @@ These thirteen steps create the real factory from the components. Each ends with
 | # | Step | Passed when |
 | --- | --- | --- |
 | 1 | Try the git host and plan with scratch repositories | The separation test passes on that plan, in the chosen layout, with the credentials the factory will use |
-| 2 | Create the places for the eight records, with their protections and a spending cap for workflows | SR1 to SR8 are each tried and hold. The factory’s read of the host’s rules matches the signed list. An unsigned push to the product branch is refused |
+| 2 | Create the places for the eight records, with their protections and a spending cap for workflows | SR2, SR3, SR7 and SR8 are each tried and hold. An unsigned push to the product branch is refused. The other four need the factory’s own checks and come in step 7 |
 | 3 | Install the sandbox runtime | A cell starts, stops from outside, and its image builds to the same digest twice |
 | 4 | Install the host firewall rule | A scan from a test cell reaches the factory’s ports and nothing else |
 | 5 | Create two presence keys, then the machine’s keys | A test signature needs a touch, and a signature by a plain key is refused |
 | 6 | Start the confirmation state with the first release and the operator list | The first commit’s hash is on paper, and a fresh copy verifies from it |
-| 7 | Install the release from that state | The installed copy hashes to the release in force |
+| 7 | Install the release from that state | The installed copy hashes to the release in force. Its read of the host’s rules matches the signed list. SR1, SR4, SR5 and SR6 are each tried and hold |
 | 8 | Run the factory’s own tests with scripted agents | Every hostile attempt is stopped by the control named for it |
 | 9 | Add model keys, each with a cap at the provider | One honest call is metered to the token the provider reports |
 | 10 | Admit the first coding agent | All 13 tests of the conformance kit pass on this runtime |

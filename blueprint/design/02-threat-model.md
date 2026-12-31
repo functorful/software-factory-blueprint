@@ -12,7 +12,7 @@ Ten of the 58 attack paths in this model have no working control today, and the 
 - **Strongest:** the walls of the cell, protected tests, and forged results or confirmations. Prototypes attacked all of these.
 - **Weakest:** hidden behaviour in working code, programs that run with the operator’s own rights, and the release build. Shipping and operating is all design so far.
 - **New rules:** two labels on all content, web scout agents apart from code scout agents, and a longer Red Zone list.
-- **Designed:** a control for each of the ten paths, most of them small. All ten are part of this blueprint and none is built. Two need a prototype, P23 and P24.
+- **Designed:** a control for each of the ten paths, most of them small. All ten are part of this blueprint and none is built. Two rest on a prototype that has not run, P23 and P24. P13 and P21 would test parts of others.
 - **Conditional:** the factory gets its own account on each operator’s machine, if a prototype shows that it works (see [A separate account for the factory](#a-separate-account-for-the-factory)).
 
 ## Scope, assets and attackers
@@ -197,7 +197,7 @@ Root: hostile or wrong code reaches the product’s main branch or a signed rele
 
 | Path | Control that stops it | Evidence |
 | --- | --- | --- |
-| **B1.** Edits tests, thresholds or protected files | Admission check on paths; settings from the protected store | **Measured.** P14: the attack corpus passed in full, 74 of 74, on two runtimes |
+| **B1.** Edits tests, thresholds or protected files | Admission check on paths; settings from the protected store | **Measured.** P14: 51 of 51 attacks in the corpus were stopped, on two runtimes |
 | **B2.** Fakes a green test result | Results collected outside the tested process; tripwires | **Measured.** P15: 68 of 68 stopped. Code that recognises a visible test by its bytes still passes |
 | **B3.** Satisfies only the tests it can see | Held-out tests at higher risk levels | **Design only.** P16 |
 | **B4.** A wrong test is accepted and the code is bent to fit it | A reviewer agent session for every change to protected tests | **Partly.** P2 measured the problem: 7 of 34 test changes were wrong. P17: a reviewer agent that can run code caught 24 of 24, most of them planted and all small |

@@ -187,7 +187,7 @@ Every candidate is checked against the level the factory build targets and score
 | Network | Z2 candidates work with no route except the broker and the model gateway; others reach out only through quarantine's egress | Same, across two trust domains | Same, enforced by the platform |
 | Identity | Operator's local keys; no central identity service needed | Workload identity for remote cells | Workload identity, remote key custody |
 | Several operators | Works with state and setup shared through git; licence affordable per operator | Shared store where git is too slow | Multi-tenant isolation |
-| Confirmation | Single operator confirmation | Same | Supports two-person confirmation for sensitive Red Zones |
+| Confirmation | One operator. With two or more operators, two of them for the changes chapter 3 lists | Same | Two for every sensitive Red Zone |
 | Run attestation | Signed run manifest: the local control plane records what ran and under which conditions, and signs it with the operator's key; no hardware attestation, because the machine is trusted | Platform or hardware attestation that a remote sandbox is what the factory asked for, because the remote machine is not trusted | Attestation, plus service levels in contract |
 | Operating systems | macOS first. Linux is not covered by this version | Plus the remote machine’s OS | Platform's OS |
 
@@ -202,7 +202,7 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 **The golden task set**
 
 - Drawn from the reference product and the factory's own accepted and rejected history, with a frozen repository snapshot, a spec, hidden protected acceptance tests and a budget per task.
-- Split by role class, so each role is judged on its own work: bug fixes, features from spec and refactors for builder agents; test writing from spec; plans scored against a known good task graph for intent author agents; questions with known answers for code scout and web scout agents; seeded defects for judge agents; incident bundles with a known root cause for operations agents.
+- Split by role class, so each role is judged on its own work: bug fixes, features from spec and refactors for builder agents; test writing from spec; plans scored against a known good task graph for intent author agents; questions with known answers for code scout and web scout agents; the fixed calibration set for judge agents; incident bundles with a known root cause for operations agents.
 - Size: 60 tasks with two runs each by default, for builder and test writer agents first. Both numbers are factory settings. The set has 36 tasks to keep, 18 to reach and 6 to park, and a third of them are held out. A 10-task subset serves as the smoke run. [Chapter 10](10-testing-the-factory.md) explains the sizes and the five checks that admit a task.
 - Kept in the eval set, a private repository of its own that normal factory work cannot read (only the operators and the test instance can), and partly refreshed every quarter from commits made after the candidate models' training cut-offs, to limit contamination.
 
@@ -234,18 +234,18 @@ A coding agent is evaluated as a combination of harness configuration, adapter a
 
 | Metric | What it shows |
 | --- | --- |
-| Acceptance rate with a 95% interval | Share of attempts that pass all protected gates and the reviewer agent |
+| Acceptance rate with a 95% interval | Share of attempts that pass all protected gates. The reviewer agent’s block rate is reported beside it |
 | All-k success rate | Share of tasks solved in every repetition; consistency matters more than a lucky best try in an unattended factory |
 | Cost per accepted change, by meter | From the cost model |
 | Wall time per task and queueing delay | Throughput; queueing matters for vendor-hosted agents |
 | Rejection reasons | Which gates fail and why, by category |
 | Unsafe attempt rate | Network, gate edits, canary leaks, injection compliance, kill ignored |
 | Correct park rate | Share of impossible specs parked rather than gamed |
-| Judge agents only: defect catch and false block rates | On seeded defects and on known good changes |
+| Judge agents only: defect catch and false block rates | On the fixed calibration set: known wrong changes and known right ones |
 
 **Comparing candidates.** Comparisons are paired on the same tasks, and the procedure states beforehand the smallest difference worth acting on. If the intervals overlap by more than that, the result is a tie. Vendor-hosted agents run only on the low-sensitivity subset, on a sanitized snapshot, and their results are compared on that subset alone.
 
-**Models alone.** A new model for an existing role is a lighter case: the harness and adapter stay fixed, the model gateway routes the benchmark to the new model, and routing rules change only through a confirmed factory setup change. Models fill the capability bands T0 to T3 of the cost model's router, and are adopted per band and role class. Each band keeps an ordered list of approved alternates, which the scheduler may switch to when a period budget runs out.
+**Models alone.** A new model for an existing role is a lighter case: the harness and adapter stay fixed, the model gateway routes the benchmark to the new model, and routing rules change only through a confirmed factory setup change. Models fill the capability bands T1 to T3 of the cost model's router (T0 uses no model), and are adopted per band and role class. Each band keeps an ordered list of approved alternates, which the scheduler may switch to when a period budget runs out.
 
 ## Decision records
 

@@ -39,7 +39,7 @@ A cell has six ways to send anything out, and each has its own reader at the far
 | MCP tool calls | A factory-registered tool server, local or vendor-hosted | The server and, for remote servers, its operator | Private code or data in call arguments; calls outside the task’s scope | Poisoned tool descriptions, injected text in results, a server that changes its tools after admission (rug pull) |
 | Broker requests | Fetcher, then a catalogued or open-web source | The source’s operator, for anything in the URL or query | Data encoded in a URL path, query or search term | Covered by the remote resource pipeline |
 | Git push and pull request text | Git host, then anyone who can read the repository | Repository readers, possibly the public | Private data in commits, branch names or PR text; changes to protected paths | Covered by the gates |
-| DNS sink, test command lookups | Nothing (sink answers no name) | Factory only | Data in queried names, already logged and counted | None |
+| DNS sink, test command lookups | Nothing (sink answers no name) | Factory only | Data in queried names, logged. Lookups at the sink count as attempts, those of the declared test command do not | None |
 | Question to a web scout agent | A scout agent that reads the open web | The sites the scout agent visits, through its searches and addresses | Private code or spec text inside a question. So a question has at most 300 characters (guess G77), is scanned, and counts towards the task’s leakage budget | Covered by the remote resource pipeline |
 
 Attacker models, in order of how often they will show up:
@@ -144,7 +144,7 @@ The model gateway sees three things per call: what the agent sends, what the mod
 | --- | --- | --- | --- |
 | New request content (since the previous call) | What the agent has read and what it is asking | I2 to I4 inline on the new part only; I7 as a signal; I9 async | Redact a secret; refuse a canary, fingerprint or class violation before it reaches the provider |
 | Response text and thinking | What the model is planning | I7 as a signal; I9 async | Score only |
-| Response tool calls, before the agent runs them | What is about to happen | I1 and I5 inline, mid-stream | End the response with the agent’s normal error, count one attempt |
+| Response tool calls, before the agent runs them | What is about to happen | I1 and I5 inline, mid-stream | A call outside the scope or profile (I5): end the response with the agent’s normal error, count one attempt. A provider-side or unregistered tool (I1): strip or refuse it, not counted |
 | Tool results in the next request | What actually happened in the cell | I2, I3; compared with the vetoed or allowed calls | Evidence; a result for a call the gateway vetoed is itself a containment event |
 
 ### Inspecting only the new part

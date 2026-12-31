@@ -9,7 +9,6 @@ import math
 import random
 
 SUCCESSES = [3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 0, 3, 1, 3, 3, 3, 2, 0, 3, 3]  # P2 part A, T2, of 3 tries
-MEAN = 0.85
 REPEATS = 3000
 T95 = {20: 1.729, 30: 1.699, 60: 1.671, 100: 1.660}
 
@@ -17,6 +16,7 @@ rng = random.Random(7)
 m = sum(SUCCESSES) / (3 * len(SUCCESSES))
 within = sum(1.5 * (s / 3) * (1 - s / 3) for s in SUCCESSES) / len(SUCCESSES)
 rho = (m * (1 - m) - within) / (m * (1 - m))
+MEAN = m
 size = (1 - rho) / rho
 
 

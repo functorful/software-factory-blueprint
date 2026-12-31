@@ -102,7 +102,7 @@ They cost almost nothing. In P22 they first brought out 54 of the 95 things the 
 - **Ask only what changes the spec.** Each question names the clause, example or limit that its answer would change.
 - **Ask about a situation, never about the form.** “Does the failure case apply to TEXT-4?” is not a question a person can answer. In both chats with a real person such questions were the main complaint, and one of them led the agent to make up seven examples. So the agent asks what should happen in a concrete case. What it rules out by itself is listed on the signing page as its assumption.
 - **Show two results, and recommend neither,** when the answer changes what the product does. The easy answer to a recommendation is yes. The person may answer “you choose”, and what follows from it stays marked as proposed.
-- **What happens on a failure is always asked (guess).** An example of a failure that the agent made up keeps the draft from being well-formed until the script finds an answered question about it. “You choose” is an answer.
+- **What happens on a failure is asked, unless the agent rules the case out (guess).** A case it rules out appears on the signing page as its assumption, with the reason. An example of a failure that the agent made up keeps the draft from being well-formed until the script finds an answered question about it. “You choose” is an answer.
 - **“I don’t understand” leaves the item open.** It never counts as a yes.
 - **At most three questions at a time (guess).** More questions do not mean better ones. In [Ambig-SWE](https://arxiv.org/html/2502.13069v3), one strong model asked about four questions per task and another about six, for similar results.
 - **The agent does not see the list of missing items while it asks.** It gets the list only when it says it is done. With the list in view, chats in P22 ended sooner and recovered no more.
@@ -115,7 +115,7 @@ They cost almost nothing. In P22 they first brought out 54 of the 95 things the 
 
 - **The chat agent runs in a cell like any other.** It has a read-only copy of the repository, no network, and no key. Questions about the outside world go to web scout agents through the resource broker, in at most 300 characters and without spec text or code.
 - **It edits the draft only through typed operations** such as “add clause” or “add example”. The control plane applies them to the draft.
-- **The draft is the memory.** When the context fills up, a fresh session continues from the draft and the list of missing items, not from the old conversation. A chat can stop on Monday and resume on Thursday.
+- **The draft is the memory.** When the context fills up, a fresh session continues from the draft and the recorded questions and answers, not from the old conversation. The script keeps the list of missing items to itself until the agent says it is done. A chat can stop on Monday and resume on Thursday.
 - **The transcript stays on the operator’s machine.** Planner, builder and reviewer agents never see it, which saves tokens and keeps pasted text away from them. The ledger stores its hash.
 - **Pasted text is labelled as untrusted**, and so is every clause that came from it.
 
@@ -131,7 +131,7 @@ The amount follows size and risk, because intake can cost more than the build. P
 | M and L, or R2 | Best tier | 1 | Three | At most about $1.00 (guess) |
 | R3, or anything irreversible | Best tier | 2 | Three | At most about $1.45 (guess) |
 
-The critic agent is on the best tier everywhere. For small specs the mid tier recovered about as much as the best tier, at about a third of the price. The two lower rows are added up from parts and were never run as a whole.
+The price for XS and S was measured on specs of 3 to 10 clauses. The critic agent is on the best tier everywhere. For small specs the mid tier recovered about as much as the best tier, at about a third of the price. The two lower rows are added up from parts and were never run as a whole.
 
 ### Alternatives considered
 
@@ -147,7 +147,7 @@ The critic agent is on the best tier everywhere. For small specs the mid tier re
 
 ## What a spec is
 
-A spec is one JSON file that lists changes to a product’s clauses, plus the limits the work must stay inside. People read a rendered page, never the JSON. The file uses the same single byte encoding as confirmation requests, so its hash means one thing.
+A spec is one JSON file that lists changes to a product’s clauses, plus the limits the work must stay inside. People read a rendered page, never the JSON. The file uses the same single byte encoding as confirmation requests, so its hash means one thing. In the draft schemas that encoding is JSON with sorted keys and no spaces, hashed with SHA-256.
 
 A [draft JSON Schema](../schemas/intake/) exists for the spec, the plan and the task, with one worked example of each. The examples pass. Of 24 deliberately broken specs and plans, the first draft of the schemas and a short script refused all 24. This second draft adds what P22 showed to be missing, and only its examples have been checked.
 
@@ -423,7 +423,7 @@ A spec grants scope, money and permission to change tests, so it is worth attack
 | Text pasted into the chat steers the agent into adding a clause | Every clause shows its origin, and each one the person did not ask for needs its own yes on the signing page |
 | The agent claims “you asked for this” | A quote must match the transcript letter for letter, and the page shows it beside the clause |
 | The agent records another answer than the person gave | A script copies questions and answers from the transcript |
-| The agent settles something and does not say so | It is marked as proposed or as an assumption. What happens on a failure must have been asked |
+| The agent settles something and does not say so | It is marked as proposed or as an assumption. What happens on a failure must have been asked, or ruled out as an assumption |
 | A clause is removed so that its tests can be deleted | Removals are listed first, with the tests they unlock. A test may change only if its clause does |
 | The spec is edited after signing | The signature covers the hash, and each task carries that hash |
 | Hidden or look-alike characters make the page differ from the file | The page renders the exact bytes and flags such characters, as confirmation requests do |
@@ -445,7 +445,7 @@ P22 measured these. They are the reasons to keep the first specs small.
 - **Some of what it settles is wrong.** 8 of 95 answers read from the specs were wrong, where the limit set beforehand was 5%. Six of the eight were faults of the scoring and two were real. Both real ones were settled without a question.
 - **A missing example is hard to see,** for the critic agent, the reader agents and the script alike.
 - **Intake costs more than a small build:** $0.29 against $0.09 to $0.21. It pays only if better specs save failed builds, and whether they do was not measured.
-- **Sizes M and L, new products, high risk and a chat resumed days later were not tried.**
+- **Specs of more than 10 clauses, new products, high risk and a chat resumed days later were not tried.**
 
 ## What rests on guesses
 
@@ -462,7 +462,7 @@ P22 measured these. They are the reasons to keep the first specs small.
 | Tasks in a product’s first step | 10 | First new product |
 | Spread of task costs | About 0.55 between small tasks, on the log scale | Measured by P2; the first real product for mixed sizes |
 
-These are G50 to G56 and G103 to G105 in [what is still a guess](../guesses.md). What P22 measured is G50 and G97 to G100 in the [measurements](../evidence/measurements.md#spec-intake).
+The guesses are G50 to G52, G54, G56 and G103 to G105 in [what is still a guess](../guesses.md). What was measured is in the [measurements](../evidence/measurements.md): G50 (in part) and G97 to G100 by P22, G51 (in part), G53 and G55 by P2.
 
 ## Sources
 

@@ -7,7 +7,7 @@ The results of prototype P22 are in, and with them the first version for maturit
 - Intake starts with ten fixed questions. The chat agent then asks only what they leave open.
 - The chat agent no longer works from a list of missing items. A script checks when the agent is done, and the draft is then “well-formed”, not “complete”.
 - A script records every question of the chat with the person’s own answer.
-- The person is never asked whether a case “does not apply”. What happens on a failure is always asked. No recommendation is given on what the product should do.
+- The person is never asked whether a case “does not apply”. What happens on a failure is asked, unless the agent rules the case out and says so on the signing page. No recommendation is given on what the product should do.
 - One critic round at every size, a second at R3 or for anything irreversible. Reader agents for M and L or R2 and R3.
 - Small specs at low risk are written on the mid tier.
 - The signing page starts with examples, and each clause the person did not ask for gets its own yes or no.

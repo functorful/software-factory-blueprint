@@ -86,7 +86,7 @@ Volume drives this cost, and the factory has no measured volume yet. The table a
 | --- | --- | --- | --- | --- |
 | Evidence ledger only | $0 | $0 | $0 | No dashboards or alerts beyond the factory’s own |
 | Grafana Cloud | $0 (Free) | $75 (Pro) | $322.50 (Pro) | Viewers: $8 each after the first 3. With 3 viewers it is $19 and $106.50 |
-| Honeycomb | $0 (Free) | $150 (Pro) | $450 (Pro) | Events: free to 20 million, then $3 per million. Seats are unlimited |
+| Honeycomb | $0 (Free) | $150 (Pro) | $450 (Pro) | Events: free up to 20 million. Above that the Pro plan, at $3 per million for all events, from $150. Seats are unlimited |
 | Datadog, billed yearly | $140.55 | $468.50 | $1,405.50 | Custom metrics are over half: $5 per 100 series |
 
 Datadog counts each operator machine as a host, with logs kept 7 days. Its price page does not state how many custom metrics are included, so the real figure may be lower. A task id used as a metric label would multiply the metric lines on Grafana and Datadog.

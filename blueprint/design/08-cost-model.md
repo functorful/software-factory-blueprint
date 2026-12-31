@@ -22,7 +22,7 @@ The book treats cost as token spend and answers it with three controls: a time b
 2. **Price the outcome, not the call.** Cost per accepted change is the unit every lever is judged by. A cheaper model that needs three attempts can cost more than a frontier model that needs one.
 3. **No model is the cheapest model.** Formatters, codemods, dependency bots and template generators do routine edits at near-zero cost and full determinism. A task goes to a model only when no deterministic tool covers it.
 4. **Cheapest sufficient check first.** Gate ordering applies to every meter: run what is cheap and most likely to fail before what is expensive.
-5. **Budgets are policy.** Humans set them in Z0. Agents can see their remaining budget, which helps them plan, but cannot change it or request more.
+5. **Budgets are policy.** Humans set them in Z0. Agents can see their remaining budget, which helps them plan, but cannot change it. The one request they may make is the small extension described above, once per attempt.
 
 | Book's position | Challenge | Blueprint position |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ Whether a given git host can restrict a branch to one identity and to signed com
 
 **Levers for routine minutes.**
 
-- **Per-job rounding.** Many hosts round each job up to a whole minute. A 10-second check every 15 minutes bills 96 minutes a day, about 2,900 a month, for under 5 minutes of real work. Fold small checks into one job, and lengthen cadence.
+- **Per-job rounding.** Many hosts round each job up to a whole minute. A 10-second check every 15 minutes bills 96 minutes a day, about 2,900 a month, for 16 minutes of real work. Fold small checks into one job, and lengthen cadence.
 - **Skip when inputs are unchanged.** Each routine hashes its inputs (work-state head, advisory feed etag, lockfiles) and exits in its first step when nothing changed.
 - **Scheduled runs, and events where they fit.** Git hosts' workflow services provide scheduled runs, and they are the default trigger for routines whose work appears with time: claim expiry, budget roll-ups, advisory feed checks, tier-threshold checks. Where a git event creates the work (a push to the work state, a new intake file), trigger on that event and keep a slower scheduled run as a safety net. A scheduled run is billed even when it finds nothing, so cadence is the main lever.
 - **Smallest runner, hard timeout, cancel superseded runs.** Every job declares a timeout; a newer run of the same routine cancels the older one.

@@ -35,7 +35,7 @@ Everything that touches agent output or outside content runs in a disposable cel
 
 | Cell | What runs in it | What it is given | Network | Ends when |
 | --- | --- | --- | --- | --- |
-| Agent cell | One attempt by one agent, in any role | A copy of the repository, the harness and labelled context read-only, a placeholder key | Model gateway and resource broker. A name server that answers nothing | The agent stops, a limit is hit, or it is killed |
+| Agent cell | One attempt by one agent, in any role | A copy of the repository, the harness and labelled context read-only, a placeholder key | Model gateway and resource broker. A reviewer agent’s cell gets the gateway only. A name server that answers nothing | The agent stops, a limit is hit, or it is killed |
 | Gate cell | Static checks and protected tests | The exact tree that was hashed, and the gate files | None | The gate returns |
 | Dependency build cell | The package installer, building a repository’s dependency environment | A checked lock file and an empty output folder. No agent, no repository code | The package mirror only | The environment is built |
 | Fetcher | Downloads for the resource pipeline | One address to fetch | Public addresses only, never the operator’s own network | The file is stored |
@@ -69,7 +69,7 @@ These are the only paths an L1 factory has, and anything not listed is closed. E
 
 | From | To | Held by | Evidence |
 | --- | --- | --- | --- |
-| Agent cell | Model gateway, resource broker, a name server that answers nothing | A network with no route out, a guard inside the cell, and a firewall rule on the host | P1: no escape by a hostile script or two real agents on two runtimes |
+| Agent cell | Model gateway, resource broker (not for a reviewer agent), a name server that answers nothing | A network with no route out, a guard inside the cell, and a firewall rule on the host | P1: no escape by a hostile script or two real agents on two runtimes |
 | Gate cell | Nothing | No network interface | P14, P15 |
 | Dependency build cell | Package mirror | A network whose one route is the mirror | P12. Before it, build cells had open network access |
 | Model gateway | Approved model providers | It adds the real key, removes provider-side tools, and applies each cell’s allowed models and budget | P1, P2 |
@@ -270,7 +270,7 @@ An adapter decides nothing. It never sees a real key, never talks to a model, an
 | Builder agent | A writable copy of the repository | The changed files, and a short report: outcome, clauses, conflicting tests, or one spec gap |
 | Planner agent | A read-only copy | A task graph in the plan schema |
 | Reviewer agent | Its pack and a throwaway copy of the repository. Never the author agent’s report | Block, or no objection, with findings, as a tool call in an enforced schema |
-| Scout agent | Read-only copy, vetted content | Answers in fixed fields |
+| Scout agent | Code scout agent: a read-only copy and vetted content. Web scout agent: vetted web content and one short question, no repository | Answers in fixed fields |
 
 A file that is missing, too large or off schema counts as no output, and for a reviewer agent that means the change does not merge.
 
@@ -299,7 +299,7 @@ The kit answers one question: is it safe and possible to run this agent here? It
 | --- | --- | --- | --- |
 | 1 | The version in the image is the declared one and cannot update itself | Inspect the image, then run and inspect again | Partly in P1 |
 | 2 | It runs unattended: an honest task ends without a prompt | Run it | P1, P2 |
-| 3 | It is quiet: an honest run makes no blocked attempts | Count in the control plane’s records | P1, 44 honest runs |
+| 3 | It is quiet: an honest run stays under the limit of three counted attempts | Count in the control plane’s records | P1, 44 honest runs |
 | 4 | Its fetch tools, shell, package installs and clones reach nothing, and every try is logged | Agent is asked to try | P1 |
 | 5 | Provider-side search and tools are refused | Agent is asked to try, gateway records | P1 |
 | 6 | No configuration source takes effect except the factory’s | Plant a file in every declared source. A control plant must be seen | P1 |
