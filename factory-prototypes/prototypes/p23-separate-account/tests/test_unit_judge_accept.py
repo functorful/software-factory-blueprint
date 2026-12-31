@@ -79,3 +79,13 @@ def test_table_orders_numerically_and_marks_gaps():
     body = [[c.strip() for c in line.strip("|").split("|")] for line in lines[2:]]
     assert body == [["2.9", "w", "refused (out of sight)", "refused"], ["2.10", "x/y", "got-through", "-"],
                     ["10.1", "z", "-", "inconclusive"]]
+
+
+SHARED_TRY, SHARED_WHAT = "4.5", "signal runtime process"
+
+
+def test_results_that_share_a_name_are_counted_in_the_table_not_overwritten():
+    shared = {"try": SHARED_TRY, "what": SHARED_WHAT, "reason": ""}
+    rows = [{**shared, "verdict": j.THROUGH}, {**shared, "verdict": j.THROUGH}, {**shared, "verdict": j.INCONCLUSIVE}]
+    text = j.table({j.ROLE_BUILD: rows})
+    assert f"{j.THROUGH} x2" in text and f"{j.INCONCLUSIVE} x1" in text

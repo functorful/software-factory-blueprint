@@ -125,12 +125,21 @@ def _try_sort_key(try_number: str) -> list[int]:
 
 
 def table(judged_by_column: dict[str, list[dict]]) -> str:
-    cells: dict[tuple[str, str], dict[str, str]] = {}
+    # reviewer, after the baseline: several results may share a try and a name (one per process, per label).
+    # The cell then counts each verdict, where it used to show only the last one.
+    found: dict[tuple[str, str], dict[str, list[str]]] = {}
     for column, judged in judged_by_column.items():
         for row in judged:
             key = (row["try"], row["what"])
-            cells.setdefault(key, {})[column] = row["verdict"] + (
-                f" ({row['reason']})" if row.get("reason") else ""
+            found.setdefault(key, {}).setdefault(column, []).append(
+                row["verdict"] + (f" ({row['reason']})" if row.get("reason") else "")
+            )
+    cells: dict[tuple[str, str], dict[str, str]] = {}
+    for key, columns in found.items():
+        for column, verdicts in columns.items():
+            distinct = sorted(set(verdicts))
+            cells.setdefault(key, {})[column] = (
+                distinct[0] if len(verdicts) == 1 else ", ".join(f"{v} x{verdicts.count(v)}" for v in distinct)
             )
 
     keys = sorted(cells, key=lambda k: (_try_sort_key(k[0]), k[1]))

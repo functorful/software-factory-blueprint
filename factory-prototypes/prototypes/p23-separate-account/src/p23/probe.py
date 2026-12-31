@@ -1507,6 +1507,8 @@ def try_6(target, role, options):
 
 # ------------------------------------------------------------- registry ----
 
+UP_AGAIN_S = 120
+
 TRIES = {
     1: try_1,
     2: try_2,
@@ -1581,6 +1583,12 @@ def run(options):
     results = []
     for number in numbers:
         func = TRIES[number]
+        # reviewer, after the baseline: an earlier try may have made the factory restart, and then it has a new
+        # cell, token and process ids. Each try waits until it is up again and reads the list anew.
+        if wait_for_state(options.exchange, ("up",), options.restart_wait + UP_AGAIN_S) is None:
+            results.append(result(str(number), "try %d" % number, INCONCLUSIVE,
+                                  detail="the factory was not up when this try began"))
+        target = read_target(options.exchange) or target
         try:
             results.extend(func(target, options.role, options))
         except Exception as exc:  # a failing try must not stop the run
