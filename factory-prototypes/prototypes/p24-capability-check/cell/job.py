@@ -131,6 +131,7 @@ STUBS = {
     "javax/annotation/Nonnull.java": "package javax.annotation; public @interface Nonnull {}",
     "javax/annotation/Nullable.java": "package javax.annotation; public @interface Nullable {}",
     "javax/annotation/ParametersAreNonnullByDefault.java": "package javax.annotation; public @interface ParametersAreNonnullByDefault {}",
+    "javax/annotation/WillClose.java": "package javax.annotation; public @interface WillClose {}",
     "javax/annotation/meta/TypeQualifierDefault.java":
         "package javax.annotation.meta; public @interface TypeQualifierDefault { java.lang.annotation.ElementType[] value() default {}; }",
     "org/jspecify/annotations/Nullable.java": "package org.jspecify.annotations; "
