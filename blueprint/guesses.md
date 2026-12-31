@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 73 of the 115 numbered values are guesses in full or in part, and 52 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
+This is the list to read before trusting a number or a mechanism in this blueprint. 74 of the 115 numbered values are guesses in full or in part, and 52 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -113,7 +113,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess | P24, over P2’s 119 accepted changes |
 | G77 | Longest question to a web scout agent | 300 characters | Guess | P21 |
 | G78 | How often the git host’s rules are read | At start and once a day | Guess. The gap is at most one day of merges | Operation |
-| G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Yes | Guess for the firewall rule and the self-test. The rest is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
+| G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Yes | Guess for the firewall rule, the self-test and where notifications appear. The rest is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
 | G87 | Fetch, claim and renewal times | Fetch every 60 s, claims last 10 minutes, renewal every 200 s | Guess. Used in P20 on simulated time and in one operator session | First factory with two real operators |
 | G88 | Cadence and billed time of the routine job | Hourly, about 720 billed minutes a month | Guess, calculated from per-minute rounding | First month of a real factory |
 | G89 | The fetch check on product merges is enough on a host that runs no custom checks | Yes | Guess. The check is not built | A short test beside the factory’s own tests |
@@ -121,6 +121,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G91 | Work to write an adapter for a third agent | About a day | Guess | Whoever adds the third agent |
 | G92 | Setup time | Half a day for the first operator, about an hour for the second | Guess | First factory built from the blueprint |
 | G93 | Both example layouts pass the separation test on a common git host | Yes | Guess, in part from host documentation | Step 1.3 of the build guide, on scratch repositories |
+| G111 | Extra time per confirmation when the factory has its own account | Under 60 s | Guess where each confirmation needs a switch of account, as with a touch key. With a password manager only the total is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
 | G112 | Extra setup time for the build agent’s account and one for the factory | 45 minutes | Guess. P23 took about 75 minutes, most of it lost to faults in its own scripts | The first factory that does it |
 | G113 | The factory keeps working in the background in its own account | Yes | Guess for the self-test. A running factory is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
 | G109 | Days without a sign of life from the routines before the factory warns | 2 | Guess | First months of a real factory |

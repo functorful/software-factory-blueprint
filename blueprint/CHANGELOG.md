@@ -33,7 +33,7 @@ The first factory build finished Part 1 of the build guide and left 37 points. T
 - **Schemas, first draft:** ledger entry, ledger head and run manifest.
 - **Results of prototype P23,** separate accounts on one machine. A seventh try joins the check of the build agent’s account. The factory checks at start that its home folder is closed.
 - Guidance for a local model that writes the factory’s code, from the builds of P23 and P24.
-- G106 to G115 and prototype P28 are new. G111, G114 and G115 are measured, G79 and G113 in part.
+- G106 to G115 and prototype P28 are new. G114 and G115 are measured, G79, G111 and G113 in part.
 
 ## 1.0.0, 31 December 2026
 

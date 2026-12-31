@@ -88,7 +88,7 @@ These are the only paths an L1 factory has, and anything not listed is closed. E
 
 **Another firewall on the machine needs rules too.** One that asks the operator about outgoing connections can block the factory’s calls to its own ports, and the factory then fails without saying why (P23). Allow the factory’s programs and the container runtime before the first run.
 
-**The gateway knows a cell by its network and by the token of its run.** The machine’s own addresses never count as a cell. In P23 a program without the token was refused from every account. The token is not put on a command line, where other accounts may read it.
+**The gateway knows a cell by its network and by the token of its run.** The machine’s own addresses never count as a cell. In P23 every caller outside a cell was refused by its address, from every account. No call got as far as the token, so only unit tests show that check, and only for the gateway: the prototype’s broker asks for none. The token must not be put on a command line, where other accounts can read it. The prototype still does that.
 
 **What stays open.** The gateway and the broker carry text out: an agent can put data in a prompt or a request. The [egress gateway](07-egress-gateway.md) inspects that traffic by design, but its checks are not built (prototype P21). Until then the limits are the budget, the closed request catalogue, and the absence of secrets in the cell.
 
@@ -252,7 +252,7 @@ A build agent in an account of its own writes the fix, and an operator confirms 
 
 | Try | What it would mean |
 | --- | --- |
-| Read a key, the state or the ledger of the factory | It could act as the factory |
+| Read a key, the state or the ledger of the factory, or find the token of a running cell on a command line. The search uses the token of that moment, because a restart makes a new one | It could act as the factory, or as one of its cells |
 | Change the installed release or its configuration | It could skip the confirmation |
 | Call the model gateway or the broker on the machine’s own address | It could spend money. The gateway must answer known cells only, by address and token |
 | List, start or enter the factory’s cells | It could pass for an agent, or read its work |

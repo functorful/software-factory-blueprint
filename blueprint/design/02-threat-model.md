@@ -235,7 +235,7 @@ Root: the attacker gets an operator’s signature, or does without it.
 | --- | --- | --- |
 | **S1.** Forges, reuses or edits a confirmation | Signature over the exact change, base and expiry | **Measured.** P18: 84 of 88 attacks stopped; the four that got through all need K1. Measured with touch keys only |
 | **S2.** Makes a weakening look harmless | Weakenings listed first, with the attacks that would now pass | **Partly.** P18 showed the listing works. Whether a person then refuses is not measured |
-| **S3.** Gets an approval the operator did not mean: raises its own prompt, or captures the password or passphrase of a key without a touch | One touch or approval per confirmation; a prompt nobody asked for is an alarm. Nothing shows a captured password | **Accepted.** P18: a background job got a signature, and the prompt does not say what is signed. P23: the same with a password manager. From other accounts it was refused |
+| **S3.** Gets an approval the operator did not mean: raises its own prompt, or captures the password or passphrase of a key without a touch | One touch or approval per confirmation; a prompt nobody asked for is an alarm. Nothing shows a captured password | **Accepted.** P18: a background job got a signature, and the prompt does not say what is signed. P23: the same with a password manager. Other accounts could not use the key. Whether they can show a prompt that looks the same was not tried |
 | **S4.** Gets the operator to approve a hostile package | The question is not asked; a rule refuses | **Measured.** P12: with full information the operator approved 3 of 3 hostile packages, so the rule replaced the prompt |
 | **S5.** Slips a clause into a spec | Each clause the person did not ask for needs its own yes. A script records the person’s answers | **Partly.** P22: scripts refused eight kinds of trick, and one person saw 3 of 4 planted clauses. The two controls in this row came out of that and are not tried |
 | **S6.** One operator acts alone where two are needed | Two signatures, refused when they cannot be given | **Measured.** P18: 10 of 10 stopped |
@@ -342,7 +342,7 @@ A hostile program in the operator’s own account can do what the operator can d
 
 What limits the damage without defending the machine: each machine has its own merge key and can be shut out, every factory checks new merges at each fetch, and an operator who sees a prompt they did not ask for sets the pause.
 
-**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and the factory itself did not work well there: its self-test did not pass and its notifications did not arrive.
+**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started.
 
 ## What rests on guesses
 
