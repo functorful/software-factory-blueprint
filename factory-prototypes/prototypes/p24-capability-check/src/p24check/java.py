@@ -93,11 +93,12 @@ def _unit(cls: dict, method: dict) -> str:
 
 
 def rows(classes: list[dict]) -> list[dict]:
-    """Every use in a tree: the direct ones, and with `"followed": True` the ones reached through the product's methods."""
+    """Every use in a tree: the direct ones, and with `"followed": True` the ones reached through the product's methods.
+    A followed row says in `from` which file holds the use it reaches."""
     product = {cls["class"] for cls in classes}
     handles = {cls["class"]: {entry["index"]: entry["handles"] for entry in cls.get("bootstrap", [])} for cls in classes}
     direct: dict[tuple, list[dict]] = {}  # (class, unit) -> its direct rows
-    calls: dict[tuple, list[tuple]] = {}  # (class, unit) -> (name, descriptor, line) of calls to the product
+    calls: dict[tuple, list[tuple]] = {}  # (class, unit) -> (owner, name, descriptor, line) of calls to the product
     by_signature: dict[tuple, set[tuple]] = {}  # (name, descriptor) -> the (class, unit) that define it
     files = {}
     for cls in classes:
@@ -117,29 +118,58 @@ def rows(classes: list[dict]) -> list[dict]:
                     if owner in product:
                         if owner == cls["class"] and name.startswith(LAMBDA):
                             continue  # the lambda's body is already counted to this unit
-                        calls[here].append((name, descriptor, ref["line"]))
+                        calls[here].append((owner, name, descriptor, ref["line"]))
                         continue
                     found = capability(owner, name)
                     if found:
                         target = f"{owner.replace('/', '.')}.{name}" + (f" {ref['constant']}" if ref.get("constant") else "")
                         direct[here].append({"capability": found, "file": cls["file"], "unit": here[1], "line": ref["line"],
                                              "how": how, "target": target})
+    parents = {cls["class"]: [name for name in cls.get("supers", []) if name in product] for cls in classes}
+    children: dict[str, list[str]] = {}
+    for child, above in parents.items():
+        for parent in above:
+            children.setdefault(parent, []).append(child)
+
+    def family(owner: str) -> set[str]:
+        """The classes a call on `owner` can land in: the owner, what it inherits from, and everything below it."""
+        found, todo = set(), [owner]
+        while todo:  # downwards: an override in any subtype
+            name = todo.pop()
+            if name not in found:
+                found.add(name)
+                todo += children.get(name, [])
+        todo = list(parents.get(owner, []))
+        while todo:  # upwards: the method may be inherited
+            name = todo.pop()
+            if name not in found:
+                found.add(name)
+                todo += parents.get(name, [])
+        return found
+
+    families: dict[str, set[str]] = {}
+
+    def callees(owner: str, name: str, descriptor: str) -> list[tuple]:
+        if owner not in families:
+            families[owner] = family(owner)
+        return [there for there in by_signature.get((name, descriptor), ()) if there[0] in families[owner]]
+
     out = [row for found in direct.values() for row in found]
     for here in direct:
         seen, reached, stack = {here}, {}, []
-        for name, descriptor, line in calls[here]:
-            stack += [(there, line) for there in by_signature.get((name, descriptor), ())]
+        for owner, name, descriptor, line in calls[here]:
+            stack += [(there, line) for there in callees(owner, name, descriptor)]
         while stack:
             there, line = stack.pop()
             if there in seen:
                 continue
             seen.add(there)
             for row in direct[there]:
-                reached.setdefault((row["capability"], row["target"]), line)
-            for name, descriptor, _line in calls[there]:
-                stack += [(further, line) for further in by_signature.get((name, descriptor), ())]
+                reached.setdefault((row["capability"], row["target"]), (line, row["file"]))
+            for owner, name, descriptor, _line in calls[there]:
+                stack += [(further, line) for further in callees(owner, name, descriptor)]
         own = {(row["capability"], row["target"]) for row in direct[here]}
         out += [{"capability": found, "file": files[here], "unit": here[1], "line": line, "how": CALL, "target": target,
-                 "followed": True} for (found, target), line in reached.items() if (found, target) not in own]
+                 "followed": True, "from": origin} for (found, target), (line, origin) in reached.items() if (found, target) not in own]
     unique = {(r["file"], r["line"], r["capability"], r["target"], r["unit"], bool(r.get("followed"))): r for r in out}
     return [unique[key] for key in sorted(unique)]

@@ -79,4 +79,13 @@ def test_the_lambda_body_reads_the_environment(parsed):
 
 
 def test_text_that_is_no_listing_gives_an_empty_result():
-    assert javap.parse("nothing here\n") == {"class": "", "source": "", "methods": [], "bootstrap": []}
+    assert javap.parse("nothing here\n") == {"class": "", "source": "", "supers": [], "methods": [], "bootstrap": []}
+
+
+@pytest.mark.parametrize("line, expected", [
+    ("public final class Demo", []),
+    ("public class a.B<T extends java.lang.Object> extends a.C<T> implements java.util.List<T>, a.B$D", ["a/C", "java/util/List", "a/B$D"]),
+    ("public interface a.Port extends a.Base, java.io.Closeable", ["a/Base", "java/io/Closeable"]),
+])
+def test_the_first_line_of_a_listing_names_what_the_class_extends_and_implements(line, expected):
+    assert javap.supers(line) == expected

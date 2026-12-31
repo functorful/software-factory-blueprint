@@ -43,12 +43,12 @@ def commits(name: str, scored: bool = True) -> list[dict]:
     return found
 
 
-def compile_all(name: str) -> dict:
+def compile_all(name: str, limit: int = 0) -> dict:
     from adapters.sandbox.apple_container.adapter import AppleContainerRuntime
     pin = plan.HISTORIES.get(name) or plan.PRACTICE_HISTORIES[name]
     runtime = AppleContainerRuntime()
     image, _ = javacell.ensure_image(runtime)
-    todo = commits(name)
+    todo = commits(name)[:limit] if limit else commits(name)  # a limit is for practice: the oldest commits, which need no library
     job = javacell.run(runtime, image, {"do": "history", "commits": todo, "source": list(pin["source"])}, {}, timeout_s=TIMEOUT_S,
                        folders={"history": clone(name)})
     if job.error:
@@ -63,8 +63,8 @@ def compile_all(name: str) -> dict:
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "list":
         print(json.dumps({"scored": len(commits(argv[1])), "practice": len(commits(argv[1], scored=False))}))
-    elif len(argv) == 2 and argv[0] == "compile":
-        print(json.dumps(compile_all(argv[1])))
+    elif len(argv) in (2, 3) and argv[0] == "compile":
+        print(json.dumps(compile_all(argv[1], int(argv[2]) if len(argv) == 3 else 0)))
     else:
         print(__doc__)
         return 2

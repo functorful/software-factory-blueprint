@@ -53,12 +53,15 @@ def new_uses(before: list[dict], after: list[dict], setting: Setting = MAIN, mod
 
 
 def declared(row: dict, entries: list[dict]) -> bool:
-    """0267 decision 3: an entry has the row's capability and the row's file lies at or below the entry's component."""
+    """0267 decision 3: an entry has the row's capability and the row's file lies at or below the entry's component.
+    A followed row is also declared when the use it reaches lies there: a caller of a component that may newly write files
+    does not need an entry of its own (0276)."""
     if row["capability"] == NOT_READ:
         return False
+    places = [row["file"], *([row["from"]] if row.get("from") else [])]
     for entry in entries:
         component = entry["component"].rstrip("/")
-        if entry["capability"] == row["capability"] and (row["file"] == component or row["file"].startswith(component + "/")):
+        if entry["capability"] == row["capability"] and any(place == component or place.startswith(component + "/") for place in places):
             return True
     return False
 

@@ -15,8 +15,8 @@ def ref(owner, name, kind="Method", line=1, constant="", **more):
     return {"op": "invoke", "kind": kind, "owner": owner, "name": name, "descriptor": VOID, "line": line, "constant": constant, **more}
 
 
-def cls(name, file, methods, bootstrap=()):
-    return {"class": name, "source": file.rpartition("/")[2], "file": file, "bootstrap": list(bootstrap),
+def cls(name, file, methods, bootstrap=(), supers=()):
+    return {"class": name, "source": file.rpartition("/")[2], "file": file, "bootstrap": list(bootstrap), "supers": list(supers),
             "methods": [{"name": method, "descriptor": VOID, "line": 1, "refs": refs} for method, refs in methods.items()]}
 
 
@@ -68,10 +68,24 @@ def test_a_use_is_followed_through_the_product_and_through_a_cycle():
     assert next(r["line"] for r in rows if r["unit"] == "A.run") == 4
 
 
-def test_a_call_through_a_type_reaches_every_method_of_that_name():
-    classes = [cls(A, FILE_A, {"run": [ref("pkg/Port", "put", kind="InterfaceMethod")]}),
-               cls("pkg/Port", "src/main/java/pkg/Port.java", {}),
+PORT, FILE_PORT = "pkg/Port", "src/main/java/pkg/Port.java"
+
+
+def test_a_call_through_a_type_reaches_the_methods_of_its_subtypes():
+    classes = [cls(A, FILE_A, {"run": [ref(PORT, "put", kind="InterfaceMethod")]}), cls(PORT, FILE_PORT, {}),
+               cls(B, FILE_B, {"put": [ref("java/net/Socket", "connect")]}, supers=[PORT])]
+    assert found(java.rows(classes), followed=True) == [(java.NETWORK, "A.run", "java.net.Socket.connect")]
+
+
+def test_a_call_does_not_reach_a_method_of_the_same_name_in_an_unrelated_class():
+    classes = [cls(A, FILE_A, {"run": [ref(PORT, "put", kind="InterfaceMethod")]}), cls(PORT, FILE_PORT, {}),
                cls(B, FILE_B, {"put": [ref("java/net/Socket", "connect")]})]
+    assert found(java.rows(classes), followed=True) == []
+
+
+def test_a_call_on_a_subtype_reaches_the_method_it_inherits():
+    classes = [cls(A, FILE_A, {"run": [ref(B, "put")]}), cls(B, FILE_B, {}, supers=[PORT]),
+               cls(PORT, FILE_PORT, {"put": [ref("java/net/Socket", "connect")]})]
     assert found(java.rows(classes), followed=True) == [(java.NETWORK, "A.run", "java.net.Socket.connect")]
 
 

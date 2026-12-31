@@ -90,3 +90,15 @@ def test_a_change_raises_on_an_undeclared_new_use_only():
     result = compare.verdict([], after, entries, compare.MAIN, MODULES)
     assert result["raises"] and result["undeclared"] == [after[1]] and len(result["new"]) == 2
     assert not compare.verdict([], after[:1], entries, compare.MAIN, MODULES)["raises"]
+
+
+def test_a_followed_row_is_declared_where_the_use_it_reaches_is_declared():
+    caller = {**row(RM, RUN, WRITE, followed=True), "from": LS}
+    assert compare.declared(caller, [{"capability": compare.FILES, "component": LS}])
+    assert compare.declared(caller, [{"capability": compare.FILES, "component": RM}])
+
+
+def test_a_followed_row_into_another_component_is_not_declared_by_an_entry_for_a_third():
+    caller = {**row(LS, RUN, CONNECT, compare.NETWORK, followed=True), "from": USE_CASE}
+    assert not compare.declared(caller, [{"capability": compare.FILES, "component": LS}])
+    assert not compare.declared(caller, [{"capability": compare.NETWORK, "component": RM}])

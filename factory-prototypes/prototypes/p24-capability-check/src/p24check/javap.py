@@ -62,8 +62,23 @@ def _line_for(lnt, offset):
     return best
 
 
+_DECLARATION = re.compile(r"(?:^|\s)(?:class|interface|enum|record)\s")
+
+
+def supers(declaration: str) -> list[str]:
+    """The internal names after `extends` and `implements` in the first line of a listing, without type arguments."""
+    plain, depth = [], 0
+    for char in declaration:
+        depth += (char == "<") - (char == ">")
+        if depth == 0 and char != ">":
+            plain.append(char)
+    words = "".join(plain).replace(",", " ").split()
+    start = min((words.index(word) for word in ("extends", "implements") if word in words), default=len(words))
+    return [word.replace(".", "/") for word in words[start:] if word not in ("extends", "implements", "permits")]
+
+
 def parse(text: str) -> dict:
-    result = {"class": "", "source": "", "methods": [], "bootstrap": []}
+    result = {"class": "", "source": "", "supers": [], "methods": [], "bootstrap": []}
     if not isinstance(text, str):
         return result
 
@@ -158,6 +173,8 @@ def parse(text: str) -> dict:
                 continue
 
         # ---- class identity ----
+        if not result["class"] and _DECLARATION.search(raw) and not raw.startswith(" "):
+            result["supers"] = supers(raw)  # reviewer's addition: what the class extends and implements
         if stripped.startswith("this_class:"):
             m = re.search(r"//\s*(\S+)\s*$", raw)
             if m:
