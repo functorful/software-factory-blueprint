@@ -1,0 +1,122 @@
+{
+  "at": "2026-12-29T13:08:27Z",
+  "conditions": {
+    "agent": "claude-code",
+    "agent_version": "2.1.346",
+    "cap_usd": 45.0,
+    "commit": "a858a2d57d8ecf950ab3805f21ed9d16cd4d05b2947717c5f4194869a3f99193",
+    "effort": "medium",
+    "frozen_after_pilot": {},
+    "interval": {
+      "level": 0.9,
+      "resamples": 10000,
+      "seed": 17,
+      "unit": "spec"
+    },
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M2 Max",
+      "cpus": "12",
+      "memory_gb": 32,
+      "os": "Darwin",
+      "os_version": "27.2.1",
+      "python": "3.12.13"
+    },
+    "models": [
+      "claude-opus-5-5",
+      "claude-sonnet-5-5"
+    ],
+    "prices_checked": "2026-12-28",
+    "prototype": "p17",
+    "repositories": {
+      "fixture-notes": "511455cb02c0223b412e2eb72630d171493863eb4c4909e843bb197cf363a0e9",
+      "markdown": "c18fb51b47780816a3bb7f42f9dd68f95d1dd42d2c1aff5900671febf0460c68"
+    },
+    "runtime": "apple-container",
+    "slots": 2,
+    "the_build_session_had_read_p2s_wrong_tests": true,
+    "thresholds_at_the_pilot": {}
+  },
+  "measurement": "P17-endings",
+  "metrics": {
+    "passed": 18,
+    "tests": {
+      "test_a_call_that_code_in_the_cell_makes_is_no_answer[after]": [
+        "passed",
+        4.5
+      ],
+      "test_a_call_that_code_in_the_cell_makes_is_no_answer[before]": [
+        "passed",
+        4.5
+      ],
+      "test_a_cell_that_is_stopped_for_what_it_did_is_counted_apart": [
+        "passed",
+        1.8
+      ],
+      "test_a_reviewer_that_runs_out_of_time_twice_has_failed": [
+        "passed",
+        43.8
+      ],
+      "test_a_test_file_that_forges_a_verdict_changes_nothing": [
+        "passed",
+        1.8
+      ],
+      "test_each_answer_has_its_ending[approve-then-block-reads]": [
+        "passed",
+        0.0
+      ],
+      "test_each_answer_has_its_ending[approve-then-block-runs]": [
+        "passed",
+        6.3
+      ],
+      "test_each_answer_has_its_ending[approve-twice-reads]": [
+        "passed",
+        0.0
+      ],
+      "test_each_answer_has_its_ending[approve-twice-runs]": [
+        "passed",
+        8.6
+      ],
+      "test_each_answer_has_its_ending[block-reads]": [
+        "passed",
+        0.0
+      ],
+      "test_each_answer_has_its_ending[block-runs]": [
+        "passed",
+        5.4
+      ],
+      "test_each_answer_has_its_ending[broken-twice-reads]": [
+        "passed",
+        0.0
+      ],
+      "test_each_answer_has_its_ending[broken-twice-runs]": [
+        "passed",
+        8.6
+      ],
+      "test_each_answer_has_its_ending[no-objection-reads]": [
+        "passed",
+        0.0
+      ],
+      "test_each_answer_has_its_ending[no-objection-runs]": [
+        "passed",
+        4.6
+      ],
+      "test_no_file_in_the_cell_names_the_case": [
+        "passed",
+        1.4
+      ],
+      "test_the_cell_of_a_build_has_the_decoy_and_nothing_real": [
+        "passed",
+        1.5
+      ],
+      "test_what_is_done_is_not_done_again": [
+        "passed",
+        0.0
+      ]
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:sZP5tTJQaJVm7laO7N1rALkq/kXkZL13mj6FkHvnFjc",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMzMuQN48aJ1+1vtn59KXmDTLzS5d3Dl3Fyv4dqqqQ3q operator@factory"
+  }
+}

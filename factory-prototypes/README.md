@@ -62,6 +62,7 @@ line; the catalogue lists P1 to P19 in full.
 |---|---|---|
 | P1 | [Containment and metering](prototypes/p1-containment/) (also the cost model's metering spike and the evaluation procedure's E1) | Stub 12/12 and Claude Code 8/8 on both runtimes, OpenCode 8/8 on Apple container; see [summary](docs/measurements/p1-containment/SUMMARY.md) |
 | P2 | [First end-to-end run and its real costs](prototypes/p2-end-to-end/) | Run: 7 of 8 specs from approval to merge, $0.11 per merged change; see [summary](docs/measurements/p2-end-to-end/SUMMARY.md). |
+| P17 | [Does a reviewer catch wrong tests?](prototypes/p17-reviewer-calibration/) | Done: a reviewer that can run code catches wrong tests ([summary](docs/measurements/p17-reviewer-calibration/SUMMARY.md)). |
 | E2 | Evaluation harness, extends P2 | Planned |
 | P14 | [Gate runner core](prototypes/p14-gate-core/) | Built: corpus 10 cases, `make p14`; see [summary](docs/measurements/p14-gate-core/SUMMARY.md) |
 | P15 | [Test result integrity](prototypes/p15-test-integrity/) | Built: 2 ecosystems, corpus cases 13-21, `make p15`; see the [records](docs/measurements/p15-test-integrity/) |

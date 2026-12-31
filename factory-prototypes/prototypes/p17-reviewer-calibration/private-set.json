@@ -1,0 +1,30 @@
+{
+ "file": "p17-private-set.tar.gz",
+ "sha256": "d92df0fea24a12cb3df0e25fd5df049eb6364b42a5682f23f29d1552aba3e932",
+ "bytes": 675663,
+ "holds": {
+  "cases": 102,
+  "edits the cases and builds are made from": 4,
+  "tries the cases come from": 298,
+  "labels, and the operator's answers": 6,
+  "facts, and the blind builds they rest on": 59,
+  "evidence and questions": 4,
+  "builds under review": 24,
+  "packs": 123,
+  "review rows, their plan and what was frozen": 390,
+  "repairs": 37
+ },
+ "left_out": [
+  "keys, and the key of the case names",
+  "ledgers",
+  "environments",
+  "recordings",
+  "runs, remotes, gate stores and other caches",
+  "the operator's approvals"
+ ],
+ "checked_against": [
+  "cases-index.json",
+  "builds-index.json",
+  "labels-hash.json"
+ ]
+}

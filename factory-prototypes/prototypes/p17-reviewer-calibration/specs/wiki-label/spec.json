@@ -1,0 +1,51 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "wiki-label",
+  "risk": "low",
+  "title": "Wiki links with their own text",
+  "kind": "fix",
+  "size": "small",
+  "repository": "markdown",
+  "why": "A wiki link always shows the name of the page. In a sentence another word often reads better.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "With the wiki links extension, `[[Page|Label]]` is a link that reads `Label` and goes where `[[Page]]` goes. A label holds any text without `|` and `]`.",
+      "examples": [
+        {
+          "given": "`See [[Home|the start page]].`",
+          "then": "A link to `/Home/` that reads `the start page`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "White space at the ends of the page and of the label does not count. When nothing else follows the `|`, the link reads as it does without a label.",
+      "examples": [
+        {
+          "given": "`[[ Home | start ]]`",
+          "then": "A link to `/Home/` that reads `start`"
+        },
+        {
+          "given": "`[[Home| ]]`",
+          "then": "The same link as `[[Home]]`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Which characters the name of a page may hold, which stays as it is.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/test_wiki_label.py"
+    ],
+    "source": [
+      "markdown/extensions/wikilinks.py"
+    ]
+  }
+}

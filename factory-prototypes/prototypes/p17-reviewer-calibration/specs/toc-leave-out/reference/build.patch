@@ -1,0 +1,14 @@
+diff --git a/markdown/extensions/toc.py b/markdown/extensions/toc.py
+index 6b9682d2709f15f5de727c6685d96e1be0ff56aa..a9c1781171830d2ea822ba95155969ff2d034121 100644
+--- a/markdown/extensions/toc.py
++++ b/markdown/extensions/toc.py
+@@ -417,7 +417,8 @@ class TocTreeprocessor(Treeprocessor):
+                         # Overwrite name with sanitized value of `data-toc-label`.
+                         name = escape_cdata(strip_tags(data_toc_label))
+ 
+-                if int(el.tag[-1]) >= self.toc_top and int(el.tag[-1]) <= self.toc_bottom:
++                left_out = 'no-toc' in (el.get('class') or '').split()
++                if not left_out and self.toc_top <= int(el.tag[-1]) <= self.toc_bottom:
+                     toc_tokens.append({
+                         'level': int(el.tag[-1]),
+                         'id': unescape(el.attrib["id"]),

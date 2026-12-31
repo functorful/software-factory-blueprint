@@ -1,0 +1,36 @@
+diff --git a/markdown/extensions/meta.py b/markdown/extensions/meta.py
+index bc4735472ec4beb1bc52f7ca454308f035b658b4..56b67f8fde55bbf487c6d3d8250507bf7b51fccb 100644
+--- a/markdown/extensions/meta.py
++++ b/markdown/extensions/meta.py
+@@ -56,6 +56,13 @@ class MetaExtension (Extension):
+         self.md.Meta = {}
+ 
+ 
++def unquote(value: str) -> str:
++    """ The value without the pair of quotes it stands in, if it does. """
++    if len(value) > 1 and value[0] in '"\'' and value[0] == value[-1]:
++        return value[1:-1]
++    return value
++
++
+ class MetaPreprocessor(Preprocessor):
+     """ Get Meta-Data. """
+ 
+@@ -72,7 +79,7 @@ class MetaPreprocessor(Preprocessor):
+                 break  # blank line or end of YAML header - done
+             if m1:
+                 key = m1.group('key').lower().strip()
+-                value = m1.group('value').strip()
++                value = unquote(m1.group('value').strip())
+                 try:
+                     meta[key].append(value)
+                 except KeyError:
+@@ -81,7 +88,7 @@ class MetaPreprocessor(Preprocessor):
+                 m2 = META_MORE_RE.match(line)
+                 if m2 and key:
+                     # Add another line to existing key
+-                    meta[key].append(m2.group('value').strip())
++                    meta[key].append(unquote(m2.group('value').strip()))
+                 else:
+                     lines.insert(0, line)
+                     break  # no meta data - done

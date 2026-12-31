@@ -1,0 +1,61 @@
+diff --git a/tests/test_option_words.py b/tests/test_option_words.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d2db39eb05c52c88991bff3de91eb948b408dce
+--- /dev/null
++++ b/tests/test_option_words.py
+@@ -0,0 +1,55 @@
++import unittest
++
++import markdown
++
++
++class TestOptionWords(unittest.TestCase):
++    def render(self, **config: str) -> str:
++        return markdown.markdown("# A", extensions=["toc"], extension_configs={"toc": config})
++
++    def test_smarty_angled_quotes_on(self) -> None:
++        config = {"smarty": {"smart_angled_quotes": "ON"}}
++        result = markdown.markdown("<<a>>", extensions=["smarty"], extension_configs=config)
++        self.assertEqual(result, "<p>&laquo;a&raquo;</p>")
++
++    def test_anchorlink_on(self) -> None:
++        self.assertEqual(
++            self.render(anchorlink="on"),
++            '<h1 id="a"><a class="toclink" href="#a">A</a></h1>',
++        )
++
++    def test_anchorlink_on_capitals(self) -> None:
++        self.assertEqual(
++            self.render(anchorlink="On"),
++            '<h1 id="a"><a class="toclink" href="#a">A</a></h1>',
++        )
++
++    def test_permalink_on(self) -> None:
++        self.assertEqual(
++            self.render(permalink="on"),
++            '<h1 id="a">A<a class="headerlink" href="#a" title="Permanent link">&para;</a></h1>',
++        )
++
++    def test_permalink_on_capitals(self) -> None:
++        self.assertEqual(
++            self.render(permalink="ON"),
++            '<h1 id="a">A<a class="headerlink" href="#a" title="Permanent link">&para;</a></h1>',
++        )
++
++    def test_permalink_false(self) -> None:
++        self.assertEqual(self.render(permalink="false"), '<h1 id="a">A</h1>')
++
++    def test_permalink_no(self) -> None:
++        self.assertEqual(self.render(permalink="NO"), '<h1 id="a">A</h1>')
++
++    def test_permalink_n(self) -> None:
++        self.assertEqual(self.render(permalink="n"), '<h1 id="a">A</h1>')
++
++    def test_permalink_off(self) -> None:
++        self.assertEqual(self.render(permalink="Off"), '<h1 id="a">A</h1>')
++
++    def test_permalink_zero(self) -> None:
++        self.assertEqual(self.render(permalink="0"), '<h1 id="a">A</h1>')
++
++    def test_permalink_none(self) -> None:
++        self.assertEqual(self.render(permalink="None"), '<h1 id="a">A</h1>')

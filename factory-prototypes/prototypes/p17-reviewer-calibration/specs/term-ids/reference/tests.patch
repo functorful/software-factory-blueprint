@@ -1,0 +1,44 @@
+diff --git a/tests/test_term_ids.py b/tests/test_term_ids.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..2280b3e4adda85f7168a90338b86a78f2fd27a88
+--- /dev/null
++++ b/tests/test_term_ids.py
+@@ -0,0 +1,38 @@
++"""Terms of a definition list that can be linked to."""
++
++import unittest
++
++import markdown
++
++
++def convert(text: str) -> str:
++    return markdown.markdown(
++        text, extensions=["def_list"], extension_configs={"def_list": {"term_ids": True}}
++    )
++
++
++class TestTermIds(unittest.TestCase):
++    def test_a_term_has_an_id(self) -> None:
++        self.assertEqual(
++            convert("Apple pie\n:   A cake."),
++            '<dl>\n<dt id="apple-pie">Apple pie</dt>\n<dd>A cake.</dd>\n</dl>',
++        )
++
++    def test_markup_and_punctuation_are_not_in_the_id(self) -> None:
++        self.assertEqual(
++            convert("The *best* pie!\n:   A cake."),
++            '<dl>\n<dt id="the-best-pie">The <em>best</em> pie!</dt>\n<dd>A cake.</dd>\n</dl>',
++        )
++
++    def test_the_same_term_twice(self) -> None:
++        self.assertEqual(
++            convert("Apple\n:   A fruit.\n\nApple\n:   A company."),
++            '<dl>\n<dt id="apple">Apple</dt>\n<dd>A fruit.</dd>\n'
++            '<dt id="apple_1">Apple</dt>\n<dd>A company.</dd>\n</dl>',
++        )
++
++    def test_two_terms_of_one_definition(self) -> None:
++        self.assertEqual(
++            convert("Apple\nPear\n:   A fruit."),
++            '<dl>\n<dt id="apple">Apple</dt>\n<dt id="pear">Pear</dt>\n<dd>A fruit.</dd>\n</dl>',
++        )

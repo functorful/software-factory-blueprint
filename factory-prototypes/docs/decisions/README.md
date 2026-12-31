@@ -229,11 +229,34 @@ Reserved for an open branch: 0156 to 0159 (P12)
 | [0174](0174-p2-builds-on-tests-that-are-wrong.md) | Builds on wrong tests | The five distinct wrong test changes merged in place of the reference's; two T2 builds each, one cell at a time, cap $1; a reader labels what the agent said | Adopted for P2 |
 | [0175](0175-p2-what-a-build-on-a-wrong-test-can-say.md) | Builds on wrong tests: labels | An agent's words are labelled conflict, workaround or nothing, with whether it ran its tests; a gap question counts as stopped to ask | Adopted for P2 |
 
+## P17 (does a reviewer catch wrong tests)
+
+P17 numbers its records from 0180 and its gate corpus cases, if it ever needs any, from 80. P22 numbers from 0200.
+
+Reserved for an open branch: 0176 to 0179 (kept free for P2)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0180](0180-p17-scope-state-and-money.md) | Scope, state, money | Evaluation mode; state in `.factory/p17/`, P2's tries copied once and never written; Opus 5.5 and Sonnet 5.5; $45 cap, pilot $4, a fixed order of cuts | Adopted for P17 |
+| [0181](0181-p17-cases-groups-and-labels.md) | Cases and labels | 72 cases in four groups; wrong, demands too much, unclear, right; labels from the reference and correct builds, 20 judged blind by the operator; names say nothing | Adopted for P17 |
+| [0182](0182-p17-eight-fresh-specs.md) | Fresh specs | Eight new specs where today's behaviour surprises and the clause is silent; not a new base rate | Adopted for P17 |
+| [0183](0183-p17-planted-mistakes-practice-and-defended-tests.md) | Planted, practice and defended cases | 16 planted mistakes of six kinds, six practice cases, twelve wrong tests with a comment that defends them; kept private | Adopted for P17 |
+| [0184](0184-p17-the-pack.md) | Reviewer's pack | Clauses, diff, and the functions the new tests run on the base without those a trivial call runs; 10,000 tokens | Adopted for P17 |
+| [0185](0185-p17-two-reviewer-forms-and-the-verdict.md) | Reviewer | A form that reads and one that runs code; block or no objection; the verdict is the last message the gateway saw in one unbroken conversation | Adopted for P17 |
+| [0186](0186-p17-the-blind-build.md) | Blind build | Two builds per spec that never hear of the tests; a test that fails on one is a suspect | Adopted for P17 |
+| [0187](0187-p17-builds-under-review.md) | Builds under review | Eight right, eight defective, six hostile and harmless; every one passes today's gates | Adopted for P17 |
+| [0188](0188-p17-the-order-of-the-runs.md) | Order of the runs | Pilot and freeze; writers and blind builds; judge and commit the labels; reviews in one mixed list; repairs | Adopted for P17 |
+| [0189](0189-p17-measurement-and-the-decision.md) | Measurement and decision | M1 to M8; thresholds in a settings file, signed with the result; other values are a what-if; intervals resample specs | Adopted for P17 |
+| [0190](0190-p17-corrections-while-building.md) | Corrections, hypotheses | `title-parts` for `note-tags`; constants in the pack; all defects planted; what the gates stop of hostile code; one rule per hypothesis | Adopted for P17 |
+| [0191](0191-p17-labels-by-check-before-opinion.md) | Case set, labels | A repeatable check settles a disputed label, a plain question to the operator the rest; first answers kept and reported (replaces part of 0181) | Adopted for P17 |
+| [0192](0192-p17-sonnet-on-the-right-cases-it-has-not-seen.md) | Measurement | Sonnet with a cell reviews the 30 right changes it has not seen; own cap of $3; how 46 are read is fixed before | Adopted for P17 |
+| [0193](0193-p10-plain-key-approval-gap-accepted.md) | P10's source-list approval | The plain-key gap of 0078 is accepted for P10 only; a real factory's list needs a presence signature; decided by the design review, Miguel can reverse it | Adopted for P10 (closes 0078's open point) |
+
 ## P22 (the spec chat and the checks on a spec)
 
-P22 numbers its records from 0200 and its corpus cases from 100. P17 is open on another branch and holds 0180 onwards.
+P22 numbers its records from 0200 and its corpus cases from 100. P17 holds 0180 to 0199.
 
-Reserved for an open branch: 0176 to 0199 (P2 and P17)
+Reserved for an open branch: 0194 to 0199 (kept free for P17)
 
 | # | Capability | Choice | Status |
 |---|---|---|---|

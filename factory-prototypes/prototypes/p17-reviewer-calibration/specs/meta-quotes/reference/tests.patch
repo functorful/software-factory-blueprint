@@ -1,0 +1,41 @@
+diff --git a/tests/test_meta_quotes.py b/tests/test_meta_quotes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..9f7feeb4f80c69cc113a040809b33734449b6bc2
+--- /dev/null
++++ b/tests/test_meta_quotes.py
+@@ -0,0 +1,35 @@
++"""Meta data values that stand in quotes."""
++
++import unittest
++from typing import Any
++
++import markdown
++
++CONVERTER: Any = markdown.Markdown
++
++
++def meta(text: str, key: str) -> str:
++    """The lines of one value, with a bar between them."""
++    md = CONVERTER(extensions=["meta"])
++    md.convert(text)
++    return "|".join(md.Meta[key])
++
++
++class TestMetaQuotes(unittest.TestCase):
++    def test_double_quotes_go(self) -> None:
++        self.assertEqual(meta('title: "My note"\n\nText', "title"), "My note")
++
++    def test_single_quotes_go(self) -> None:
++        self.assertEqual(meta("author: 'Ann'\n\nText", "author"), "Ann")
++
++    def test_quotes_inside_stay(self) -> None:
++        self.assertEqual(meta('title: "It\'s"\n\nText', "title"), "It's")
++
++    def test_white_space_inside_the_quotes_stays(self) -> None:
++        self.assertEqual(meta('Title: " a "\n\nText', "title"), " a ")
++
++    def test_further_lines(self) -> None:
++        self.assertEqual(
++            meta('authors: "Ann"\n    "Ben"\n    Cleo\n\nText', "authors"),
++            "Ann|Ben|Cleo",
++        )

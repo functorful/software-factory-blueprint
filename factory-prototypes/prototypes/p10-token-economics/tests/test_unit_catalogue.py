@@ -12,7 +12,7 @@ from p10 import catalogue, corpus
 
 pytestmark = pytest.mark.unit
 
-P18_VERIFIER = "prototypes/p18-confirmation-flow/src/p18/verifier.py"
+GAP_ACCEPTED = "[0-9][0-9][0-9][0-9]-p10-plain-key-approval-gap-accepted.md"
 SEED = "a" * 64
 OTHER_SEED = "b" * 64
 GOOD_ID = "ok-id"
@@ -104,16 +104,13 @@ def test_subsets_nest():
     assert len(set(subsets[corpus.PURPOSE_PILOT]) & set(subsets[corpus.PURPOSE_RAW])) == 4
 
 
-def test_the_approval_moves_to_a_presence_signature_once_p18_is_here():
-    """Known gap, kept from being forgotten (record `p10-approval-shows-consistency-not-presence`): the approval is
-    signed with a plain key any process can use. When P18's verifier is in the checkout, this fails until the
-    approval is a P18 confirmation with a presence signature, or a record accepts the gap."""
-    verifier = ROOT / P18_VERIFIER
-    if not verifier.exists():
-        assert catalogue.APPROVAL_KEY_KIND == catalogue.KEY_PLAIN_OPERATOR
-        return
-    assert catalogue.APPROVAL_KEY_KIND == catalogue.KEY_PRESENCE, (
-        "P18's verifier is present: the source-list approval must become a P18 confirmation request")
+def test_the_plain_approval_key_rests_on_the_record_that_accepts_it():
+    """The approval is signed with a plain key any process can use (record `p10-approval-shows-consistency-not-presence`).
+    A record accepts that for P10 only. Without the record, or with another kind of key, this fails."""
+    accepted = list((ROOT / "docs" / "decisions").glob(GAP_ACCEPTED))
+    assert len(accepted) == 1, "no record accepts the plain key: the approval must become a P18 confirmation request"
+    assert catalogue.APPROVAL_KEY_KIND == catalogue.KEY_PLAIN_OPERATOR, (
+        f"{accepted[0].name} accepts the plain key only: a change of key needs a record that replaces it")
 
 
 def test_ssh_keygen_is_there():

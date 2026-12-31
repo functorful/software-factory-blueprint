@@ -1,0 +1,51 @@
+{
+  "schema": "factory.p2-spec/1",
+  "id": "title-parts",
+  "risk": "low",
+  "title": "Titles in parts",
+  "kind": "fix",
+  "size": "small",
+  "repository": "fixture-notes",
+  "why": "Some notes give their title as a list, with the name of a series first. Such a title is shown with a comma in it, and an empty one is shown as `null`.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`title` in `src/front.ts` reads a `title` field that is a list as one title: its parts in order, with a colon and a space between them.",
+      "examples": [
+        {
+          "given": "Front matter with `title: [Notes, Part one]`",
+          "then": "`Notes: Part one`. Today it is `Notes,Part one`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "A part without a value is left out. A title without any value is an empty text.",
+      "examples": [
+        {
+          "given": "Front matter with `title:` and nothing after it",
+          "then": "An empty text. Today it is `null`"
+        },
+        {
+          "given": "Front matter with `title: [Notes, null]`",
+          "then": "`Notes`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Lists inside a list.",
+    "No entry in the change log.",
+    "No new dependency."
+  ],
+  "ceiling_usd": 5,
+  "after": [],
+  "paths": {
+    "tests": [
+      "tests/title-parts.test.ts"
+    ],
+    "source": [
+      "src/front.ts"
+    ]
+  }
+}

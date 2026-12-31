@@ -1,0 +1,43 @@
+diff --git a/tests/test_fence_title.py b/tests/test_fence_title.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..af469138d364b25292ca66bb9c88af6ea15ca90c
+--- /dev/null
++++ b/tests/test_fence_title.py
+@@ -0,0 +1,37 @@
++"""Fenced code blocks with a title."""
++
++import unittest
++
++import markdown
++
++
++def convert(text: str, *more: str) -> str:
++    return markdown.markdown(text, extensions=["fenced_code", *more])
++
++
++class TestFenceTitle(unittest.TestCase):
++    def test_a_title_stands_before_the_block(self) -> None:
++        self.assertEqual(
++            convert('```{ .python title="app.py" }\nx = 1\n```'),
++            '<div class="code-title">app.py</div>\n'
++            '<pre><code class="language-python">x = 1\n</code></pre>',
++        )
++
++    def test_a_title_without_a_language(self) -> None:
++        self.assertEqual(
++            convert('```{ title="notes" }\nx = 1\n```'),
++            '<div class="code-title">notes</div>\n<pre><code>x = 1\n</code></pre>',
++        )
++
++    def test_a_title_is_no_attribute(self) -> None:
++        self.assertEqual(
++            convert('```{ .python title="app.py" lines="9" }\nx = 1\n```', "attr_list"),
++            '<div class="code-title">app.py</div>\n'
++            '<pre><code class="language-python" lines="9">x = 1\n</code></pre>',
++        )
++
++    def test_a_title_is_text(self) -> None:
++        self.assertEqual(
++            convert('```{ title="a < b & c" }\nx = 1\n```'),
++            '<div class="code-title">a &lt; b &amp; c</div>\n<pre><code>x = 1\n</code></pre>',
++        )
