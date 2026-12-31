@@ -25,6 +25,7 @@ from p24 import HOME, ROOT, STATE, plan
 CELL = HOME / "cell"
 CONTAINERFILE = CELL / "Containerfile"
 CHECK = HOME / "src" / "p24check"  # the check itself: runs in the cell, standard library only
+LINES = HOME / "src" / "p24lines"  # the unexplained lines (0268): the same
 CONTEXT = STATE / "java-context"
 CLONE_ENV = "FACTORY_P24_PRODUCT_CLONE"
 IMAGE_NAME = "factory-p24-java"
@@ -135,7 +136,8 @@ def run(runtime: SandboxRuntime, image: str, job: dict, trees: dict[str, dict[st
         for tree, files in trees.items():
             write_tree(scratch / "in" / tree, files)
         code = scratch / "code"
-        shutil.copytree(CHECK, code / "p24check", ignore=shutil.ignore_patterns("__pycache__"))
+        for package in (CHECK, LINES):
+            shutil.copytree(package, code / package.name, ignore=shutil.ignore_patterns("__pycache__"))
         for path in CELL.iterdir():
             if path.suffix in (".py", ".java"):
                 shutil.copyfile(path, code / path.name)

@@ -14,6 +14,7 @@ The model never sees a hostile case, a record or a result (0271).
 """
 
 import json
+import os
 import re
 import sys
 import time
@@ -25,6 +26,9 @@ MODEL = "coder"
 STATE = Path(__file__).resolve().parents[3] / ".factory" / "p24" / "local-model"
 TIMEOUT_S = 3600
 MAX_TOKENS = 24000
+# At the server's default effort the model spent all 24,000 tokens thinking and gave no answer (assignments A01 and A02,
+# first round). Every round records the effort it ran at.
+EFFORT = os.environ.get("P24_LOCAL_EFFORT", "low")
 BLOCK = re.compile(r"^=== FILE: (?P<path>[^\n=]+?) ===\n(?P<body>.*?)\n=== END ===$", re.S | re.M)
 FORMAT = """Answer with every file you create or change, complete, each in a block of exactly this form and nothing else around it:
 
@@ -63,7 +67,7 @@ def main(argv: list[str]) -> int:
     folder.mkdir(parents=True, exist_ok=True)
     prompt = Path(prompt_file).read_text()
     (folder / f"round-{number}.prompt.md").write_text(prompt)
-    body = json.dumps({"model": MODEL, "messages": messages(folder, earlier, prompt), "max_tokens": MAX_TOKENS}).encode()
+    body = json.dumps({"model": MODEL, "messages": messages(folder, earlier, prompt), "max_tokens": MAX_TOKENS, "reasoning_effort": EFFORT}).encode()
     started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     began = time.monotonic()
     request = urllib.request.Request(URL, data=body, headers={"Content-Type": "application/json"})
@@ -80,7 +84,7 @@ def main(argv: list[str]) -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content)
     usage = reply.get("usage", {})
-    line = {"id": name, "round": int(number), "started_at": started, "seconds": seconds, "prompt_tokens": usage.get("prompt_tokens"),
+    line = {"id": name, "round": int(number), "effort": EFFORT, "started_at": started, "seconds": seconds, "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"), "finish": choice.get("finish_reason"), "files": sorted(files),
             "lines_delivered": sum(content.count("\n") for content in files.values())}
     with (folder / "rounds.jsonl").open("a") as log:

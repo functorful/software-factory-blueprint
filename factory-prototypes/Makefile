@@ -660,3 +660,30 @@ p22-judge: setup  ## OPERATOR STEP
 
 p22-report: setup
 	$(P22_PY) -m p22.report $(if $(RECORD),--record)
+
+# -- P24: capability check (records 0260 to 0272) ------------------------------------------------------------------------------
+P24 := prototypes/p24-capability-check
+P24_PATH := $(P17_PATH):$(P24)/src
+P24_PY := PYTHONPATH=$(P24_PATH) $(PY) python
+.PHONY: p24-help p24-unit p24-import p24-cell p24-cases
+
+p24-help:
+	@echo "make p24-unit    - P24's unit suite; fails when a patch or anything of .factory/ is staged"
+	@echo "make p24-cell    - free check 2: the product's unit tests in the Java cell, without a network (builds the image once)"
+	@echo "make p24-import P17=<P17's .factory/p17> P2=<P2's .factory/p2> - copy what P24 uses (reads there, writes nothing there)"
+	@echo "make p24-cases   - the cases from the private edits, their admission in the cell, and the committed list of hashes"
+
+p24-unit: setup
+	$(PYTEST) -m unit $(P24)
+
+p24-cell: setup
+	$(P24_PY) -m p24.javacell tests
+
+p24-import: setup
+	$(if $(P17),$(P24_PY) -m p24.bring p17 $(P17))
+	$(if $(P2),$(P24_PY) -m p24.bring p2 $(P2))
+
+p24-cases: setup
+	$(P24_PY) -m p24.cases build
+	$(P24_PY) -m p24.cases admit
+	$(P24_PY) -m p24.cases publish

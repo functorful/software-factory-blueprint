@@ -64,14 +64,17 @@ def laid_over(name, tree):
 
 def test_results(folder):
     """Gradle's own result files: counts, and every test that did not pass by `class::name`."""
-    found = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0, "not_passed": []}
+    found = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0, "not_passed": [], "details": []}
     for path in sorted(glob.glob(os.path.join(folder, "*", "build", "test-results", "test", "*.xml"))):
         suite = ET.parse(path).getroot()
         for key in ("tests", "failures", "errors", "skipped"):
             found[key] += int(suite.get(key, 0))
         for case in suite.iter("testcase"):
-            if case.find("failure") is not None or case.find("error") is not None:
+            bad = case.find("failure") if case.find("failure") is not None else case.find("error")
+            if bad is not None:
                 found["not_passed"].append(f"{case.get('classname')}::{case.get('name')}")
+                # What the test said: without it a failure names a test and gives its author nothing to act on.
+                found["details"].append(f"{case.get('name')}: {(bad.get('message') or bad.text or '')[:700]}")
     return found
 
 
@@ -101,7 +104,7 @@ def do_facts(job):
 
 
 def do_lines(job):
-    from p24check import statements
+    from p24lines import statements
     return statements.unexplained(laid_over("after", "after"), job["changed"], run_tests, gradle)
 
 

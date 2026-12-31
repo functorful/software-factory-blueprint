@@ -52,7 +52,8 @@ def main(argv: list[str]) -> int:
         print(json.dumps({"files": sorted(files), "error": job.error, "wall_s": job.wall_s,
                           **{key: result.get(key) for key in ("passed", "compiled", "tests", "failures", "errors", "not_passed")}}, indent=1))
         if not result.get("passed"):
-            print(result.get("said", "")[-5000:])
+            print("\n".join(result.get("details", [])[:8]))
+            print(result.get("said", "")[-2500:])
             return 1
         if result["tests"] <= BASE_TESTS:
             print(f"no new test ran: {result['tests']} tests")
