@@ -665,7 +665,7 @@ p22-report: setup
 P24 := prototypes/p24-capability-check
 P24_PATH := $(P17_PATH):$(P24)/src
 P24_PY := PYTHONPATH=$(P24_PATH) $(PY) python
-.PHONY: p24-help p24-unit p24-import p24-cell p24-cases p24-practice p24-histories p24-score p24-toolchain p24-approve p24-pilot p24-run p24-judge
+.PHONY: p24-help p24-unit p24-import p24-cell p24-cases p24-practice p24-histories p24-score p24-toolchain p24-approve p24-pilot p24-run p24-judge p24 p24-report
 
 p24-help:
 	@echo "make p24-unit    - P24's unit suite; fails when a patch or anything of .factory/ is staged"
@@ -721,3 +721,8 @@ p24-run: setup  ## OPERATOR STEP, paid: cap $$15 over all of P24
 
 p24-judge: setup  ## OPERATOR STEP
 	$(P24_PY) -m p24.builder judge
+
+p24: p24-unit p24-cell
+
+p24-report: setup
+	$(if $(RECORD),FACTORY_RECORD=1) $(P24_PY) -m p24.report
