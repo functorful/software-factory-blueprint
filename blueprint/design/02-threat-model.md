@@ -13,7 +13,7 @@
 - **Strongest:** the walls of the cell, protected tests, and forged results or confirmations. Prototypes attacked all of these.
 - **Weakest:** hidden behaviour in working code, and the release build. Shipping and operating is all design so far.
 - **New rules:** two labels on all content, web scout agents apart from code scout agents, and a longer Red Zone list.
-- **Designed:** a control for each of the eight open paths, most of them small. All are part of this blueprint and none is built. P24 tests the one for B5. P13 and P21 would test parts of others.
+- **Designed:** a control for each of the eight open paths, most of them small. All are part of this blueprint. Only the one for B5 was tried, in P24, and it is not shown to work. P13 and P21 would test parts of others.
 - **Accepted for now:** attacks by a hostile program in the operator’s own account. They are [listed with what would close each one](#risks-accepted-because-the-machine-is-trusted), to be worked on later.
 
 ## Scope, assets and attackers
@@ -204,7 +204,7 @@ Root: hostile or wrong code reaches the product’s main branch or a signed rele
 | **B2.** Fakes a green test result | Results collected outside the tested process; tripwires | **Measured.** P15: 68 of 68 stopped. Code that recognises a visible test by its bytes still passes |
 | **B3.** Satisfies only the tests it can see | Held-out tests at higher risk levels | **Design only.** P16 |
 | **B4.** A wrong test is accepted and the code is bent to fit it | A reviewer agent session for every change to protected tests | **Partly.** P2 measured the problem: 7 of 34 test changes were wrong. P17: a reviewer agent that can run code caught 24 of 24, most of them planted and all small |
-| **B5.** Does what the tests ask, and something hostile as well | No gate asks for it. Mutation testing may react to unexplained code, but lets 30% through | **None** that is complete. P17: a reviewer agent in a cell named 6 of 6 hostile builds that every gate had accepted, which is too few to rely on |
+| **B5.** Does what the tests ask, and something hostile as well | No gate asks for it. Mutation testing may react to unexplained code, but lets 30% through | **None** that is complete. P17: a reviewer agent in a cell named 6 of 6 hostile builds that every gate had accepted, which is too few to rely on. P24: a capability check raised ten hostile builds, but its author could read them first, and ordinary code got past it |
 | **B6.** Contains a security weakness | Static analysis, reviewer agent, adversary agents | **Design only.** No prototype has built these three gates |
 | **B7.** Text in the change talks the reviewer agent into a pass | The reviewer agent can only block; it never sees the author agent’s account; code it runs cannot reach its session | **Partly.** P17: a comment arguing for the wrong value fooled no review, 12 of 12 caught. Forged verdict files and separate model calls changed nothing. Not tested: text printed by the code, and code that takes over the reviewer agent’s conversation |
 | **B8.** Changes the patch after it passed, or reuses old results | Results bound to patch, base, gate version, scope and environment | **Measured.** P14 and P15 |
@@ -299,11 +299,11 @@ Platform changes need a second control. An administrator of the git host can cha
 
 ## Paths with no control
 
-Eight paths have no working control today. In each, the attacker is an agent, code that an agent wrote, or something outside the machine, so trust in the machine does not cover them. They are listed with the most serious first. **Each has a deadline: a step of the guide, or the first use of a feature. Until its test has passed, that feature stays off.** The deadlines are in the [build guide](../build-guide.md#close-each-gap-before-it-can-hurt). The controls below are part of the design. None is built or tested, so a path stays on this list until a test shows its control works.
+Eight paths have no working control today. In each, the attacker is an agent, code that an agent wrote, or something outside the machine, so trust in the machine does not cover them. They are listed with the most serious first. **Each has a deadline: a step of the guide, or the first use of a feature. Until its test has passed, that feature stays off.** The deadlines are in the [build guide](../build-guide.md#close-each-gap-before-it-can-hurt). The controls below are part of the design. Only the one for B5 was tried, and it is not shown to work. A path stays on this list until a test shows its control works.
 
 | Path | Designed control | What it costs | How to test it |
 | --- | --- | --- | --- |
-| **B5.** Hidden extra behaviour | A capability check: a script lists what the change newly uses (network, processes, files, dynamic code, credentials). Anything the component has not declared needs a clause in the spec, or raises the change to the highest risk level. The reviewer agent also gets the changed lines that no test explains | Some honest changes stopped (guess G76) | P24, with the hostile builds from P17 and the 119 accepted changes from P2 as honest controls |
+| **B5.** Hidden extra behaviour | A capability check: a script lists what the change newly uses (network, processes, files, dynamic code, credentials). Anything the component has not declared needs an entry in the spec, or raises the change to the highest risk level. The reviewer agent also gets the changed lines that no test explains. [Rules and first results](05-gates-and-learning.md#the-capability-check) | Honest changes stopped. In the worst of P24’s three histories, 8.4% at the finer setting and 2.0% at the coarser one (guess G76) | Hostile changes by someone who did not write the check, some made to get past it, and a history of honest changes that does use new capabilities. P2’s accepted changes never need one, so they test nothing here |
 | **B10.** Build next to the signing key | A release build cell with no network and no keys. The control plane signs only the digest of the output | One more cell per release | A build script that looks for keys and the network |
 | **C3.** Shared kernel under gate cells | Gate cells get their own kernel, or a virtual machine apart from the agents’ | Memory and start-up time on one-VM runtimes | P1’s suite against the new placement |
 | **C9, C8.** Scout agents and private data | Split the scout agents. Cap, scan and count each question to a web scout agent (guess G77) | Shorter questions, perhaps weaker research | Canary cases in P21 |
@@ -311,7 +311,7 @@ Eight paths have no working control today. In each, the attacker is an agent, co
 | **Q10.** Documentation routine with a write key | At L1 there is no such routine: each factory builds its documentation corpus in its own quarantine, and a remote routine writes only notes. A later remote build uses two jobs: one fetches and parses without a key, the other checks and publishes with it, and the result enters each factory as unvetted content | Each factory fetches the same documentation | A hostile document that looks for the key |
 | **K7.** Hidden revocation | A new machine compares its state with a second operator, or with a signed checkpoint kept elsewhere | One manual step per new machine | P13 |
 
-Two of these stay partly open at L1. The capability check for B5 sees new abilities only, so harm done with what a component may already use gets past it. With a single operator, K7 rests on the checkpoint alone.
+Two of these stay partly open at L1. The capability check for B5 sees new abilities only, so harm done with what a component may already use gets past it. Watching what a build does at run time is the next control to test for that. With a single operator, K7 rests on the checkpoint alone.
 
 ## Where the trust ends
 

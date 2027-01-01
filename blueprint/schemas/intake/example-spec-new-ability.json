@@ -1,0 +1,99 @@
+{
+ "schema": "spec/1",
+ "id": "list-to-file",
+ "title": "Write the list of posts to a file",
+ "product": "blog",
+ "kind": "feature",
+ "goal": {
+  "problem": "People copy the list of posts out of the terminal by hand.",
+  "outcome": "The list command can write its output to a file.",
+  "for": "Editors who keep an index of posts"
+ },
+ "components": {
+  "touches": [
+   "cli"
+  ],
+  "new": []
+ },
+ "capabilities": [
+  {
+   "capability": "files",
+   "component": "cli",
+   "file": "src/blog/cli/list_command.py",
+   "clause": "CLI-7"
+  }
+ ],
+ "non_goals": [
+  "Other output formats"
+ ],
+ "clauses": [
+  {
+   "id": "CLI-7",
+   "op": "add",
+   "text": "WHEN a file name is given with --output, the list command SHALL write the list to that file instead of the terminal.",
+   "examples": [
+    {
+     "id": "a",
+     "case": "normal",
+     "given": "one post titled 'Hello'",
+     "when": "list --output posts.txt",
+     "then": "posts.txt holds the line 'Hello' and the terminal shows nothing",
+     "origin": {
+      "how": "said",
+      "ref": "turn-1",
+      "quote": "let me save the list to a file"
+     }
+    },
+    {
+     "id": "b",
+     "case": "failure",
+     "given": "posts.txt exists already",
+     "when": "list --output posts.txt",
+     "then": "exit code 2, and posts.txt is unchanged",
+     "origin": {
+      "how": "answered",
+      "ref": "turn-2"
+     }
+    }
+   ],
+   "not_applicable": [
+    {
+     "case": "boundary",
+     "reason": "An empty list writes an empty file, as the terminal shows nothing today."
+    },
+    {
+     "case": "invalid",
+     "reason": "The operating system refuses a bad name, and the command already reports such errors."
+    },
+    {
+     "case": "abuse",
+     "reason": "The person who runs the command can already write these files."
+    }
+   ],
+   "verify": "example",
+   "origin": {
+    "how": "said",
+    "ref": "turn-1",
+    "quote": "let me save the list to a file"
+   }
+  }
+ ],
+ "contracts": [],
+ "decisions": [
+  {
+   "turn": "turn-2",
+   "question": "If the file exists already, should the command replace it or stop?",
+   "answer": "Stop, never overwrite.",
+   "how": "answered"
+  }
+ ],
+ "open_questions": [],
+ "sources": [],
+ "risk": {
+  "irreversible": false
+ },
+ "size": "XS",
+ "budget_cents": 600,
+ "priority": "normal",
+ "version": 1
+}

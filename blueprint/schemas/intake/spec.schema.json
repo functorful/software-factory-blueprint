@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "title": "Factory change spec, draft 2",
+ "title": "Factory change spec, draft 3",
  "description": "Whole numbers only, money in US cents. The hash is over the canonical JSON encoding.",
  "type": "object",
  "additionalProperties": false,
@@ -125,6 +125,55 @@
     "touches",
     "new"
    ]
+  },
+  "capabilities": {
+   "type": "array",
+   "maxItems": 20,
+   "uniqueItems": true,
+   "description": "What the work may newly use. Left out or empty: nothing new. The capability check raises every new use that no entry covers. A script checks that the component is in this spec, that the clause is in it and not being removed, and that the file lies in the component",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "capability": {
+      "enum": [
+       "network",
+       "process",
+       "files",
+       "dynamic-code",
+       "credentials"
+      ]
+     },
+     "component": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60,
+      "description": "A component this spec touches or adds. The entry opens all of it, unless file is given"
+     },
+     "file": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Narrows the entry to one file of the component"
+     },
+     "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Narrows the entry to one host, program, variable or path, as the code names it. A use of anything else, or of one worked out at run time, is raised. Without it the signing page says that the entry is open"
+     },
+     "clause": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$",
+      "description": "The clause that needs it"
+     }
+    },
+    "required": [
+     "capability",
+     "component",
+     "clause"
+    ]
+   }
   },
   "non_goals": {
    "type": "array",
@@ -1003,6 +1052,9 @@
    "then": {
     "properties": {
      "clauses": {
+      "maxItems": 0
+     },
+     "capabilities": {
       "maxItems": 0
      }
     }

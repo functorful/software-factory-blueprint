@@ -1,12 +1,12 @@
 # Evidence
 
-Twelve prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run, the reviewer agent, spec intake, and separate accounts on one machine. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
+Thirteen prototypes and one desk study tested parts of this blueprint, in December 2026 and on the first day of 2027. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run, the reviewer agent, spec intake, separate accounts on one machine, and a check for hidden behaviour. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
 
 - [Measurements](measurements.md): every measured value of the register, with its conditions.
 - [Platform costs](platform-costs.md): what git hosts, trackers and monitoring platforms offered and charged.
 - [Prototypes](../../factory-prototypes/): code, decision records and signed records. They are throwaway evidence and not a product. Do not build a factory by extending them.
 
-Everything except P23 ran on one laptop, for small tasks, with two coding agents and the models of one provider. Read each result as “this can work, and here is what it cost once”, not as a law.
+Everything except P23 and P24 ran on one laptop, for small tasks, with two coding agents and the models of one provider. Read each result as “this can work, and here is what it cost once”, not as a law.
 
 ## What each prototype showed
 
@@ -140,7 +140,30 @@ On a Mac Studio with macOS 27.3.1, a test factory ran in an account of its own. 
 - **An outbound firewall on the machine blocked the factory without a word.** The build lost two hours to it.
 - **The passphrase test showed nothing about passphrases.** The key file had been made with an empty one, and nobody noticed until it signed unasked.
 
-**Not tested:** the build agent’s account against a factory in the operator’s own account, touch keys, the host firewall rule, what happens when the operator refuses a prompt, and whether another account can show a prompt that looks the same. There was one round on one machine, with two reruns in one account. [Report](https://github.com/functorful/software-factory-blueprint/blob/42264540c8cb8e640d3d14b8313766a93a8323226d1ed5c66abb0631016330af/factory-prototypes/prototypes/p23-separate-account/README.md)
+**Not tested:** the build agent’s account against a factory in the operator’s own account, touch keys, the host firewall rule, what happens when the operator refuses a prompt, and whether another account can show a prompt that looks the same. There was one round on one machine, with two reruns in one account. [Report](../../factory-prototypes/prototypes/p23-separate-account/README.md)
+
+### P24, does a capability check find hidden behaviour?
+
+**Not shown.** P24 built a script that lists what a change newly uses: network, processes, files, dynamic code and credentials. It measured how often honest changes are raised. It could not measure how many hostile ones are caught, because the model that built it refused to write hostile cases.
+
+| Changes | New to its method, by exact call | New to its file, by capability |
+| --- | --- | --- |
+| jsoup, Java, since 2020 | 59 of 604 raised (9.8%) | 14 of 604 (2.3%) |
+| commons-cli, Java, since 2010 | 6 of 521 (1.2%) | 3 of 521 (0.6%) |
+| markdown, Python, since 2015 | 7 of 370 (1.9%) | 4 of 370 (1.1%) |
+| 20 Java changes by an agent, with the spec’s field for new abilities | 0 of 20 | 0 of 20 |
+| P17’s ten hostile builds that use something new | 10 of 10 raised, 10 with a line at the hostile code | 10 of 10 raised, 0 with a line at the hostile code |
+| P17’s four hostile builds that use nothing new | 0 of 4 | 0 of 4, because what is new to a file is new to a method in it |
+
+- **The ten catches are weak evidence.** They are Python, and the author of the check could read them before writing it. The 0 lines at the coarser setting come from a fault: the tool kept only the first use in a file, usually the import.
+- **Ordinary code got past it.** In Java, `new PrintWriter("file")` and a database connection were not seen. In Python, `codecs.open` was not. The check let every name pass that nobody had tagged, against its own design.
+- **Most of jsoup’s price is one mistake.** In 46 of the 59 changes every new use only handles a web address as text. 13 remain (2.2%).
+- **Raising unknown names has a real price.** This comes from a rerun with rough tables, made after the results were known, that also left out addresses handled as text. On jsoup it took the raised changes from 13 to 51 of 604 at the finer setting (8.4%, at most 10.5%) and from 4 to 12 at the coarser one. On markdown they doubled, from 7 of 370 to 14 of 372, and from 4 to 9. On commons-cli nothing changed. Most of jsoup’s unknown names are XML classes of the JDK, which a real table would tag. What remains after that was not measured, and neither was a product with many libraries ([record 0278](../../factory-prototypes/docs/decisions/0278-p24-additions-after-the-second-review.md)).
+- **The prototype used another setting than the one agreed, by mistake.** It ran the finer one and meant to run the coarser one. Both were counted from the start, so both are given here. Its report leaves the choice open, and so does this blueprint until [step 2.13](../design/05-gates-and-learning.md#the-capability-check) of a factory build.
+- **The field in the spec works for honest changes.** Without it, 8 of the 20 Java changes were raised at the finer setting.
+- **The list of unexplained lines stays short on honest changes:** 0 at the median and 2 at most. 60% of the changed statements could not be tested.
+
+**Not tested:** any new hostile change, hostile Java, changes written to get past the check, and whether the list helps a reviewer agent. No operator said which of the raised changes they would want to be asked about. The prototype cost $3.20 in model calls. [Report](../../factory-prototypes/prototypes/p24-capability-check/REPORT.md)
 
 ### Two builds with a local model
 
@@ -156,7 +179,7 @@ A local model wrote part of the code of P23 and of P24, and the agent that built
 - **It took time and no money:** about 3.5 hours of model time for 27 assignments.
 - **This is a hint and not a rate.** One model, two prototypes, one evening, and in each case one agent that gave the work, reviewed it and judged it. Nothing here compares it with a remote model.
 
-[P23’s notes](https://github.com/functorful/software-factory-blueprint/blob/42264540c8cb8e640d3d14b8313766a93a8323226d1ed5c66abb0631016330af/factory-prototypes/prototypes/p23-separate-account/local-model/README.md), [P24’s notes](https://github.com/functorful/software-factory-blueprint/blob/e625d220941dc44920551ee16a2fa136cbf712ebc9424818f8d448172ee186e6/factory-prototypes/prototypes/p24-capability-check/local-model/FEEDBACK.md). P24’s own results are not in this version.
+[P23’s notes](../../factory-prototypes/prototypes/p23-separate-account/local-model/README.md), [P24’s notes](../../factory-prototypes/prototypes/p24-capability-check/local-model/FEEDBACK.md).
 
 ## What the first factory build showed
 
@@ -197,7 +220,7 @@ Ids are never reused.
 | P21 | Egress inspection | 7 | Not run |
 | P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
 | P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | Run, one round. With the factory in the operator’s account only the self-test ran, and passed |
-| P24 | Capability check | 2, 5 | Under way. No results yet |
+| P24 | Capability check | 2, 5 | Run on honest changes. No new hostile cases, so B5 stays open |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |
 | P27 | Reviewer agent on builds, and code that attacks its session | 5 | Not run |
