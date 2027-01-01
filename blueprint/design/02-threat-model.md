@@ -349,9 +349,9 @@ What limits the damage without defending the machine: each machine has its own m
 - **Containment is then the only barrier.** With the factory in the operator’s own account and a key without a touch, an agent that breaks out can become the operator: it can take the keys, approve a change to the gates and clear the pause.
 - **What is known:** 22 kinds of attempt by a hostile script and two real agents did not get out (C1). Breaking the kernel of a cell was not tried (C2), and a shared kernel is an open path (C3).
 - **What makes it smaller:** a runtime with one kernel per cell, a touch key, and an account of its own for the factory. The first is the least work. **With the factory in the operator’s account and a key without a touch, use a runtime with one kernel per cell.**
-- **What is required anyway:** the escape suite passes in steps 2.2 and 2.4 before any real key exists, and again after each change of the runtime.
+- **What is required anyway:** the escape suite passes in steps 2.2 and 2.4, before Part 3 makes the factory’s own keys, and again after each change of the runtime.
 
-**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started. In the operator’s own account the self-test passed, without the host firewall rule.
+**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started. In the operator’s own account the self-test passed, without the host firewall rule and on code with uncommitted changes.
 
 ## What rests on guesses
 

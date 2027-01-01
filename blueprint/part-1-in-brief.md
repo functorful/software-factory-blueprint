@@ -52,7 +52,7 @@ More: [the records and SR1 to SR8](design/03-setup-and-agent-contract.md#git-rep
 
 It must offer six things: a network per run with no way out, a stop from outside, an address per cell, images that build to the same digest twice, a stated limit on cells, and a clear error when a cell fails to start.
 
-- Prefer one kernel per cell. It starts in about 0.9 s and takes 340 to 560 MiB, against 0.3 s and 50 MiB with a shared kernel.
+- Prefer one kernel per cell. **It is required if the factory will live in your own account and you sign without a touch key.** An agent that breaks out could then take your keys. One kernel per cell starts in about 0.9 s and takes 340 to 560 MiB, against 0.3 s and 50 MiB with a shared kernel.
 - Some of the six cannot be shown on paper. Mark them “to try”; step 2.2 tries them.
 - You will install a firewall rule with administrator rights, and again after each restart.
 
