@@ -55,13 +55,13 @@ Five rules keep it honest and harmless:
 
 - **No code asks whether it is a test.** Only the configuration differs: addresses, folders, keys and the clock. A gate that could tell would be a gate that can behave differently.
 - **All edges or none.** The instance refuses to start if any state or code repository is a real one. A paid eval swaps in the real model and the real agent, and nothing else.
-- **Test keys are never real keys.** They are not in the real operator list, and the instance cannot reach the operator’s presence key.
+- **Test keys are never real keys.** They are not in the real operator list, and the instance cannot reach the operator’s real key.
 - **It takes the factory’s own ports.** The host firewall lets cells reach only those, so a test and normal work exclude each other. The scheduler starts a test only at a safe checkpoint and dispatches nothing until it ends.
 - **It leaves one thing behind:** a signed run manifest with the results.
 
 This is the same thing as the evaluation mode in the evaluation procedure. Evaluating a new tool on a branch of the operator’s checkout means starting a test instance from that branch.
 
-Stand-ins leave three things unproven: how the real git host enforces its rules, what a real presence prompt looks like, and what happens when the machine sleeps. The host check and the operator drill below cover the first two. Sleep was not observed in P20’s operator session, so it stays open.
+Stand-ins leave three things unproven: how the real git host enforces its rules, what a real signing prompt looks like, and what happens when the machine sleeps. The host check and the operator drill below cover the first two. Sleep was not observed in P20’s operator session, so it stays open.
 
 ## What runs, when, and what it costs
 
@@ -235,6 +235,8 @@ Two repositories do this better than one:
 | Two outside packages, one of them slow to update | The package path and its waiting period |
 | Old lint findings, one very large file, one generated test | Taking on an existing codebase |
 | One command that starts it on an operator’s machine | Canary, rollback and the operations kit |
+
+**A new factory starts with less.** The first tests of the build guide (step 2.12) need only this: one language, the one of your first product; a few hundred lines with tests; one outside package; one component at R0 and one at R1; and one command that starts it. Write it from this description and not from the prototypes. The rest of the table is added when a mechanism needs it: the login path before the first R3 work, stored data and the start command before the operations kit.
 
 It stays small, at about 3,000 lines (guess G83), because every gate run pays for its test suite. Each golden task names a snapshot by its hash. Every run starts from a fresh clone, so no test ever changes it for the next one.
 

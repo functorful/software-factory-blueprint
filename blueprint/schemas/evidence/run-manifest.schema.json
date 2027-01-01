@@ -1,0 +1,310 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Run manifest, draft 1",
+ "description": "What ran, and under which conditions. A script checks that the commit exists with that tree, that it was clean at the start and before signing, that the run ended after it started, and that the signature is good.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "run-manifest/1"
+  },
+  "run": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+  },
+  "kind": {
+   "enum": [
+    "run",
+    "evaluation",
+    "test"
+   ]
+  },
+  "started": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "ended": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "setup": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "commit": {
+     "type": "string",
+     "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "tree": {
+     "type": "string",
+     "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "clean": {
+     "const": true,
+     "description": "A run from uncommitted code gets no manifest"
+    }
+   },
+   "required": [
+    "commit",
+    "tree",
+    "clean"
+   ]
+  },
+  "candidate": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "version": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      }
+     },
+     "required": [
+      "name",
+      "version"
+     ]
+    },
+    {
+     "$ref": "#/$defs/not_applicable"
+    }
+   ]
+  },
+  "sandbox": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "runtime": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "version": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "image_digest": {
+       "type": "string",
+       "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "isolation_level": {
+       "enum": [
+        "kernel-per-cell",
+        "shared-kernel"
+       ]
+      },
+      "network_policy": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     },
+     "required": [
+      "runtime",
+      "version",
+      "image_digest",
+      "isolation_level",
+      "network_policy"
+     ]
+    },
+    {
+     "$ref": "#/$defs/not_applicable"
+    }
+   ]
+  },
+  "models": {
+   "anyOf": [
+    {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "role_class": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+       },
+       "tier": {
+        "enum": [
+         "T1",
+         "T2",
+         "T3"
+        ]
+       },
+       "model": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       },
+       "served": {
+        "enum": [
+         "remote",
+         "local"
+        ]
+       },
+       "model_digest": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$",
+        "description": "For a local model: hash over its files, prompt template, context size, settings and server version"
+       },
+       "effort": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "role_class",
+       "tier",
+       "model",
+       "served"
+      ],
+      "if": {
+       "properties": {
+        "served": {
+         "const": "local"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "model_digest"
+       ]
+      }
+     }
+    },
+    {
+     "$ref": "#/$defs/not_applicable"
+    }
+   ]
+  },
+  "harness_version": {
+   "anyOf": [
+    {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    },
+    {
+     "$ref": "#/$defs/not_applicable"
+    }
+   ]
+  },
+  "machine_class": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 200
+  },
+  "machine": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+  },
+  "operator": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+  },
+  "results": {
+   "anyOf": [
+    {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    {
+     "$ref": "#/$defs/not_applicable"
+    }
+   ]
+  },
+  "ledger_head": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "ledger": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+    },
+    "seq": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "hash": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   },
+   "required": [
+    "ledger",
+    "seq",
+    "hash"
+   ]
+  },
+  "signature": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9.-]{0,63}$"
+    },
+    "purpose": {
+     "const": "factory-run-manifest"
+    },
+    "value": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 200
+    }
+   },
+   "required": [
+    "key",
+    "purpose",
+    "value"
+   ],
+   "description": "Made with the machine's evidence key over the hash of the file without this field, as 64 hexadecimal characters"
+  }
+ },
+ "required": [
+  "schema",
+  "run",
+  "kind",
+  "started",
+  "ended",
+  "setup",
+  "candidate",
+  "sandbox",
+  "models",
+  "harness_version",
+  "machine_class",
+  "machine",
+  "operator",
+  "results",
+  "ledger_head",
+  "signature"
+ ],
+ "$defs": {
+  "not_applicable": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "not_applicable": {
+     "type": "string",
+     "minLength": 3,
+     "maxLength": 300
+    }
+   },
+   "required": [
+    "not_applicable"
+   ],
+   "description": "Nothing to record, with the reason"
+  }
+ }
+}

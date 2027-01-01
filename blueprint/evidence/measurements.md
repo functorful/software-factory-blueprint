@@ -2,7 +2,7 @@
 
 These are the values of the blueprint’s register that rest on a measurement, a desk lookup or a simulation. The rest are in [what is still a guess](../guesses.md). Ids are shared with that list and are never reused. An id that appears in both files is measured in part.
 
-**Each value holds only under its conditions.** Almost all were taken in December 2026 on one laptop (Apple M2 Max, 32 GB), with one or two coding agents and models of one provider, on small tasks. A factory built with other tools measures again and adds its own values. The raw records are in the [prototype folders](../../factory-prototypes/docs/measurements/).
+**Each value holds only under its conditions.** Almost all were taken in December 2026 on one laptop (Apple M2 Max, 32 GB), those of P23 on a Mac Studio, with one or two coding agents and models of one provider, on small tasks. A factory built with other tools measures again and adds its own values. The raw records are in the [prototype folders](../../factory-prototypes/docs/measurements/).
 
 Product names appear here because a measurement is only true for the products it was made with. They are not recommendations.
 
@@ -82,6 +82,18 @@ All from P22, 29 to 31 December 2026: twelve small ideas with 95 requirements, O
 | G46 | Self-test duration | Whole flow 16.7 min; short flow 75 s | Measured (P20) | Apple M2 Max, Apple container 1.7.1, commit c8374c2 |
 | G47 | Noise of health readings between runs | Timings range 7 to 30% over 10 runs; counts exact. A margin of about 30% is needed on one Mac | Measured (P20) | Same machine, one release |
 | G48 | Verify a pull with the installed verifier | 0.5 to 1.4 s; fetch 0.03 s | Measured (P20), rehearsal | Local stand-in host |
+
+## Separate accounts on one machine
+
+All from P23, 31 December 2026: one round on a Mac Studio with macOS 27.3.1 and Apple container, with a key in 1Password.
+
+| Id | Quantity | Value | How it was measured | Depends on |
+| --- | --- | --- | --- | --- |
+| G79 | The factory’s own account works with the container runtime, the firewall rule, notifications and the operator key | In part. The runtime works. 0 of 3 notifications reached the operator’s session | Measured in part. Whether the notifications appeared in the factory’s session was not recorded. The self-test says nothing yet: its containment part never started, because the firewall rule it asks for was not installed, and one attack row of 23 got through and can no longer be named. In the operator’s own account the self-test passed, without the firewall rule and on code with uncommitted changes. Podman was not tried | Operating system, runtime |
+| G111 | Extra time per confirmation when the factory has its own account | At most 63 s the first time, then at most 9 s and 8 s | Measured in part, three confirmations. These are total times from request to checked signature, reading included, so the extra time is smaller. Only the first contained a switch | Kind of operator key. With a password manager the operator signs in their own account |
+| G113 | The factory keeps working while its account is in the background | Yes for a running factory and its cell | Measured in part. The self-test gave no answer, as for G79 | Operating system |
+| G114 | From an administrator’s account, an agent reaches the keys only with a password or a touch | Yes, with one gap: after one administrator command, another program from the same window needs no password | Measured. A different window was not tried | Settings of the operating system |
+| G115 | Container runtimes in several accounts do not disturb each other | Three accounts ran one at the same time, on separate networks | Measured once. The first image build in a new account timed out once | Runtime |
 
 ## Platforms and test sets
 

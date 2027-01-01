@@ -16,7 +16,7 @@ The starting point is the software factory of *Building the Agentic Software Fac
 6. **Gates are out of reach.** Tests, contracts, scanners and policies that judge a change live where no agent can write them.
 7. **Cost is a first-class signal.** Every unit of work has a budget across tokens, compute and CI time, enforced by the platform, not by the agent. The cheapest sufficient check runs first.
 8. **Capabilities have contracts.** Each capability is defined by an interface plus a conformance test kit, so any tool, platform or vendor that passes can be swapped in.
-9. **Local first.** L1 needs only a git host and model APIs from outside the operators' machines. L2 and L3 move components outward without changing their contracts.
+9. **Local first.** L1 needs only a git host and model APIs from outside the operators' machines, and with local models only the git host. L2 and L3 move components outward without changing their contracts.
 10. **Everything leaves evidence.** An append-only, tamper-evident record ties every change to its intent, context, agent, model, cost and gate results.
 
 **Out of scope:** tool choices, and the stack of the product being built.
@@ -33,7 +33,7 @@ Seven scope decisions shape everything that follows.
 | D4 | Several operators at L1 | Each operator runs the whole factory. The factory setup and state are shared between them through git. The blueprint says which records must be kept apart; each factory chooses repositories or branches to do it. Only the golden tasks always need a private repository of their own, which normal work cannot read |
 | D5 | Intake | At L1, intent specs are files in a git repository. A spec follows a schema and is written from ten fixed questions and an interactive chat between a person and an agent. Issue trackers connect through an intake adapter, so the core stays tool-agnostic |
 | D6 | Reviewer agent independence | The reviewer agent always runs in a separate session. It uses a stronger model when one exists; when the author agent already used the best available model, the reviewer agent uses the same model. |
-| D7 | Operator machine | Trusted. Operators keep their machines clean and secure. Agents running on them are still untrusted and sandboxed. The factory gets its own account on each machine if prototype P23 shows that it works. Until then, no coding agent runs outside a cell in the account that holds factory keys |
+| D7 | Operator and their machine | Trusted. Operators keep their machines clean and secure. Agents and the models behind them are never trusted, wherever they run. No agent runs outside a cell in the account that holds factory keys. The factory may live in the operator’s own account; an account of its own is optional. [What this accepts](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) is listed |
 
 **How operators avoid doing the same work twice (D4).** A factory claims a task by pushing a claim commit to the shared work state. A rejected push means another operator's factory got there first, so the task is skipped. Claims expire, so a crashed factory does not hold work forever. When intake comes through a tracker adapter, the claim can use the tracker's own assignment instead.
 
@@ -94,7 +94,7 @@ A Red Zone is an area where agents may help but only a human can make a change t
 How a confirmation works:
 
 1. An agent's proposal arrives with evidence that Z1 produced deterministically: the exact diff or change set, dry-run output, and the policy rules it touches. The agent's own summary is shown as untrusted, because a summary can mislead the person confirming.
-2. The operator confirms with a key from Z0. The confirmation is bound to the hash of that exact change; any later edit voids it.
+2. The operator confirms with their key from Z0, of a [kind](03-setup-and-agent-contract.md#three-kinds-of-operator-key) that policy allows for this change. The confirmation is bound to the hash of that exact change; any later edit voids it.
 3. Z1 applies the change and records the confirmation in the evidence ledger.
 4. Where more than one operator exists, two of them confirm any weakening and any change to the operator list, the Red Zone list or the gate definitions. Policy can add other Red Zones, and at L3 two confirmations are mandatory for all sensitive ones.
 
@@ -131,7 +131,7 @@ Two capabilities sit outside the per-change flow:
 
 **The life of a change**
 
-1. **Intake.** A person answers ten questions, an agent writes the spec and asks what is still open, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their presence key, and no work starts before that.
+1. **Intake.** A person answers ten questions, an agent writes the spec and asks what is still open, and it lands with the other specs in git. A ticket, incident or agent’s draft can start that chat and never starts work. The intake validator rejects it if it lacks clauses with examples or a budget ceiling, and separate sessions look for ambiguity. An operator then approves the exact spec with their operator key, and no work starts before that.
 2. **Plan.** The planner agent, in its own cell, reads the spec and the relevant repository context, and proposes a task graph. For a large spec or a new product it plans only the next milestone. For small work with a fixed pattern, a script writes the graph instead.
 3. **Schedule.** The scheduler checks the graph against schema, policy and budget, and that every clause is covered. It sets each task’s risk level and prices it from measured history. A plan that fails goes back to the planner agent, at most three times (the book's bound), then it parks.
 4. **Build.** For each ready task, the context assembler builds a pack, the provisioner creates a sandbox, and the adapter starts a worker agent. The worker agent can ask the resource broker for remote content; the request is answered asynchronously with vetted content or a refusal. The worker agent runs cheap local checks (format, lint, type check, affected unit tests) inside its sandbox. If the spec leaves a gap, the task parks, a factory agent asks the operator in a chat, and the signed answer amends the spec. Other work continues.
@@ -241,7 +241,7 @@ The zones and contracts stay the same at every level; only where each part runs 
 | Scheduled routines | Remote, on the git host's workflow service, writing only notes | Same, or a remote scheduler | Remote |
 | Agent cells (Z2) | Local sandboxes with no network route | Local plus remote cells and vendor-hosted agents for burst capacity | Remote cells |
 | Quarantine (Z3) | Local sandbox holding the only general egress | Local or remote | Remote |
-| Model inference | Remote APIs through the model gateway; local models optional | Remote or local | Remote |
+| Model inference | Remote APIs or [local models](08-cost-model.md#local-models), both through the model gateway | Remote or local | Remote |
 | Gate runner | Local, and binding at L1 | Git host pipelines or local | Remote CI |
 | State and evidence | State in git, shared by all operators. A short evidence record per merge in git; the full ledger and transcripts stay on the machine that made them | Git plus a shared store where git is too slow | Remote store |
 | Intake | Spec files in git; tracker adapter optional | Tracker tickets open drafts through the adapter | Same |

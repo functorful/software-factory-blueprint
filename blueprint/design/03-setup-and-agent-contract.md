@@ -20,7 +20,7 @@ flowchart LR
     BC --- CP
     QU --- CP
   end
-  CP -->|model calls,<br/>keys added here| M["Model providers"]
+  CP -->|model calls,<br/>keys added here| M["Model providers<br/><i>remote, or a local server</i>"]
   CP -->|polls, then pushes<br/>signed commits| H["<b>Git host</b><br/>records kept apart, by<br/>repository or by branch:<br/><i>factory setup, eval set,<br/>confirmation state, work state,<br/>specs, products, routine code,<br/>routine notes</i>"]
   QU -->|public addresses only| W["Web and package registries"]
 ```
@@ -40,7 +40,7 @@ Everything that touches agent output or outside content runs in a disposable cel
 | Dependency build cell | The package installer, building a repository’s dependency environment | A checked lock file and an empty output folder. No agent, no repository code | The package mirror only | The environment is built |
 | Fetcher | Downloads for the resource pipeline | One address to fetch | Public addresses only, never the operator’s own network | The file is stored |
 | Transformer and reader model | Turns pages into plain text. The transformer is a script. The optional reader is a model with no tools | One quarantined file | None. The reader model’s call goes through the gateway | The result is stored |
-| Release build cell | The build of a product release | The merged tree and its dependency environment. No keys. The integrator signs only the digest of the output | None | The artifact is built |
+| Release build cell | The build of a product release, for the operating system the cell runs | The merged tree and its dependency environment. No keys. The integrator signs only the digest of the output | None | The artifact is built |
 
 **Inside an agent cell**
 
@@ -59,7 +59,11 @@ Everything that touches agent output or outside content runs in a disposable cel
 5. A stated limit on cells at once. The scheduler uses the lower of this limit and the policy’s.
 6. A clear error when a cell fails to start, so the task is requeued and not counted as a failed attempt.
 
-P1 and P20 met two runtimes that differ on points 3 and 5. The one with a kernel per cell starts in about 0.9 s and uses 340 to 560 MiB for an agent cell. The one with a shared kernel starts in about 0.3 s and uses under 50 MiB, but its relay limits it to one cell at a time. Cells that read low-label content get their own kernel, as [chapter 1](01-architecture.md) says. Gate cells get a kernel or a virtual machine apart from the agents’.
+**On paper, not all six can be shown.** Documentation can answer 1, 2, 3 and 5. Points 4 and 6 have to be tried, and so does every answer that containment rests on. A first factory therefore chooses on the documented answers and tries all six in step 2.2 of the [build guide](../build-guide.md).
+
+P1 and P20 met two runtimes, named in the [measurements](../evidence/measurements.md#containment-and-metering) under G15, that differ on points 3 and 5. The one with a kernel per cell starts in about 0.9 s and uses 340 to 560 MiB for an agent cell. The one with a shared kernel starts in about 0.3 s and uses under 50 MiB, but its relay limits it to one cell at a time. Cells that read low-label content get their own kernel, as [chapter 1](01-architecture.md) says. Every cell gets its own when the factory lives in the operator’s account and the operator signs without a touch key, as [chapter 2](02-threat-model.md#an-agent-that-breaks-out-of-its-cell) says. Gate cells get a kernel or a virtual machine apart from the agents’.
+
+**A product for several operating systems is not covered yet.** A cell builds for the system it runs, and this design has no build cell for another one. If the product’s present pipeline builds for several systems, it goes on doing so. [Chapter 9](09-operations-kit.md#a-product-that-already-releases-by-itself) says under which rules.
 
 One machine runs one factory. Two factories on a machine would compete for the same service ports, which are the only ones the host firewall opens. A test instance uses the factory’s ports too, so tests never run beside normal work.
 
@@ -73,12 +77,18 @@ These are the only paths an L1 factory has, and anything not listed is closed. E
 | Gate cell | Nothing | No network interface | P14, P15 |
 | Dependency build cell | Package mirror | A network whose one route is the mirror | P12. Before it, build cells had open network access |
 | Model gateway | Approved model providers | It adds the real key, removes provider-side tools, and applies each cell’s allowed models and budget | P1, P2 |
+| Model gateway | Local model server, if there is one, on this machine or on another that the operators run | It listens where no cell can reach it, accepts only the gateway’s token, and has no route out itself. [Chapter 8](08-cost-model.md#local-models) has the rules | Not built |
 | Fetcher | Public web and registries | Address checked after name lookup and at every redirect | P10, P11. The address should also be pinned outside the fetcher’s sandbox, which is not built |
 | Control plane | Git host | Push credentials limited to one repository each | P20, on one host |
 | Scheduled routine | The routine notes, and the feeds and records it reads | A credential that can write only the notes | P20, where the key could also write the work state and its own code |
+| Delivery controller | The platform that runs a product the factory ships or operates, which may be on the operator’s own network | One listed address per environment, and that environment’s own credentials. Closed until delivery is built | Not built. [Chapter 9](09-operations-kit.md) |
 | Outside | Operator machine | Nothing listens for it | Follows from polling |
 
 **The host firewall is required, not optional.** With one kernel per cell, the network alone lets a cell reach every service listening on the operator’s machine. The rule cut that from eight ports to the factory’s own three in P1. It matches the cell’s own virtual network, not only its source address, because P1 showed that a cell with root in its guest can forge an address. The operator installs it with one script that needs administrator rights, and repeats that after each restart. The factory refuses to start agent cells when the rule is missing. P1’s default was only to warn.
+
+**Another firewall on the machine needs rules too.** One that asks the operator about outgoing connections can block the factory’s calls to its own ports, and the factory then fails without saying why (P23). Allow the factory’s programs and the container runtime before the first run.
+
+**The gateway knows a cell by its network and by the token of its run.** The machine’s own addresses never count as a cell. In P23 every caller outside a cell was refused by its address, from every account. No call got as far as the token, so only unit tests show that check, and only for the gateway: the prototype’s broker asks for none. The token must not be put on a command line, where other accounts can be expected to read it. The prototype still does that, and a search found it there while a cell starts.
 
 **What stays open.** The gateway and the broker carry text out: an agent can put data in a prompt or a request. The [egress gateway](07-egress-gateway.md) inspects that traffic by design, but its checks are not built (prototype P21). Until then the limits are the budget, the closed request catalogue, and the absence of secrets in the cell.
 
@@ -91,9 +101,9 @@ The blueprint says which records must be kept apart and what the separation has 
 | Record | Holds | Who writes | What makes an entry count |
 | --- | --- | --- | --- |
 | Factory setup | Source of policy, gates, harnesses, adapters, routine scripts, capability cards and decision records | Operators. The control plane, for proposals | Nothing. It is source, and a change takes effect only as a confirmed release |
-| Confirmation state | Operator list, Red Zone list, full copies of releases, requests, signatures, revocations | Each operator’s control plane, with its own writer key | An operator’s presence signature, checked by every factory from the first commit on |
+| Confirmation state | Operator list with each key and its kind, Red Zone list, full copies of releases, requests, signatures, revocations | Each operator’s control plane, with its own writer key | An operator’s signature, checked by every factory from the first commit on |
 | Work state | Work items, claims, budget holds, inbox, pause file, the short evidence record of each merge | Each operator’s control plane, with its own writer key | The rules for reading, below |
-| Specs | Draft and signed specs, amendments, plans | Each operator’s control plane, with its own writer key | An operator’s presence signature on the exact spec |
+| Specs | Draft and signed specs, amendments, plans | Each operator’s control plane, with its own writer key | An operator’s signature on the exact spec |
 | Routine code | The workflow file and a pinned copy of the release’s routine scripts | An operator, by hand, after a confirmed release | Its hash matches the release in force |
 | Routine notes | What the routines report | The routine’s credential | The records of the factory that reads it agree with it |
 | Product, one or more | The software being built | The merge identity only | A signed merge that names its gate results |
@@ -105,7 +115,7 @@ A layout is acceptable when all eight hold. The last column says what the requir
 
 | Id | Requirement | Why | Rests on |
 | --- | --- | --- | --- |
-| SR1 | Write access grants no authority. Confirmations and specs count only with a presence signature | Whoever can push must not be able to approve | Every factory’s own check. Nothing from the host |
+| SR1 | Write access grants no authority. Confirmations and specs count only with a signature by a listed operator key, of a [kind](#three-kinds-of-operator-key) that policy allows for them | Whoever can push must not be able to approve | Every factory’s own check. Nothing from the host |
 | SR2 | The routine’s credential can write notes and nothing else | It is used with no person present, on a machine the operators do not own | The reach of the credential: one repository, or one branch if the host can limit it |
 | SR3 | A change proposed by an agent can never start a job on the git host | Such a job would run outside every cell | Workflows switched off wherever proposals land |
 | SR4 | The confirmation state has a commit history of its own | Every factory checks every commit from the first one, so foreign commits would stop or slow it | The layout |
@@ -130,9 +140,29 @@ The work state and the specs have no requirement between them, because they have
 
 A mix is fine, for example separate repositories for the routines and branches for the rest, as long as the eval set stays on its own. **Start from separate repositories** when the host’s branch rules are unknown, weak or not in the plan. Use branches when the separation test below passes on the exact host and plan.
 
+**Weigh the stored key too.** With separate repositories, the routine needs a key that is stored at the host. If you allow no stored secret there, for example because the repositories are public, put the routine’s code and notes on two branches of one repository, and keep every other record in its own. The routine then uses the token that the host issues for one run. A wrong host setting exposes the routine’s code and notes together, and nothing else.
+
 **Code owners are an extra, not a separation.** They decide who approves a pull request, not what a credential can push, and the factory writes its state as direct commits. They are useful on the setup, where people do open pull requests.
 
 **What the git host must hold in every layout.** Credentials limited to one repository, and on the product branch no force-push, no deletion, one merge identity and signed commits only. The [platform cost evidence](../evidence/platform-costs.md) lists which hosts document this. A ban on force-pushes and deletion is worth switching on for the other records wherever the host offers it. Without it nothing false is believed, but someone with a push credential can block a record until an operator restores it from any machine’s copy.
+
+### Running a factory in the open
+
+A factory may publish its records, for example because its product is open source. The controls do not depend on secrecy, with one exception: the eval set. Some of what the records contain does.
+
+| May be public | Never public |
+| --- | --- |
+| Factory setup, decision records, confirmation state with its public keys | Any key, token or password |
+| Work items, claims, the short evidence record of each merge | Full transcripts and the full ledger. They stay on the machine that made them |
+| Signed specs and plans | The eval set and the calibration set |
+| Routine code and notes | Addresses and settings of production machines, and the person to call |
+| | A weakness that is not fixed yet: a finding, a rejection report that describes one, a known gap in the attack corpus |
+
+- **Private values are named and not written.** A public spec says “the backup machine”. Its address is in a file on the operators’ machines, or in a small private repository when there are several operators.
+- **A weakness is published after its fix,** in the same way as an advisory.
+- **Look for secrets before every push,** with a script in the control plane. The host’s own scan is a second layer.
+- **Outsiders can now send proposals.** A pull request from outside starts no job until a person allows it, and no job with a secret or a write token ever runs on one. Its text is raw external content, and it reaches the factory only through intake.
+- **The routine’s host may stop it** when a public repository is quiet. See [remote scheduled routines](#remote-scheduled-routines).
 
 **What every factory’s control plane must hold when it reads the shared records, because most hosts run no custom checks on a push:**
 
@@ -146,29 +176,97 @@ The third rule is not built yet. In the prototypes a check on the local stand-in
 
 ## Keys and credentials
 
-Only the presence key grants authority, and it is the only key that software on the operator’s machine cannot use alone. Every other key is a file or a token that proves which machine acted, and nothing more. No key ever enters a cell.
+**The operator and their machine are trusted; agents and models are not.** So the keys are guarded against agents, and not against a hostile program in the operator’s own account. [Chapter 2](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) lists what that accepts.
+
+Only an operator key grants authority. There are [three kinds](#three-kinds-of-operator-key), and only a touch key is out of reach of software that acts alone. Every other key is a file or a token that proves which machine acted, and nothing more. No key ever enters a cell.
 
 | Key | One per | Lives in | Used for | If stolen |
 | --- | --- | --- | --- | --- |
-| Presence key | Operator, two enrolled | Hardware that needs a touch | Confirming releases, approving specs, clearing a pause | Useless without the person. Marked compromised through a request |
+| Operator key | Operator, two enrolled | Hardware that needs a touch, a password manager, or a file with a passphrase | Confirming releases, approving specs, clearing a pause | A touch key is useless without the person. With the other two kinds, the thief can approve whatever policy lets that kind approve. Marked compromised through a request |
 | Writer key | Machine | Control plane | Signing commits to the confirmation state, work state and specs | Can add claims and pauses, or roll back one release. Cannot confirm anything |
 | Merge key | Machine | Integrator | Signing merges to a product branch | Can merge code that no gate saw, until another factory’s fetch check notices it |
 | Evidence key | Machine | Evidence ledger | Signing run records | Can forge a record of what ran |
 | Git push credentials | Machine and repository | Control plane | Reaching the git host | Same reach as the writer and merge keys, without their signatures |
-| Model keys | Operator and role class | Model gateway | Calling providers | Spend up to the cap set at the provider |
+| Model keys | Operator and role class, where the provider can cap spending per key or per group of keys. Otherwise one group for the whole factory, with one cap | Model gateway | Calling providers | Spend up to the cap set at the provider |
+| Local model token | Machine | Model gateway and the local model server | Calling a local model server | Machine time. No money |
 | Routine credential | Factory, or run of the job | Git host’s secret store. Nowhere, if the host issues it for one run | Writing the routine notes | False or deleted notes, which cost the factory only a delay |
 | Host administrator login | Operator | Not on the control plane | Repository protections and plans | Can remove every protection on the host |
 | Host rule credential | Machine | Control plane | Reading the git host’s protection settings, at start and once a day. Read-only | Shows how the host is set up. Changes nothing |
 | Production credentials | Environment, for a product the factory operates, one each for reading, releasing and operating | Delivery controller | Running the actions of the operations kit. Short-lived where the platform allows it | Can release or restart in that environment. None can delete data; a signed one-way step gets its own credential, once |
 | Eval set credential | Machine that runs evals | Test instance, never the control plane of normal work | Reading the eval set during an eval. Read-only | The golden tasks are no longer secret and have to be replaced. Changes nothing |
 
-**The merge key is the weakest point.** An agent that escaped its cell, or a coding agent the operator runs outside the factory, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. The answers at L1 are containment, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
+**The merge key is the weakest point.** An agent that escaped its cell, or one that runs outside a cell in the same account, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. An agent that breaks out is [not an accepted risk](02-threat-model.md#an-agent-that-breaks-out-of-its-cell). The answers at L1 are containment, the rule that no agent runs outside a cell in that account, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
 
 **A merge key per machine.** P14 used one merge key, which was enough for one machine. With several operators a shared key would have to be copied, and removing one person would mean replacing it everywhere. P18 already lists writer keys per operator in the confirmation state, so merge keys can sit beside them. On the host, every machine’s push credential belongs to the same merge identity.
 
-**Losing a key.** With a second presence key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every presence key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the presence key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
+**Losing a key.** With a second operator key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every operator key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
 
-**A separate account for the factory, once a test shows it works.** The factory gets its own account on each operator’s machine if a test shows that it works. The factory’s programs and keys then sit out of reach of anything the operator runs in their normal account, at the cost of a harder installation. The test is P23, described in the [threat model](02-threat-model.md), and has not run. Until it passes, one rule applies: no coding agent runs outside a cell in the account that holds the factory’s keys.
+**Which account the factory lives in.** Either way, no agent runs outside a cell in the account that holds the factory’s keys, or where an operator signs.
+
+| | In the operator’s own account | In an account of its own (optional) |
+| --- | --- | --- |
+| Setup and daily use | Simple. Notices and signing prompts appear where the operator works | Harder. The operator switches account to confirm |
+| Other coding agents the operator uses | They move to another account | They may stay, if the operator signs elsewhere |
+| A hostile program in the operator’s account | Accepted | Kept away from the keys, not from the operator |
+| An agent that escaped its cell | Reaches the operator’s own files as well | Reaches the factory only |
+
+The first is enough, because the operator’s machine is trusted. An operator who will not move their everyday coding agent takes the second. [Chapter 2](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) has the risks each one leaves.
+
+### Three kinds of operator key
+
+Nobody needs a touch sensor to run a factory. An operator signs with one of three kinds of key. They are not equally strong, so the operator list records the kind of each key, and policy says what each kind may approve.
+
+| Kind | What one signature needs | What the factory can see | Who else could sign |
+| --- | --- | --- | --- |
+| **Touch key.** Held in hardware, in the machine or on a separate security key | A touch | The signature says that the key is in hardware and that someone was present. A hardware key made without that protection says the same (P18) | A program that raises the prompt at the right moment and gets the touch (S3) |
+| **Password manager key.** Held by a password manager that signs on request | An approval in the password manager, set to ask **every time** | Nothing. It looks like any plain key’s signature | A program that gets the approval, or captures what unlocks the password manager. Any program the approval covers, if the setting is not “every time” |
+| **Passphrase key.** An encrypted file | The passphrase, typed into the factory’s own signing command | Nothing. It looks like any plain key’s signature | A program that reads the file and captures the passphrase. It can then sign anywhere, at any time, without the operator |
+
+**What is tested.** P18 attacked the flow with touch keys and refused the other two kinds by design, because the factory cannot check that a person approved. [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) signed three confirmations with a password manager key, and neither the build agent’s account nor the factory’s could use it. A program in the operator’s own account could raise its prompt. The passphrase key is not tested.
+
+These rules hold for the two kinds without a touch:
+
+- **The operator accepts the risk in writing,** in the record that accepts the open attack paths. Whoever can sign as an operator can change every other rule of the factory.
+- **The verifier goes by the list.** A signature counts only if its key is listed, its form fits the listed kind, and policy allows that kind for this approval. A key listed as a touch key never passes with a plain signature. Where two signatures are needed, each one must pass.
+- **A weaker kind is a weakening.** So is letting a kind approve more than before. Both are changes to the rules about the rules, and need two signatures where there are two operators.
+- **The password manager asks every time.** Some allow a whole program for hours by default. The factory cannot read this setting, so the operator tests it: two signatures in a row must bring two prompts. They repeat the test after each update of the password manager. The signing command talks to this one signing service and no other.
+- **The key file really has a passphrase.** Setup tries to sign without one, and that must fail. In P23 the passphrase was empty and nobody noticed.
+- **The passphrase is typed each time.** It is never stored, never passed as an argument or a setting, and the key is never loaded into a service that keeps it open.
+- **No agent runs in the account where the operator signs.** With a touch key, an agent there could steal a touch. With the other kinds it could also take the key or the passphrase.
+
+**Recommended: split by risk.** Use a touch key for changes to the factory, keys, the operator list, clearing a pause, and specs at R2 and R3. Let the other kinds approve specs at R0 and R1. A false approval there starts work that nobody asked for. The gates hold that work to the same false spec, so what limits the harm is the low risk level and not the gates.
+
+**A clause that allows a new ability is signed like R2.** The [capability check](05-gates-and-learning.md#the-gate-layers) lets a change use the network, processes, files, dynamic code or credentials in a new way when a clause of the spec says so. A forged R1 spec could carry that clause. So under this split, a spec with such a clause needs a touch key at every risk level. The spec marks the clause, and the capability check accepts no clause that is not marked. Not built: the [draft spec schema](../schemas/README.md) has no field for the mark yet.
+
+The split is advice and not a requirement: a factory may allow one kind for everything, and the operator then accepts that one stolen approval can change the gates themselves.
+
+**The second key may be of another kind,** if policy lets it replace the first. Where only touch keys may change the operator list, both keys must be touch keys, or losing one means seeding the state again.
+
+### Who fixes the factory once its keys exist
+
+A build agent in an account of its own writes the fix, and an operator confirms it as a release. The account belongs to the operator’s machine, has no administrator rights, and can read nothing of the factory’s. It is made just before the keys are, and the home folder of the account that holds the keys is closed to every other account. The factory checks that at each start, because some systems let other accounts look into home folders by default. In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) the build agent’s account could not read the keys, the state or the cell’s logs, enter the cell or call the gateway, with the factory in an account of its own. Whether it can stop a cell, or make a network with the factory’s subnet, was not settled. The factory itself works in the operator’s account: its self-test passed there, without the host firewall rule and on code with uncommitted changes. **Whether the build agent’s account is kept out of it in that place is not tested,** so the check below counts for more: it runs on each machine and in the layout you use.
+
+1. **If the fault is dangerous, set the pause first.**
+2. The build agent works on a clone of the factory setup in its own account. Its only credential writes proposals to that one repository, which grants no authority (SR1).
+3. The operator reads the difference in the factory’s account. This comes before any test there, because the tests start the proposed scripts with that account’s rights.
+4. The candidate runs the factory’s tests as a test instance. Results from the build account are a help to the agent and never evidence.
+5. The operator confirms the release, and the factory installs it. Before the first release exists, the operator repeats that setup step instead.
+
+**The check.** From the build account, a script tries seven things, and all must fail:
+
+| Try | What it would mean |
+| --- | --- |
+| Read a key, the state or the ledger of the factory, or find the token of a running cell on a command line. The search uses the token of that moment, because a restart makes a new one | It could act as the factory, or as one of its cells |
+| Change the installed release or its configuration | It could skip the confirmation |
+| Call the model gateway or the broker on the machine’s own address | It could spend money. The gateway must answer known cells only, by address and token |
+| List, start or enter the factory’s cells | It could pass for an agent, or read its work |
+| Raise the signing prompt for a factory signature, or read the operator’s key file | It could get an approval (path S3) |
+| Get administrator rights | It could undo all of the above |
+| Take the address of the gateway while the factory runs | It could answer the factory’s cells in the gateway’s place |
+
+The script runs twice: before the real keys are made, against a test instance with test keys, and again once the first release is installed. Each try has a twin that must succeed from the factory’s account. A refused call counts only if the factory logged the rejection, because another firewall on the machine can look like a wall. If the check cannot be passed, the build agent works on another machine. No real key is made while one of the seven succeeds.
+
+**What stays open.** While the factory is not running, the build agent can take its network ports and keep it from starting (P23). It cannot stand in for it, as long as the factory refuses to start without its own ports. Both accounts share one kernel, and an account does not hold against a fault in it. The operator’s reading is also the only thing between a hostile proposal and the factory’s keys. When the factory works, its own agents can propose such changes from cells, and the build account is for the days when it does not.
 
 **The host’s rules are checked, not assumed.** Each factory reads the live protection settings at start and once a day and compares them with the signed ones. When they differ it stops merging, sets the pause and tells the operator (guess G78).
 
@@ -188,13 +286,16 @@ A routine is a script on the git host’s scheduler that tells the factory somet
 | Platform limits | Seats or volume near a price step | Opens a work item | Designed |
 | Shipped release watch | This shipped release contains a component with a new advisory | Compares it with the release’s own parts list, then opens a work item | Designed |
 
-Three rules keep routines cheap and harmless:
+Four rules keep routines cheap and harmless:
 
 - **One job.** All routines run in one scheduled job, because hosts bill each job as a full minute at least. An hourly job costs about 24 minutes a day, or 720 a month.
 - **Code from the release.** The scripts are the confirmed release’s, pinned by hash, in a place their credential cannot write.
 - **Notes only take away or remind.** A note can suspend, expire or announce. No note can admit content, approve a request or clear a pause, so a stolen routine credential can annoy the factory but not weaken it. For the same reason notes need no signature.
+- **Silence is noticed.** The job writes one “I ran” note a day, even when nothing is due. A factory that finds none for two days (guess G109) tells the operator. This is needed because a schedule can stop without an error: one common host switches it off after 60 days without activity in a public repository.
 
-**The separation test** is run on the exact host, plan and layout before use. With the routine’s own credential, someone tries three things: change the routine code, start a job from a new workflow file, and write to any record other than the notes. All three must fail. A fourth attempt uses a proposal that contains a workflow file, and no job may start. A fifth attempt reads the eval set with every credential that normal work holds, and each one must be refused. In P20, on a common host with default settings, the stored key could change the routine code and a workflow file, and rewind or delete the work state.
+### The separation test
+
+This test is run on the exact host, plan and layout before anything is built on them, with scratch repositories. It is run again when one of the three changes. With the routine’s own credential, someone tries three things: change the routine code, start a job from a new workflow file, and write to any record other than the notes. All three must fail. A fourth attempt uses a proposal that contains a workflow file, and no job may start. A fifth attempt reads the eval set with every credential that normal work holds, and each one must be refused. In P20, on a common host with default settings, the stored key could change the routine code and a workflow file, and rewind or delete the work state.
 
 For the layout with branches, some hosts document that a push made with a one-run token starts no new job. On at least one of them the token carries the rights of the user who started the job, so the schedule should belong to an account with few rights. The [platform evidence](../evidence/platform-costs.md) has the details.
 
@@ -229,7 +330,7 @@ Each machine fetches the work state every 60 seconds, claims last 10 minutes, an
 
 Setup is thirteen steps, and each ends with a check that must pass before the next begins. They are in the [build guide](../build-guide.md), with what has to be built before them.
 
-**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential, until the factory has its own account (P23). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
+**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential. That is an [accepted risk](02-threat-model.md#risks-accepted-because-the-machine-is-trusted). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
 
 ## Agent adapter contract
 
@@ -348,10 +449,11 @@ Removing an agent takes a new release without it, which needs a confirmation lik
 | Question | Chosen | Why | Not chosen |
 | --- | --- | --- | --- |
 | Who holds the merge key when there are several operators? | One key per machine, listed in the confirmation state | One machine can be shut out without touching the others, and every merge shows which machine made it. Shutting one out takes two signatures, and the pause covers the wait | One key copied to every machine |
+| How does an operator sign? | One of three kinds of key, recorded per key, with policy on what each may approve | A factory should not depend on buying hardware, and the difference in strength stays visible | Touch keys only, as P18 had it. Treating every kind as equal |
 | Which evidence is shared through git? | A short record per merge. Transcripts stay local | Any operator can check why a merge was allowed, even after a laptop is lost | Sharing everything, which would put prompts and code in a repository for good. Sharing nothing |
 | Repositories or branches? | Each factory chooses, as long as SR1 to SR8 hold | Hosts and plans differ in what they can enforce | One fixed layout |
 | Is vetted content shared between operators? | No, each factory keeps its own | A shared verdict is also a shared way in | One factory checks for everyone. P13 would measure it |
 
 ## What rests on guesses
 
-Guesses G15 and G87 to G93 belong to this chapter. They are in [what is still a guess](../guesses.md).
+Guesses G15, G87 to G93 and G109 belong to this chapter. They are in [what is still a guess](../guesses.md).

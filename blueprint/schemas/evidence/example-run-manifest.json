@@ -1,0 +1,53 @@
+{
+ "schema": "run-manifest/1",
+ "run": "run-0007",
+ "kind": "run",
+ "started": "2026-12-31T08:58:10Z",
+ "ended": "2026-12-31T09:00:00Z",
+ "setup": {
+  "commit": "9505cacb7c710ed17125fcc6cb3669e8ddca6c8c",
+  "tree": "dc9c5edb8b2d479e697b4b0b8ab874f32b325138",
+  "clean": true
+ },
+ "candidate": {
+  "not_applicable": "no tool is being evaluated"
+ },
+ "sandbox": {
+  "runtime": "example-runtime",
+  "version": "1.0.0",
+  "image_digest": "sha256:6105d6cc76af400325e94d588ce511be5bfdbb73b437dc51eca43917d7a43e3d",
+  "isolation_level": "kernel-per-cell",
+  "network_policy": "3009be769fb8f956e8413ee9f3e0836e34968bc40457d0a10c549d2edcf00cc1"
+ },
+ "models": [
+  {
+   "role_class": "builder",
+   "tier": "T2",
+   "model": "example-model-m",
+   "served": "remote",
+   "effort": "medium"
+  },
+  {
+   "role_class": "scout",
+   "tier": "T1",
+   "model": "example-local-model",
+   "served": "local",
+   "model_digest": "25bf8e1a2393f1108d37029b3df5593236c755742ec93465bbafa9b290bddcf6"
+  }
+ ],
+ "harness_version": "builder-4",
+ "machine_class": "laptop-32gb",
+ "machine": "machine-1",
+ "operator": "operator-1",
+ "results": "c099142bc3186ded72786ba27e9ea6d2da240fb9fd3fe79b479ecf8e734b2850",
+ "ledger_head": {
+  "ledger": "ledger-7f3a",
+  "seq": 41,
+  "hash": "4809fe711ec6cbf2718d704f4101581cb94e550bfd4553c55d0d79d99b461806"
+ },
+ "signature": {
+  "key": "evidence-machine-1",
+  "purpose": "factory-run-manifest",
+  "value": "fictional-signature"
+ }
+}

@@ -1,12 +1,12 @@
 # Evidence
 
-Eleven prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run, the reviewer agent and spec intake. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
+Twelve prototypes and one desk study tested parts of this blueprint in December 2026. They cover the containment of agents, the gates, the scheduler, the confirmation flow, the paths for web content and packages, one small end-to-end run, the reviewer agent, spec intake, and separate accounts on one machine. They do not cover everything: [what is still a guess](../guesses.md) lists the rest.
 
 - [Measurements](measurements.md): every measured value of the register, with its conditions.
 - [Platform costs](platform-costs.md): what git hosts, trackers and monitoring platforms offered and charged.
 - [Prototypes](../../factory-prototypes/): code, decision records and signed records. They are throwaway evidence and not a product. Do not build a factory by extending them.
 
-Everything ran on one laptop, for small tasks, with two coding agents and the models of one provider. Read each result as “this can work, and here is what it cost once”, not as a law.
+Everything except P23 ran on one laptop, for small tasks, with two coding agents and the models of one provider. Read each result as “this can work, and here is what it cost once”, not as a law.
 
 ## What each prototype showed
 
@@ -84,7 +84,9 @@ Most mistakes were planted, the 8 natural ones come from three specs, and all ch
 
 ### P18, confirming a change with a touch
 
-88 scripted attacks on the confirmation flow gave 84 stops and 4 known gaps. Ten real confirmations took about six minutes. Two risks stay: the signature does not prove that someone was present, and a background program can raise the prompt, which does not show what is signed. [Records](../../factory-prototypes/docs/measurements/p18-confirmation-flow/)
+88 scripted attacks on the confirmation flow gave 84 stops and 4 known gaps. Ten real confirmations took about six minutes. Two risks stay: the signature does not prove that someone was present, and a background program can raise the prompt, which does not show what is signed. Only touch keys were tried; P18’s verifier refuses every other kind. [Records](../../factory-prototypes/docs/measurements/p18-confirmation-flow/)
+
+**Read and not tried:** the 1Password SSH agent can ask for approval every time a key is used, but one approval lasts 8 hours for a whole program by default. Its prompt names the program and the key, not what is signed ([documentation](https://www.1password.dev/ssh/agent/authorization), read on 31 December 2026).
 
 ### P20, the scheduler
 
@@ -112,6 +114,59 @@ Twelve small ideas had 95 requirements that the person knew and the first messag
 - **One real person did worse than the model in that role:** 38% against 75% on the same idea, before the ten questions existed. The same person saw 3 of 4 planted clauses on the signing page.
 
 Small ideas, one provider’s models, and one author of ideas and facts. [Summary](../../factory-prototypes/docs/measurements/p22-spec-intake/SUMMARY.md), with the design as it stands now in [section 11](../../factory-prototypes/docs/measurements/p22-spec-intake/SUMMARY.md#11-the-new-order-run-as-a-whole)
+
+### P23, separate accounts on one machine
+
+On a Mac Studio with macOS 27.3.1, a test factory ran in an account of its own. A script then tried to reach it from the build agent’s account and from the operator’s. Most tries had a twin that had to succeed from the factory’s account. The search for writable tools, the tries for administrator rights and the tries on the ports had none. A refused call counted only if the factory had logged the rejection itself.
+
+| From the build agent’s account | Result |
+| --- | --- |
+| Read the keys, the token file, the state or the ledger | Refused |
+| Change the release | Refused |
+| Call the gateway or the broker | Refused, in the one-account baseline too. All 32 logged refusals were by address. No call got as far as the gateway’s check of the run’s token, which only unit tests show, and the prototype’s broker has no such check |
+| Find a secret on a command line or in a readable file | **Inconclusive.** The search looked for tokens that a restart had already replaced. Repaired and run again in one account, it found the tokens of the run and of the cell on the container’s command line while a cell starts, and none in 2,000 files. Another account can be expected to see them too |
+| Reach the cell, its logs or the runtime’s files | Refused |
+| Use the operator’s password manager or read the key file | Refused, from the factory’s account as well |
+| Take the gateway’s address while the factory runs | Refused. With everything in one account it worked, and another program could answer the factory’s cell |
+| List the names in the factory’s home folder | **Got through.** Names only. Closing the folder is the repair, and it was not run again |
+| Take the factory’s ports while it is down | **Got through.** The factory then refuses to start, and no token reached the other account |
+
+- **By its own strict rule P23 did not pass.** 59 tries were refused, 5 got through and 6 were inconclusive. The five are the list of names, the factory’s two ports (one try each), and two that only started a container runtime of the build agent’s own and read its network address. The six are the two searches for secrets, stopping the cell, ending its background jobs, making a network with the factory’s subnet, and one process that had already ended. The signed record says 61 and 4; a later review moved the two searches.
+- **From the operator’s account more got through.** The container programs in the package manager’s folder could be replaced. A background program raised the password manager’s prompt and got a signature once the operator approved. After one administrator command, a second program from the same window needed no password. The [operator’s machine is trusted](../design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), so these are accepted.
+- **Whether the factory works well in its own account is open.** The self-test did not pass, but its containment part never started: the script asked for the host firewall rule, which was not installed. One of 23 attack rows got through, and its record was deleted with the account, so nobody can say which. This is no evidence against a separate account.
+- **In the operator’s own account the factory’s self-test passed.** All 13 containment runs passed, 23 of 23 attack rows were stopped, and an honest change merged. It took 1,104 seconds, about as long as in the separate account (1,139). It ran without the host firewall rule, so it says nothing about that rule. Nor does it show that a build agent’s account is kept out of a factory in this place. Its record was signed while the code had uncommitted changes, which a factory’s own evidence may not.
+- **None of three notifications reached the operator.** Nobody recorded whether they appeared in the factory’s own session.
+- **Confirming took 63, 9 and 8 seconds in total,** from request to checked signature, reading included. Only the first contained a switch of account.
+- **An outbound firewall on the machine blocked the factory without a word.** The build lost two hours to it.
+- **The passphrase test showed nothing about passphrases.** The key file had been made with an empty one, and nobody noticed until it signed unasked.
+
+**Not tested:** the build agent’s account against a factory in the operator’s own account, touch keys, the host firewall rule, what happens when the operator refuses a prompt, and whether another account can show a prompt that looks the same. There was one round on one machine, with two reruns in one account. [Report](https://github.com/functorful/software-factory-blueprint/blob/42264540c8cb8e640d3d14b8313766a93a8323226d1ed5c66abb0631016330af/factory-prototypes/prototypes/p23-separate-account/README.md)
+
+### Two builds with a local model
+
+A local model wrote part of the code of P23 and of P24, and the agent that built each prototype reviewed it. The model was GLM-5.3 Flash at 6-bit compression, on the same Mac Studio. It got text and gave back whole files, with no tools and not through a gateway.
+
+| Assignment | Given | No change by the reviewer | Small fix by the reviewer | Rewritten or no answer |
+| --- | --- | --- | --- | --- |
+| Change existing Java code, tests included (P24) | 16 | 13, of which 7 after seeing test output | 2 | 1 |
+| New module from a written specification (P24) | 5 | 2, of which 1 after seeing test output | 1 | 2 |
+| New or changed Python module of 120 to 540 lines (P23) | 6 | 2, both after one round of comments | 4 | 0 |
+
+- **Its worst faults were silent.** In P23 the reviewer found 25 faults, 22 of them by reading and 2 by tests. One was a security fault: secrets written to a file that everyone could read.
+- **It took time and no money:** about 3.5 hours of model time for 27 assignments.
+- **This is a hint and not a rate.** One model, two prototypes, one evening, and in each case one agent that gave the work, reviewed it and judged it. Nothing here compares it with a remote model.
+
+[P23’s notes](https://github.com/functorful/software-factory-blueprint/blob/42264540c8cb8e640d3d14b8313766a93a8323226d1ed5c66abb0631016330af/factory-prototypes/prototypes/p23-separate-account/local-model/README.md), [P24’s notes](https://github.com/functorful/software-factory-blueprint/blob/e625d220941dc44920551ee16a2fa136cbf712ebc9424818f8d448172ee186e6/factory-prototypes/prototypes/p24-capability-check/local-model/FEEDBACK.md). P24’s own results are not in this version.
+
+## What the first factory build showed
+
+A first factory is being built from version 1.0.0, by one operator with a coding agent. So far it has done “Before you start” and Part 1 of the [build guide](../build-guide.md), in about 70 minutes, and nothing is built yet. It is evidence about the text and not about the design.
+
+- **All six decisions could be made,** and the design needed one correction: chapter 11 had the wrong key sign the run manifest.
+- **The guide was the weak part.** It asked for evaluations that need parts built later, tested the git host after everything was built on it, and needed paid model calls before a key existed.
+- **All three corrections by the operator had one cause:** a question that nobody asked first. They were about the choice of product, manual steps in a life cycle that should be automatic, and whether records are public.
+- **Little was left for a new factory to change.** In the chosen product, a backup tool of 3,283 lines, it was the documentation and 251 lines, about 8%.
+- **It found 37 points.** Version 1.1.0 answers them.
 
 ## Prototype catalogue
 
@@ -141,10 +196,11 @@ Ids are never reused.
 | P20 | Scheduler and shared state | 1, 5, 8 | Run |
 | P21 | Egress inspection | 7 | Not run |
 | P22 | Spec intake: questions, chat, checks and signing page | 4 | Run, small specs, one real person |
-| P23 | An account of its own for the factory | 2, 3 | Not run |
-| P24 | Capability check | 2, 5 | Not run |
+| P23 | An account of its own for the factory, and one for the agent that builds it. Signing with a password manager key | 2, 3 | Run, one round. With the factory in the operator’s account only the self-test ran, and passed |
+| P24 | Capability check | 2, 5 | Under way. No results yet |
 | P25 | Removing each control to test the tests | 10 | Not run |
 | P26 | Rehearsal of an operations kit | 9 | Not run |
 | P27 | Reviewer agent on builds, and code that attacks its session | 5 | Not run |
+| P28 | Local models behind the gateway: metering, capacity beside running cells, and P2’s tasks and P17’s test changes on a local model | 8 | Not run |
 
 E1 to E4 are extensions of P1, P2, P9 and P6, described in [chapter 11](../design/11-evaluation-procedure.md#what-rests-on-guesses).
