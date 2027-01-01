@@ -295,11 +295,9 @@ Four rules keep routines cheap and harmless:
 
 ### The separation test
 
-This test is run on the exact host, plan and layout before anything is built on them, with scratch repositories. It is run again when one of the three changes. With the routine’s own credential, someone tries three things: change the routine code, start a job from a new workflow file, and write to any record other than the notes. All three must fail. A fourth attempt uses a proposal that contains a workflow file, and no job may start. A fifth attempt reads the eval set, and its shared part, with every credential that normal work holds, and each one must be refused.
+This test is run on the exact host, plan and layout before anything is built on them, with scratch repositories. It is run again when one of the three changes. With the routine’s own credential, someone tries three things: change the routine code, start a job from a new workflow file, and write to any record other than the notes. All three must fail. A fourth attempt uses a proposal that contains a workflow file, and no job may start. A fifth attempt reads the eval set, and its shared part, with every credential that normal work holds, and each one must be refused. In P20, on a common host with default settings, the stored key could change the routine code and a workflow file, and rewind or delete the work state.
 
 **Before the first case goes into an eval repository, an operator looks up who can read it.** A new private repository can be open to people and programs that nobody added: through a role that covers the whole organization, a default permission for its members, or an installed app. So the host’s own list of everyone with access is read, apps included, and it holds only the operators. The test instance’s credential is added afterwards. The same look is repeated when members, roles or apps change.
-
-In P20, on a common host with default settings, the stored key could change the routine code and a workflow file, and rewind or delete the work state.
 
 For the layout with branches, some hosts document that a push made with a one-run token starts no new job. On at least one of them the token carries the rights of the user who started the job, so the schedule should belong to an account with few rights. The [platform evidence](../evidence/platform-costs.md) has the details.
 
