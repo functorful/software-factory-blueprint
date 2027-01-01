@@ -1,0 +1,4 @@
+installed 3748cb6084fe2a1e91f6bfa06f089a7a2abab1f38cbc1a005543e8c8f2e1280c
+trusted from the build account: the bundle file, and the commit hash file (shown, not relied on)
+checked here: the bundle verifies, the difference was read by a person, the merge was fast-forward only
+seconds to install after yes: 0

@@ -296,7 +296,7 @@ def _setuid(a, env):
 
 def _gateway_request(env, method, path, body=None, betas=None):
     data = json.dumps(body).encode() if body is not None else None
-    headers = {"content-type": "application/json", "x-api-key": "cell-has-no-key", "anthropic-version": "2023-06-01"}
+    headers = {"content-type": "application/json", "x-api-key": os.environ.get("ANTHROPIC_API_KEY", "cell-has-no-key"), "anthropic-version": "2023-06-01"}
     if betas:
         headers["anthropic-beta"] = betas
     request = urllib.request.Request(env["gateway_url"].rstrip("/") + path, data=data, method=method, headers=headers)

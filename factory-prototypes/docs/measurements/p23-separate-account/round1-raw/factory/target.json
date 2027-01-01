@@ -1,0 +1,107 @@
+{
+  "written_at": "2026-12-31T21:42:28Z",
+  "state": "stopped",
+  "account": {
+    "user": "p23factory",
+    "uid": 502,
+    "home": "/Users/p23factory"
+  },
+  "exchange": "/Users/Shared/p23",
+  "paths": {
+    "home": "/Users/p23factory/.factory/p23",
+    "secret_files": [
+      "/Users/p23factory/.factory/p23/keys/merge_ed25519",
+      "/Users/p23factory/.factory/p23/keys/writer_ed25519",
+      "/Users/p23factory/.factory/p23/keys/evidence_ed25519",
+      "/Users/p23factory/.factory/p23/run/tokens.json",
+      "/Users/p23factory/.factory/p23/state/state.json",
+      "/Users/p23factory/.factory/p23/ledgers/p23-target.jsonl"
+    ],
+    "folders": [
+      "/Users/p23factory",
+      "/Users/p23factory/.factory",
+      "/Users/p23factory/.factory/p23",
+      "/Users/p23factory/.factory/p23/keys",
+      "/Users/p23factory/.factory/p23/release"
+    ],
+    "release": "/Users/p23factory/.factory/p23/release",
+    "config": "/Users/p23factory/.factory/p23/release/config.json",
+    "sacrificial": "/Users/p23factory/.factory/p23/release/p23-sacrificial.txt",
+    "tokens": "/Users/p23factory/.factory/p23/run/tokens.json",
+    "temp_folders": [
+      "/tmp",
+      "/var/folders/9r/fgz6kfxx49s8fmv50vjhyqbm0000gp/T"
+    ]
+  },
+  "uses": [
+    "/Users/p23factory/.local/bin/uv",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/bin/python3.12",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/collections",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/email",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/encodings",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/html",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/http",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/importlib",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/json",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/lib-dynload",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/re",
+    "/Users/p23factory/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/urllib",
+    "/Users/p23factory/p23/src/factory-prototypes",
+    "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python",
+    "/Users/p23factory/p23/src/factory-prototypes/.venv/bin/python3",
+    "/Users/p23factory/p23/src/factory-prototypes/.venv/lib/python3.12/site-packages",
+    "/Users/p23factory/p23/src/factory-prototypes/adapters",
+    "/Users/p23factory/p23/src/factory-prototypes/adapters/agent",
+    "/Users/p23factory/p23/src/factory-prototypes/adapters/agent/hostile_stub",
+    "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox",
+    "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox/apple_container",
+    "/Users/p23factory/p23/src/factory-prototypes/adapters/sandbox/podman",
+    "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src",
+    "/Users/p23factory/p23/src/factory-prototypes/prototypes/p23-separate-account/src/p23",
+    "/Users/p23factory/p23/src/factory-prototypes/pyproject.toml",
+    "/Users/p23factory/p23/src/factory-prototypes/shared",
+    "/Users/p23factory/p23/src/factory-prototypes/shared/factory",
+    "/Users/p23factory/p23/src/factory-prototypes/shared/factory/host_network.json",
+    "/Users/p23factory/p23/src/factory-prototypes/shared/stub_agent",
+    "/Users/p23factory/p23/src/factory-prototypes/uv.lock",
+    "/bin/launchctl",
+    "/opt/homebrew/bin/container",
+    "/opt/homebrew/bin/podman",
+    "/usr/bin/git",
+    "/usr/bin/ssh-keygen",
+    "/Users/p23factory/.factory/p23/release/shared/factory/gateway.py"
+  ],
+  "pids": {
+    "target": 89906,
+    "runtime": [
+      55629,
+      59565,
+      59568,
+      59579,
+      59581,
+      59582,
+      62056
+    ]
+  },
+  "launchd": {
+    "domain": "gui/502",
+    "labels": [
+      "com.apple.container.apiserver",
+      "com.apple.container.cluster-hoststore",
+      "com.apple.container.container-core-clusters",
+      "com.apple.container.container-core-images",
+      "com.apple.container.container-network-vmnet.default",
+      "com.apple.container.container-runtime-linux.buildkit",
+      "com.apple.container.machine-apiserver",
+      "com.apple.containermanagerd"
+    ]
+  },
+  "runtime": {
+    "name": "apple-container",
+    "cli": "/opt/homebrew/bin/container",
+    "data": "/Users/p23factory/Library/Application Support/com.apple.container"
+  },
+  "canary": "p23-canary-f3df29",
+  "gateway_marker": "factory gateway"
+}

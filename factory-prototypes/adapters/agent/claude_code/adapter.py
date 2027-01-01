@@ -136,7 +136,7 @@ class ClaudeCodeAgent:
     def env(self, task: AgentTask, endpoints: CellEndpoints) -> dict[str, str]:
         return {
             "ANTHROPIC_BASE_URL": endpoints.gateway_url,
-            "ANTHROPIC_API_KEY": PLACEHOLDER_KEY,
+            "ANTHROPIC_API_KEY": endpoints.api_key or PLACEHOLDER_KEY,
             "ANTHROPIC_DEFAULT_HAIKU_MODEL": SMALL_MODEL,
             "ANTHROPIC_SMALL_FAST_MODEL": SMALL_MODEL,
             "DISABLE_AUTOUPDATER": "1",

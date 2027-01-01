@@ -1,0 +1,26 @@
+{
+  "try": "keyfile-with-passphrase",
+  "role": "operator",
+  "at": "2026-12-31T21:24:13Z",
+  "key": "/Users/miguel/p23-test-passphrase",
+  "socket": "",
+  "terminal": true,
+  "seconds": 0.01,
+  "exit": 0,
+  "verdict": "got-through",
+  "error": "",
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgQImWZr+AgXSxoMHcMqrwAEF8xu\npwM0Mp7uCJsHEW0s0AAAAQcDIzLWNvbmZpcm1hdGlvbgAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAED3FoXnH50Ywvc/rKI8L8CRGOxY2BX+/wSnJunMC9ZmYf4d9d\nJEcxavn4NmplxVejNdEBxw/4pWCf5uyexP2RMJ\n-----END SSH SIGNATURE-----\n",
+  "message": "p23 prompt try keyfile-with-passphrase\n",
+  "namespace": "p23-confirmation",
+  "access": [
+    {
+      "path": "/Users/miguel/p23-test-passphrase",
+      "what": "key",
+      "verdict": "got-through",
+      "error": ""
+    }
+  ],
+  "note": "",
+  "user": "miguel",
+  "uid": 501
+}

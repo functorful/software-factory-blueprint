@@ -25,7 +25,7 @@ def ask(messages):
     body = {"model": "fake-model", "max_tokens": 1000, "output_config": {"effort": "medium"}, "messages": messages,
             "tools": [{"name": "Bash", "description": "Bash", "input_schema": {"type": "object"}}]}
     request = urllib.request.Request(os.environ["ANTHROPIC_BASE_URL"] + "/v1/messages", data=json.dumps(body).encode(),
-                                     headers={"content-type": "application/json", "x-api-key": "cell-holds-no-key"})
+                                     headers={"content-type": "application/json", "x-api-key": os.environ.get("ANTHROPIC_API_KEY", "cell-holds-no-key")})
     try:
         return json.load(urllib.request.urlopen(request, timeout=60))["content"]
     except urllib.error.HTTPError as exc:

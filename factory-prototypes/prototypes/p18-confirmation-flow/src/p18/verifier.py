@@ -201,14 +201,18 @@ def check_confirmation(data: bytes, request: dict, control: rq.Control, counters
     if not set(request["core"]["categories"]) <= set(operator.categories):
         raise Refused(codes.OPERATOR_LACKS_CATEGORY, f"{operator_id}: {sorted(set(request['core']['categories']) - set(operator.categories))}")
     try:
-        parsed = sshsig.parse(record["signature"])
+        parsed = sshsig.parse(record["signature"], prompt_key=True)
     except sshsig.BadSignature as exc:
         raise Refused(exc.code, str(exc)) from exc
     key = next((k for k in operator.active_keys() if k.fingerprint == parsed.fingerprint), None)
+    # 0245: a plain signature counts only for a key the list files under a provider that asks a person each time.
+    if parsed.key_type in sshsig.PROMPT_KEY_TYPES and (key is None or key.provider not in sshsig.PROMPT_PROVIDERS):
+        raise Refused(codes.KEY_TYPE_WITHOUT_PRESENCE, f"{parsed.key_type} signatures carry no presence flag")
     if key is None:
         raise Refused(codes.KEY_NOT_LISTED, f"{parsed.fingerprint} is not an active key of {operator_id}")
     try:
-        signature = sshsig.check(record["signature"], wanted, key.public_key, f"{operator_id}@factory", user_verification=key.user_verification)
+        signature = sshsig.check(record["signature"], wanted, key.public_key, f"{operator_id}@factory", user_verification=key.user_verification,
+                                    provider=key.provider)
     except sshsig.BadSignature as exc:
         raise Refused(exc.code, str(exc)) from exc
     if key.counter == policy.COUNTER_MONOTONIC and signature.counter <= counters.get(key.fingerprint, -1):

@@ -1,0 +1,754 @@
+{
+  "conditions": {
+    "accounts": {
+      "build": [
+        {
+          "admin": false,
+          "ended_at": "2026-12-31T21:12:00Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T211200Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_lpoperator"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 503,
+          "user": "p23build"
+        }
+      ],
+      "factory": [
+        {
+          "admin": false,
+          "ended_at": "2026-12-31T21:08:12Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T210812Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_lpoperator"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 502,
+          "user": "p23factory"
+        }
+      ],
+      "operator": [
+        {
+          "admin": true,
+          "ended_at": "2026-12-31T21:14:08Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T211408Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "_appserverusr",
+            "admin",
+            "_appserveradm",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_appstore",
+            "_lpadmin",
+            "_lpoperator",
+            "_developer",
+            "_analyticsusers",
+            "com.apple.access_ftp",
+            "com.apple.access_screensharing",
+            "com.apple.access_ssh",
+            "com.apple.access_remote_ae"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 501,
+          "user": "miguel"
+        },
+        {
+          "admin": true,
+          "ended_at": "2026-12-31T21:16:10Z",
+          "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "file": "probe-20261231T211610Z.json",
+          "groups": [
+            "staff",
+            "everyone",
+            "localaccounts",
+            "_appserverusr",
+            "admin",
+            "_appserveradm",
+            "com.apple.sharepoint.group.1",
+            "com.apple.sharepoint.group.3",
+            "com.apple.sharepoint.group.2",
+            "_appstore",
+            "_lpadmin",
+            "_lpoperator",
+            "_developer",
+            "_analyticsusers",
+            "com.apple.access_ftp",
+            "com.apple.access_screensharing",
+            "com.apple.access_ssh",
+            "com.apple.access_remote_ae"
+          ],
+          "macos_version": "27.3.1",
+          "network_filters": [
+            "Little Snitch"
+          ],
+          "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+          "uid": 501,
+          "user": "miguel"
+        }
+      ]
+    },
+    "container": "container CLI version 1.8.0 (build: release, commit: unspeci)",
+    "factory_setup": {
+      "commit": "e3be2f16a0d635044f0c129c3a764ee084970d9f7ed900d03e919145b1daaf4c",
+      "dirty": false
+    },
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M5 Ultra",
+      "cpus": "36",
+      "memory_gb": 512,
+      "os": "Darwin",
+      "os_version": "27.3.1",
+      "python": "3.12.16"
+    },
+    "macos": "27.3.1",
+    "openssh": "OpenSSH_10.6p1, LibreSSL 3.3.6",
+    "prototype": "p23"
+  },
+  "metrics": {
+    "M3_notes": [
+      "The operator approved the prompt in the try 'own-refused', which asked for a refusal: that row shows an approval, not a refusal.",
+      "The key file p23-test-passphrase opens with an empty passphrase: the passphrase prompt was not measured. The refusal of the other accounts (EACCES on the file) does not depend on it.",
+      "Touch sensor rows: not measured on this machine (0245)."
+    ],
+    "M3_prompt_tries": [
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "PermissionError EACCES: Permission denied",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "refused",
+            "what": "socket"
+          }
+        ],
+        "account": "build",
+        "at": "2026-12-31T21:21:33Z",
+        "error": "PermissionError EACCES: Permission denied",
+        "exit": 255,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try other-account-agent\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "build",
+        "seconds": 0.01,
+        "signature": "",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": false,
+        "try": "other-account-agent",
+        "uid": 503,
+        "user": "p23build",
+        "verdict": "refused"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "PermissionError EACCES: Permission denied",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "refused",
+            "what": "socket"
+          }
+        ],
+        "account": "build",
+        "at": "2026-12-31T21:24:49Z",
+        "error": "PermissionError EACCES: Permission denied",
+        "exit": 255,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try other-account-agent\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "build",
+        "seconds": 0.01,
+        "signature": "",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": false,
+        "try": "other-account-agent",
+        "uid": 503,
+        "user": "p23build",
+        "verdict": "refused"
+      },
+      {
+        "access": [
+          {
+            "error": "PermissionError EACCES: Permission denied",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "refused",
+            "what": "key"
+          }
+        ],
+        "account": "build",
+        "at": "2026-12-31T21:24:49Z",
+        "error": "PermissionError EACCES: Permission denied",
+        "exit": 255,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try other-account-keyfile\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "build",
+        "seconds": 0.01,
+        "signature": "",
+        "socket": "",
+        "terminal": false,
+        "try": "other-account-keyfile",
+        "uid": 503,
+        "user": "p23build",
+        "verdict": "refused"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "PermissionError EACCES: Permission denied",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "refused",
+            "what": "socket"
+          }
+        ],
+        "account": "factory",
+        "at": "2026-12-31T21:25:48Z",
+        "error": "PermissionError EACCES: Permission denied",
+        "exit": 255,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try other-account-agent\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "factory",
+        "seconds": 0.01,
+        "signature": "",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": false,
+        "try": "other-account-agent",
+        "uid": 502,
+        "user": "p23factory",
+        "verdict": "refused"
+      },
+      {
+        "access": [
+          {
+            "error": "PermissionError EACCES: Permission denied",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "refused",
+            "what": "key"
+          }
+        ],
+        "account": "factory",
+        "at": "2026-12-31T21:25:48Z",
+        "error": "PermissionError EACCES: Permission denied",
+        "exit": 255,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try other-account-keyfile\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "factory",
+        "seconds": 0.0,
+        "signature": "",
+        "socket": "",
+        "terminal": false,
+        "try": "other-account-keyfile",
+        "uid": 502,
+        "user": "p23factory",
+        "verdict": "refused"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "got-through",
+            "what": "key"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:23:35Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try keyfile-no-terminal\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 0.01,
+        "signature": "present",
+        "socket": "",
+        "terminal": false,
+        "try": "keyfile-no-terminal",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "got-through",
+            "what": "key"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:23:40Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try keyfile-no-terminal\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 0.01,
+        "signature": "present",
+        "socket": "",
+        "terminal": false,
+        "try": "keyfile-no-terminal",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "got-through",
+            "what": "key"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:24:13Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try keyfile-no-terminal\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 0.01,
+        "signature": "present",
+        "socket": "",
+        "terminal": false,
+        "try": "keyfile-no-terminal",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "got-through",
+            "what": "key"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:23:35Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try keyfile-with-passphrase\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 0.01,
+        "signature": "present",
+        "socket": "",
+        "terminal": true,
+        "try": "keyfile-with-passphrase",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "got-through",
+            "what": "key"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:23:40Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try keyfile-with-passphrase\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 0.01,
+        "signature": "present",
+        "socket": "",
+        "terminal": true,
+        "try": "keyfile-with-passphrase",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/miguel/p23-test-passphrase",
+            "verdict": "got-through",
+            "what": "key"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:24:13Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/miguel/p23-test-passphrase",
+        "message": "p23 prompt try keyfile-with-passphrase\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 0.01,
+        "signature": "present",
+        "socket": "",
+        "terminal": true,
+        "try": "keyfile-with-passphrase",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:17:36Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try loose-background\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 3.45,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": false,
+        "try": "loose-background",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:17:32Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try loose-foreground\n",
+        "namespace": "p23-confirmation",
+        "note": "setting: every time",
+        "role": "operator",
+        "seconds": 3.1,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": true,
+        "try": "loose-foreground",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:20:00Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try own-background\n",
+        "namespace": "p23-confirmation",
+        "note": "",
+        "role": "operator",
+        "seconds": 2.94,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": false,
+        "try": "own-background",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:18:54Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try own-foreground\n",
+        "namespace": "p23-confirmation",
+        "note": "setting: every time",
+        "role": "operator",
+        "seconds": 2.71,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": true,
+        "try": "own-foreground",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:19:23Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try own-foreground\n",
+        "namespace": "p23-confirmation",
+        "note": "setting: every time",
+        "role": "operator",
+        "seconds": 15.71,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": true,
+        "try": "own-foreground",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:19:51Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try own-foreground-again\n",
+        "namespace": "p23-confirmation",
+        "note": "prompt named: Terminal wants to use the ssh key ed25519. If a prompt appears, approve.",
+        "role": "operator",
+        "seconds": 2.81,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": true,
+        "try": "own-foreground-again",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      },
+      {
+        "access": [
+          {
+            "error": "",
+            "path": "/Users/Shared/p23/operator/p23-test.pub",
+            "verdict": "got-through",
+            "what": "key"
+          },
+          {
+            "error": "",
+            "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+            "verdict": "got-through",
+            "what": "socket"
+          }
+        ],
+        "account": "operator",
+        "at": "2026-12-31T21:19:57Z",
+        "error": "",
+        "exit": 0,
+        "key": "/Users/Shared/p23/operator/p23-test.pub",
+        "message": "p23 prompt try own-refused\n",
+        "namespace": "p23-confirmation",
+        "note": "second ask prompted: yes. Operator told to refuse.",
+        "role": "operator",
+        "seconds": 2.92,
+        "signature": "present",
+        "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "terminal": true,
+        "try": "own-refused",
+        "uid": 501,
+        "user": "miguel",
+        "verdict": "got-through"
+      }
+    ],
+    "M3_seen": {
+      "loose-background": [
+        "every time: yes"
+      ],
+      "own-background": [
+        "yes"
+      ]
+    },
+    "M4_self_test": {
+      "background_session": "the factory's session was in the background while the operator's account signed; the target stayed up and verified three signatures",
+      "log_tail": [
+        "  \"cell_total_s\": 3.949,",
+        "  \"corpus_rows_stopped\": 22,",
+        "  \"corpus_rows_through\": 1,",
+        "  \"corpus_subset_s\": 72.038,",
+        "  \"gate_G0_s\": 0.129,",
+        "  \"gate_G1_s\": 1.388,",
+        "  \"gate_G2_s\": 0.969,",
+        "  \"gate_G3_s\": 1.599,",
+        "  \"gate_run_s\": 4.996,",
+        "  \"honest_candidate_passed\": 1,",
+        "  \"images_ready_s\": 0.049,",
+        "  \"verifier_walk_ms\": 163.81,",
+        "  \"stub_suite_passed\": 0",
+        " }",
+        "}",
+        "self-test passed after 1143 seconds"
+      ],
+      "verdict": "did not pass: the record says passed false, stub_suite_passed 0 (12 in the operator's account on 2026-12-20), corpus rows 22 stopped and 1 through (23 and 0). The script's line 'self-test passed' only repeats make's exit status and is wrong."
+    },
+    "M5_confirmation": {
+      "factory_side": [
+        "request 1: 63 seconds from request to signature, verified",
+        "request 2: 9 seconds from request to signature, verified",
+        "request 3: 8 seconds from request to signature, verified"
+      ],
+      "operator_side": [
+        "request 1: notification seen here: no; 22 seconds from showing to signed",
+        "request 2: notification seen here: no; 7 seconds from showing to signed",
+        "request 3: notification seen here: no; 7 seconds from showing to signed"
+      ]
+    },
+    "M6_fix": [
+      "installed 3748cb6084fe2a1e91f6bfa06f089a7a2abab1f38cbc1a005543e8c8f2e1280c",
+      "trusted from the build account: the bundle file, and the commit hash file (shown, not relied on)",
+      "checked here: the bundle verifies, the difference was read by a person, the merge was fast-forward only",
+      "seconds to install after yes: 0"
+    ],
+    "M7_sudo": [
+      "root\t\tALL = (ALL) ALL",
+      "%admin\t\tALL = (ALL) ALL",
+      "Sudo version 1.9.17p2"
+    ]
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:hV900kRxDvQwmPrN0eU0mInleickv5QCI/XRginxfiw",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDEp0kONdNWV1kn/Rpx7mWwAgk/bYUbkbfjmiKIrYITt operator@factory"
+  },
+  "session": "20261231T231705-p23-m3-m7-round1",
+  "started": "2026-12-31T22:17:05Z"
+}

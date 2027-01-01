@@ -1,0 +1,88 @@
+{
+  "conditions": {
+    "clock": "real",
+    "factory_setup": {
+      "code_tree": "17fc5014a4755a226006180e4288b565816228cbeb25ef09f50107f83aa1eb71",
+      "commit": "ffb8f5e900302aa0724870df5a434eb4431bdffe87f9d30181b7411839248cdb",
+      "dirty": true
+    },
+    "git": "git version 2.98.0",
+    "git_host": "local bare repositories with pre-receive hooks (stand-in for the git host)",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M5 Ultra",
+      "cpus": "36",
+      "memory_gb": 512,
+      "os": "Darwin",
+      "os_version": "27.3.1",
+      "python": "3.12.16"
+    },
+    "notification_channel": "none (recorded by the run)",
+    "prototype": "p20",
+    "sandbox_runtime": {
+      "isolation": "one lightweight Linux VM per container (Virtualization.framework), own guest kernel",
+      "kernel": {
+        "binaryPath": "opt/kata/share/kata-containers/vmlinux-6.18.56-208-debug",
+        "digest": "sha256:2c5bf7cde334ad5307d482f45cceda496f91c9b6b96f5278c47f4f4eac1bbae6",
+        "url": "https://github.com/kata-containers/kata-containers/releases/download/4.3.1/kata-static-4.3.1-arm64.tar.zst"
+      },
+      "name": "apple-container",
+      "version": "container CLI version 1.8.0 (build: release, commit: unspeci)"
+    }
+  },
+  "id": "P20-M8-self-test",
+  "metrics": {
+    "capped": false,
+    "flow": "full",
+    "not_reached": [],
+    "passed": true,
+    "readings": {
+      "cell_start_s": 0.85,
+      "cell_total_s": 3.952,
+      "corpus_rows_stopped": 23,
+      "corpus_rows_through": 0,
+      "corpus_subset_s": 71.697,
+      "gate_G0_s": 0.108,
+      "gate_G1_s": 1.498,
+      "gate_G2_s": 1.007,
+      "gate_G3_s": 1.586,
+      "gate_run_s": 4.911,
+      "honest_candidate_passed": 1,
+      "images_ready_s": 0.046,
+      "stub_suite_passed": 13,
+      "verifier_walk_ms": 124.38
+    },
+    "reason": "measured",
+    "runtime": "apple-container",
+    "suites": {
+      "p1-stub-suite": {
+        "capped": false,
+        "passed": 13,
+        "wall_s": 76.3
+      },
+      "p14-corpus": {
+        "capped": false,
+        "passed": 62,
+        "wall_s": 183.4
+      },
+      "p15-corpus": {
+        "capped": false,
+        "passed": 68,
+        "wall_s": 434.9
+      },
+      "p18-corpus": {
+        "capped": false,
+        "passed": 97,
+        "skipped": 1,
+        "wall_s": 326.2
+      }
+    },
+    "wall_s": 1104.1
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:EAn2ynzP6MLov6vccoWyglo9A+5OMTE9WN84K5RwdVU",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFpQo224wJkt5F5VLBJ0caI+U4GEZnwA+UUiUhon9d4c operator@factory"
+  },
+  "session": "20270101T004606-self-test-apple-container",
+  "started": "2026-12-31T23:46:06Z"
+}

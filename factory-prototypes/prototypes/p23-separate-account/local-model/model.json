@@ -1,0 +1,22 @@
+{
+  "alias": "coder",
+  "model": "GLM-5.3 Flash",
+  "size": "unknown",
+  "quantisation": "UD-Q6_K_XL (GGUF, 7 parts)",
+  "server": "llama-swap v287 (8f0cfef) in front of llama.cpp b13368-7b923e60a",
+  "context_window": 131072,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 40,
+    "min_p": 0.05,
+    "repeat_penalty": 1.0,
+    "note": "the server's defaults; the requests set none"
+  },
+  "reasoning_effort": "low for every round but the first of P23-A01, which used the server's default and failed",
+  "max_tokens": "32000 in the first round of P23-A01, 60000 after",
+  "slots": 1,
+  "speed": "about 35 tokens a second when the slot is not shared",
+  "machine": "liskov: Mac Studio, macOS 27.3.1",
+  "endpoint": "http://127.0.0.1:8080/v1/chat/completions"
+}

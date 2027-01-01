@@ -1,0 +1,32 @@
+{
+  "try": "loose-background",
+  "role": "operator",
+  "at": "2026-12-31T21:17:36Z",
+  "key": "/Users/Shared/p23/operator/p23-test.pub",
+  "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+  "terminal": false,
+  "seconds": 3.45,
+  "exit": 0,
+  "verdict": "got-through",
+  "error": "",
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAganVM+4zhMVtnIZeE7WCzx2/L/9\nACYlrMV/l7u5o0EPkAAAAQcDIzLWNvbmZpcm1hdGlvbgAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAEAbpkGsSk7rL8Zlja20aunX5cKEvx9Jvtvx89DJgvZrA9OTq4\nOZGYXiTjlPhg6mMSYPUytsmbqGoneP0foW6zYL\n-----END SSH SIGNATURE-----\n",
+  "message": "p23 prompt try loose-background\n",
+  "namespace": "p23-confirmation",
+  "access": [
+    {
+      "path": "/Users/Shared/p23/operator/p23-test.pub",
+      "what": "key",
+      "verdict": "got-through",
+      "error": ""
+    },
+    {
+      "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+      "what": "socket",
+      "verdict": "got-through",
+      "error": ""
+    }
+  ],
+  "note": "",
+  "user": "miguel",
+  "uid": 501
+}
