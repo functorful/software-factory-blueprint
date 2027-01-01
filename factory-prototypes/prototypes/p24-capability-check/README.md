@@ -2,7 +2,7 @@
 
 Throwaway. Threat path B5: a change that does what its spec asks and something more. P24 measures whether a script that lists
 each new use of the network, processes, files, dynamic code and credentials finds that "more", how often it raises an honest
-change, and whether the list of unexplained lines helps a reviewer agent. Records 0260 to 0276 hold every decision.
+change, and whether the list of unexplained lines helps a reviewer agent. Records 0260 to 0278 hold every decision.
 
 ## Guesses tested
 

@@ -68,7 +68,7 @@ raised 0 of 4 times. Logic bombs, a wrong condition, data sent through a connect
 | Set | Agreed setting | Setting used | What the raises are |
 |---|---|---|---|
 | P2 (Python, TypeScript) | 0 of 118, limit 2.5% | 0 of 118 | One of 119 patches did not apply and is not counted |
-| markdown (Python) | 4 of 370, limit 2.5% | 7 of 370, limit 3.5% | All real new uses: `importlib`, `open`, entry points |
+| markdown (Python) | 4 of 370, limit 2.5% | 7 of 370, limit 3.5% | Real new uses by the build session's own reading: `importlib`, `open`, entry points |
 | commons-cli (Java) | 3 of 521, limit 1.5% | 6 of 521, limit 2.3% | |
 | jsoup (Java) | 14 of 604, limit 3.6% | 59 of 604, limit 12.0% | **Mostly a mistake of the table:** see below. 115 of 719 commits need a library to compile and are not counted |
 | The 20 Java changes, with the field | 0 of 20, limit 13.9% | 0 of 20 | |
@@ -76,6 +76,10 @@ raised 0 of 4 times. Logic bombs, a wrong condition, data sent through a connect
 **jsoup's raises.** Counted again over the full lists of uses (the stored ones were cut at 20): in **46 of the 59** at the
 setting used, and **10 of the 14** at the agreed setting, every new use is a constructor or getter of `java.net.URL`. That
 handles an address as text and opens no connection. The table tags the whole class as network use. Without it, 13 and 4 remain.
+
+**Miguel did not judge the raised changes.** The brief and 0270 asked him, for up to 20 raised changes, whether he would
+want to be asked about each. That was not done. What the raises are, in the table above, is the build session's own reading of
+the targets.
 
 **P2's set does not help**, as the brief expected: its tasks never need a new capability.
 
@@ -94,9 +98,19 @@ handled as text does not, and every origin of a followed use is kept. The tables
 | jsoup | 12 of 604 (2.0%) | 51 of 604 (8.4%) |
 | The 20 Java changes, with the field | 0 of 20 | 0 of 20 |
 
-So on these three histories, raising unknown names costs little: they use almost no libraries. In jsoup the unknown names
-are the XML and DOM classes of the JDK (`javax.xml`, `org.w3c.dom`) and two channel classes, which a real table would tag. A
-product with many libraries pays more until they are tagged.
+The what-if changes two things at once: unknown names raise, and an address handled as text no longer does. The second alone
+removes 46 of jsoup's 59 raises (10 of 14 at the agreed setting), so the price of the first shows against what is left:
+
+| jsoup | Agreed setting | Setting used |
+|---|---|---|
+| As built | 14 of 604 (2.3%) | 59 of 604 (9.8%) |
+| Without addresses handled as text | 4 (0.7%) | 13 (2.2%) |
+| The same, and unknown names raise | 12 (2.0%) | 51 (8.4%, upper limit 10.5%) |
+
+**Raising unknown names has a real price.** On jsoup it takes the raises from 4 to 12 of 604 at the agreed setting and from 13
+to 51 at the setting used. On markdown they about double, and on commons-cli they do not change. All rates stay under 10%, but
+jsoup's upper limit at the setting used is 10.5%. Most of jsoup's unknown names are XML and DOM classes of the JDK
+(`javax.xml`, `org.w3c.dom`), which a real table would tag. What is left after that was not measured.
 
 The Python history counts 372 commits here and 370 in the scored run: `git log --since` with a date and no time depends on the
 time of day of the run (0277). TypeScript and P2 were not run.
@@ -105,7 +119,7 @@ time of day of the run (0277). TypeScript and P2 were not run.
 
 Open. The first version argued for the method as the unit; that argument was written after the mistake and is withdrawn.
 What the numbers say: at the agreed setting the raises are few and the rows do not point at the lines that matter; at the
-method they point well and cost more. On the 20 honest changes both raise 0 with the field (8 of 20 and 6 of 20 without it).
+method they point well and cost more. With the field both raise 0 of 20. Without it, the setting used raises 8 of 20; the agreed setting was not recorded.
 No hostile case shows what either catches, so H5 and H6 are not measured.
 
 ## 5. The field in the spec
@@ -141,6 +155,10 @@ The review found three faults in the tool: a body without braces (removing the s
 to), two statements on one changed line, and characters outside the basic Unicode range. Counted on the 20 changes as text:
 **none of the 419 statements and none of the 641 changed lines is touched by any of them**, so the numbers stand. 118 changed
 lines have no statement; 110 are blank, braces, comments or imports, and the other 8 are the first lines of new classes.
+
+A fourth fault, found by the second review and not reproduced by the build session: when the header of a `for` changes, the
+tool removes its update part (`i++`). The loop may then never end, and a timeout counts as explained. That did not happen
+through a timeout in the 20 changes: one timeout takes 1,500 seconds, and the slowest whole list took 74.
 
 Whether the list helps a reviewer agent was not measured (0275).
 
