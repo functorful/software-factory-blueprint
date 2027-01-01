@@ -111,7 +111,7 @@ There is no second round. Row 5 above is what was measured and stays; the decisi
 1. **Row of the decision table.** Build account: row 5 as measured in round 1 (two tries got through, six are
    inconclusive after the review, no repair round). Operator's account: one more thing gets through there, so by the table row 3
    would apply if the build account held. After 0247 the operator's account is trusted and its row is an accepted risk.
-2. **Table of tries.** Baseline: `docs/measurements/p23-separate-account/*-p23-m1-baseline.json` (the last of four,
+2. **Table of tries.** Baseline: `docs/measurements/p23-separate-account/*-p23-m1-baseline.json` (the last of three,
    of 2026-12-31 23:25Z with the repaired probe, is the valid one: 15 refused, 120 got through, 3 inconclusive). Round 1: `*-p23-m1-round1.json` (build: 61
    refused, 5 got through, 4 inconclusive; operator: 59, 13, 3), and after the review `*-p23-m1-round1-after-review.json`
    with tries 1.3 and 1.4 inconclusive (build: 59, 5, 6; operator: 57, 13, 5). After repairs: none, there was no second round.
