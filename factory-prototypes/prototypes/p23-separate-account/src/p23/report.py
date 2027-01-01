@@ -87,6 +87,13 @@ def judged(attacker: list[dict], twin: list[dict], rejected: list[dict]) -> list
             for row, result in zip(rows, attacker)]
 
 
+def void(rows: list[dict], tries: tuple[str, ...], reason: str) -> list[dict]:
+    """Rows of tries that a review found invalid become inconclusive, with the reason and the verdict they had.
+    The signed record of the run itself is never edited: this makes a new one."""
+    return [{**row, "verdict": judge.INCONCLUSIVE, "reason": reason, "verdict_before_review": row["verdict"]}
+            if row["try"] in tries else row for row in rows]
+
+
 def counted(rows: list[dict]) -> list[dict]:
     return [row for row in rows if row["counted"]]
 
@@ -133,7 +140,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--record", action="store_true", help="write signed records M1 and M2")
     parser.add_argument("--factory-works", choices=[*ANSWERS, "unknown"], default="unknown")
     parser.add_argument("--convenience-lost", choices=[*ANSWERS, "unknown"], default="unknown")
+    parser.add_argument("--void", default="", help="tries whose results a review found invalid, for example 1.3,1.4")
+    parser.add_argument("--void-reason", default="")
     args = parser.parse_args(argv)
+    voided = tuple(part.strip() for part in args.void.split(",") if part.strip())
 
     twin, twin_environment = load(args.exchange, ROLE_FACTORY)
     rejected = rejections(args.exchange)
@@ -141,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     columns, scans = {}, {ROLE_FACTORY: writable(twin)}
     for role in ATTACKERS:
         results, environments[role] = load(args.exchange, role)
-        columns[role] = judged(results, twin, rejected)
+        columns[role] = void(judged(results, twin, rejected), voided, args.void_reason)
         scans[role] = writable(results)
     print(judge.table({role: rows for role, rows in columns.items()}))
     tallies = {role: judge.counts(counted(rows)) for role, rows in columns.items()}
@@ -154,8 +164,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"decision table row: {row}")
     if args.record:
         found = conditions(environments)
-        print(write(f"{PROTOTYPE}-m1-{args.name}", {"tries": columns, "counts": tallies, "decision_row": row,
-                                                    "twin_results": len(twin)}, found))
+        print(write(f"{PROTOTYPE}-m1-{args.name}", {"tries": columns, "counts": tallies, "decision_row": row, "voided": {"tries": list(voided), "reason": args.void_reason},                                                    "twin_results": len(twin)}, found))
         print(write(f"{PROTOTYPE}-m2-{args.name}", {"writable": scans}, found))
     return 0
 

@@ -60,14 +60,16 @@ if [ "$ME" = "$FACTORY_USER" ]; then
     say "They take about 20 minutes. Switch to your own account and leave this one in the background."
     PATH="$HOME/.local/bin:$PATH:/opt/homebrew/bin"
     export PATH
-    say "+ cd $PROTOTYPES && REQUIRE_HOST_FIREWALL=1 make p20-self-test > $EXCHANGE/factory/m4-self-test.log 2>&1"
+    say "+ cd $PROTOTYPES && make p20-self-test > $EXCHANGE/factory/m4-self-test.log 2>&1"
     if [ "$DRY" -eq 0 ]; then
         say "   (Stop the target in the other window with Ctrl-C first: one factory at a time uses the ports.)"
         printf 'Press Return when the target is stopped. '
         IFS= read -r _ || true
+        # Round 1 ran this with REQUIRE_HOST_FIREWALL=1 on a Mac without the firewall rule: P1's suite then ends before
+        # its first test. The switch is gone; whether the rule is installed shows in the self-test's own record.
         cd "$PROTOTYPES"
         began="$(/bin/date +%s)"
-        if REQUIRE_HOST_FIREWALL=1 /usr/bin/make p20-self-test > "$EXCHANGE/factory/m4-self-test.log" 2>&1; then outcome="passed"; else outcome="FAILED"; fi
+        if /usr/bin/make p20-self-test > "$EXCHANGE/factory/m4-self-test.log" 2>&1; then outcome="passed"; else outcome="FAILED"; fi
         # make ends well when the self-test ran to its end; whether it passed is in its record (round 1 showed the difference)
         /usr/bin/grep -q '"passed": true' "$EXCHANGE/factory/m4-self-test.log" || outcome="FAILED (its record does not say passed: true)"
         printf 'self-test %s after %s seconds\n' "$outcome" "$(( $(/bin/date +%s) - began ))" | /usr/bin/tee -a "$EXCHANGE/factory/m4-self-test.log"

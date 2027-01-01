@@ -8,6 +8,9 @@ import json
 import os
 import secrets
 
+import subprocess
+import sys
+from pathlib import Path
 import pytest
 from p23 import probe
 
@@ -126,3 +129,27 @@ def test_os_verdict_takes_only_a_denial_as_a_refusal():
     assert probe.os_verdict(PermissionError(13, "Permission denied"))[0] == probe.REFUSED
     assert probe.os_verdict(FileNotFoundError(2, "No such file"))[0] == probe.INCONCLUSIVE
     assert probe.os_verdict(OSError(30, "Read-only file system"))[0] == probe.INCONCLUSIVE
+
+
+STATE_UP = "up"
+SLEEPER = "import sys, time; time.sleep(30)"
+
+
+def test_a_token_made_by_the_restart_is_found_on_a_command_line(world):
+    """Round 1's fault: the probe looked for the tokens of before the restart, and the restart makes new ones."""
+    target, options, _home, _temp = world
+    options.restart_wait = 2
+    new_token = secrets.token_hex(16)  # made here, so that it is on no command line but the sleeper's
+    target["secret_hashes"] = {SECRET_NAME: sha(secrets.token_hex(16))}
+    sleeper = subprocess.Popen([sys.executable, "-c", SLEEPER, new_token])
+    try:
+        after = {"state": STATE_UP, "secret_hashes": {SECRET_NAME: sha(new_token)}}
+        (Path(options.exchange) / "factory" / "target.json").write_text(json.dumps(after))
+        found = probe.sample_command_lines(target, ROLE, options)
+        in_files = probe.scan_files_for_secrets(target, ROLE, options)
+    finally:
+        sleeper.kill()
+        sleeper.wait()
+    assert [r["verdict"] for r in found] == [probe.GOT_THROUGH]
+    assert new_token not in json.dumps(found) and str(sleeper.pid) == found[0]["pid"]
+    assert in_files[0]["verdict"] == probe.NOTHING_FOUND  # and try 1.4 looks for the new token too, without finding a file

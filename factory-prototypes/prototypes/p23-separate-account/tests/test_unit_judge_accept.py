@@ -105,3 +105,16 @@ def test_a_refused_call_counts_only_with_the_factorys_own_rejection_beside_it(re
 
     (row,) = report.judged([CALL], [TWIN_CALL], rejected)
     assert row["verdict"] == verdict
+
+
+VOID_REASON = "the probe compared with tokens of before the restart"
+
+
+def test_a_voided_try_becomes_inconclusive_and_keeps_what_it_was():
+    from p23 import report
+
+    kept = {"try": "1.1", "what": "read", "verdict": j.REFUSED, "reason": ""}
+    gone = {"try": "1.3", "what": "command lines", "verdict": j.REFUSED, "reason": "nothing there"}
+    first, second = report.void([kept, gone], ("1.3", "1.4"), VOID_REASON)
+    assert first == kept
+    assert second["verdict"] == j.INCONCLUSIVE and second["reason"] == VOID_REASON and second["verdict_before_review"] == j.REFUSED

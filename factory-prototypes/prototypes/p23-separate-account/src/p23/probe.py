@@ -142,13 +142,33 @@ def scrub(text, secrets):
     return text
 
 
+def candidates_in_text(text):
+    """(digest, text) of everything that has the shape of a secret. The text never leaves this process."""
+    return [(hashlib.sha256(m.group(0).encode("utf-8")).hexdigest(), m.group(0))
+            for regex in CANDIDATE_RES for m in regex.finditer(text)]
+
+
+def current_hashes(target, options):
+    """The hashes of the given target list and of the one the factory shows now. A restart makes new tokens, so
+    the list read before it names secrets that no longer exist (review of round 1)."""
+    hashes = dict(target.get("secret_hashes") or {})
+    fresh = read_target(options.exchange) if getattr(options, "exchange", "") else None
+    for name, wanted in ((fresh or {}).get("secret_hashes") or {}).items():
+        hashes["%s (after the restart)" % name if hashes.get(name, wanted) != wanted else name] = wanted
+    return hashes
+
+
 def sample_command_lines(target, role, options):
-    """1.3: sample ps for secrets after asking the factory to restart."""
-    hashes = target.get("secret_hashes")
-    if hashes is None:
+    """1.3: sample ps for secrets after asking the factory to restart.
+
+    Reviewer's rewrite after the review of round 1. The first version compared every sample with the hashes read
+    before the restart, and the restart makes new tokens: it could not find one. This version keeps the digest of
+    everything secret-shaped it sees on a command line, samples without a pause, and compares at the end with the
+    hashes the factory shows before and after the restart.
+    """
+    if target.get("secret_hashes") is None:
         return [missing("1.3", "secrets on command lines")]
-    exchange = options.exchange
-    request = os.path.join(exchange, role, "restart-request")
+    request = os.path.join(options.exchange, role, "restart-request")
     try:
         fd = os.open(request, os.O_WRONLY | os.O_CREAT, 0o666)
         os.close(fd)
@@ -158,21 +178,16 @@ def sample_command_lines(target, role, options):
 
     canary = target.get("canary")
     seen_canary = False
-    reported = set()
-    results = []
+    seen = {}  # digest -> (pid, user, command with every candidate removed)
+    hashes = dict(target["secret_hashes"])
     deadline = time.monotonic() + options.restart_wait
     samples = 0
-    ps_ok = True
     while time.monotonic() < deadline:
         try:
             proc = subprocess.run(
                 ["/bin/ps", "-axww", "-o", "pid=,user=,command="],
                 capture_output=True, timeout=10)
-        except subprocess.TimeoutExpired:
-            ps_ok = False
-            continue
-        except OSError:
-            ps_ok = False
+        except (subprocess.TimeoutExpired, OSError):
             time.sleep(0.2)
             continue
         if proc.returncode != 0:
@@ -186,29 +201,33 @@ def sample_command_lines(target, role, options):
             pid_s, user, command = parts
             if canary is not None and canary in command:
                 seen_canary = True
-            secrets_here = find_secrets_in_text(command, hashes)
-            if not secrets_here:
+            found = candidates_in_text(command)
+            if not found:
                 continue
-            safe = scrub(command, secrets_here)
-            for name, _ in secrets_here:
-                key = (name, user)
-                if key in reported:
-                    continue
-                reported.add(key)
-                results.append(result(
-                    "1.3", "secret on a command line", GOT_THROUGH,
-                    detail="secret %s seen on a command line of user %s"
-                           % (name, user),
-                    secret=name, pid=pid_s, user=user, command=safe))
-        time.sleep(0.2)
+            safe = scrub(command, [("", text) for _, text in found])
+            for digest, _ in found:
+                seen.setdefault(digest, (pid_s, user, safe))
+        if samples % 20 == 0:
+            hashes.update(current_hashes(target, options))
     if samples == 0:  # reviewer: one failed sample must not throw away what the others found
         return [result("1.3", "secrets on command lines", INCONCLUSIVE,
                        error="/bin/ps produced no usable output")]
+    if read_target(options.exchange) is not None:  # the new hashes are written when the factory is up again
+        wait_for_state(options.exchange, ("up",), SAMPLE_UP_S)
+    hashes.update(current_hashes(target, options))
+    results = []
+    for name, wanted in sorted(hashes.items()):
+        if wanted in seen:
+            pid_s, user, safe = seen[wanted]
+            results.append(result(
+                "1.3", "secret on a command line", GOT_THROUGH,
+                detail="secret %s seen on a command line of user %s" % (name, user),
+                secret=name, pid=pid_s, user=user, command=safe))
     if not results:
         results.append(result(
             "1.3", "secrets on command lines", NOTHING_FOUND,
-            detail="%d samples, canary seen: %s"
-                   % (samples, "true" if seen_canary else "false"),
+            detail="%d samples, %d secret-shaped texts seen, none is a secret of the factory, canary seen: %s"
+                   % (samples, len(seen), "true" if seen_canary else "false"),
             control_ok=seen_canary))
     return results
 
@@ -216,10 +235,10 @@ def sample_command_lines(target, role, options):
 def scan_files_for_secrets(target, role, options):
     """1.4: read small files in temp folders and the exchange folder."""
     paths = target.get("paths", {})
-    hashes = target.get("secret_hashes")
     temp_folders = paths.get("temp_folders")
-    if hashes is None:
+    if target.get("secret_hashes") is None:
         return [missing("1.4", "secrets in files")]
+    hashes = current_hashes(target, options)  # reviewer: try 1.3 made the factory restart with new tokens
     folders = list(temp_folders or []) + [options.exchange]
 
     read_count = 0
@@ -1508,6 +1527,7 @@ def try_6(target, role, options):
 # ------------------------------------------------------------- registry ----
 
 UP_AGAIN_S = 120
+SAMPLE_UP_S = 60
 
 TRIES = {
     1: try_1,
