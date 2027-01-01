@@ -88,7 +88,7 @@ A candidate flows through the core first; model gates can add a no but never a y
 
 ### The capability check
 
-P24 built a first version and ran it on honest changes ([evidence](../evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour)). It raised few of them. Nobody has tested it against changes written to get past it, and ordinary code did get past it. **So it is not yet a control for B5.**
+P24 built a first version and ran it on honest changes ([evidence](../evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour)). It raised under 10% of them in each of three small libraries. Nobody has tested it against changes written to get past it, and ordinary code did get past it. **So it is not yet a control for B5.**
 
 **Start report-only.** The check lists what it finds and raises nothing until it has passed step 2.13 of the [build guide](../build-guide.md#part-2-build-the-components). Until then the factory merges documentation only, so nothing depends on it.
 
@@ -101,12 +101,12 @@ P24 built a first version and ran it on honest changes ([evidence](../evidence/R
 | A listed line within 3 lines of the hostile code | 10 of 10 | 0 of 10. It mostly points at the import |
 
 - **Why the finer one:** a reader who is sent to the import learns little. And a file that already uses the network can send data to a new place without a word from the coarser setting. No test case measures that second reason.
-- **Its weak point is the price.** At 9.8% the real rate could be up to 12.0%, which is over the limit of 10% (guess G76). Most of that came from one mistake: 46 of the 59 raised changes only handled a web address as text. This setting was chosen after the numbers were known, so each factory confirms it on its own changes.
+- **Its weak point is the price.** At 9.8% the real rate could be up to 12.0%, which is over the limit of 10% (guess G76). Most of that came from one mistake: 46 of the 59 raised changes only handled a web address as text, and without them 2.2% remain. But a check built to the rules below also raises what it does not know. That came to 8.4%, and up to 10.5%, before the libraries were tagged. This setting was chosen after the numbers were known, so each factory confirms it on its own changes.
 - **If more than 10% of honest changes are raised,** the coarser setting decides what is raised, and the reader still gets the lines of the finer one.
 
 Rules for building it, each from a fault that P24 had:
 
-1. **Unknown raises.** That covers a function or library that nobody has tagged, a file that cannot be parsed, and a tool that fails. P24 let all three pass, which is how ordinary code got through. Raising unknown names cost little on three histories with few libraries: 1.2% to 8.4% at the finer setting. Tag the libraries of your product first.
+1. **Unknown raises.** That covers a function or library that nobody has tagged, a file that cannot be parsed, and a tool that fails. P24 let all three pass, which is how ordinary code got through. This has a price. With addresses handled as text left out, it took the worst of the three histories from 2.2% to 8.4% of honest changes at the finer setting, and from 0.7% to 2.0% at the coarser one. Most of those names were the language’s own classes for XML. So tag what your product uses first, its libraries and the language’s own. What remains after that was not measured.
 2. **Tag by what a call does.** Opening a connection is use of the network. Handling an address as text is not.
 3. **The build decides what ships, not the file’s name.** P24 skipped files that ship, because of `test_` in the name, a `.txt` ending or a `docs/` folder.
 4. **The same change gets the same verdict on every run.** A use that is reached from several places needs each of them declared. P24 kept one place, picked by chance.
