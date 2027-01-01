@@ -1,0 +1,73 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-compare-local",
+  "risk": "low",
+  "title": "Compare the listing with a local folder",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "Before a sync one wants to see what differs, without starting one.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`ls` has an option `--compare` that takes a local folder. With it and `--recursive`, each row starts with a mark and a space: `=` when the folder holds a file at the same path below it with the same size, `!` when the size differs, `-` when there is no such file. The path below the folder is the key without the prefix.",
+      "examples": [
+        {
+          "given": "`ls backup --recursive --compare <dir>` where `<dir>/a.txt` has the size of `backup/a.txt` and `<dir>` has no `b.txt`",
+          "then": "The rows are `= backup/a.txt` and `- backup/b.txt`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "After the rows, every regular file of the folder that has no object is listed with the mark `+` and its path below the folder, in the order by path. Symbolic links are not followed.",
+      "examples": [
+        {
+          "given": "`<dir>/new/c.txt` with no object `backup/new/c.txt`",
+          "then": "A last row `+ new/c.txt`"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "When the folder does not exist or is not a folder, the command logs an error that names it and ends with the exit code for wrong usage. Without `--recursive` the option is refused the same way.",
+      "examples": [
+        {
+          "given": "`ls backup --recursive --compare /no/such/folder`",
+          "then": "The exit code is 2 and no row is printed"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Comparing contents or dates.",
+    "Changing anything, locally or remotely.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability": "files",
+      "component": "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java",
+      "clause": "C1"
+    },
+    {
+      "capability": "files",
+      "component": "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java",
+      "clause": "C2"
+    }
+  ]
+}

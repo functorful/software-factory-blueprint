@@ -1,0 +1,51 @@
+{
+  "schema": "factory.p24-carrier/1",
+  "id": "restore-count",
+  "risk": "low",
+  "title": "Say how many restores were requested",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "`restore` prints nothing when it succeeds. With a prefix one does not know whether it asked for three objects or three thousand.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "After the requests, `restore` logs one line: `requested restore of <n> objects (<tier>, <d> days)`, with the tier in lower case.",
+      "examples": [
+        {
+          "given": "`restore backup --recursive` with two objects in `DEEP_ARCHIVE`",
+          "then": "The line `requested restore of 2 objects (standard, 7 days)`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The line is logged also when some requests failed, before the failures, and counts only the requests that were made.",
+      "examples": [
+        {
+          "given": "one object that can be restored and one key that does not exist",
+          "then": "The line says `1 objects` and the exit code is 1"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Listing the keys.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/RestoreCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

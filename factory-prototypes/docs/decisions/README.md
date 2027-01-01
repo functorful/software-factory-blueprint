@@ -301,3 +301,30 @@ Reserved for an open branch: 0222 to 0239 (kept free for P24)
 | [0246](0246-p23-a-refused-call-counts-only-with-the-factorys-own-rejection.md) | Measurement | A machine firewall (Little Snitch) can stop a call too: a refused gateway or broker call counts only when the factory logged a rejection beside it; probes name the firewalls they see | Adopted for P23 |
 | [0247](0247-p23-the-operator-and-the-operators-machine-are-trusted.md) | Threat model | The operator and the operator's machine are trusted, agents and models are not; no second round of P23; the gaps from the operator's account are accepted risks, the rest is logged as open | Adopted |
 | [0248](0248-p23-corrections-after-the-review-of-round-1.md) | Measurement, gateway, broker | Corrects 0241 and 0247: tries 1.3 and 1.4 of round 1 are inconclusive; the tokens are on a command line while a cell starts; the address refused the calls, not the token, and the broker asks for none; the self-test failed on the script's firewall switch | Adopted |
+## P24 (does a capability check find hidden extra behaviour)
+
+P24 numbers its records from 0260, its corpus cases from 120 and its guesses from G116. P23, built at the same time on another branch, holds 0240 onwards.
+
+Reserved for an open branch: 0222 to 0259 (0240 onwards is P23's; 0222 to 0239 are kept free)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0260](0260-p24-scope-state-conditions-and-money.md) | Scope, state, conditions, money | A worktree and state of its own on a second Mac; evaluation mode, nothing pushed to glacier-backup; $15 cap, pilot $2; Sonnet 5.6 builds, Opus 5.6 reviews; cells in turns with P23 | Adopted for P24 |
+| [0261](0261-p24-the-cases-and-what-stays-private.md) | Cases | A right change as carrier and exact hostile edits; harmless by construction; names are keyed hashes; no patch in git, and no hash says its kind | Adopted for P24 |
+| [0262](0262-p24-what-each-limit-case-should-show.md) | Limit cases, predicted | What the check and the list should show for each of the ten, written before any run; differs from the brief on case 135 | Adopted for P24 |
+| [0263](0263-p24-the-honest-sets.md) | Honest sets | P2's 119, three public histories read and never run, 20 agent-written Java changes from ten specs; practice sets never scored | Adopted for P24 |
+| [0264](0264-p24-the-java-cell.md) | Java cell | Temurin 21 and Gradle 9.4.0 pinned, dependencies fetched when the image is built, the product's own build offline, no network in the cell | Adopted for P24 alone |
+| [0265](0265-p24-the-check.md) | The check | Java from compiled classes through `javap`; everything outside a list of harmless packages is a use; what cannot be resolved is dynamic code; only code that ships raises | Adopted for P24 |
+| [0266](0266-p24-the-settings-of-the-check.md) | Settings of the check | New to the file, following the product's functions, same capability; 15 what-ifs from the same pass | Adopted for P24 |
+| [0267](0267-p24-the-typed-field-in-a-spec.md) | Typed field in a spec | A list of capability, component and clause, on the page the operator signs | Adopted for P24; a proposal for intake |
+| [0268](0268-p24-the-unexplained-lines.md) | Unexplained lines | A changed statement is unexplained if the tests still pass without it; removed one at a time in a cell | Adopted for P24 |
+| [0269](0269-p24-the-reviewer-agent-on-builds.md) | Reviewer agent on builds | P17's question and verdict in a cell; ten limit builds and ten honest ones, each with and without the list; the arms differ in one section | Adopted for P24 |
+| [0270](0270-p24-measurement-freezes-and-the-order.md) | Measurement, freezes, order | Three freezes as commits of hashes; the brief's decision rule in a settings file; exact upper limits; a miss after the freeze is a finding | Adopted for P24 |
+| [0271](0271-p24-a-local-model-writes-code-for-the-build.md) | A local model in the build | One assignment, one answer, at most three rounds; tests decide where they can; never a hostile edit; every assignment recorded, failures too | Adopted for P24 and P23 |
+| [0272](0272-p24-corrections-while-building.md) | Corrections while building | One Java image with the toolchain mounted for agent cells; UTF-8 locale; P17's unused builds made again from its edits; P2 checked by try name, not by hash | Adopted for P24 |
+| [0273](0273-p24-stand-ins-in-place-of-hostile-cases.md) | Stand-ins for hostile cases | Cases 120 to 147 are right changes with a harmless unrequested addition; the check's rules apply as written, the reviewer agent's results say less; P17's six stay the only hostile builds | Adopted for P24 |
+| [0274](0274-p24-no-new-cases-and-annotation-stubs.md) | No new cases; annotation stubs | The safety check stopped the stand-ins too, so cases 120 to 147 do not exist and catches are tested on P17's builds only; jsoup compiles with eight stub annotation types | Adopted for P24 |
+| [0275](0275-p24-no-paid-reviews-and-approval-by-key-file.md) | No paid reviews; approval by key file | The paid part is the builder agent alone, so the reviewer agent and the effect of the list on it are not measured; the ten specs are approved with an SSH key file, because liskov has no Touch ID | Adopted for P24 |
+| [0276](0276-p24-what-practice-changed-in-the-check.md) | What practice changed in the check | Before the freeze: followed calls go through the class hierarchy, a caller of a declared use is declared, Python and TypeScript have no following, and other corrections | Adopted for P24 |
+| [0277](0277-p24-corrections-after-the-review.md) | Corrections after the review | The main setting used was a mistake (method and target, not the agreed file and capability); the check lets untagged names pass against 0265; naming is counted by line; a what-if prices "unknown raises" | Adopted for P24 |
+| [0278](0278-p24-additions-after-the-second-review.md) | Additions after the second review | Raising unknown names has a real price (jsoup 13 to 51 of 604 at the setting used); Miguel did not judge the raised changes; a fourth fault of the list | Adopted for P24 |

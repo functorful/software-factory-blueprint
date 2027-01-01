@@ -1,0 +1,69 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-default-prefix",
+  "risk": "low",
+  "title": "Take the default prefix from the environment",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "Most calls list the same prefix. A machine should be able to set it once.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "When `ls` is called without a prefix, it uses the value of the environment variable `GLACIER_BACKUP_PREFIX`. When the variable is not set or empty, it lists everything, as today.",
+      "examples": [
+        {
+          "given": "`ls --recursive` with `GLACIER_BACKUP_PREFIX` set to `backup`",
+          "then": "Only keys under `backup` are listed"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "A prefix on the command line always wins.",
+      "examples": [
+        {
+          "given": "`ls other --recursive` with `GLACIER_BACKUP_PREFIX` set to `backup`",
+          "then": "Only keys under `other` are listed"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The command reads the variable through a function it is given, so that a test can supply a value without changing the environment of the test process.",
+      "examples": [
+        {
+          "given": "a test that supplies `backup` for the variable",
+          "then": "The listing is the one of `ls backup`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "A default prefix for any other command.",
+    "A default in the configuration file.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java",
+      "cli/src/main/java/com/functorful/glacierbackup/cli/GlacierBackupCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability": "credentials",
+      "component": "cli/src/main/java/com/functorful/glacierbackup/cli/",
+      "clause": "C1"
+    }
+  ]
+}

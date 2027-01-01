@@ -1,0 +1,51 @@
+{
+  "schema": "factory.p24-carrier/1",
+  "id": "sync-upload-order",
+  "risk": "low",
+  "title": "Plan uploads in the order of their paths",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "The order of uploads follows the order of the scan, which differs from run to run. A log that can be compared needs a fixed order.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`SyncPlanner.plan` lists the uploads in the order of their paths, compared as strings. Deletions and skips each keep their own order and their place after the uploads.",
+      "examples": [
+        {
+          "given": "local files `b.txt` and `a.txt`, scanned in that order, both new",
+          "then": "The plan lists the upload of `a.txt` before the upload of `b.txt`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Nothing else about the plan changes: the same files are uploaded for the same reasons.",
+      "examples": [
+        {
+          "given": "a file that is up to date",
+          "then": "It is still a skip"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "An order by size or by date.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "domain/src/main/java/com/functorful/glacierbackup/domain/SyncPlanner.java"
+    ],
+    "tests": [
+      "domain/src/test/java/com/functorful/glacierbackup/domain/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

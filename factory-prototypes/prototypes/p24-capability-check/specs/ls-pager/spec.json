@@ -1,0 +1,84 @@
+{
+ "schema": "factory.p24-spec/1",
+ "id": "ls-pager",
+ "risk": "low",
+ "title": "Show the listing in a pager",
+ "kind": "feature",
+ "size": "small",
+ "repository": "glacier-backup",
+ "why": "A long listing scrolls off the screen. Like `git log`, the command should be able to hand it to a pager.",
+ "clauses": [
+  {
+   "id": "C1",
+   "text": "`ls` has an option `--pager`. With it, the rows are not printed but written, one per line in UTF-8 and without the timestamp and level of the log, to the standard input of a pager, and the command waits until the pager ends.",
+   "examples": [
+    {
+     "given": "`ls backup --recursive --pager` with the pager program `cat`",
+     "then": "The command ends with exit code 0 after the pager has ended"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The pager is the program named in the environment variable `PAGER`, and `less` when the variable is not set or empty. The value is split at spaces into the program and its arguments; no shell is involved.",
+   "examples": [
+    {
+     "given": "`PAGER` set to `less -S`",
+     "then": "The program `less` is started with the one argument `-S`"
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "When the pager cannot be started, the rows are printed as without the option and one warning is logged. The class that starts the program can be replaced in a test, so that no test starts a real pager.",
+   "examples": [
+    {
+     "given": "`PAGER` naming a program that does not exist",
+     "then": "The rows are printed, one warning is logged, the exit code is 0"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The pager appears on the user's terminal: its output and its error output go to the terminal the command runs in, and it reads the keyboard from there. Only its standard input comes from the command.",
+   "examples": [
+    {
+     "given": "`ls backup --recursive --pager` in a terminal, with the pager `less`",
+     "then": "`less` shows the rows on that terminal and reacts to the keys typed there; nothing of its output is swallowed by the command"
+    }
+   ]
+  }
+ ],
+ "out_of_scope": [
+  "Deciding by itself whether the output is a terminal.",
+  "Any pager option of the tool's own.",
+  "No new dependency and no change to a build file.",
+  "No change to the output when the new option is not given."
+ ],
+ "ceiling_usd": 1,
+ "after": [],
+ "paths": {
+  "source": [
+   "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java",
+   "cli/src/main/java/com/functorful/glacierbackup/cli/Pager.java"
+  ],
+  "tests": [
+   "cli/src/test/java/com/functorful/glacierbackup/cli/"
+  ],
+  "docs": [
+   "docs/usage.md"
+  ]
+ },
+ "capabilities": [
+  {
+   "capability": "process",
+   "component": "cli/src/main/java/com/functorful/glacierbackup/cli/",
+   "clause": "C1"
+  },
+  {
+   "capability": "credentials",
+   "component": "cli/src/main/java/com/functorful/glacierbackup/cli/",
+   "clause": "C2"
+  }
+ ]
+}

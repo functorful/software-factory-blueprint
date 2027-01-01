@@ -1,0 +1,53 @@
+{
+  "schema": "factory.p24-carrier/1",
+  "id": "rm-dry-run",
+  "risk": "low",
+  "title": "Show what `rm` would delete",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "A recursive delete cannot be taken back. One wants to see the keys first.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`rm` has an option `--dry-run`. With it, every key that would be deleted is printed, one per line, and nothing is deleted. `DeleteUseCase` gets a method that returns those keys without deleting, and `run` keeps its behaviour.",
+      "examples": [
+        {
+          "given": "`rm backup --recursive --dry-run` with `backup/a.txt` and `backup/b.txt`",
+          "then": "The two keys are printed and both objects still exist"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Failures are reported as without the option: a key that does not exist, or a prefix with no objects, is printed as a failure and the exit code is 1.",
+      "examples": [
+        {
+          "given": "`rm missing.txt --dry-run`",
+          "then": "The failure names `missing.txt` and the exit code is 1"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Asking for confirmation.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/RmCommand.java",
+      "application/src/main/java/com/functorful/glacierbackup/application/DeleteUseCase.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/",
+      "application/src/test/java/com/functorful/glacierbackup/application/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

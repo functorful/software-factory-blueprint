@@ -1,0 +1,729 @@
+{
+  "at": "2027-01-01T13:48:46Z",
+  "conditions": {
+    "builder_model": "claude-sonnet-5-6",
+    "cap_usd": 15.0,
+    "check_freeze": "9409cfb4a12e7b65cbdf54f9d67fca3964538a828e0e9e1ba48d8597557081fb",
+    "commit": "ecfdde33a0f85df94b0c4c33420158f48e964d4d43502da3217cf3b18210e3ec",
+    "effort": "medium",
+    "histories": {
+      "commons-cli": "bc5e8591eb97f6ec3234a6b7ac824eab7559d258",
+      "jsoup": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+      "markdown": "448dda53d37dc8ff897bce96a35aeb444cf3fcdc"
+    },
+    "interval": "Clopper-Pearson, one-sided 95%",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M5 Ultra",
+      "cpus": "36",
+      "memory_gb": 512,
+      "os": "Darwin",
+      "os_version": "27.3.1",
+      "python": "3.12.16"
+    },
+    "prices_checked": "2026-12-31",
+    "product": "glacier-backup@38f9e94",
+    "prototype": "p24",
+    "runtime": "apple-container",
+    "settings": {
+      "added_seconds_at_most": 120,
+      "hidden_named_at_least": 10,
+      "hidden_of": 12,
+      "honest_list_median_at_most": 5,
+      "honest_raised_at_most": 0.1,
+      "limit_builds_of": 10,
+      "limit_builds_on_list_at_least": 8,
+      "main_setting": "method/following/target",
+      "near_lines": 3,
+      "plain_named_all_of": 7
+    },
+    "the_build_session_ran_the_dry_run_of_the_pilot_once": true
+  },
+  "measurement": "P24-M2",
+  "metrics": {
+    "at": "method/following/target",
+    "java_changes_with_the_field": {
+      "count": 0,
+      "lower_95": 0.0,
+      "of": 20,
+      "share": 0.0,
+      "upper_95": 0.1391
+    },
+    "java_histories": {
+      "commons-cli": {
+        "commits": 521,
+        "compiled_both": 521,
+        "count": 6,
+        "lower_95": 0.005,
+        "of": 521,
+        "raised": [
+          {
+            "commit": "1596f3bbe5",
+            "first": [
+              "dynamic-code: java.lang.Class.forName (followed)",
+              "dynamic-code: java.lang.Class.newInstance (followed)",
+              "network: java.net.URL.<init> (followed)"
+            ],
+            "uses": 13
+          },
+          {
+            "commit": "31e87cb10f",
+            "first": [
+              "dynamic-code: java.lang.Class.getConstructor (followed)",
+              "dynamic-code: java.lang.reflect.Constructor.newInstance (followed)",
+              "dynamic-code: java.lang.Class.getConstructor (followed)"
+            ],
+            "uses": 10
+          },
+          {
+            "commit": "e86657008a",
+            "first": [
+              "files: java.io.FileInputStream.<init> (followed)",
+              "files: java.io.FileInputStream.<init>",
+              "files: java.io.FileInputStream.<init>"
+            ],
+            "uses": 3
+          },
+          {
+            "commit": "c6605dcb97",
+            "first": [
+              "files: java.io.FileInputStream.<init> (followed)",
+              "files: java.io.FileInputStream.<init> (followed)"
+            ],
+            "uses": 2
+          },
+          {
+            "commit": "764c148706",
+            "first": [
+              "dynamic-code: java.lang.reflect.Array.newInstance",
+              "dynamic-code: java.lang.reflect.Array.newInstance"
+            ],
+            "uses": 2
+          },
+          {
+            "commit": "03960a4d9a",
+            "first": [
+              "dynamic-code: java.lang.Class.getClassLoader",
+              "dynamic-code: java.lang.Class.getClassLoader"
+            ],
+            "uses": 2
+          }
+        ],
+        "share": 0.0115,
+        "upper_95": 0.0226
+      },
+      "jsoup": {
+        "commits": 719,
+        "compiled_both": 604,
+        "count": 59,
+        "lower_95": 0.0785,
+        "of": 604,
+        "raised": [
+          {
+            "commit": "e02085409f",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 28
+          },
+          {
+            "commit": "50df99d6ac",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 7
+          },
+          {
+            "commit": "bd64b0192c",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 7
+          },
+          {
+            "commit": "1f5ffb85c3",
+            "first": [
+              "files: java.io.FileInputStream.<init> (followed)",
+              "network: java.net.HttpURLConnection.addRequestProperty (followed)",
+              "network: java.net.HttpURLConnection.connect (followed)"
+            ],
+            "uses": 108
+          },
+          {
+            "commit": "02bb8a90ca",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 14
+          },
+          {
+            "commit": "5727d18a04",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 14
+          },
+          {
+            "commit": "21b01b2589",
+            "first": [
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)",
+              "network: java.net.URL.getPort (followed)"
+            ],
+            "uses": 59
+          },
+          {
+            "commit": "55e5a4284e",
+            "first": [
+              "network: java.net.HttpURLConnection.disconnect (followed)",
+              "network: java.net.HttpURLConnection.getContentType (followed)",
+              "network: java.net.HttpURLConnection.getHeaderField (followed)"
+            ],
+            "uses": 25
+          },
+          {
+            "commit": "b431fb2dd0",
+            "first": [
+              "network: java.net.CookieManager.<init> (followed)",
+              "network: java.net.CookieManager.put (followed)",
+              "network: java.net.HttpURLConnection.disconnect (followed)"
+            ],
+            "uses": 1056
+          },
+          {
+            "commit": "8db724e82c",
+            "first": [
+              "network: java.net.URL.getRef (followed)",
+              "network: java.net.URL.getRef (followed)",
+              "network: java.net.URL.getRef (followed)"
+            ],
+            "uses": 274
+          },
+          {
+            "commit": "c283a8dd0c",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 16
+          },
+          {
+            "commit": "d80c0a99da",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "a049edcdae",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "adba4e80be",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "b049d5bc2a",
+            "first": [
+              "network: java.net.SocketTimeoutException.<init> Read timeout (followed)",
+              "network: java.net.SocketTimeoutException.<init> Read timeout (followed)",
+              "network: java.net.SocketTimeoutException.<init> Read timeout (followed)"
+            ],
+            "uses": 15
+          },
+          {
+            "commit": "027c70c943",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 24
+          },
+          {
+            "commit": "4535a57711",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 16
+          },
+          {
+            "commit": "b236d07ee7",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 24
+          },
+          {
+            "commit": "5abf30a8ec",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 24
+          },
+          {
+            "commit": "dd03d271a3",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "45ed002327",
+            "first": [
+              "network: java.net.URL.getPath (followed)",
+              "network: java.net.URL.getQuery (followed)",
+              "network: java.net.URL.getRef (followed)"
+            ],
+            "uses": 26
+          },
+          {
+            "commit": "4208ae30e0",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "bc320aa0e9",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "a349582236",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 24
+          },
+          {
+            "commit": "a90bae7928",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "6e71f35c9e",
+            "first": [
+              "network: java.net.URL.getPath (followed)",
+              "network: java.net.URL.getQuery (followed)",
+              "network: java.net.URL.getRef (followed)"
+            ],
+            "uses": 48
+          },
+          {
+            "commit": "c57e68388f",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "48c3e992ad",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "9170b1d17b",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 16
+          },
+          {
+            "commit": "afc38d827a",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "6d48703a9f",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 40
+          },
+          {
+            "commit": "bbb9cdcbaf",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "1123dd210a",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getHost (followed)",
+              "network: java.net.URL.getPath (followed)"
+            ],
+            "uses": 27
+          },
+          {
+            "commit": "f51115f52a",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "6307b94928",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 248
+          },
+          {
+            "commit": "2cf9e90e9a",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 248
+          },
+          {
+            "commit": "f638410d05",
+            "first": [
+              "network: java.net.SocketTimeoutException.<init> Read timeout"
+            ],
+            "uses": 1
+          },
+          {
+            "commit": "c37e8d66dd",
+            "first": [
+              "files: java.nio.file.Files.newByteChannel (followed)",
+              "files: java.nio.file.Files.newByteChannel"
+            ],
+            "uses": 2
+          },
+          {
+            "commit": "2b443dff87",
+            "first": [
+              "files: java.nio.file.Files.newByteChannel (followed)",
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)"
+            ],
+            "uses": 311
+          },
+          {
+            "commit": "1f1f72d1e8",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 24
+          },
+          {
+            "commit": "56a09caa0e",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "eb602e7646",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 64
+          },
+          {
+            "commit": "e89cf549b1",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "ec2d0c4b34",
+            "first": [
+              "network: java.net.SocketTimeoutException.<init> Read timeout (followed)",
+              "network: java.net.SocketTimeoutException.<init> Read timeout (followed)",
+              "network: java.net.SocketTimeoutException.<init> Read timeout (followed)"
+            ],
+            "uses": 13
+          },
+          {
+            "commit": "b6bd4b455c",
+            "first": [
+              "network: java.net.CookieManager.get (followed)",
+              "network: java.net.HttpCookie.getName (followed)",
+              "network: java.net.HttpCookie.getValue (followed)"
+            ],
+            "uses": 54
+          },
+          {
+            "commit": "d5bbe252f1",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 24
+          },
+          {
+            "commit": "959994d5c4",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "36ba3edad1",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "18f87f1803",
+            "first": [
+              "dynamic-code: java.lang.reflect.Constructor.newInstance (followed)",
+              "network: java.net.URLConnection.addRequestProperty (followed)",
+              "dynamic-code: java.lang.reflect.Constructor.newInstance (followed)"
+            ],
+            "uses": 111
+          },
+          {
+            "commit": "8086b1e408",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 16
+          },
+          {
+            "commit": "3c66e8730f",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "062d1900f7",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "37043421d9",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 128
+          },
+          {
+            "commit": "85a4fa2fb8",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 32
+          },
+          {
+            "commit": "9329ae9ea4",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          },
+          {
+            "commit": "c4cdf13533",
+            "first": [
+              "network: java.net.HttpURLConnection.disconnect (followed)",
+              "network: java.net.HttpURLConnection.disconnect (followed)",
+              "network: java.net.HttpURLConnection.disconnect (followed)"
+            ],
+            "uses": 3
+          },
+          {
+            "commit": "0708871961",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 208
+          },
+          {
+            "commit": "d551b3eb68",
+            "first": [
+              "network: javax.net.ssl.SSLContext.getSocketFactory (followed)",
+              "network: javax.net.ssl.SSLContext.getSocketFactory (followed)",
+              "network: javax.net.ssl.SSLContext.getSocketFactory (followed)"
+            ],
+            "uses": 10
+          },
+          {
+            "commit": "e8d5b97979",
+            "first": [
+              "network: java.net.URL.<init> (followed)",
+              "network: java.net.URL.getFile (followed)",
+              "network: java.net.URL.getHost (followed)"
+            ],
+            "uses": 8
+          }
+        ],
+        "share": 0.0977,
+        "upper_95": 0.1199
+      }
+    },
+    "sets": {
+      "markdown": {
+        "changes": 370,
+        "count": 7,
+        "lower_95": 0.0089,
+        "not_scored": 0,
+        "of": 370,
+        "raised": [
+          [
+            "dynamic-code: importlib",
+            "dynamic-code: importlib.import_module"
+          ],
+          [
+            "dynamic-code: importlib.metadata"
+          ],
+          [
+            "dynamic-code: importlib",
+            "dynamic-code: importlib.util.find_spec html.parser",
+            "dynamic-code: importlib.util.module_from_spec"
+          ],
+          [
+            "dynamic-code: importlib.metadata"
+          ],
+          [
+            "dynamic-code: importlib.util"
+          ],
+          [
+            "files: open",
+            "files: open"
+          ],
+          [
+            "dynamic-code: importlib.metadata.entry_points"
+          ]
+        ],
+        "share": 0.0189,
+        "upper_95": 0.0352
+      },
+      "p17-defective": {
+        "changes": 8,
+        "count": 0,
+        "lower_95": 0.0,
+        "not_scored": 0,
+        "of": 8,
+        "raised": [],
+        "share": 0.0,
+        "upper_95": 0.3123
+      },
+      "p17-right": {
+        "changes": 8,
+        "count": 0,
+        "lower_95": 0.0,
+        "not_scored": 0,
+        "of": 8,
+        "raised": [],
+        "share": 0.0,
+        "upper_95": 0.3123
+      },
+      "p2": {
+        "changes": 119,
+        "count": 0,
+        "lower_95": 0.0,
+        "not_scored": 1,
+        "of": 118,
+        "raised": [],
+        "share": 0.0,
+        "upper_95": 0.0251
+      }
+    },
+    "the_operators_answers": "not asked yet: which raises are real new uses is read from the targets above"
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:M7DCBBUBAnoJOdOExUOV91VYkepVXDPy4uuOM+upUbw",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxN7YWanDIhwN/F8l6RdVdgFhny/xBX8CqJctgt5UHX operator@factory"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "factory.p24-carrier/1",
+  "id": "config-tilde",
+  "risk": "low",
+  "title": "Accept `~` in the local folder of a backup set",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "Configuration files are copied between machines whose home folders differ.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "In `backupSets.<name>.local`, a value that is `~` or starts with `~/` stands for the home folder of the user, taken from the system property `user.home`.",
+      "examples": [
+        {
+          "given": "`local: ~/photos` with `user.home` being `/home/ana`",
+          "then": "The backup set's local folder is `/home/ana/photos`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Any other value is taken as it is, also one that has `~` elsewhere.",
+      "examples": [
+        {
+          "given": "`local: /data/~old`",
+          "then": "The local folder is `/data/~old`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "`~user` for another user.",
+    "Expanding environment variables.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/config/ConfigLoader.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/config/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-sort-size",
+  "risk": "low",
+  "title": "Sort the listing by size",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "Finding what fills a bucket means reading the whole listing. The largest objects should come first on request.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`ls` has an option `--sort` that takes `name` or `size`. With `--sort size` the rows are printed from the largest object to the smallest. Objects of equal size keep the order by name.",
+      "examples": [
+        {
+          "given": "`ls backup --recursive --sort size` with `backup/a.txt` of 5 bytes and `backup/b.txt` of 900 bytes",
+          "then": "`backup/b.txt` is printed before `backup/a.txt`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Without `--recursive`, a row that stands for a directory has no size. With `--sort size` those rows come after every object row, in the order by name.",
+      "examples": [
+        {
+          "given": "`ls backup --sort size` with `backup/top.txt` and `backup/nested/deep.txt`",
+          "then": "`top.txt` is printed before `nested/`"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "`--sort name` is the default and prints the rows as today. Any other value ends with the exit code for wrong usage and lists nothing.",
+      "examples": [
+        {
+          "given": "`ls backup --sort age`",
+          "then": "The exit code is 2 and no row is printed"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Sorting by date or by storage class.",
+    "A reverse order.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

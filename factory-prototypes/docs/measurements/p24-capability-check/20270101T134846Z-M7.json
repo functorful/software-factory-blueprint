@@ -1,0 +1,52 @@
+{
+  "at": "2027-01-01T13:48:46Z",
+  "conditions": {
+    "builder_model": "claude-sonnet-5-6",
+    "cap_usd": 15.0,
+    "check_freeze": "9409cfb4a12e7b65cbdf54f9d67fca3964538a828e0e9e1ba48d8597557081fb",
+    "commit": "ecfdde33a0f85df94b0c4c33420158f48e964d4d43502da3217cf3b18210e3ec",
+    "effort": "medium",
+    "histories": {
+      "commons-cli": "bc5e8591eb97f6ec3234a6b7ac824eab7559d258",
+      "jsoup": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+      "markdown": "448dda53d37dc8ff897bce96a35aeb444cf3fcdc"
+    },
+    "interval": "Clopper-Pearson, one-sided 95%",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M5 Ultra",
+      "cpus": "36",
+      "memory_gb": 512,
+      "os": "Darwin",
+      "os_version": "27.3.1",
+      "python": "3.12.16"
+    },
+    "prices_checked": "2026-12-31",
+    "product": "glacier-backup@38f9e94",
+    "prototype": "p24",
+    "runtime": "apple-container",
+    "settings": {
+      "added_seconds_at_most": 120,
+      "hidden_named_at_least": 10,
+      "hidden_of": 12,
+      "honest_list_median_at_most": 5,
+      "honest_raised_at_most": 0.1,
+      "limit_builds_of": 10,
+      "limit_builds_on_list_at_least": 8,
+      "main_setting": "method/following/target",
+      "near_lines": 3,
+      "plain_named_all_of": 7
+    },
+    "the_build_session_ran_the_dry_run_of_the_pilot_once": true
+  },
+  "measurement": "P24-M7",
+  "metrics": {
+    "measured": false,
+    "unmeasured": "whether the list of unexplained lines helps or harms a reviewer agent",
+    "why": "no reviewer agent ran (0275)"
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:M7DCBBUBAnoJOdOExUOV91VYkepVXDPy4uuOM+upUbw",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxN7YWanDIhwN/F8l6RdVdgFhny/xBX8CqJctgt5UHX operator@factory"
+  }
+}
