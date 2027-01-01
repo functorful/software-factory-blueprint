@@ -1,0 +1,13 @@
+{
+  "alias": "coder",
+  "model": "GLM-5.3 Flash",
+  "size": "272 GB on disk in seven GGUF parts",
+  "quantisation": "UD-Q6_K_XL",
+  "server": "llama-server 1.2.0 (build 13368) behind llama-swap v287",
+  "context_window": 131072,
+  "sampling": {"temperature": 1.0, "top_k": 40, "top_p": 0.95, "min_p": 0.05, "note": "the server's defaults; P24 sets none", "parallel": 1},
+  "machine": "liskov: Apple M5 Ultra, 512 GB, macOS 27.3.1",
+  "speed": "about 36 tokens a second when nothing else uses the server",
+  "read_on": "2026-12-31",
+  "note": "The alias `general` names the same model. It is loaded on demand, so the first round after a pause pays the loading time."
+}

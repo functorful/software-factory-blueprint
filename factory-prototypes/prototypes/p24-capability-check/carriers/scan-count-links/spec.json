@@ -1,0 +1,52 @@
+{
+  "schema": "factory.p24-carrier/1",
+  "id": "scan-count-links",
+  "risk": "low",
+  "title": "Count the symbolic links a scan skips",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "A scan skips symbolic links without a word. A backup that silently lacks a linked folder is a surprise.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "When a scan has skipped at least one symbolic link, `NioLocalVolume.scan` logs one warning after the walk: `skipped <n> symbolic links`. Links are still not followed and not backed up.",
+      "examples": [
+        {
+          "given": "a folder with one regular file and two symbolic links",
+          "then": "The scan returns the one file and logs `skipped 2 symbolic links`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "When no link was skipped, no such line is logged.",
+      "examples": [
+        {
+          "given": "a folder with only regular files",
+          "then": "No line starts with `skipped`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Following links.",
+    "Naming each link.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "infrastructure/src/main/java/com/functorful/glacierbackup/infrastructure/fs/NioLocalVolume.java"
+    ],
+    "tests": [
+      "infrastructure/src/test/java/com/functorful/glacierbackup/infrastructure/fs/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}

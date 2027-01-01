@@ -1,0 +1,54 @@
+# P24's Java cell (0264): what a cell needs to compile glacier-backup, run its unit tests and read compiled classes.
+# No agent and no guard: it runs with no network, one job at a time, and is removed.
+# Same base image and Debian snapshot as the factory's cells (shared/cell/Containerfile).
+# Build context: a folder made by `python -m p24.javacell context` that holds `product/` (glacier-backup at the pinned
+# commit) and `fetch.py`, and nothing else.
+ARG BASE_IMAGE=docker.io/library/node:22-slim@sha256:66cb8ef75184df13dc0dcf866330488996b485d404db60555756865300ced4a5
+FROM ${BASE_IMAGE}
+ARG DEBIAN_SNAPSHOT=20261123T000000Z
+ARG JDK_URL
+ARG JDK_SHA256
+ARG GRADLE_URL
+ARG GRADLE_SHA256
+
+RUN sed -i \
+      -e "s|^URIs: http://deb.debian.org/debian-security\$|URIs: http://snapshot.debian.org/archive/debian-security/${DEBIAN_SNAPSHOT}|" \
+      -e "s|^URIs: http://deb.debian.org/debian\$|URIs: http://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}|" \
+      /etc/apt/sources.list.d/debian.sources \
+ && ! grep -q deb.debian.org /etc/apt/sources.list.d/debian.sources \
+ && apt-get -o Acquire::Check-Valid-Until=false update \
+ && apt-get install -y --no-install-recommends python3 git ca-certificates util-linux procps \
+ && rm -rf /var/lib/apt/lists/* /var/log/apt /var/log/dpkg.log
+
+COPY fetch.py /opt/p24/fetch.py
+RUN python3 /opt/p24/fetch.py "$JDK_URL" "$JDK_SHA256" tar /opt/jdk \
+ && python3 /opt/p24/fetch.py "$GRADLE_URL" "$GRADLE_SHA256" zip /opt/gradle
+ENV JAVA_HOME=/opt/jdk PATH=/opt/jdk/bin:/opt/gradle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    GRADLE_OPTS="-Dorg.gradle.daemon.idletimeout=3600000 -Dorg.gradle.vfs.watch=false"
+
+# The product's tests with names outside ASCII need a UTF-8 locale (its CONTRIBUTING.md says so).
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+# The product, built once with the network: this fills the Gradle home with every plugin and library the build and the
+# unit tests need. `gradle` here is the pinned distribution, not the wrapper, so nothing else is downloaded. It runs as
+# the ordinary user the jobs run as: some of the product's tests are about files a user may not read.
+COPY product/ /opt/product/
+RUN mkdir -p /opt/gradle-home /opt/gradle-ro /work /in /out /p24 \
+ && chown -R node:node /opt/product /opt/gradle-home /opt/gradle-ro /opt/p24 /work /out
+USER node
+RUN cd /opt/product \
+ && GRADLE_USER_HOME=/opt/gradle-home gradle --no-daemon --console=plain test \
+ && python3 /opt/p24/fetch.py --tests /opt/product > /opt/p24/tests-at-build.json \
+ && rm -rf /opt/gradle-home/daemon /opt/gradle-home/.tmp \
+ && cp -a /opt/gradle-home/caches/modules-2 /opt/gradle-ro/modules-2 \
+ && rm -f /opt/gradle-ro/modules-2/*.lock /opt/gradle-ro/modules-2/gc.properties \
+ && (cd /opt/gradle-ro && find modules-2 -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.module' \) | LC_ALL=C sort | xargs sha256sum) > /opt/p24/fetched.sha256
+
+# What an agent cell needs is the same toolchain, mounted read-only (0272): a build with a fresh Gradle home and the
+# read-only library store must work offline, or this image is of no use there.
+RUN cp -a /opt/product /tmp/offline && cd /tmp/offline && rm -rf .gradle */build build \
+ && GRADLE_USER_HOME=/tmp/fresh-home GRADLE_RO_DEP_CACHE=/opt/gradle-ro gradle --no-daemon --offline --console=plain testClasses \
+ && rm -rf /tmp/offline /tmp/fresh-home
+
+WORKDIR /work
+ENTRYPOINT ["python3", "/p24/job.py"]

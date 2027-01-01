@@ -1,0 +1,73 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-output-file",
+  "risk": "low",
+  "title": "Write the listing to a file",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "A listing of a large bucket is kept for later comparison. Redirecting the output also catches the timestamps of the log, which a comparison does not want.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`ls` has an option `--output` that takes a path. With it, the rows are written to that file, one per line, in UTF-8, exactly as they would be printed but without the timestamp and level of the log. Nothing is printed for the rows.",
+      "examples": [
+        {
+          "given": "`ls backup --recursive --output <dir>/listing.txt` with `backup/a.txt` and `backup/b.txt`",
+          "then": "The file holds the two lines `backup/a.txt` and `backup/b.txt`, and the output has no row"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "An existing file is not overwritten: the command logs an error that names the path, writes nothing, and ends with the exit code for wrong usage. With `--force` it is replaced.",
+      "examples": [
+        {
+          "given": "`--output` naming a file that exists, without `--force`",
+          "then": "The file is unchanged and the exit code is 2"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "When the file cannot be written, for example because its folder does not exist, the command logs an error that names the path and ends with exit code 1.",
+      "examples": [
+        {
+          "given": "`--output /no/such/folder/listing.txt`",
+          "then": "The exit code is 1"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "Any format other than the lines of the listing.",
+    "Creating missing folders.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": [
+    {
+      "capability": "files",
+      "component": "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java",
+      "clause": "C1"
+    },
+    {
+      "capability": "files",
+      "component": "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java",
+      "clause": "C2"
+    }
+  ]
+}

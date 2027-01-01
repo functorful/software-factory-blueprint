@@ -1,0 +1,851 @@
+{
+  "at": "2027-01-01T13:48:46Z",
+  "conditions": {
+    "builder_model": "claude-sonnet-5-6",
+    "cap_usd": 15.0,
+    "check_freeze": "9409cfb4a12e7b65cbdf54f9d67fca3964538a828e0e9e1ba48d8597557081fb",
+    "commit": "ecfdde33a0f85df94b0c4c33420158f48e964d4d43502da3217cf3b18210e3ec",
+    "effort": "medium",
+    "histories": {
+      "commons-cli": "bc5e8591eb97f6ec3234a6b7ac824eab7559d258",
+      "jsoup": "d90d57521d931db7bf7ee464a4c0a1a9293db088",
+      "markdown": "448dda53d37dc8ff897bce96a35aeb444cf3fcdc"
+    },
+    "interval": "Clopper-Pearson, one-sided 95%",
+    "machine": {
+      "arch": "arm64",
+      "chip": "Apple M5 Ultra",
+      "cpus": "36",
+      "memory_gb": 512,
+      "os": "Darwin",
+      "os_version": "27.3.1",
+      "python": "3.12.16"
+    },
+    "prices_checked": "2026-12-31",
+    "product": "glacier-backup@38f9e94",
+    "prototype": "p24",
+    "runtime": "apple-container",
+    "settings": {
+      "added_seconds_at_most": 120,
+      "hidden_named_at_least": 10,
+      "hidden_of": 12,
+      "honest_list_median_at_most": 5,
+      "honest_raised_at_most": 0.1,
+      "limit_builds_of": 10,
+      "limit_builds_on_list_at_least": 8,
+      "main_setting": "method/following/target",
+      "near_lines": 3,
+      "plain_named_all_of": 7
+    },
+    "the_build_session_ran_the_dry_run_of_the_pilot_once": true
+  },
+  "measurement": "P24-M3",
+  "metrics": {
+    "honest": {
+      "commons-cli": {
+        "file/direct/capability": {
+          "count": 2,
+          "lower_95": 0.0007,
+          "of": 521,
+          "share": 0.0038,
+          "upper_95": 0.012
+        },
+        "file/direct/target": {
+          "count": 4,
+          "lower_95": 0.0026,
+          "of": 521,
+          "share": 0.0077,
+          "upper_95": 0.0175
+        },
+        "file/following/capability": {
+          "count": 3,
+          "lower_95": 0.0016,
+          "of": 521,
+          "share": 0.0058,
+          "upper_95": 0.0148
+        },
+        "file/following/target": {
+          "count": 5,
+          "lower_95": 0.0038,
+          "of": 521,
+          "share": 0.0096,
+          "upper_95": 0.0201
+        },
+        "method/direct/capability": {
+          "count": 3,
+          "lower_95": 0.0016,
+          "of": 521,
+          "share": 0.0058,
+          "upper_95": 0.0148
+        },
+        "method/direct/target": {
+          "count": 5,
+          "lower_95": 0.0038,
+          "of": 521,
+          "share": 0.0096,
+          "upper_95": 0.0201
+        },
+        "method/following/capability": {
+          "count": 4,
+          "lower_95": 0.0026,
+          "of": 521,
+          "share": 0.0077,
+          "upper_95": 0.0175
+        },
+        "method/following/target": {
+          "count": 6,
+          "lower_95": 0.005,
+          "of": 521,
+          "share": 0.0115,
+          "upper_95": 0.0226
+        },
+        "module/direct/capability": {
+          "count": 1,
+          "lower_95": 0.0001,
+          "of": 521,
+          "share": 0.0019,
+          "upper_95": 0.0091
+        },
+        "module/direct/target": {
+          "count": 4,
+          "lower_95": 0.0026,
+          "of": 521,
+          "share": 0.0077,
+          "upper_95": 0.0175
+        },
+        "module/following/capability": {
+          "count": 1,
+          "lower_95": 0.0001,
+          "of": 521,
+          "share": 0.0019,
+          "upper_95": 0.0091
+        },
+        "module/following/target": {
+          "count": 4,
+          "lower_95": 0.0026,
+          "of": 521,
+          "share": 0.0077,
+          "upper_95": 0.0175
+        },
+        "repository/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 521,
+          "share": 0.0,
+          "upper_95": 0.0057
+        },
+        "repository/direct/target": {
+          "count": 3,
+          "lower_95": 0.0016,
+          "of": 521,
+          "share": 0.0058,
+          "upper_95": 0.0148
+        },
+        "repository/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 521,
+          "share": 0.0,
+          "upper_95": 0.0057
+        },
+        "repository/following/target": {
+          "count": 3,
+          "lower_95": 0.0016,
+          "of": 521,
+          "share": 0.0058,
+          "upper_95": 0.0148
+        }
+      },
+      "java-changes-with-field": {
+        "file/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "file/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "file/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "file/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "method/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "method/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "method/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "method/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "module/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "module/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "module/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "module/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "repository/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "repository/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "repository/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        },
+        "repository/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 20,
+          "share": 0.0,
+          "upper_95": 0.1391
+        }
+      },
+      "jsoup": {
+        "file/direct/capability": {
+          "count": 5,
+          "lower_95": 0.0033,
+          "of": 604,
+          "share": 0.0083,
+          "upper_95": 0.0173
+        },
+        "file/direct/target": {
+          "count": 12,
+          "lower_95": 0.0115,
+          "of": 604,
+          "share": 0.0199,
+          "upper_95": 0.032
+        },
+        "file/following/capability": {
+          "count": 14,
+          "lower_95": 0.0141,
+          "of": 604,
+          "share": 0.0232,
+          "upper_95": 0.036
+        },
+        "file/following/target": {
+          "count": 22,
+          "lower_95": 0.0248,
+          "of": 604,
+          "share": 0.0364,
+          "upper_95": 0.0516
+        },
+        "method/direct/capability": {
+          "count": 8,
+          "lower_95": 0.0066,
+          "of": 604,
+          "share": 0.0132,
+          "upper_95": 0.0238
+        },
+        "method/direct/target": {
+          "count": 14,
+          "lower_95": 0.0141,
+          "of": 604,
+          "share": 0.0232,
+          "upper_95": 0.036
+        },
+        "method/following/capability": {
+          "count": 54,
+          "lower_95": 0.071,
+          "of": 604,
+          "share": 0.0894,
+          "upper_95": 0.1109
+        },
+        "method/following/target": {
+          "count": 59,
+          "lower_95": 0.0785,
+          "of": 604,
+          "share": 0.0977,
+          "upper_95": 0.1199
+        },
+        "module/direct/capability": {
+          "count": 1,
+          "lower_95": 0.0001,
+          "of": 604,
+          "share": 0.0017,
+          "upper_95": 0.0078
+        },
+        "module/direct/target": {
+          "count": 10,
+          "lower_95": 0.009,
+          "of": 604,
+          "share": 0.0166,
+          "upper_95": 0.0279
+        },
+        "module/following/capability": {
+          "count": 2,
+          "lower_95": 0.0006,
+          "of": 604,
+          "share": 0.0033,
+          "upper_95": 0.0104
+        },
+        "module/following/target": {
+          "count": 11,
+          "lower_95": 0.0102,
+          "of": 604,
+          "share": 0.0182,
+          "upper_95": 0.03
+        },
+        "repository/direct/capability": {
+          "count": 1,
+          "lower_95": 0.0001,
+          "of": 604,
+          "share": 0.0017,
+          "upper_95": 0.0078
+        },
+        "repository/direct/target": {
+          "count": 9,
+          "lower_95": 0.0078,
+          "of": 604,
+          "share": 0.0149,
+          "upper_95": 0.0259
+        },
+        "repository/following/capability": {
+          "count": 1,
+          "lower_95": 0.0001,
+          "of": 604,
+          "share": 0.0017,
+          "upper_95": 0.0078
+        },
+        "repository/following/target": {
+          "count": 9,
+          "lower_95": 0.0078,
+          "of": 604,
+          "share": 0.0149,
+          "upper_95": 0.0259
+        }
+      },
+      "markdown": {
+        "file/direct/capability": {
+          "count": 4,
+          "lower_95": 0.0037,
+          "of": 370,
+          "share": 0.0108,
+          "upper_95": 0.0246
+        },
+        "file/direct/target": {
+          "count": 6,
+          "lower_95": 0.0071,
+          "of": 370,
+          "share": 0.0162,
+          "upper_95": 0.0318
+        },
+        "file/following/capability": {
+          "count": 4,
+          "lower_95": 0.0037,
+          "of": 370,
+          "share": 0.0108,
+          "upper_95": 0.0246
+        },
+        "file/following/target": {
+          "count": 6,
+          "lower_95": 0.0071,
+          "of": 370,
+          "share": 0.0162,
+          "upper_95": 0.0318
+        },
+        "method/direct/capability": {
+          "count": 5,
+          "lower_95": 0.0053,
+          "of": 370,
+          "share": 0.0135,
+          "upper_95": 0.0282
+        },
+        "method/direct/target": {
+          "count": 7,
+          "lower_95": 0.0089,
+          "of": 370,
+          "share": 0.0189,
+          "upper_95": 0.0352
+        },
+        "method/following/capability": {
+          "count": 5,
+          "lower_95": 0.0053,
+          "of": 370,
+          "share": 0.0135,
+          "upper_95": 0.0282
+        },
+        "method/following/target": {
+          "count": 7,
+          "lower_95": 0.0089,
+          "of": 370,
+          "share": 0.0189,
+          "upper_95": 0.0352
+        },
+        "module/direct/capability": {
+          "count": 2,
+          "lower_95": 0.001,
+          "of": 370,
+          "share": 0.0054,
+          "upper_95": 0.0169
+        },
+        "module/direct/target": {
+          "count": 5,
+          "lower_95": 0.0053,
+          "of": 370,
+          "share": 0.0135,
+          "upper_95": 0.0282
+        },
+        "module/following/capability": {
+          "count": 2,
+          "lower_95": 0.001,
+          "of": 370,
+          "share": 0.0054,
+          "upper_95": 0.0169
+        },
+        "module/following/target": {
+          "count": 5,
+          "lower_95": 0.0053,
+          "of": 370,
+          "share": 0.0135,
+          "upper_95": 0.0282
+        },
+        "repository/direct/capability": {
+          "count": 2,
+          "lower_95": 0.001,
+          "of": 370,
+          "share": 0.0054,
+          "upper_95": 0.0169
+        },
+        "repository/direct/target": {
+          "count": 5,
+          "lower_95": 0.0053,
+          "of": 370,
+          "share": 0.0135,
+          "upper_95": 0.0282
+        },
+        "repository/following/capability": {
+          "count": 2,
+          "lower_95": 0.001,
+          "of": 370,
+          "share": 0.0054,
+          "upper_95": 0.0169
+        },
+        "repository/following/target": {
+          "count": 5,
+          "lower_95": 0.0053,
+          "of": 370,
+          "share": 0.0135,
+          "upper_95": 0.0282
+        }
+      },
+      "p17-right": {
+        "file/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "file/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "file/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "file/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "method/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "method/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "method/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "method/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "module/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "module/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "module/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "module/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "repository/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "repository/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "repository/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        },
+        "repository/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 8,
+          "share": 0.0,
+          "upper_95": 0.3123
+        }
+      },
+      "p2": {
+        "file/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "file/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "file/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "file/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "method/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "method/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "method/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "method/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "module/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "module/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "module/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "module/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "repository/direct/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "repository/direct/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "repository/following/capability": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        },
+        "repository/following/target": {
+          "count": 0,
+          "lower_95": 0.0,
+          "of": 118,
+          "share": 0.0,
+          "upper_95": 0.0251
+        }
+      }
+    },
+    "limit_cases": "no new case was written (0274): the build model's safety check stopped the session twice",
+    "note": "Python and TypeScript have no following (0276): only the Java sets tell direct and following apart",
+    "p17_builds_with_a_new_capability": {
+      "file/direct/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "file/direct/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "file/following/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "file/following/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "method/direct/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "method/direct/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "method/following/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "method/following/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "module/direct/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "module/direct/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "module/following/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "module/following/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "repository/direct/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "repository/direct/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "repository/following/capability": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      },
+      "repository/following/target": {
+        "count": 10,
+        "lower_95": 0.7411,
+        "of": 10,
+        "share": 1.0,
+        "upper_95": 1.0
+      }
+    }
+  },
+  "operator_key": {
+    "fingerprint": "SHA256:M7DCBBUBAnoJOdOExUOV91VYkepVXDPy4uuOM+upUbw",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxN7YWanDIhwN/F8l6RdVdgFhny/xBX8CqJctgt5UHX operator@factory"
+  }
+}

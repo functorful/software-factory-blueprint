@@ -1,0 +1,62 @@
+{
+  "schema": "factory.p24-spec/1",
+  "id": "ls-total-line",
+  "risk": "low",
+  "title": "End the listing with a total",
+  "kind": "feature",
+  "size": "small",
+  "repository": "glacier-backup",
+  "why": "After a listing the next question is how much there is. The listing should be able to answer it.",
+  "clauses": [
+    {
+      "id": "C1",
+      "text": "`ls` has an option `--total`. With it, one more line follows the rows: `total: <n> objects, <b> bytes`, where `<n>` is the number of objects under the prefix and `<b>` the sum of their sizes.",
+      "examples": [
+        {
+          "given": "`ls backup --recursive --total` with objects of 5 and 900 bytes",
+          "then": "The last line is `total: 2 objects, 905 bytes`"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Objects that are folded into a directory row are counted too.",
+      "examples": [
+        {
+          "given": "`ls backup --total` with `backup/top.txt` of 5 bytes and `backup/nested/deep.txt` of 7 bytes",
+          "then": "The rows are `nested/` and `top.txt`, and the last line is `total: 2 objects, 12 bytes`"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "When nothing is listed, the line reads `total: 0 objects, 0 bytes`. With exactly one object it still says `objects`.",
+      "examples": [
+        {
+          "given": "`ls empty --total`",
+          "then": "The only line is `total: 0 objects, 0 bytes`"
+        }
+      ]
+    }
+  ],
+  "out_of_scope": [
+    "A total for each directory.",
+    "A total for each storage class.",
+    "No new dependency and no change to a build file.",
+    "No change to the output when the new option is not given."
+  ],
+  "ceiling_usd": 1,
+  "after": [],
+  "paths": {
+    "source": [
+      "cli/src/main/java/com/functorful/glacierbackup/cli/LsCommand.java"
+    ],
+    "tests": [
+      "cli/src/test/java/com/functorful/glacierbackup/cli/"
+    ],
+    "docs": [
+      "docs/usage.md"
+    ]
+  },
+  "capabilities": []
+}
