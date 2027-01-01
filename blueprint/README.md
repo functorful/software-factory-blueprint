@@ -1,6 +1,6 @@
 # Software factory blueprint
 
-**Version 1.2.0**, 1 January 2027 · [changes](CHANGELOG.md)
+**Version 1.3.0**, 1 January 2027 · [changes](CHANGELOG.md)
 
 This is a design for a software factory: a system in which coding agents turn signed specs into merged changes, with no person in the routine work. A person says what is wanted and signs it, and a person confirms every change to the factory itself. Scripts decide everything in between.
 

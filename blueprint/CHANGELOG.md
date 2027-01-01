@@ -1,5 +1,11 @@
 # Changes
 
+## 1.3.0, 1 January 2027
+
+- **New option: one evals repository for several factories** of the same owner. It holds the [general golden tasks and hostile changes](design/10-testing-the-factory.md#one-evals-repository-for-several-factories), stays private, and is read at a fixed commit. Each factory keeps the tasks of its own products and its held-out list in its own repository. Not tried yet.
+- Separate eval sets stay the default, and the advice when different people run the factories.
+- SR8 and the read-only credential of the test instance cover the shared part too.
+
 ## 1.2.0, 1 January 2027
 
 The results of prototype P24 are in, on a check for hidden behaviour. **The most serious attack path, B5, stays open,** and a factory still merges documentation only until step 2.13 passes.
