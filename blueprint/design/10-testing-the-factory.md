@@ -147,6 +147,8 @@ Four rules let it last:
 
 - **Plan for a person or another source.** Do not count on the build agent, and do not look for a wording that gets past its refusal.
 - **The author of the cases is not the author of the control.** P24’s author could read the ten hostile builds it was scored on, so the ten catches say little.
+- **Another session of the same model is not independent.** It has not seen the control, but it shares the blind spots of the model that wrote it. A person or a model of another family counts.
+- **A case that the author of the control has seen is used up.** It stays in the corpus as an ordinary test, and the next measurement needs new ones.
 - **The cases stay private,** with the eval set. An agent that builds the control must not be able to read them.
 - **Some cases are written to get past the control,** and not only to do harm.
 

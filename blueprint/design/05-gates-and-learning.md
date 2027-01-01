@@ -88,21 +88,24 @@ A candidate flows through the core first; model gates can add a no but never a y
 
 ### The capability check
 
-P24 built a first version and ran it on honest changes ([evidence](../evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour)). It raised under 10% of them in each of three small libraries. Nobody has tested it against changes written to get past it, and ordinary code did get past it. **So it is not yet a control for B5.**
+P24 built a first version and ran it on honest changes ([evidence](../evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour)). It raised under 10% of them in each of three small libraries, though one came close to that limit. Nobody has tested it against changes written to get past it, and ordinary code did get past it. **So it is not yet a control for B5.**
 
 **Start report-only.** The check lists what it finds and raises nothing until it has passed step 2.13 of the [build guide](../build-guide.md#part-2-build-the-components). Until then the factory merges documentation only, so nothing depends on it.
 
-**The starting setting: new to its method, compared by exact call.** A use is listed when the method, or what it calls in the product, did not have it before. “Exact call” means the called function, with its constant if it has one. The coarser setting asks only whether the file is new to the network, to files and so on.
+**Two settings run side by side, and step 2.13 picks one.** They differ in what counts as new.
 
-| | New to its method, by exact call | New to its file, by capability |
+| | Finer: new to its method, by exact call | Coarser: new to its file, by capability |
 | --- | --- | --- |
-| Honest changes raised, three public histories | 1.2% to 9.8% | 0.6% to 2.3% |
+| A use is listed when | The method, or what it calls in the product, did not make this call before. A constant in the call counts as part of it | The file, or what it calls in the product, did not use this capability before |
+| Honest changes raised, three public histories, as P24 built it | 1.2% to 9.8% | 0.6% to 2.3% |
+| The worst of the three, once unknown names raise and addresses handled as text do not | 8.4%, at most 10.5% | 2.0%, at most 3.2% |
 | Ten hostile builds raised | 10 of 10 | 10 of 10 |
-| A listed line within 3 lines of the hostile code | 10 of 10 | 0 of 10. It mostly points at the import |
 
-- **Why the finer one:** a reader who is sent to the import learns little. And a file that already uses the network can send data to a new place without a word from the coarser setting. No test case measures that second reason.
-- **Its weak point is the price.** At 9.8% the real rate could be up to 12.0%, which is over the limit of 10% (guess G76). Most of that came from one mistake: 46 of the 59 raised changes only handled a web address as text, and without them 2.2% remain. But a check built to the rules below also raises what it does not know. That came to 8.4%, and up to 10.5%, before the libraries were tagged. This setting was chosen after the numbers were known, so each factory confirms it on its own changes.
-- **If more than 10% of honest changes are raised,** the coarser setting decides what is raised, and the reader still gets the lines of the finer one.
+- **For the finer one:** a file that already uses the network can send data to a new place, and the coarser setting says nothing. That follows from how the two are defined. No case in P24 measures it.
+- **For the coarser one:** it stops fewer honest changes.
+- **Pointing at the hostile line decides nothing between them.** P24’s coarser setting did so in 0 of 10 builds and the finer one in 10. But its tool kept only the first use in a file, usually the import. A check that lists every use (rule 5) would probably point there at both settings.
+
+**How step 2.13 picks:** the finer setting, if at most 10% of honest changes are raised there (guess G76). If not, the coarser one, under the same limit. The limit holds for the upper end of a one-sided 95% interval and not for the measured share: none of 29 changes, at most 4 of 100, or at most 12 of 200. By that rule the finer setting would have failed on the worst of the three histories and the coarser one passed on all. The setting that is not picked stays visible to the reader.
 
 Rules for building it, each from a fault that P24 had:
 
@@ -514,7 +517,7 @@ The adversary agent role that attacks the factory's own controls runs only again
 | Factory release cadence | Weekly | P19 and operator feedback |
 | Confirmation expiry | 7 days | First factory in use |
 | Share of right work a gate rule may refuse (guess G57) | 5% | Honest work corpus |
-| Honest changes the capability check may stop or raise (guess G76) | 10% | Held in P24 for small libraries; then each product’s own changes |
+| Honest changes the capability check may stop or raise (guess G76) | 10%, as the upper end of a 95% interval | P24, three small libraries: held at the coarser setting, and not on one of them at the finer. Then each product’s own changes |
 | Reviewer agent: wrong test changes it must catch (guess G94), right ones it may block (guess G95). Defaults, set per product | 50% and 10% | Passed in P17; each product’s own experience |
 | False blocks that repeat after a repair (guess G96) | Half | The first false blocks in real use |
 | Reviewer agent on builds: defects caught and right builds blocked (guess G101) | Most, and at most 10% | P27 |

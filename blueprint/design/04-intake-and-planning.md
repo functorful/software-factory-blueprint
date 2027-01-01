@@ -202,12 +202,12 @@ Some work needs something its component never used before: the network, another 
 ]
 ```
 
-- **An entry opens its whole component for that ability,** for hostile code in the same change too. So it names the one file where that is known. A script checks that the file lies in the component.
+- **An entry opens its whole component for that ability,** for hostile code in the same change too. So it names the one file where that is known. Whether that is narrow enough is not tested. Step 2.13 of the [build guide](../build-guide.md#when-the-capability-check-passes) tries it, and adds the exact call or address to the entry if it is not. A script checks that the file lies in the component.
 - **Whoever calls an allowed use needs no entry of their own.** Otherwise one new file write would need an entry for every command that leads to it.
 - **A spec without clauses cannot allow anything.** A refactor or an update that newly uses something is raised.
-- **No entry means nothing new.** A script refuses an entry whose clause or component is not in the spec.
+- **No entry means nothing new.** A script refuses an entry whose component is not in the spec, or whose clause is missing or being removed. That script is described here and not written.
 
-In P24, 8 of 20 honest changes were raised without this field and none with it. In P24 an entry named a path. The component with an optional file is this design’s form, and it was not run.
+In P24, 8 of 20 honest changes were raised without this field and none with it. In P24 an entry named a path. The component with an optional file is this design’s form, and it was not run. There is [a worked example](../schemas/intake/example-spec-new-ability.json).
 
 ### Kinds of spec
 

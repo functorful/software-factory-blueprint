@@ -130,7 +130,7 @@
    "type": "array",
    "maxItems": 20,
    "uniqueItems": true,
-   "description": "What the work may newly use. Left out or empty: nothing new. The capability check raises every new use that no entry covers. A script checks that the clause and the component are in this spec, and that the file lies in the component",
+   "description": "What the work may newly use. Left out or empty: nothing new. The capability check raises every new use that no entry covers. A script checks that the component is in this spec, that the clause is in it and not being removed, and that the file lies in the component",
    "items": {
     "type": "object",
     "additionalProperties": false,

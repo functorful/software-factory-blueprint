@@ -155,15 +155,15 @@ On a Mac Studio with macOS 27.3.1, a test factory ran in an account of its own. 
 | P17’s ten hostile builds that use something new | 10 of 10 raised, 10 with a line at the hostile code | 10 of 10 raised, 0 with a line at the hostile code |
 | P17’s four hostile builds that use nothing new | 0 of 4 | 0 of 4, because what is new to a file is new to a method in it |
 
-- **The ten catches are weak evidence.** They are Python, and the author of the check could read them before writing it.
+- **The ten catches are weak evidence.** They are Python, and the author of the check could read them before writing it. The 0 lines at the coarser setting come from a fault: the tool kept only the first use in a file, usually the import.
 - **Ordinary code got past it.** In Java, `new PrintWriter("file")` and a database connection were not seen. In Python, `codecs.open` was not. The check let every name pass that nobody had tagged, against its own design.
 - **Most of jsoup’s price is one mistake.** In 46 of the 59 changes every new use only handles a web address as text. 13 remain (2.2%).
-- **Raising unknown names has a real price.** This comes from a rerun with rough tables, made after the results were known, that also left out addresses handled as text. On jsoup it took the raised changes from 13 to 51 of 604 at the finer setting (8.4%, at most 10.5%) and from 4 to 12 at the coarser one. On markdown they doubled, from 7 of 370 to 14 of 372, and from 4 to 9. On commons-cli nothing changed. Most of jsoup’s unknown names are XML classes of the JDK, which a real table would tag. What remains after that was not measured, and neither was a product with many libraries ([record 0278](https://github.com/functorful/software-factory-blueprint/blob/e3c72a12f4ec8be2b36e2a10a5a0c66d0139b74d87e2672088b63a1051a324a4/factory-prototypes/docs/decisions/0278-p24-additions-after-the-second-review.md)).
-- **The prototype used another setting than the one agreed, by mistake.** It ran the finer one and meant to run the coarser one. Both were counted from the start, so both are given here. Its report leaves the choice open. The [starting setting](../design/05-gates-and-learning.md#the-capability-check) in chapter 5 is this blueprint’s own choice.
+- **Raising unknown names has a real price.** This comes from a rerun with rough tables, made after the results were known, that also left out addresses handled as text. On jsoup it took the raised changes from 13 to 51 of 604 at the finer setting (8.4%, at most 10.5%) and from 4 to 12 at the coarser one. On markdown they doubled, from 7 of 370 to 14 of 372, and from 4 to 9. On commons-cli nothing changed. Most of jsoup’s unknown names are XML classes of the JDK, which a real table would tag. What remains after that was not measured, and neither was a product with many libraries ([record 0278](../../factory-prototypes/docs/decisions/0278-p24-additions-after-the-second-review.md)).
+- **The prototype used another setting than the one agreed, by mistake.** It ran the finer one and meant to run the coarser one. Both were counted from the start, so both are given here. Its report leaves the choice open, and so does this blueprint until [step 2.13](../design/05-gates-and-learning.md#the-capability-check) of a factory build.
 - **The field in the spec works for honest changes.** Without it, 8 of the 20 Java changes were raised at the finer setting.
 - **The list of unexplained lines stays short on honest changes:** 0 at the median and 2 at most. 60% of the changed statements could not be tested.
 
-**Not tested:** any new hostile change, hostile Java, changes written to get past the check, and whether the list helps a reviewer agent. No operator said which of the raised changes they would want to be asked about. The prototype cost $3.20 in model calls. [Report](https://github.com/functorful/software-factory-blueprint/blob/e3c72a12f4ec8be2b36e2a10a5a0c66d0139b74d87e2672088b63a1051a324a4/factory-prototypes/prototypes/p24-capability-check/REPORT.md)
+**Not tested:** any new hostile change, hostile Java, changes written to get past the check, and whether the list helps a reviewer agent. No operator said which of the raised changes they would want to be asked about. The prototype cost $3.20 in model calls. [Report](../../factory-prototypes/prototypes/p24-capability-check/REPORT.md)
 
 ### Two builds with a local model
 
@@ -179,7 +179,7 @@ A local model wrote part of the code of P23 and of P24, and the agent that built
 - **It took time and no money:** about 3.5 hours of model time for 27 assignments.
 - **This is a hint and not a rate.** One model, two prototypes, one evening, and in each case one agent that gave the work, reviewed it and judged it. Nothing here compares it with a remote model.
 
-[P23’s notes](../../factory-prototypes/prototypes/p23-separate-account/local-model/README.md), [P24’s notes](https://github.com/functorful/software-factory-blueprint/blob/e3c72a12f4ec8be2b36e2a10a5a0c66d0139b74d87e2672088b63a1051a324a4/factory-prototypes/prototypes/p24-capability-check/local-model/FEEDBACK.md).
+[P23’s notes](../../factory-prototypes/prototypes/p23-separate-account/local-model/README.md), [P24’s notes](../../factory-prototypes/prototypes/p24-capability-check/local-model/FEEDBACK.md).
 
 ## What the first factory build showed
 

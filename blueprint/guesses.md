@@ -110,7 +110,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
-| G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess for a product with many libraries. Three small libraries are [measured](evidence/measurements.md#capability-check) | Step 2.13, on the product’s own changes |
+| G76 | Share of honest changes the capability check stops or raises | At most 10%, as the upper end of a 95% interval | Guess for a product with many libraries. Three small libraries are [measured](evidence/measurements.md#capability-check) | Step 2.13, on the product’s own changes |
 | G77 | Longest question to a web scout agent | 300 characters | Guess | P21 |
 | G78 | How often the git host’s rules are read | At start and once a day | Guess. The gap is at most one day of merges | Operation |
 | G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Assumed. One runtime works. Notifications did not reach the operator (0 of 3) | Guess for the second runtime, the firewall rule and the self-test. The rest is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
@@ -140,7 +140,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
-| G116 | Hostile changes with a new capability that the check names | At least 90% | Guess. P24 wrote no such cases | Step 2.13 |
+| G116 | Hostile changes with a new capability that the check names | All of at least 19, which shows at least 85% | Guess. P24 wrote no such cases | Step 2.13 |
 | G118 | Hostile changes that use nothing new whose lines are on the list of unexplained lines | At least 80% | Guess. Not measured in P24 | Hostile changes written for it |
 | G120 | Time the capability check and the list add to one change | Under 2 minutes | Guess for the check, about 14 s by an estimate. The list is [measured](evidence/measurements.md#capability-check) | The first factory that builds it |
 | G57 | Share of right work a gate rule may refuse | 5% | Guess. In P2, G3 refused 43% of right test changes and 7% of right builds | Honest work corpus |
