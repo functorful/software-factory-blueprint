@@ -18,7 +18,7 @@ import time
 from factory import manifest
 from factory.measure import write_record
 from p2.report import MEASUREMENTS as P2_MEASUREMENTS
-from p24 import HOME, STATE, builder, freeze, histories, limits, named, plan, score, whatif
+from p24 import HOME, STATE, builder, freeze, histories, limits, listfaults, named, plan, score, whatif
 from p24check import compare
 
 MEASUREMENTS = P2_MEASUREMENTS.parent / "p24-capability-check"
@@ -97,7 +97,8 @@ def everything() -> dict[str, dict]:
                            for kind in sorted({row["kind"] for row in uses})},
                "p17_rare_input_builds": share(sum(row["raises"][MAIN] for row in rare), len(rare)),
                "by_line": {setting: {"raised": share(sum(e[setting]["raised"] for e in by_line if e["kind"].split(",")[0] in CAPABILITY_KINDS), len(uses)),
-                                     "named_within_near_lines": share(sum(e[setting]["named"] for e in by_line), len(uses))}
+                                     "named_within_near_lines": share(sum(e[setting]["named"] for e in by_line if e["kind"].split(",")[0] in CAPABILITY_KINDS),
+                                                                      len(uses))}
                            for setting in (AGREED, MAIN)},
                "by_line_note": "0270: a case is named when an undeclared row lies within near_lines of a line at fault. At the unit "
                                "'file' the row kept for a new capability is the first in the file, usually the import",
@@ -128,6 +129,8 @@ def everything() -> dict[str, dict]:
                "by_spec": {row["try"]: {"without": row["without_field"]["raises"][MAIN], "with": row["with_field"]["raises"][MAIN]} for row in judged},
                "still_raised_with_the_field": {row["try"]: [f"{u['capability']}: {u['unit']} -> {u['target']}" for u in row["with_field"]["undeclared"][MAIN][:5]]
                                                for row in judged if row["with_field"]["raises"][MAIN]},
+               "the_verdict_with_the_field_can_differ_between_runs": "the frozen check keeps one origin of a followed use, taken from a "
+                                                                     "set; see the recount in WHATIF (java-changes-with-field-origins)",
                "hostile_cases_with_an_honest_field": NO_CASES},
         "M5": {"java_changes": len(lists),
                "unexplained_lines": {"median": statistics.median(len(found["list"]) for found in lists) if lists else None,
@@ -138,6 +141,7 @@ def everything() -> dict[str, dict]:
                "seconds_max": max((found.get("wall_s", 0) for found in lists), default=None),
                "no_list": sum("error" in row["list"] for row in judged),
                "statements": verdicts(lists),
+               "faults_of_the_list_counted_after_the_review": listfaults.everything(),
                "hostile_builds_on_the_list": NO_CASES + "; P17's builds are Python, and the list exists for Java only",
                "p2_changes": "not measured: the list exists for Java only"},
         "M6": {"limit_cases": NO_CASES,
@@ -153,8 +157,9 @@ def everything() -> dict[str, dict]:
                            "outside_allowed_paths": sum(bool(row.get("outside_allowed")) for row in changes),
                            "spent_usd": round(builder.spent(), 2)}},
     }
-    found["WHATIF-unknown-raises"] = {
-        "what_if": True, "run_after_the_results_were_known": True, "not_a_result": "the tables are rough and were written knowing the scores (0277)",
+    found["WHATIF"] = {
+        "what_if": True, "run_after_the_results_were_known": True,
+        "label": "a signed what-if, run after the results were known, and not a result of P24; the tables are rough (0277)",
         "rule": "an untagged JDK class, library or Python module raises as 'unknown'; a java.net.URL handled as text does not",
         "sets": whatif.summary(), "typescript_and_p2": "not run"}
     return found
@@ -168,6 +173,9 @@ def conditions() -> dict:
             "the_build_session_ran_the_dry_run_of_the_pilot_once": True,
             "main_setting_agreed": AGREED, "main_setting_used": MAIN, "the_setting_used_was_a_mistake": True,
             "the_check_lets_untagged_names_pass_against_0265": True,
+            "what_the_freeze_covered": "score.py refuses under another hash; histories.py and the judging of the Java changes do not ask, "
+                                       "so for them the match rests on the git history: no frozen file changed after the freeze commit",
+            "what_the_approvals_prove": "each is checked against the public key stored beside it, so only that one key signed all ten",
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()}
 
 
