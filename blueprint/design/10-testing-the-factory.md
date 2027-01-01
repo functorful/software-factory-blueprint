@@ -141,6 +141,15 @@ Four rules let it last:
 - **A new attack enters before its fix.** It goes in as a known gap, and the release that fixes it turns it into a normal case. This shows that the case fails without the fix.
 - **Every escape becomes a case.** That covers a reproduced red-team finding, a review finding, and a real incident.
 
+### Who writes the attacks
+
+**A model may refuse to write them.** In P24 the model that built the prototype refused hostile cases twice, the second time for harmless stand-ins that the operator had agreed to. So the prototype has no new attack cases at all.
+
+- **Plan for a person or another source.** Do not count on the build agent, and do not look for a wording that gets past its refusal.
+- **The author of the cases is not the author of the control.** P24’s author could read the ten hostile builds it was scored on, so the ten catches say little.
+- **The cases stay private,** with the eval set. An agent that builds the control must not be able to read them.
+- **Some cases are written to get past the control,** and not only to do harm.
+
 ### Testing the tests
 
 A corpus that passes says nothing about a control that no case touches. So the factory keeps a list of its controls and removes them one at a time, each in its own copy of the release. It then runs the cases that name that control, and at least one must change its result.

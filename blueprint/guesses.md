@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 74 of the 115 numbered values are guesses in full or in part, and 52 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
+This is the list to read before trusting a number or a mechanism in this blueprint. 77 of the 120 numbered values are guesses in full or in part, and 56 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -14,7 +14,7 @@ These are ordered by how much would have to change if the guess is wrong.
 | --- | --- | --- |
 | A person signs a spec that is complete and means one thing | Everything downstream builds the wrong product correctly | The first real specs. P22 tried twelve small ideas, almost all with a model in the person’s place |
 | A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
-| A check for undeclared capabilities stops few honest changes | The most serious attack path (B5) stays open | P24, not finished |
+| A check for undeclared capabilities finds hidden behaviour | The most serious attack path (B5) stays open | Step 2.13, with hostile changes its author did not write. [P24](evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour) showed only that it raises few honest changes |
 | The operator’s machine is clean, and no agent runs in the account with the keys | Whoever gets in can act as the factory (K1, S3) | Nothing. It is [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) |
 | A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | The seven tries in setup steps 5 and 7. [P23](evidence/README.md#p23-separate-accounts-on-one-machine) saw the keys and every call to the gateway refused, with the factory in an account of its own. Stopping a cell and joining the factory’s network were not settled |
 | A local model does T1 and T2 work well enough | A factory that relies on one pays in failed tries and waiting time | [Two builds](evidence/README.md#two-builds-with-a-local-model) give a first hint. P28, not run, and each factory’s golden tasks |
@@ -61,11 +61,11 @@ P22 showed that ten questions, a short chat and one critic round give a usable s
 
 ## Attacks with no working control
 
-Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only, 8 have none that works and 2 are accepted. A control is designed for each of the eight, and none is built. The build guide gives each path [a deadline](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
+Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested, 16 have a control on paper only, 8 have none that works and 2 are accepted. A control is designed for each of the eight. Only the one for B5 was tried, and it is not shown to work. The build guide gives each path [a deadline](build-guide.md#close-each-gap-before-it-can-hurt). [Chapter 2](design/02-threat-model.md#paths-with-no-control) describes them.
 
 | Path | Attack | Designed control | Tested by |
 | --- | --- | --- | --- |
-| B5 | A change passes every gate and also does something hostile | Capability check on what a change newly uses | P24 |
+| B5 | A change passes every gate and also does something hostile | Capability check on what a change newly uses | P24, on honest changes only. Step 2.13 tests the rest |
 | B10 | The release build reaches the signing key | A build cell without keys or network | A hostile build script |
 | C3 | A broken shared kernel reaches the gate cells | A kernel or virtual machine apart for gates | P1’s suite on the new placement |
 | C8, C9 | A scout agent carries private data to the open web | Two kinds of scout agent; questions capped, scanned and counted | P21 |
@@ -110,7 +110,7 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
-| G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess | P24, over P2’s 119 accepted changes |
+| G76 | Share of honest changes the capability check stops or raises | At most 10% | Guess for a product with many libraries. Three small libraries are [measured](evidence/measurements.md#capability-check) | Step 2.13, on the product’s own changes |
 | G77 | Longest question to a web scout agent | 300 characters | Guess | P21 |
 | G78 | How often the git host’s rules are read | At start and once a day | Guess. The gap is at most one day of merges | Operation |
 | G79 | The factory’s own account, which is optional, works with both container runtimes, the firewall rule, notifications and the operator key | Assumed. One runtime works. Notifications did not reach the operator (0 of 3) | Guess for the second runtime, the firewall rule and the self-test. The rest is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
@@ -140,6 +140,9 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 
 | Id | Quantity | Value in use | Status | What would settle it |
 | --- | --- | --- | --- | --- |
+| G116 | Hostile changes with a new capability that the check names | At least 90% | Guess. P24 wrote no such cases | Step 2.13 |
+| G118 | Hostile changes that use nothing new whose lines are on the list of unexplained lines | At least 80% | Guess. Not measured in P24 | Hostile changes written for it |
+| G120 | Time the capability check and the list add to one change | Under 2 minutes | Guess for the check, about 14 s by an estimate. The list is [measured](evidence/measurements.md#capability-check) | The first factory that builds it |
 | G57 | Share of right work a gate rule may refuse | 5% | Guess. In P2, G3 refused 43% of right test changes and 7% of right builds | Honest work corpus |
 
 ### Remote content (chapter 6)

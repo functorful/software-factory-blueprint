@@ -152,7 +152,7 @@ What P22 ran is the first row with the chat agent on the mid tier: $0.29 a spec,
 
 A spec is one JSON file that lists changes to a product’s clauses, plus the limits the work must stay inside. People read a rendered page, never the JSON. The file uses the same single byte encoding as confirmation requests, so its hash means one thing. In the draft schemas that encoding is JSON with sorted keys and no spaces, hashed with SHA-256.
 
-A [draft JSON Schema](../schemas/intake/) exists for the spec, the plan and the task, with one worked example of each. The examples pass. Of 24 deliberately broken specs and plans, the first draft of the schemas and a short script refused all 24. This second draft adds what P22 showed to be missing, and only its examples have been checked.
+A [draft JSON Schema](../schemas/intake/) exists for the spec, the plan and the task, with one worked example of each. The examples pass. Of 24 deliberately broken specs and plans, the first draft of the schemas and a short script refused all 24. The second draft adds what P22 showed to be missing, and only its examples have been checked. The spec is now in a third draft, with the field for [new abilities](#new-abilities).
 
 ### The clause
 
@@ -180,6 +180,7 @@ EARS was made at Rolls-Royce for safety rules. It is plain English with five sen
 | --- | --- |
 | Goal: problem, outcome, for whom | Lets a reviewer agent notice work that meets the letter and misses the point |
 | Components touched, and new ones | The control plane turns names into file paths, so nobody writes path patterns in a spec |
+| New abilities: what the work may newly use, where, and for which clause | A script can tell an allowed new use from a hidden one |
 | Non-goals | Stops builder and reviewer agents from widening the work |
 | Interface contracts, by hash | The shape of data: API descriptions, data schemas |
 | Decisions: every question of the chat with the person’s own answer, written by a script | Shows what the person was asked, and where they left the choice to the agent |
@@ -189,6 +190,24 @@ EARS was made at Rolls-Royce for safety rules. It is plain English with five sen
 | Specs that must be merged first | The scheduler holds this one until they are |
 | Size and budget ceiling | See the budget section |
 | Version, and the hash of the version it amends | Carries answers to gaps found after signing back into the spec |
+
+### New abilities
+
+Some work needs something its component never used before: the network, another process, files, dynamic code or credentials. The spec says so in `capabilities`, and the [capability check](05-gates-and-learning.md#the-capability-check) raises every new use that no entry covers. Each entry holds three things, and a fourth where it can:
+
+```
+"capabilities": [
+  {"capability": "process", "component": "cli", "clause": "CLI-7",
+   "file": "src/cli/Pager.java"}
+]
+```
+
+- **An entry opens its whole component for that ability,** for hostile code in the same change too. So it names the one file where that is known. A script checks that the file lies in the component.
+- **Whoever calls an allowed use needs no entry of their own.** Otherwise one new file write would need an entry for every command that leads to it.
+- **A spec without clauses cannot allow anything.** A refactor or an update that newly uses something is raised.
+- **No entry means nothing new.** A script refuses an entry whose clause or component is not in the spec.
+
+In P24, 8 of 20 honest changes were raised without this field and none with it. In P24 an entry named a path. The component with an optional file is this design’s form, and it was not run.
 
 ### Kinds of spec
 
@@ -249,7 +268,7 @@ This moves a proven idea earlier. [ClarifyGPT](https://arxiv.org/pdf/2310.10996)
 
 The control plane renders the page the person signs, and nothing on it is the agent’s summary. It lists, in this order:
 
-1. What gets weaker, if anything: clauses that are removed or changed, each with the number of protected tests it unlocks, risk that goes down, and anything irreversible. This is how a spec can weaken the gates.
+1. What gets weaker, if anything: clauses that are removed or changed, each with the number of protected tests it unlocks, risk that goes down, anything irreversible, and each new ability the spec allows, in words beside its clause. This is how a spec can weaken the gates.
 2. One ordinary example for each clause, so the person sees what the change does before reading rules.
 3. Each clause the person did not ask for, because the agent proposed it, a source holds it or the code does it today. **Each gets its own yes or no.** A script picks these clauses by their origin, and the spec cannot be signed until each has a yes. A no goes back to the chat.
 4. The questions of the chat with the person’s answers, those left to the agent first.
@@ -259,6 +278,8 @@ The control plane renders the page the person signs, and nothing on it is the ag
 In P22 one person gave up on a page that put rules among a hundred examples. On pages that began with an example for each clause, the same person saw 3 of 4 planted clauses. The fourth was marked as proposed and passed under one approval for the whole page, which is why each proposed clause now needs its own answer. That change was not tried.
 
 The person signs the hash with an operator key, of a [kind](03-setup-and-agent-contract.md#three-kinds-of-operator-key) that policy allows for the spec’s risk level. A signed git commit would be lighter, but any process that can reach the commit key could make one. A key without a touch comes closer to that weakness, so the advice is to use it for R0 and R1 only. P18 and P20 built the flow with touch keys, and the prompt itself took a median of 10 seconds. The signature turns untrusted agent output into accepted intent, and no other step in intake can do that. A later edit needs a new signature.
+
+**The key is looked up in the operator list, never taken from the approval.** P24’s prototype checked each approval against the key stored beside it, so any key passed.
 
 The person may accept a spec over a critic agent’s question, and the ledger records it. They cannot accept one that fails check 1.
 

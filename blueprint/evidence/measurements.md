@@ -2,7 +2,7 @@
 
 These are the values of the blueprint’s register that rest on a measurement, a desk lookup or a simulation. The rest are in [what is still a guess](../guesses.md). Ids are shared with that list and are never reused. An id that appears in both files is measured in part.
 
-**Each value holds only under its conditions.** Almost all were taken in December 2026 on one laptop (Apple M2 Max, 32 GB), those of P23 on a Mac Studio, with one or two coding agents and models of one provider, on small tasks. A factory built with other tools measures again and adds its own values. The raw records are in the [prototype folders](../../factory-prototypes/docs/measurements/).
+**Each value holds only under its conditions.** Almost all were taken in December 2026 on one laptop (Apple M2 Max, 32 GB), those of P23 and P24 on a Mac Studio, with one or two coding agents and models of one provider, on small tasks. A factory built with other tools measures again and adds its own values. The raw records are in the [prototype folders](../../factory-prototypes/docs/measurements/).
 
 Product names appear here because a measurement is only true for the products it was made with. They are not recommendations.
 
@@ -94,6 +94,17 @@ All from P23, 31 December 2026: one round on a Mac Studio with macOS 27.3.1 and 
 | G113 | The factory keeps working while its account is in the background | Yes for a running factory and its cell | Measured in part. The self-test gave no answer, as for G79 | Operating system |
 | G114 | From an administrator’s account, an agent reaches the keys only with a password or a touch | Yes, with one gap: after one administrator command, another program from the same window needs no password | Measured. A different window was not tried | Settings of the operating system |
 | G115 | Container runtimes in several accounts do not disturb each other | Three accounts ran one at the same time, on separate networks | Measured once. The first image build in a new account timed out once | Runtime |
+
+## Capability check
+
+All from P24, 1 January 2027, on a Mac Studio with Apple container. The limits are one-sided, at 95%.
+
+| Id | Quantity | Value | How it was measured | Depends on |
+| --- | --- | --- | --- | --- |
+| G76 | Share of honest changes the capability check raises | New to its method, by exact call: commons-cli 6 of 521 (1.2%), markdown 7 of 370 (1.9%), jsoup 59 of 604 (9.8%, limit 12.0%). New to its file, by capability: 3, 4 and 14 (0.6%, 1.1%, 2.3%) | Measured in part, on public histories of three small libraries, with a check that lets unknown names pass. If unknown names raise: 1.2% to 8.4% and 0.6% to 2.4%, from a rerun with rough tables made after the results were known. P2’s 118 changes: 0, but none needs a new capability | Language, libraries, how calls are tagged |
+| G117 | Unexplained lines in an honest change | 0 at the median, 2 at most | Measured on 20 Java changes by an agent. 253 of 419 changed statements could not be tested, because the code does not compile without them | Language, tests |
+| G119 | Price of one honest Java change | $0.11 to $0.27, $0.16 on average | Measured: 20 changes for $3.20, Claude Sonnet 5.6 at medium effort. All passed the product’s tests | Agent, model, task |
+| G120 | Time the capability check and the list add to one change | 33 s at the median and 74 s at most for the list | Measured in part. The check itself takes about 14 s, an estimate from practice runs | Machine, build time, number of tests |
 
 ## Platforms and test sets
 

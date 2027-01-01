@@ -1,6 +1,6 @@
 # Software factory blueprint
 
-**Version 1.1.0**, 31 December 2026 · [changes](CHANGELOG.md)
+**Version 1.2.0**, 1 January 2027 · [changes](CHANGELOG.md)
 
 This is a design for a software factory: a system in which coding agents turn signed specs into merged changes, with no person in the routine work. A person says what is wanted and signs it, and a person confirms every change to the factory itself. Scripts decide everything in between.
 
@@ -25,6 +25,7 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 
 - **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, the reviewer agent on small test changes, and the intake of small specs, mostly with a model in the person’s place.
 - **Tried once:** an account of its own for the agent that builds the factory, which could not read the keys. By its own strict rule the test did not pass: the agent’s account could list file names in the factory’s home folder, and could take the factory’s ports while it was down, which keeps it from starting. Six tries were inconclusive.
+- **Tried on honest changes only:** the check for hidden behaviour. It raised few of them. Whether it catches a hostile change is not shown.
 - **Designed and never run:** local models inside the factory, the factory in the operator’s own account beside that agent’s, adversary agents, inspection at the gateway, the operations kit, the learning loop.
 - **Trusted by decision:** the operator and their machine. Agents and models are not. [What that accepts](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) is listed.
 - **Known holes:** eight attack paths have no working control. Each has [a deadline](build-guide.md#close-each-gap-before-it-can-hurt), and until its test passes the feature that opens it stays off. The most serious is a change that passes every gate and also does something hostile.

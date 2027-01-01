@@ -236,7 +236,7 @@ These rules hold for the two kinds without a touch:
 
 **Recommended: split by risk.** Use a touch key for changes to the factory, keys, the operator list, clearing a pause, and specs at R2 and R3. Let the other kinds approve specs at R0 and R1. A false approval there starts work that nobody asked for. The gates hold that work to the same false spec, so what limits the harm is the low risk level and not the gates.
 
-**A clause that allows a new ability is signed like R2.** The [capability check](05-gates-and-learning.md#the-gate-layers) lets a change use the network, processes, files, dynamic code or credentials in a new way when a clause of the spec says so. A forged R1 spec could carry that clause. So under this split, a spec with such a clause needs a touch key at every risk level. The spec marks the clause, and the capability check accepts no clause that is not marked. Not built: the [draft spec schema](../schemas/README.md) has no field for the mark yet.
+**A clause that allows a new ability is signed like R2.** The [capability check](05-gates-and-learning.md#the-capability-check) lets a change use the network, processes, files, dynamic code or credentials in a new way when the spec allows it for a clause. A forged R1 spec could do that. So under this split, a spec that allows any new ability needs a touch key at every risk level. The mark is the spec’s [`capabilities` field](04-intake-and-planning.md#new-abilities), and the check accepts nothing else as permission. P24 tried the field. The rule about keys is not built.
 
 The split is advice and not a requirement: a factory may allow one kind for everything, and the operator then accepts that one stolen approval can change the gates themselves.
 

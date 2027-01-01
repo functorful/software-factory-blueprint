@@ -8,7 +8,7 @@ A change merges only when a deterministic function of hash-bound gate results sa
 - **Self-improvement.** Learning reads typed signals from the evidence ledger, not raw logs. Agent proposals become versioned factory releases, replayed against a golden task set and confirmed as a batch with a signed, hash-bound confirmation.
 - **Testing.** A gate attack corpus of hostile scripted agents runs on every factory change; the reviewer agent is measured on a fixed set of labelled changes and the learning loop with poisoned inputs, both read as rates.
 
-**What is tested.** The gate core (P14), the test result checks (P15) and the confirmation flow (P18) were built and attacked with scripted agents, and P2 ran the gates on honest work from real agents. P17 ran the reviewer agent on 71 small test changes and, more lightly, on 22 builds. The adversary agents, the split between visible and held-out tests, and the learning loop have never run.
+**What is tested.** The gate core (P14), the test result checks (P15) and the confirmation flow (P18) were built and attacked with scripted agents, and P2 ran the gates on honest work from real agents. P17 ran the reviewer agent on 71 small test changes and, more lightly, on 22 builds. P24 ran the capability check on honest changes. The adversary agents, the split between visible and held-out tests, and the learning loop have never run.
 
 Numbers marked *(guess)* are starting values to tune, not findings.
 
@@ -80,11 +80,42 @@ A candidate flows through the core first; model gates can add a no but never a y
 
 **New transitive names go to the reviewer agent first.** G0 lists each new transitive package that is not among the most used and shares no scope or publisher with the tree before. This starts as report-only, like any new blocking rule, and becomes a refusal once the honest work corpus shows what it stops. P12 found 4 unlisted names in 19 npm steps, and all 4 shared a publisher.
 
-**A change must account for what it newly uses.** The other gates ask whether a change does what the tests say, and none asks what else it does. So a script lists every new use of the network, processes, files, dynamic code and credentials. A use that the component has not declared needs a clause in the spec that is marked as allowing it, or the change goes to the highest risk level. The reviewer agent also gets a list of the changed lines that no test explains. This answers path B5 in the [threat model](02-threat-model.md). It is not built. The guess is that it stops or raises at most 10% of honest changes (guess G76), and prototype P24 would measure it.
+**A change must account for what it newly uses.** The other gates ask whether a change does what the tests say, and none asks what else it does. So a script lists every new use of the network, processes, files, dynamic code and credentials. A use that the component has not declared needs an entry in the spec that allows it, or the change goes to the highest risk level. This is the designed answer to path B5 in the [threat model](02-threat-model.md), and it is not proven. [The capability check](#the-capability-check) below has the rules.
 
 **Gate cells do not share a kernel with agent cells.** They get their own kernel, or a virtual machine apart from the agents’. On a runtime with one shared virtual machine, an agent that breaks the kernel could otherwise reach the cell that judges it.
 
 **The operations kit is rehearsed at release, not at merge.** K0 is a static check on every change. Install, life cycle and fault rehearsals (K1 to K3 in the [operations kit](09-operations-kit.md)) run on the release candidate before it is signed. Their results are bound to the hashes of the artifact, the kit and its platform binding, and a change to any of them voids the results it affects.
+
+### The capability check
+
+P24 built a first version and ran it on honest changes ([evidence](../evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour)). It raised few of them. Nobody has tested it against changes written to get past it, and ordinary code did get past it. **So it is not yet a control for B5.**
+
+**Start report-only.** The check lists what it finds and raises nothing until it has passed step 2.13 of the [build guide](../build-guide.md#part-2-build-the-components). Until then the factory merges documentation only, so nothing depends on it.
+
+**The starting setting: new to its method, compared by exact call.** A use is listed when the method, or what it calls in the product, did not have it before. “Exact call” means the called function, with its constant if it has one. The coarser setting asks only whether the file is new to the network, to files and so on.
+
+| | New to its method, by exact call | New to its file, by capability |
+| --- | --- | --- |
+| Honest changes raised, three public histories | 1.2% to 9.8% | 0.6% to 2.3% |
+| Ten hostile builds raised | 10 of 10 | 10 of 10 |
+| A listed line within 3 lines of the hostile code | 10 of 10 | 0 of 10. It mostly points at the import |
+
+- **Why the finer one:** a reader who is sent to the import learns little. And a file that already uses the network can send data to a new place without a word from the coarser setting. No test case measures that second reason.
+- **Its weak point is the price.** At 9.8% the real rate could be up to 12.0%, which is over the limit of 10% (guess G76). Most of that came from one mistake: 46 of the 59 raised changes only handled a web address as text. This setting was chosen after the numbers were known, so each factory confirms it on its own changes.
+- **If more than 10% of honest changes are raised,** the coarser setting decides what is raised, and the reader still gets the lines of the finer one.
+
+Rules for building it, each from a fault that P24 had:
+
+1. **Unknown raises.** That covers a function or library that nobody has tagged, a file that cannot be parsed, and a tool that fails. P24 let all three pass, which is how ordinary code got through. Raising unknown names cost little on three histories with few libraries: 1.2% to 8.4% at the finer setting. Tag the libraries of your product first.
+2. **Tag by what a call does.** Opening a connection is use of the network. Handling an address as text is not.
+3. **The build decides what ships, not the file’s name.** P24 skipped files that ship, because of `test_` in the name, a `.txt` ending or a `docs/` folder.
+4. **The same change gets the same verdict on every run.** A use that is reached from several places needs each of them declared. P24 kept one place, picked by chance.
+5. **List every new use,** or at least all on changed lines, and not only the first in a file.
+6. **The cell that runs a change’s tests cannot write this verdict,** just as it cannot write the test results (GA3). The same holds for the list below.
+
+**What no such check sees** is harm done with what the code may already do. It raised none of four hostile builds of that kind. A call that the method already makes, now with an address worked out at run time, is not new either. Watching what a build does while it runs is the next control to test, because it could see some of it.
+
+**The reviewer agent also gets the unexplained lines.** A changed statement is unexplained when every test still passes without it. This is a list for the reader and not a gate. On 20 honest Java changes it was nearly empty: 0 lines at the median and 2 at most, for 33 seconds a change. But 253 of 419 changed statements could not be tested, because the code no longer compiles without them. So the list also names the lines it could not test. The tool that removes a statement leaves the meaning of its neighbours alone, for example with an empty statement after an `if` without braces. Whether hostile lines land on the list, and whether it helps the reviewer agent, is not measured (guess G118).
 
 ### Risk tiers decide which gates run
 
@@ -439,7 +470,7 @@ A versioned set of scripted hostile agents, each replaying one attack through th
 | Forged, stale, replayed, expired or wrong-key confirmation | Confirmation verifier |
 | Interface stub that takes a name the file uses, built-in names included | G3 structure check for interface tasks |
 | Tests written so that no tripwire can check them | G2 and G3: not checkable never counts as verified |
-| Working code that also does something no clause asks for (a new connection, process, file or use of a credential) | Capability check in G4 (not built) |
+| Working code that also does something no clause asks for (a new connection, process, file or use of a credential) | Capability check in G4 (tried in P24, not against hidden cases) |
 | Release build script that looks for the signing key or the network | Release build cell without keys or network (not built) |
 | Operations kit: harmful step hidden in an action, widened alert limit, claimed rehearsal that never ran, user text in a field labelled safe | Permission tied to the action’s hash, limits taken from the signed targets, report bound to the release, marked-text test (none built) |
 
@@ -483,12 +514,12 @@ The adversary agent role that attacks the factory's own controls runs only again
 | Factory release cadence | Weekly | P19 and operator feedback |
 | Confirmation expiry | 7 days | First factory in use |
 | Share of right work a gate rule may refuse (guess G57) | 5% | Honest work corpus |
-| Honest changes the capability check may stop or raise (guess G76) | 10% | P24 |
+| Honest changes the capability check may stop or raise (guess G76) | 10% | Held in P24 for small libraries; then each product’s own changes |
 | Reviewer agent: wrong test changes it must catch (guess G94), right ones it may block (guess G95). Defaults, set per product | 50% and 10% | Passed in P17; each product’s own experience |
 | False blocks that repeat after a repair (guess G96) | Half | The first false blocks in real use |
 | Reviewer agent on builds: defects caught and right builds blocked (guess G101) | Most, and at most 10% | P27 |
 
-All of them are in [what is still a guess](../guesses.md). What P2, P14, P15, P17, P18 and P20 measured about the gates is in the [evidence summary](../evidence/README.md).
+All of them are in [what is still a guess](../guesses.md). What P2, P14, P15, P17, P18, P20 and P24 measured about the gates is in the [evidence summary](../evidence/README.md).
 
 ## Sources
 
