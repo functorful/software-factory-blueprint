@@ -156,6 +156,12 @@
       "maxLength": 200,
       "description": "Narrows the entry to one file of the component"
      },
+     "target": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Narrows the entry to one host, program, variable or path, as the code names it. A use of anything else, or of one worked out at run time, is raised. Without it the signing page says that the entry is open"
+     },
      "clause": {
       "type": "string",
       "pattern": "^[A-Z][A-Z0-9]{1,11}-[0-9]+$",

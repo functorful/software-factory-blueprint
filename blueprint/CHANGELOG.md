@@ -7,7 +7,7 @@ The results of prototype P24 are in, on a check for hidden behaviour. **The most
 - **Step 2.13 is stricter.** It needs at least 19 hostile changes by someone who did not write the check. Some are written to get past it and some come with a spec that allows the ability. The check must point at the hostile lines. Honest changes are counted on a history that does use new capabilities.
 - The [capability check](design/05-gates-and-learning.md#the-capability-check) has rules and its first numbers. It starts report-only, with two settings side by side, and step 2.13 picks one. What it does not know, it raises.
 - “Unexplained lines” are defined. They are a list for the reviewer agent and not a gate.
-- **Schemas:** the spec gets an optional field `capabilities`, which says what the work may newly use, where, and for which clause. Specs of the second draft still validate. The signing page shows each entry.
+- **Schemas:** the spec gets an optional field `capabilities`, which says what the work may newly use, where, for which clause, and for which target if that is known. Specs of the second draft still validate. The signing page shows each entry.
 - An approval is checked against the operator list, never against a key that comes with it.
 - The verdict on a package says what the package can do. Designed, not tested.
 - New: who writes attack cases, since a model may refuse to.

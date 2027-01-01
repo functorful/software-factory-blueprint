@@ -193,21 +193,22 @@ EARS was made at Rolls-Royce for safety rules. It is plain English with five sen
 
 ### New abilities
 
-Some work needs something its component never used before: the network, another process, files, dynamic code or credentials. The spec says so in `capabilities`, and the [capability check](05-gates-and-learning.md#the-capability-check) raises every new use that no entry covers. Each entry holds three things, and a fourth where it can:
+Some work needs something its component never used before: the network, another process, files, dynamic code or credentials. The spec says so in `capabilities`, and the [capability check](05-gates-and-learning.md#the-capability-check) raises every new use that no entry covers. Each entry holds three things, and two more where they are known:
 
 ```
 "capabilities": [
-  {"capability": "process", "component": "cli", "clause": "CLI-7",
-   "file": "src/cli/Pager.java"}
+  {"capability": "credentials", "component": "cli", "clause": "CLI-7",
+   "file": "src/cli/Pager.java", "target": "PAGER"}
 ]
 ```
 
-- **An entry opens its whole component for that ability,** for hostile code in the same change too. So it names the one file where that is known. Whether that is narrow enough is not tested. Step 2.13 of the [build guide](../build-guide.md#when-the-capability-check-passes) tries it, and adds the exact call or address to the entry if it is not. A script checks that the file lies in the component.
+- **An entry opens its whole component for that ability,** for hostile code in the same change too. So it names the one file, and the one target: the host, program, variable or path that the code may use. With a target, a use of anything else is raised, and so is one worked out at run time. Step 2.13 of the [build guide](../build-guide.md#when-the-capability-check-passes) tests this.
+- **An entry without a target stays open.** Some work cannot name one, such as writing to a file the user chooses. Hostile code in the same place then gets past the check. The signing page says so beside the entry. A script checks that the file lies in the component.
 - **Whoever calls an allowed use needs no entry of their own.** Otherwise one new file write would need an entry for every command that leads to it.
 - **A spec without clauses cannot allow anything.** A refactor or an update that newly uses something is raised.
 - **No entry means nothing new.** A script refuses an entry whose component is not in the spec, or whose clause is missing or being removed. That script is described here and not written.
 
-In P24, 8 of 20 honest changes were raised without this field and none with it. In P24 an entry named a path. The component with an optional file is this design’s form, and it was not run. There is [a worked example](../schemas/intake/example-spec-new-ability.json).
+In P24, 8 of 20 honest changes were raised without this field and none with it. In P24 an entry named a path. The component with an optional file and target is this design’s form, and it was not run. There is [a worked example](../schemas/intake/example-spec-new-ability.json).
 
 ### Kinds of spec
 
