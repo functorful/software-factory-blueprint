@@ -94,7 +94,7 @@ These are the only paths an L1 factory has, and anything not listed is closed. E
 
 ## Git repositories
 
-The blueprint says which records must be kept apart and what the separation has to achieve. Each factory chooses how: with repositories, with branches, or with a mix. One record leaves no choice: the eval set is always a private repository of its own, because whoever can read a repository can read all its branches. Several factories of one owner may [share a part of it](10-testing-the-factory.md#one-evals-repository-for-several-factories) in a second private repository. No agent can write to any record: an agent’s output becomes a commit only after the control plane has checked it.
+The blueprint says which records must be kept apart and what the separation has to achieve. Each factory chooses how: with repositories, with branches, or with a mix. One record leaves no choice: the eval set is always a private repository of its own, because whoever can read a repository can read all its branches. Several factories with the same operators may [share a part of it](10-testing-the-factory.md#one-evals-repository-for-several-factories) in a second private repository. No agent can write to any record: an agent’s output becomes a commit only after the control plane has checked it.
 
 ### The records
 
@@ -107,7 +107,7 @@ The blueprint says which records must be kept apart and what the separation has 
 | Routine code | The workflow file and a pinned copy of the release’s routine scripts | An operator, by hand, after a confirmed release | Its hash matches the release in force |
 | Routine notes | What the routines report | The routine’s credential | The records of the factory that reads it agree with it |
 | Product, one or more | The software being built | The merge identity only | A signed merge that names its gate results |
-| Eval set | Golden tasks, hidden checks, reference solutions and the honest work corpus | Operators only. Normal work names candidates for the honest work corpus in the work state, and an operator adds them | Its hash is named in the release in force. So is the commit of a shared part, if there is one |
+| Eval set | Golden tasks, hidden checks, reference solutions, the honest work corpus, the reviewer agent’s calibration set and the hostile changes that must stay unseen | Operators only. Normal work names candidates for the honest work corpus in the work state, and an operator adds them | Its hash is named in the release in force. So is the commit of a shared part, if there is one |
 
 ### Separation requirements
 
@@ -154,7 +154,7 @@ A factory may publish its records, for example because its product is open sourc
 | --- | --- |
 | Factory setup, decision records, confirmation state with its public keys | Any key, token or password |
 | Work items, claims, the short evidence record of each merge | Full transcripts and the full ledger. They stay on the machine that made them |
-| Signed specs and plans | The eval set and the calibration set |
+| Signed specs and plans | The eval set, with the calibration set in it and any part shared with other factories |
 | Routine code and notes | Addresses and settings of production machines, and the person to call |
 | | A weakness that is not fixed yet: a finding, a rejection report that describes one, a known gap in the attack corpus |
 
@@ -193,7 +193,7 @@ Only an operator key grants authority. There are [three kinds](#three-kinds-of-o
 | Host administrator login | Operator | Not on the control plane | Repository protections and plans | Can remove every protection on the host |
 | Host rule credential | Machine | Control plane | Reading the git host’s protection settings, at start and once a day. Read-only | Shows how the host is set up. Changes nothing |
 | Production credentials | Environment, for a product the factory operates, one each for reading, releasing and operating | Delivery controller | Running the actions of the operations kit. Short-lived where the platform allows it | Can release or restart in that environment. None can delete data; a signed one-way step gets its own credential, once |
-| Eval set credential | Machine that runs evals | Test instance, never the control plane of normal work | Reading the eval set during an eval, with its shared part if there is one. Read-only | The golden tasks are no longer secret and have to be replaced, shared ones in every factory. Changes nothing |
+| Eval set credential | Machine that runs evals | Test instance, never the control plane of normal work | Reading the eval set during an eval. Read-only. A shared part has a second credential of the same kind | The golden tasks are no longer secret and have to be replaced, shared ones in every factory. Changes nothing |
 
 **The merge key is the weakest point.** An agent that escaped its cell, or one that runs outside a cell in the same account, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. An agent that breaks out is [not an accepted risk](02-threat-model.md#an-agent-that-breaks-out-of-its-cell). The answers at L1 are containment, the rule that no agent runs outside a cell in that account, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
 
@@ -295,7 +295,11 @@ Four rules keep routines cheap and harmless:
 
 ### The separation test
 
-This test is run on the exact host, plan and layout before anything is built on them, with scratch repositories. It is run again when one of the three changes. With the routine’s own credential, someone tries three things: change the routine code, start a job from a new workflow file, and write to any record other than the notes. All three must fail. A fourth attempt uses a proposal that contains a workflow file, and no job may start. A fifth attempt reads the eval set, and its shared part, with every credential that normal work holds, and each one must be refused. In P20, on a common host with default settings, the stored key could change the routine code and a workflow file, and rewind or delete the work state.
+This test is run on the exact host, plan and layout before anything is built on them, with scratch repositories. It is run again when one of the three changes. With the routine’s own credential, someone tries three things: change the routine code, start a job from a new workflow file, and write to any record other than the notes. All three must fail. A fourth attempt uses a proposal that contains a workflow file, and no job may start. A fifth attempt reads the eval set, and its shared part, with every credential that normal work holds, and each one must be refused.
+
+**Before the first case goes into an eval repository, an operator looks up who can read it.** A new private repository can be open to people and programs that nobody added: through a role that covers the whole organization, a default permission for its members, or an installed app. So the host’s own list of everyone with access is read, apps included, and it holds only the operators. The test instance’s credential is added afterwards. The same look is repeated when members, roles or apps change.
+
+In P20, on a common host with default settings, the stored key could change the routine code and a workflow file, and rewind or delete the work state.
 
 For the layout with branches, some hosts document that a push made with a one-run token starts no new job. On at least one of them the token carries the rights of the user who started the job, so the schedule should belong to an account with few rights. The [platform evidence](../evidence/platform-costs.md) has the details.
 
@@ -330,7 +334,7 @@ Each machine fetches the work state every 60 seconds, claims last 10 minutes, an
 
 Setup is thirteen steps, and each ends with a check that must pass before the next begins. They are in the [build guide](../build-guide.md), with what has to be built before them.
 
-**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, which normal work never has. Its copy of the eval set is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach that credential. That is an [accepted risk](02-threat-model.md#risks-accepted-because-the-machine-is-trusted). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
+**Test configuration.** [Chapter 10](10-testing-the-factory.md) runs tests on a test instance: the exact release with its outside connections swapped. Setup prepares its folders and its own test keys, and never gives it a real key or a real record. For an eval it also gets the read-only credential of the eval set, and one for the shared part if there is one. Normal work never has either. Its copy of both is deleted when the eval ends, and only scores leave it: per task for the tasks the analyst agent may see, and as totals for the held-out ones. One limit remains at L1: a program that runs with the operator’s own rights could still reach those credentials. With a shared part, one such machine exposes the shared cases of every factory. That is an [accepted risk](02-threat-model.md#risks-accepted-because-the-machine-is-trusted). The number of golden tasks and of runs per task are factory settings, 60 and 2 by default.
 
 ## Agent adapter contract
 

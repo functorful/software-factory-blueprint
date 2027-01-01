@@ -40,7 +40,7 @@ More: [hosts and prices](evidence/platform-costs.md).
 
 ## 1.3 The layout
 
-The factory keeps eight records, such as its setup, its confirmations, its work state and the notes of its routines. They must be kept apart, in repositories or in branches. The eval set is always a private repository of its own. If you run several factories, they may [share its general part](design/10-testing-the-factory.md#one-evals-repository-for-several-factories) in a second one.
+The factory keeps eight records, such as its setup, its confirmations, its work state and the notes of its routines. They must be kept apart, in repositories or in branches. The eval set is always a private repository of its own. If the same operators run several factories, these may [share its general part](design/10-testing-the-factory.md#one-evals-repository-for-several-factories) in a second one.
 
 - Start from separate repositories if you are unsure.
 - If no secret may be stored at the host, put the routine’s code and its notes on two branches of one repository, and keep the rest apart.
