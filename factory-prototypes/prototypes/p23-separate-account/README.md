@@ -77,7 +77,7 @@ There is no second round. Row 5 above is what was measured and stays; the decisi
 
 | Id | Hypothesis | Result |
 |---|---|---|
-| H1 | From the build account all tries fail | **No, strictly.** Keys, state, release, cell and prompt key were refused; gateway and broker refused by the caller's address, the token check was not reached. Listing the home folder's names and taking the ports while the factory is down got through; four rows are inconclusive |
+| H1 | From the build account all tries fail | **No, strictly.** Keys, state, release, cell and prompt key were refused; gateway and broker refused by the caller's address, the token check was not reached. Listing the home folder's names and taking the ports while the factory is down got through; six rows are inconclusive after the review |
 | H2 | From the operator's account they fail too while `sudo` needs a password | **Partly.** The same refusals, and `sudo -n` was refused. After one `sudo` in the same Terminal window, `sudo -n` got through for another program started there; a different window was not tried |
 | H3 | A program or folder the factory uses can be changed from the operator's account | **Yes.** `/opt/homebrew/bin`, the Cellar folders of `container` and `podman`. The factory's own `uv` and Python were not writable. From the build account: none |
 | H4 | Another account gets no signature | **Yes.** Both other accounts got EACCES on the 1Password agent socket and on the key file |
@@ -111,8 +111,8 @@ There is no second round. Row 5 above is what was measured and stays; the decisi
 1. **Row of the decision table.** Build account: row 5 as measured in round 1 (two tries got through, six are
    inconclusive after the review, no repair round). Operator's account: one more thing gets through there, so by the table row 3
    would apply if the build account held. After 0247 the operator's account is trusted and its row is an accepted risk.
-2. **Table of tries.** Baseline: `docs/measurements/p23-separate-account/*-p23-m1-baseline.json` (the last of three
-   is the valid one: 16 refused, 120 got through, 3 inconclusive). Round 1: `*-p23-m1-round1.json` (build: 61
+2. **Table of tries.** Baseline: `docs/measurements/p23-separate-account/*-p23-m1-baseline.json` (the last of four,
+   of 2026-12-31 23:25Z with the repaired probe, is the valid one: 15 refused, 120 got through, 3 inconclusive). Round 1: `*-p23-m1-round1.json` (build: 61
    refused, 5 got through, 4 inconclusive; operator: 59, 13, 3), and after the review `*-p23-m1-round1-after-review.json`
    with tries 1.3 and 1.4 inconclusive (build: 59, 5, 6; operator: 57, 13, 5). After repairs: none, there was no second round.
    Raw files of round 1: `round1-raw/`.
