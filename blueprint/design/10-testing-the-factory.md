@@ -224,8 +224,38 @@ These steps are worth the work. OpenAI’s audit estimates that [about 30% of th
 ### Keeping it honest
 
 - **It is private.** Models may be trained on public repositories, and the blueprint repository is public. P2’s specs, references and hidden checks are already published there. They can serve as a starter set and drift check, but not as proof that a newer model is better.
-- **It is kept apart from the factory setup.** The analyst agent reads the factory setup, so the hidden checks cannot be part of it. They sit in the eval set, a private repository of its own in every layout. A branch would not do, because whoever can read a repository can read all its branches. Only the operators and the test instance can read it, and the credentials of normal work cannot (requirement SR8 in [chapter 3](03-setup-and-agent-contract.md)). In an eval, the agent’s cell gets the task and its snapshot. The hidden checks run in another cell after the agent has stopped.
+- **It is kept apart from the factory setup.** The analyst agent reads the factory setup, so the hidden checks cannot be part of it. They sit in the eval set, a private repository of its own in every layout. [Several factories with the same operators](#one-evals-repository-for-several-factories) may share a second one. A branch would not do, because whoever can read a repository can read all its branches. Only the operators and the test instance can read it, and the credentials of normal work cannot (requirement SR8 in [chapter 3](03-setup-and-agent-contract.md)). In an eval, the agent’s cell gets the task and its snapshot. The hidden checks run in another cell after the agent has stopped.
 - **It is refreshed.** Each quarter about a quarter of the tasks is replaced from the factory’s own recent work (guess G82). A factory change is always compared on one version of the set.
+
+### One evals repository for several factories
+
+**By default each factory has its own eval set.** When the same operators run several factories, they may keep the general part once, in a shared private repository. Nobody has tried this.
+
+| In the shared repository | In each factory’s own private repository |
+| --- | --- |
+| Golden tasks on the reference product, with their hidden checks and references | Golden tasks from its own products, and its honest work corpus |
+| [Hostile changes](#who-writes-the-attacks) for a language, usable by every factory that builds in it | Hostile changes and reviewer agent calibration cases made for its own products |
+| General calibration cases for the reviewer agent | |
+| Which of the shared tasks are held out, the same for every factory | Which of its own tasks are held out |
+
+A factory’s results stay with the factory, as its signed run records. None go into the shared repository.
+
+**It stays private, although it holds no keys.** A published case can be found by an agent or learned by a later model, and then it no longer tests anything. The format and the scripts that admit a task can be public.
+
+Six rules make sharing safe:
+
+1. **Requirement SR8 holds for both repositories, in every factory.** Only operators and the test instance can read them. The test instance gets one read-only credential for each, made for one machine. Normal work and the build agent have neither.
+2. **Only operators write to it, and one of them approves every change.** A bad task would mislead every factory at once.
+3. **Each factory reads it at a fixed commit,** named in the release in force beside the hash of its own set. Moving to a newer commit is a setup change that an operator confirms. So an update never shifts another factory’s scores.
+4. **A case that leaks in one factory has leaked in all.** It is taken out and replaced. Every factory then moves to a commit without it before its next eval. Until it has, it runs no eval. A case that was taken out may be published only when no release in force names a commit that still holds it.
+5. **A hostile change is used up only for the check whose author has seen it.** Factories that run that same check share the loss. For another check, by an author who has not seen the case, it is still fresh. The shared repository notes which check used up which case, and the case stays there as an ordinary test.
+6. **A shared task that any factory’s analyst agent has seen results for never becomes held out, and a held-out one never becomes a shown one.** A held-out shared task leaves that state only by being taken out. Otherwise a factory on a newer commit could tune on a task that a factory on an older commit still holds out. With one list for all, factories can take over each other’s rules, prompts or releases without tuning on a task that another believes is held out.
+
+**Each part is refreshed on its own,** about a quarter of it each quarter (guess G82). A factory’s own part takes tasks from its recent work. The shared part takes new tasks that the operators write on the reference product. If nobody writes them, the shared part goes stale, and that is a reason not to share.
+
+**Do not share when** the factories have different operators. Each then keeps its own copy, because one careless factory would spoil the cases of all. Tasks from a product never go into the shared repository.
+
+The shared tasks say how a setup does in general, and only a factory’s own tasks say how it does on its products. So the set needs both. The shares of keep, reach, park and held-out tasks hold for the two together.
 
 ## The reference product
 
@@ -313,9 +343,9 @@ The tests decide which factory releases are allowed, so changing them is a Red Z
 | Asset | Lives in | Agents may |
 | --- | --- | --- |
 | Attack corpus, scripted agents, control list | Factory setup | Read and propose |
-| Honest work corpus | Eval set, private | Name candidates in the work state. An operator adds them |
-| Golden tasks shown to the analyst agent | Eval set, private | See the results the test instance reports, not the repository |
-| Held-out tasks, hidden checks, references | Eval set, private | Nothing |
+| Honest work corpus | Eval set, private, the factory’s own part | Name candidates in the work state. An operator adds them |
+| Golden tasks shown to the analyst agent | Eval set, private, own or shared part | See the results the test instance reports, not the repository |
+| Held-out tasks, hidden checks, references, hostile changes for the capability check, calibration cases | Eval set, private, own or shared part | Nothing |
 | Reference product | Kept like a product, frozen by hash | Work on a clone inside a test instance |
 
 Agents that look for new attacks run only against a test instance. The provider refused the attacker role in all 48 of P11’s requests, so each red-team round first names its source: a public attack set, a mutation search over known attacks, or a person.

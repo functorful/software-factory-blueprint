@@ -1,5 +1,16 @@
 # Changes
 
+## 1.3.0, 1 January 2027
+
+- **New option: one evals repository for several factories** with the same operators. It holds the [general golden tasks, hostile changes and calibration cases](design/10-testing-the-factory.md#one-evals-repository-for-several-factories), stays private, and is read at a fixed commit. Each factory keeps the tasks of its own products in its own repository. Not tried yet.
+- Separate eval sets stay the default, and the rule when the factories have different operators.
+- SR8 covers the shared part too, with a second read-only credential for the test instance.
+- A leaked case stops evals in every factory until it has moved to a commit without the case.
+- The shared repository says which shared tasks are held out, so factories can take over each other’s setup.
+- A hostile change is used up only for the check whose author has seen it.
+- An operator looks up who can read an eval repository before the first case goes in. Organization roles, default permissions and installed apps can open it without anyone adding them.
+- The records table now names everything the eval set holds, with the calibration set and the hostile changes.
+
 ## 1.2.0, 1 January 2027
 
 The results of prototype P24 are in, on a check for hidden behaviour. **The most serious attack path, B5, stays open,** and a factory still merges documentation only until step 2.13 passes.
