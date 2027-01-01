@@ -78,9 +78,9 @@ Without hostile builds I cannot recommend them as a control, only say that they 
 ## 7. A new language
 
 The check needs, for each language: a reader that lists uses with their file, unit and line; a table from names to the five
-capabilities; and for following, a way to resolve a call. Java took about five hours of the session: compiling both trees in
+capabilities; and for following, a way to resolve a call. Java took roughly five hours of the session (my estimate, not timed): compiling both trees in
 a cell, a parser for `javap` (local model, three rounds and a three-line fix), the tables and the following (written by the
-reviewer), and two corrections from practice. Python has no following and took about an hour; TypeScript, on the existing
+reviewer), and two corrections from practice. Python has no following and took roughly an hour; TypeScript, on the existing
 token scanner, took the local model three minutes. Java is the only one where following was affordable, because the compiler
 has already resolved every call.
 
