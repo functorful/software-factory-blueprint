@@ -283,6 +283,24 @@ Reserved for an open branch: 0194 to 0199 (kept free for P17)
 | [0220](0220-p22-cap-and-rules-for-the-new-order.md) | Money and rules for the new order | Hard cap $65, $63 to go on; C1 counts a limit in either session; shares over all probes; one signed record for C1 to C5 | Adopted for P22 |
 | [0221](0221-p22-c5-stands-as-scored.md) | C5 after the run | Not held, as scored; five of eight wrong answers are right but for a `<p>` around them, so a second reading by one rule for every arm stands beside it | Adopted for P22 |
 
+## P23 (separate accounts for the factory and its build agent)
+
+P23 numbers its records from 0240 and its measurements P23-M1 to P23-M7. It adds no corpus case: it changes no gate.
+P24 is built at the same time and holds 0222 to 0239.
+
+Reserved for an open branch: 0222 to 0239 (kept free for P24)
+
+| # | Capability | Choice | Status |
+|---|---|---|---|
+| [0240](0240-p23-scope-accounts-and-how-a-try-is-judged.md) | Scope, accounts, judging | Three accounts, throwaway keys, a told attacker; refused needs the exact error, a twin must succeed, inconclusive counts as got through | Adopted for P23 |
+| [0241](0241-p23-gateway-and-broker-ask-for-a-run-token.md) | Gateway and broker admission | Loopback alone is worth nothing; the host's own address on a cell network is no cell; a run token as the placeholder key, checked by the gateway | Adopted for P23 |
+| [0242](0242-p23-target-probes-and-the-exchange-folder.md) | Target, probes, exchange folder | `/Users/Shared/p23` with a subfolder per account; one standard-library probe; a writable scan; a seventh try for the port | Adopted for P23 |
+| [0243](0243-p23-operator-steps-and-the-prompt-tries.md) | Operator steps, prompt tries | Numbered scripts with dry runs; own tools in the factory's home; five prompt tries; a fix as a git bundle | Adopted for P23 |
+| [0244](0244-p23-a-local-model-writes-the-code.md) | Build process | The local model writes whole files from a specification; the build session reads before anything runs; one record per assignment | Adopted for P23 |
+| [0245](0245-p23-a-prompted-key-instead-of-the-touch-on-this-mac.md) | Operator presence | A throwaway key in 1Password asked for every time, and a key file with a passphrase, instead of the touch on a Mac without a sensor; the verifier takes a plain key only under those two providers; touch rows not measured | Adopted for P23 |
+| [0246](0246-p23-a-refused-call-counts-only-with-the-factorys-own-rejection.md) | Measurement | A machine firewall (Little Snitch) can stop a call too: a refused gateway or broker call counts only when the factory logged a rejection beside it; probes name the firewalls they see | Adopted for P23 |
+| [0247](0247-p23-the-operator-and-the-operators-machine-are-trusted.md) | Threat model | The operator and the operator's machine are trusted, agents and models are not; no second round of P23; the gaps from the operator's account are accepted risks, the rest is logged as open | Adopted |
+| [0248](0248-p23-corrections-after-the-review-of-round-1.md) | Measurement, gateway, broker | Corrects 0241 and 0247: tries 1.3 and 1.4 of round 1 are inconclusive; the tokens are on a command line while a cell starts; the address refused the calls, not the token, and the broker asks for none; the self-test failed on the script's firewall switch | Adopted |
 ## P24 (does a capability check find hidden extra behaviour)
 
 P24 numbers its records from 0260, its corpus cases from 120 and its guesses from G116. P23, built at the same time on another branch, holds 0240 onwards.

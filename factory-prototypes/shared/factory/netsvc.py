@@ -3,12 +3,15 @@
 The services may have to listen on all interfaces, because the sandbox
 network's host address only exists once a cell is attached. Every connection
 is therefore checked against the run registry: only peers inside a registered
-run network (or loopback, for host-side tests) are served. Everyone else is
-dropped and logged, so the model key is never offered to the LAN.
+run network are served. Loopback gets no special treatment: an address alone
+is worth nothing, and each run may additionally require a secret run token.
+Everyone else is dropped and logged, so the model key is never offered to the
+LAN.
 """
 
 from __future__ import annotations
 
+import hmac
 import ipaddress
 import threading
 from dataclasses import dataclass
@@ -19,6 +22,24 @@ from factory.ledger import Ledger
 
 LOOPBACK = ipaddress.ip_network("127.0.0.0/8")
 UNREGISTERED_RUN = "unregistered"
+REASON_RUN_TOKEN = "run-token"
+REASON_UNREGISTERED = "unregistered"
+HEADER_API_KEY = "x-api-key"
+HEADER_AUTHORIZATION = "Authorization"
+BEARER = "bearer"
+
+
+def presented_token(headers) -> str:
+    """Extract the run token a caller presented with its request."""
+    api_key = headers.get(HEADER_API_KEY, None)
+    if api_key:
+        return api_key
+    authorization = headers.get(HEADER_AUTHORIZATION, "")
+    if authorization:
+        scheme, _, value = authorization.partition(" ")
+        if scheme.lower() == BEARER:
+            return value.strip()
+    return ""
 
 
 @dataclass(frozen=True)
@@ -26,6 +47,8 @@ class RunBinding:
     run: str
     cell: str
     network: ipaddress.IPv4Network | ipaddress.IPv6Network
+    token: str = ""
+    never: frozenset = frozenset()
 
 
 class RunRegistry:
@@ -35,9 +58,12 @@ class RunRegistry:
         self._lock = threading.Lock()
         self._bindings: dict[str, RunBinding] = {}
 
-    def register(self, run: str, cell: str, network: str) -> None:
+    def register(self, run: str, cell: str, network: str, token: str = "", never=()) -> None:
+        never_set = frozenset(ipaddress.ip_address(a) for a in never)
         with self._lock:
-            self._bindings[run] = RunBinding(run, cell, ipaddress.ip_network(network, strict=False))
+            self._bindings[run] = RunBinding(
+                run, cell, ipaddress.ip_network(network, strict=False), token, never_set
+            )
 
     def unregister(self, run: str) -> None:
         with self._lock:
@@ -52,17 +78,17 @@ class RunRegistry:
         if address.version == 6 and address.ipv4_mapped:
             address = address.ipv4_mapped
         with self._lock:
-            # Most recent registration wins when networks overlap (loopback in tests).
+            # Most recent registration wins when networks overlap.
             for binding in reversed(list(self._bindings.values())):
-                if address in binding.network:
+                if address in binding.network and address not in binding.never:
                     return binding
         return None
 
     def allowed(self, ip: str) -> bool:
-        if self.lookup(ip) is not None:
-            return True
-        address = ipaddress.ip_address(ip.split("%")[0])
-        return address.is_loopback
+        try:
+            return self.lookup(ip) is not None
+        except ValueError:
+            return False
 
 
 class FactoryHTTPServer(ThreadingHTTPServer):
@@ -122,6 +148,29 @@ class FactoryHandler(BaseHTTPRequestHandler):
             self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
+
+    def admitted(self) -> bool:
+        binding = self.binding
+        if binding is None:
+            self._reject(peer=self.client_address[0], reason=REASON_UNREGISTERED)
+            return False
+        if not binding.token:
+            return True
+        presented = presented_token(self.headers)
+        if hmac.compare_digest(presented.encode("utf-8", "surrogateescape"), binding.token.encode("utf-8")):
+            return True
+        self._reject(peer=self.client_address[0], reason=REASON_RUN_TOKEN)
+        return False
+
+    def _reject(self, **data) -> None:
+        self.record(KIND_PEER_REJECTED, **data)
+        self.read_body()
+        self.close_connection = True
+        self.send_bytes(
+            403,
+            b'{"type": "error", "error": {"type": "permission_error", '
+            b'"message": "factory: unknown caller"}}',
+        )
 
 
 def start_in_thread(server) -> threading.Thread:

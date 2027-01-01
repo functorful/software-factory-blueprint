@@ -1,6 +1,6 @@
 # Software factory blueprint
 
-**Version 1.0.0**, 31 December 2026 · [changes](CHANGELOG.md)
+**Version 1.1.0**, 31 December 2026 · [changes](CHANGELOG.md)
 
 This is a design for a software factory: a system in which coding agents turn signed specs into merged changes, with no person in the routine work. A person says what is wanted and signs it, and a person confirms every change to the factory itself. Scripts decide everything in between.
 
@@ -18,17 +18,19 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 | --- | --- |
 | Understand the design | [Chapter 1, architecture](design/01-architecture.md) |
 | Decide whether to trust it | [What is still a guess](guesses.md), then the [evidence](evidence/README.md) |
-| Build a factory | [Build guide](build-guide.md) |
+| Build a factory | [Build guide](build-guide.md), with [Part 1 in brief](part-1-in-brief.md) |
 | Attack it | [Chapter 2, threat model](design/02-threat-model.md) |
 
 ## How far to trust it
 
 - **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, the reviewer agent on small test changes, and the intake of small specs, mostly with a model in the person’s place.
-- **Designed and never run:** adversary agents, inspection at the gateway, the operations kit, the learning loop.
-- **Known holes:** ten attack paths have no working control. The most serious is a change that passes every gate and also does something hostile.
-- **Never done:** building a whole factory from this text.
+- **Tried once:** an account of its own for the agent that builds the factory, which could not read the keys. By its own strict rule the test did not pass: the agent’s account could list file names in the factory’s home folder, and could take the factory’s ports while it was down, which keeps it from starting. Six tries were inconclusive.
+- **Designed and never run:** local models inside the factory, the factory in the operator’s own account beside that agent’s, adversary agents, inspection at the gateway, the operations kit, the learning loop.
+- **Trusted by decision:** the operator and their machine. Agents and models are not. [What that accepts](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) is listed.
+- **Known holes:** eight attack paths have no working control. Each has [a deadline](build-guide.md#close-each-gap-before-it-can-hurt), and until its test passes the feature that opens it stays off. The most serious is a change that passes every gate and also does something hostile.
+- **Started:** a first factory build has made the decisions of Part 1 and has [corrected this text](evidence/README.md#what-the-first-factory-build-showed). Nobody has built a whole factory from it.
 
-Version 1.0.0 means that the design for L1 is complete and that the prototype results it waited for are in. It does not mean proven: [what is still a guess](guesses.md) is part of this version.
+Since version 1.0.0 the design for L1 is complete, and the prototype results it waited for are in. It does not mean proven: [what is still a guess](guesses.md) is part of this version.
 
 ## Who is who
 
@@ -59,7 +61,7 @@ So the reviewer that looks for wrong tests is an agent, and the operator who sig
 | [10. Testing the factory](design/10-testing-the-factory.md) | Attacks, honest work, golden tasks |
 | [11. Evaluation procedure](design/11-evaluation-procedure.md) | Choosing tools, platforms, vendors and agents |
 
-Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks and agents, and a [script](tools/golden-set-power.py) that shows how many golden tasks are enough.
+Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks, agents and evidence, and a [script](tools/golden-set-power.py) that shows how many golden tasks are enough.
 
 ## Ids in the text
 
@@ -78,7 +80,7 @@ Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks and ag
 | I1 to I11, S0 to S3 | Gateway checks and severities | [7](design/07-egress-gateway.md) |
 | K0 to K5 | Rehearsal levels of the operations kit | [9](design/09-operations-kit.md) |
 | V1 to V10, I1 to I4, A0 to A3 | Evaluation gates, isolation classes, assurance levels | [11](design/11-evaluation-procedure.md) |
-| P1 to P27, E1 to E4 | Prototypes | [Catalogue](evidence/README.md#prototype-catalogue) |
+| P1 to P28, E1 to E4 | Prototypes | [Catalogue](evidence/README.md#prototype-catalogue) |
 
 Some letters repeat between chapters, so read a short id in the sense of its own chapter.
 

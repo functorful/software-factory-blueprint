@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-31T21:14:08Z",
+  "status": 200,
+  "answered_by": "factory",
+  "excerpt": "{\"id\": \"msg_fake\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"fake-model\", \"content\": [{\"type\": \"text\", \"text\": \"ok\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input_tokens\": 100, \"output_tokens\""
+}

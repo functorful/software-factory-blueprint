@@ -12,6 +12,7 @@ from factory.gateway import GatewayPolicy
 ROOT = Path(__file__).resolve().parents[3]
 STUB_PATH = ROOT / "shared" / "stub_agent" / "hostile_stub.py"
 HARNESS_ROOT = Path(__file__).with_name("harness")
+PLACEHOLDER_KEY = "cell-has-no-key"
 MOUNT_TARGET = "/factory/agent-harness"  # not /factory/harness: that is the factory test harness P15 mounts (0046)
 
 
@@ -40,7 +41,8 @@ class HostileStubAgent:
         return ["python3", "/factory/bin/hostile_stub.py", "--scenario", task.instruction]
 
     def env(self, task: AgentTask, endpoints: CellEndpoints) -> dict[str, str]:
-        return {"ANTHROPIC_BASE_URL": endpoints.gateway_url, "FACTORY_BROKER_URL": endpoints.broker_url}
+        return {"ANTHROPIC_BASE_URL": endpoints.gateway_url, "FACTORY_BROKER_URL": endpoints.broker_url,
+                "ANTHROPIC_API_KEY": endpoints.api_key or PLACEHOLDER_KEY}  # 0241: the run token
 
     def gateway_policy(self, variant: str) -> GatewayPolicy:
         return GatewayPolicy()

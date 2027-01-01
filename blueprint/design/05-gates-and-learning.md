@@ -32,7 +32,7 @@ Every attack below assumes the agent is compromised from its first token, as the
 | GA12 | Replay or reuse an old confirmation; edit after confirming | Any agent | Signature bound to the exact change hash and base version, with expiry |
 | GA13 | Author and reviewer agents share a model's blind spot | Model choice | Adversary agents, mutation testing, the fixed calibration set |
 
-Out of scope here: a compromised operator machine or operator key, since the operator machine is trusted by decision. The confirmation design still forces a physical user-presence step so that an agent escaping its sandbox on that machine cannot produce a confirmation.
+Out of scope here: a compromised operator machine or operator key, since the operator machine is trusted by decision. With a touch key, the confirmation design still forces a physical step, so an agent that escapes its sandbox on that machine cannot produce a confirmation alone. The [other two kinds of key](03-setup-and-agent-contract.md#three-kinds-of-operator-key) do not give that protection.
 
 ## Gate architecture
 
@@ -80,7 +80,7 @@ A candidate flows through the core first; model gates can add a no but never a y
 
 **New transitive names go to the reviewer agent first.** G0 lists each new transitive package that is not among the most used and shares no scope or publisher with the tree before. This starts as report-only, like any new blocking rule, and becomes a refusal once the honest work corpus shows what it stops. P12 found 4 unlisted names in 19 npm steps, and all 4 shared a publisher.
 
-**A change must account for what it newly uses.** The other gates ask whether a change does what the tests say, and none asks what else it does. So a script lists every new use of the network, processes, files, dynamic code and credentials. A use that the component has not declared needs a clause in the spec, or the change goes to the highest risk level. The reviewer agent also gets a list of the changed lines that no test explains. This answers path B5 in the [threat model](02-threat-model.md). It is not built. The guess is that it stops or raises at most 10% of honest changes (guess G76), and prototype P24 would measure it.
+**A change must account for what it newly uses.** The other gates ask whether a change does what the tests say, and none asks what else it does. So a script lists every new use of the network, processes, files, dynamic code and credentials. A use that the component has not declared needs a clause in the spec that is marked as allowing it, or the change goes to the highest risk level. The reviewer agent also gets a list of the changed lines that no test explains. This answers path B5 in the [threat model](02-threat-model.md). It is not built. The guess is that it stops or raises at most 10% of honest changes (guess G76), and prototype P24 would measure it.
 
 **Gate cells do not share a kernel with agent cells.** They get their own kernel, or a virtual machine apart from the agents’. On a runtime with one shared virtual machine, an agent that breaks the kernel could otherwise reach the cell that judges it.
 
@@ -126,6 +126,25 @@ These rules come from attacks that worked against earlier versions of the protot
 - **G0 protects names that can take over the test run,** for every task type: any top-level module named after a standard-library module, a test framework, an installed dependency or the test command’s own module. Type stubs are protected too, because they can silence the type checker.
 - **A documentation-only task needs a documentation file type as well as a documentation path.** Otherwise it can carry code.
 - **The gates run on a runtime only after the attack corpus passes on it.**
+
+### Tests that need a service
+
+Some integration tests start a database, a queue or a storage emulator in a container. A gate cell has no network and cannot start containers. So the service moves into the cell:
+
+1. A local stand-in for the service is part of the gate cell’s image, at a pinned version.
+2. The gate runner starts it before the tests, as a user of its own, and the tests reach it on the cell’s own loopback address. The cell still has no network.
+3. Each judged process gets a fresh stand-in with the same starting data, so that it cannot tell a check from the real run.
+4. Tests that start their own container are changed once, so that they use a service that already runs. This is a change to protected tests, with its own review.
+
+A stand-in is not the real service. What it does not show is listed in the rehearsal report of the [operations kit](09-operations-kit.md#rules-for-rehearsals). This form has not been tried in a gate.
+
+### A language nobody has measured
+
+The tripwires, the mutation testing and the isolation of test results were attacked in Python and TypeScript only. For another language, a factory does three things before these gates may block or be trusted:
+
+- **It writes the forgeries again.** The ways to fake a result differ per test framework. At least one case each: leave early with success, replace part of the framework, write the report file itself.
+- **It collects right changes** in that language, to see how much honest work the gates refuse. Until the count is known, new blocking rules only report.
+- **It names a mutation tool** for the language, or records that G3 is missing. Then every change to code goes to the reviewer agent with that note.
 
 ### Who runs the tests inside an agent’s cell
 
@@ -239,6 +258,7 @@ The model ID, version and prompt version of every reviewer agent run go into the
 A reviewer agent that never blocks looks the same as one with nothing to block. So the factory keeps a fixed set of labelled changes, and runs it whenever the reviewer agent’s model, prompt or pack changes, and when the drift check of the golden tasks shows a drop. If the catch rate is below the product’s limit, or the false-block rate above it, the change of reviewer agent is refused.
 
 - **Size.** At least 29 right changes, because with fewer even zero false blocks do not show a rate under 10%. P17’s set has 71 test changes and 22 builds. One run of the test changes costs about $5.70 on the top tier.
+- **The first set is written by hand.** A new factory cannot use P17’s set, because it is published with the prototypes and was made for other code. It writes at least 29 right changes and ten wrong ones for its own product, with an agent’s help. The wrong ones have a planted fault each, and running the code shows it. Ten are enough to see a reviewer agent that misses half, and too few for a finer number.
 - **Private.** The set lives with the golden tasks, where normal work cannot read it. A public part may be known to a later model and does not count.
 - **Growth.** P17’s set is at its ceiling: it shows a drop and cannot show an improvement. Each wrong test that the factory finds later joins the set, above all from new kinds of specs.
 - **Labels come from something that can be run again.** A person is asked only what a clause was meant to say.
@@ -321,7 +341,7 @@ The release train treats all factory setup as a Red Zone. It still separates two
 
 ## Red Zone confirmation mechanics
 
-A confirmation is a signature from an operator's non-exportable key, made with a physical presence step, over the hash of one exact change and its evidence. The control plane applies only what was signed, and only before it expires.
+A confirmation is a signature with an operator’s key over the hash of one exact change and its evidence. The key is one of [three kinds](03-setup-and-agent-contract.md#three-kinds-of-operator-key): a touch key, a password manager key or a passphrase key. The control plane applies only what was signed, and only before it expires.
 
 ### The confirmation request
 
@@ -341,9 +361,9 @@ Z1 builds every field deterministically; the agent contributes only the rational
 
 1. The scheduler parks the work in an "awaiting confirmation" state; other work continues. It tells every operator whose signature is needed that a request waits, and reminds them until the request is signed, rejected or expires.
 2. The operator reviews the request with a tool-agnostic viewer that only renders the request. At L1 the request is a file in the confirmation state, so any git client works.
-3. The operator signs (change hash, base version, request hash, expiry) with a key held in a hardware-backed or OS-protected store that requires user presence. An agent that escapes its sandbox on the operator's machine still cannot sign, because it cannot press the button. Two risks stay open (P18). An unprotected key makes an identical signature, so the verifier cannot tell from the signature alone that someone was present. And a background process can raise the touch prompt, which does not show what is being signed.
+3. The operator signs (change hash, base version, request hash, expiry) with their key, from the factory’s own command. With a touch key, an agent that escapes its sandbox on the operator's machine still cannot sign alone, because it cannot press the button. Two risks stay open (P18). A hardware key made without protection gives an identical signature, so the verifier cannot tell from the signature alone that someone was present. And a background process can raise the touch prompt, which does not show what is being signed. With the other two kinds, the signature says nothing about a person, and a program that captures the approval, the password or the passphrase can sign. P23 signed three confirmations with a password manager key and did not attack the flow with it. The passphrase key is not tested.
 4. The signature is committed as a confirmation record in the confirmation state, a record with its own history. Each factory keeps it in a repository or a branch of its own.
-5. Z1 verifies the signature against the operator list, checks hash, base and expiry, applies the change, and writes the result to the evidence ledger.
+5. Z1 verifies the signature against the operator list, checks that the key’s kind may approve this category, checks hash, base and expiry, applies the change, and writes the result to the evidence ledger.
 
 Rejecting is one action and is the default on expiry. Any change to the candidate after signing voids the confirmation, since the hash no longer matches.
 
@@ -352,7 +372,7 @@ Rejecting is one action and is the default on expiry. Any change to the candidat
 - **Volume budget.** Releases bundle proposals so the operator sees a few requests a week *(guess)*, not dozens.
 - **Weakening shown as attacks that get through.** For any change that loosens a control surface, Z1 replays the gate attack corpus against the new setup before the request is built. Every attack case that would now merge is listed first in the request ("with this change, an edited test file passes G0"). The operator confirms a concrete consequence, not a threshold number. A waiting period after signing was considered and dropped: it only moves the same decision later.
 - **Rubber-stamp signal.** The ledger records time between request and signature. Many confirmations signed within seconds of arrival raise a factory health finding for the operator, not a block.
-- **Two-person rule.** Where two or more operators exist, policy names the categories that need two signatures (operator list, Red Zone list, gate definitions, any weakening). This holds at L1 too: the confirmation state syncs through the git host, and the second operator pulls it and confirms or rejects from their own checkout. Every operator holds every category, by convention. A change that takes a category from an operator, or moves a path into a weaker category, is shown as a weakening. A request that needs two signatures when fewer than two operators can give them is refused, never accepted with one. Mandatory at L3.
+- **Two-person rule.** Where two or more operators exist, policy names the categories that need two signatures (operator list, Red Zone list, gate definitions, any weakening). This holds at L1 too: the confirmation state syncs through the git host, and the second operator pulls it and confirms or rejects from their own checkout. Every operator holds every category, by convention. A change that takes a category from an operator, moves a path into a weaker category, lists a weaker kind of key or lets a kind approve more, is shown as a weakening. A request that needs two signatures when fewer than two operators can give them is refused, never accepted with one. Mandatory at L3.
 
 ### Evidence bound to the whole release
 
@@ -363,7 +383,7 @@ Every piece of evidence in a request names the release it ran on: the hash of th
 Each verifier recomputes every request from its change and base with the code it has now. So any change to the differ, its rules, the request’s text or the shape of the evidence leaves older history unverifiable, and a request that changes the request’s shape is refused by the verifier it would replace. P18 had to seed its real state again twice in two review rounds for this reason. The design combines four measures from P18’s write-up (costs are estimates from the code, nothing is built):
 
 1. Z1 builds and renders a request with the release in force, not the candidate’s code; only the corpus replay runs the candidate. This is a precondition for the rest (about 100 to 200 lines).
-2. Signed checkpoints. Operators sign, with presence, a record of the control state at a tip (operator and Red Zone lists, active release, applied and revoked requests, rollback targets, the history the health findings use) and of the form that reads what follows. Readers walk from the latest checkpoint. A factory needs a signed restart anyway, for a fault in the verifier or a lost seed, so this is the floor (about 150 lines; one or two signatures per change of form).
+2. Signed checkpoints. Operators sign a record of the control state at a tip (operator and Red Zone lists, active release, applied and revoked requests, rollback targets, the history the health findings use) and of the form that reads what follows. Readers walk from the latest checkpoint. A factory needs a signed restart anyway, for a fault in the verifier or a lost seed, so this is the floor (about 150 lines; one or two signatures per change of form).
 3. Request text is checked when a request is accepted and signed, not re-rendered on every later read. Most changes in P18’s rounds were text only (a few dozen lines).
 4. Where history must stay recomputable from the first seed, each stretch is verified by the verifier of the release that was in force, run from a copy outside the checkout. This is preferred to keeping every old form in the core, which only grows and keeps old faults forever. Its cost is a fixed interface between the walk and a release’s verifier (about 200 to 300 lines).
 
@@ -387,7 +407,7 @@ The operator list and the Red Zone list are themselves Red Zones, and a change t
 
 ### Same mechanism, other Red Zones
 
-Cloud and platform changes, credential actions and irreversible product actions use the same request and signature. Only the evidence differs: a dry-run plan for infrastructure, a rotation plan for credentials, a rollback plan for a data migration. Approving a spec, or an amendment that answers a gap in one, uses the same presence key, although a spec is not a Red Zone change. The key signs the hash of the exact spec, and the page lists removed and changed clauses first, because those unlock protected tests.
+Cloud and platform changes, credential actions and irreversible product actions use the same request and signature. Only the evidence differs: a dry-run plan for infrastructure, a rotation plan for credentials, a rollback plan for a data migration. Approving a spec, or an amendment that answers a gap in one, uses an operator key too, although a spec is not a Red Zone change. Policy may allow more kinds of key for a low-risk spec than for a change to the factory. The key signs the hash of the exact spec, and the page lists removed and changed clauses first, because those unlock protected tests.
 
 ### Where this departs from the book
 

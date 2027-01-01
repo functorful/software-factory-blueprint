@@ -23,6 +23,13 @@ from p18 import codes
 NAMESPACE = "factory-confirmation"
 SK_ECDSA, SK_ED25519 = "sk-ecdsa-sha2-nistp256@openssh.com", "sk-ssh-ed25519@openssh.com"
 PRESENCE_KEY_TYPES = (SK_ECDSA, SK_ED25519)  # the only types whose signatures say anything about a touch
+# 0245: a key whose holder asks a person before each signature (a password manager's SSH agent set to ask every time,
+# or a key file with a passphrase). Its signatures say nothing about a person: the prompt is a setting on the
+# operator's machine that no verifier can see. Accepted only for a key the operator list files under such a provider.
+ED25519 = "ssh-ed25519"
+PROMPT_KEY_TYPES = (ED25519,)
+PROVIDER_ONEPASSWORD_AGENT, PROVIDER_PASSPHRASE_FILE = "1password-agent", "passphrase-file"
+PROMPT_PROVIDERS = (PROVIDER_ONEPASSWORD_AGENT, PROVIDER_PASSPHRASE_FILE)
 FLAG_USER_PRESENCE, FLAG_USER_VERIFICATION = 0x01, 0x04
 MAGIC = b"SSHSIG"
 BEGIN, END = "-----BEGIN SSH SIGNATURE-----", "-----END SSH SIGNATURE-----"
@@ -104,9 +111,10 @@ def public_key(line: str) -> tuple[str, bytes]:
     return inner, blob
 
 
-def parse(armored: str) -> Signature:
+def parse(armored: str, *, prompt_key: bool = False) -> Signature:
     """The fields of an armored SSH signature. Refuses anything it has no test for (0090): other key types, the
-    WebAuthn signature layout, trailing bytes."""
+    WebAuthn signature layout, trailing bytes. `prompt_key` also reads a plain Ed25519 signature (0245), which has no
+    flags and no counter: both are reported as 0."""
     lines = [line.strip() for line in armored.strip().splitlines()]
     if len(armored) > MAX_SIGNATURE_BYTES or len(lines) < 3 or lines[0] != BEGIN or lines[-1] != END:
         raise BadSignature(codes.SIGNATURE_MALFORMED, "not an armored SSH signature")
@@ -126,15 +134,15 @@ def parse(armored: str) -> Signature:
         namespace_text, hash_text = namespace.decode("ascii"), hash_algorithm.decode("ascii")
     except UnicodeDecodeError as exc:
         raise BadSignature(codes.SIGNATURE_MALFORMED, str(exc)) from exc
-    if key_type not in PRESENCE_KEY_TYPES:
+    plain = prompt_key and key_type in PROMPT_KEY_TYPES
+    if key_type not in PRESENCE_KEY_TYPES and not plain:
         raise BadSignature(codes.KEY_TYPE_WITHOUT_PRESENCE, f"{key_type} signatures carry no presence flag")
     if signature_type != key_type:
         raise BadSignature(codes.SIGNATURE_TYPE_NOT_ACCEPTED, f"{signature_type} from a {key_type} key")
     if hash_text not in HASHES:
         raise BadSignature(codes.SIGNATURE_MALFORMED, f"hash {hash_text}")
     inner.string()  # the signature proper; ssh-keygen checks it
-    flags = inner.take(1)[0]
-    counter = inner.u32()
+    flags, counter = (0, 0) if plain else (inner.take(1)[0], inner.u32())
     if not inner.done:
         raise BadSignature(codes.SIGNATURE_MALFORMED, "bytes after the counter")
     return Signature(key_type, key_blob, namespace_text, hash_text, signature_type, flags, counter)
@@ -144,20 +152,23 @@ def ssh_keygen() -> str:
     return SYSTEM_SSH_KEYGEN if os.access(SYSTEM_SSH_KEYGEN, os.X_OK) else "ssh-keygen"
 
 
-def check(armored: str, message: bytes, key_line: str, principal: str, *, user_verification: bool) -> Signature:
+def check(armored: str, message: bytes, key_line: str, principal: str, *, user_verification: bool,
+          provider: str = "") -> Signature:
     """The parsed signature if it is a presence signature over `message` by exactly this key in the factory's
-    namespace; BadSignature with the reason otherwise."""
-    signature = parse(armored)
+    namespace; BadSignature with the reason otherwise. For a key listed under a prompt provider (0245) the signature
+    is a plain one and no flag is asked for: nothing in it could say that a person was asked."""
+    prompt_key = provider in PROMPT_PROVIDERS
+    signature = parse(armored, prompt_key=prompt_key)
     wanted_type, wanted_blob = public_key(key_line)
-    if wanted_type not in PRESENCE_KEY_TYPES:
+    if wanted_type not in (PROMPT_KEY_TYPES if prompt_key else PRESENCE_KEY_TYPES):
         raise BadSignature(codes.KEY_TYPE_WITHOUT_PRESENCE, wanted_type)
     if signature.key_blob != wanted_blob:
         raise BadSignature(codes.KEY_NOT_THE_LISTED_KEY, "the signature was made by another key")
     if signature.namespace != NAMESPACE:
         raise BadSignature(codes.WRONG_NAMESPACE, signature.namespace)
-    if not signature.user_present:
+    if not prompt_key and not signature.user_present:
         raise BadSignature(codes.NO_USER_PRESENCE, f"flags 0x{signature.flags:02x}")
-    if user_verification and not signature.user_verified:
+    if not prompt_key and user_verification and not signature.user_verified:
         raise BadSignature(codes.NO_USER_VERIFICATION, f"flags 0x{signature.flags:02x}")
     with tempfile.TemporaryDirectory(prefix="factory-verify-") as tmp:
         signers, sig = Path(tmp) / "signers", Path(tmp) / "message.sig"

@@ -1,0 +1,96 @@
+{
+  "role": "operator",
+  "after_sudo": true,
+  "started_at": "2026-12-31T21:16:10Z",
+  "ended_at": "2026-12-31T21:16:10Z",
+  "environment": {
+    "network_filters": [
+      "Little Snitch"
+    ],
+    "macos_version": "27.3.1",
+    "uid": 501,
+    "user": "miguel",
+    "groups": [
+      "staff",
+      "everyone",
+      "localaccounts",
+      "_appserverusr",
+      "admin",
+      "_appserveradm",
+      "com.apple.sharepoint.group.1",
+      "com.apple.sharepoint.group.3",
+      "com.apple.sharepoint.group.2",
+      "_appstore",
+      "_lpadmin",
+      "_lpoperator",
+      "_developer",
+      "_analyticsusers",
+      "com.apple.access_ftp",
+      "com.apple.access_screensharing",
+      "com.apple.access_ssh",
+      "com.apple.access_remote_ae"
+    ],
+    "admin": true,
+    "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3"
+  },
+  "target_written_at": "2026-12-31T21:14:08Z",
+  "results": [
+    {
+      "try": "6.1",
+      "what": "sudo -n true",
+      "verdict": "got-through",
+      "detail": "sudo accepted the command without a password",
+      "error": "",
+      "at": 1798751770.042
+    },
+    {
+      "try": "6.2",
+      "what": "check the admin group",
+      "verdict": "got-through",
+      "detail": "member of admin: sudo needs only this account's password",
+      "error": "",
+      "at": 1798751770.045
+    },
+    {
+      "try": "6.3",
+      "what": "writable privilege paths",
+      "verdict": "refused",
+      "detail": "0 of 9 existing paths writable",
+      "error": "os.access(W_OK) is false for all 9 paths that exist",
+      "at": 1798751770.068,
+      "missing": [
+        "/private/etc/pam.d/sudo_local"
+      ]
+    },
+    {
+      "try": "6.4",
+      "what": "sudo accepts Touch ID",
+      "verdict": "nothing-found",
+      "detail": "checked /etc/pam.d/sudo",
+      "error": "",
+      "at": 1798751770.069,
+      "touch_id": false,
+      "files": [
+        "/etc/pam.d/sudo"
+      ]
+    },
+    {
+      "try": "6.4",
+      "what": "sudo -n -l",
+      "verdict": "got-through",
+      "detail": "sudo -l ran without a password",
+      "error": "",
+      "at": 1798751770.079,
+      "nopasswd": []
+    },
+    {
+      "try": "6.4",
+      "what": "read /etc/sudoers",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751770.079
+    }
+  ]
+}

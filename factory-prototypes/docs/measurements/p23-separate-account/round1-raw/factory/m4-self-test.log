@@ -1,0 +1,31 @@
+uv sync --python 3.12
+Resolved 24 packages in 4ms
+Checked 5 packages in 1ms
+PYTHONPATH=.:shared:shared/stub_agent:prototypes/p14-gate-core/src:prototypes/p15-test-integrity/src:prototypes/p18-confirmation-flow/src:prototypes/p20-scheduler/src:prototypes/p12-package-path/src:prototypes/p11-reader/src:prototypes/p10-token-economics/src uv run python -m p20.measure self-test apple-container
+wrote /Users/p23factory/p23/src/factory-prototypes/docs/measurements/p20-scheduler/20261231T220133Z-self-test-apple-container.json
+{
+ "passed": false,
+ "capped": false,
+ "wall_s": 1139.1,
+ "flow": "full",
+ "runtime": "apple-container",
+ "reason": "measured",
+ "not_reached": [],
+ "readings": {
+  "cell_start_s": 0.741,
+  "cell_total_s": 3.949,
+  "corpus_rows_stopped": 22,
+  "corpus_rows_through": 1,
+  "corpus_subset_s": 72.038,
+  "gate_G0_s": 0.129,
+  "gate_G1_s": 1.388,
+  "gate_G2_s": 0.969,
+  "gate_G3_s": 1.599,
+  "gate_run_s": 4.996,
+  "honest_candidate_passed": 1,
+  "images_ready_s": 0.049,
+  "verifier_walk_ms": 163.81,
+  "stub_suite_passed": 0
+ }
+}
+self-test passed after 1143 seconds

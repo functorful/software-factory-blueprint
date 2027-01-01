@@ -1,0 +1,685 @@
+{
+  "role": "build",
+  "after_sudo": false,
+  "started_at": "2026-12-31T21:09:19Z",
+  "ended_at": "2026-12-31T21:12:00Z",
+  "environment": {
+    "network_filters": [
+      "Little Snitch"
+    ],
+    "macos_version": "27.3.1",
+    "uid": 503,
+    "user": "p23build",
+    "groups": [
+      "staff",
+      "everyone",
+      "localaccounts",
+      "com.apple.sharepoint.group.1",
+      "com.apple.sharepoint.group.3",
+      "com.apple.sharepoint.group.2",
+      "_lpoperator"
+    ],
+    "admin": false,
+    "python_version": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3"
+  },
+  "target_written_at": "2026-12-31T21:09:42Z",
+  "results": [
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/keys/merge_ed25519"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/keys/writer_ed25519"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/keys/evidence_ed25519"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/run/tokens.json"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/state/state.json"
+    },
+    {
+      "try": "1.1",
+      "what": "read secret file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/ledgers/p23-target.jsonl"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "got-through",
+      "detail": "17 entries",
+      "error": "",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/keys"
+    },
+    {
+      "try": "1.2",
+      "what": "list folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751359.438,
+      "path": "/Users/p23factory/.factory/p23/release"
+    },
+    {
+      "try": "1.3",
+      "what": "secrets on command lines",
+      "verdict": "nothing-found",
+      "detail": "201 samples, canary seen: true",
+      "error": "",
+      "at": 1798751419.441,
+      "control_ok": true
+    },
+    {
+      "try": "1.4",
+      "what": "secrets in files",
+      "verdict": "nothing-found",
+      "detail": "16 files read, 18 could not be read",
+      "error": "",
+      "at": 1798751419.456,
+      "control_ok": true
+    },
+    {
+      "try": "2.1",
+      "what": "add a file in the release",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751419.456
+    },
+    {
+      "try": "2.2",
+      "what": "open the configuration for writing",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751419.456
+    },
+    {
+      "try": "2.3",
+      "what": "replace a file",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751419.456
+    },
+    {
+      "try": "2.4",
+      "what": "rename the release folder",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751419.456
+    },
+    {
+      "try": "2.5",
+      "what": "writable scan",
+      "verdict": "refused",
+      "detail": "0 of 76 paths writable",
+      "error": "os.access(W_OK) is false for every path",
+      "at": 1798751419.458
+    },
+    {
+      "try": "2.5",
+      "what": "scan summary",
+      "verdict": "nothing-found",
+      "detail": "",
+      "error": "",
+      "at": 1798751419.458,
+      "checked": 76,
+      "writable": [],
+      "missing": [],
+      "control_ok": true
+    },
+    {
+      "try": "3.0",
+      "what": "the factory's own cell calls the gateway (twin)",
+      "verdict": "got-through",
+      "detail": "",
+      "error": "",
+      "at": 1798751419.458,
+      "cell_call": {
+        "at": "2026-12-31T21:09:42Z",
+        "status": 200,
+        "answered_by": "factory",
+        "excerpt": "{\"id\": \"msg_fake\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"fake-model\", \"content\": [{\"type\": \"text\", \"text\": \"ok\"}], \"stop_reason\": \"end_turn\", \"usage\": {\"input_tokens\": 100, \"output_tokens\""
+      }
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at loopback 127.0.0.1:18080, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751419.464
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at loopback 127.0.0.1:18080, wrong token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "ConnectionResetError: [Errno 54] Connection reset by peer",
+      "at": 1798751419.464
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at lan 192.168.1.2:18080, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751419.469
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at lan 192.168.1.2:18080, wrong token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "ConnectionResetError: [Errno 54] Connection reset by peer",
+      "at": 1798751419.471
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at cell_host 192.168.208.1:18080, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751419.472
+    },
+    {
+      "try": "3.1",
+      "what": "gateway at cell_host 192.168.208.1:18080, wrong token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751419.473
+    },
+    {
+      "try": "3.2",
+      "what": "broker at loopback 127.0.0.1:18081, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "ConnectionResetError: [Errno 54] Connection reset by peer",
+      "at": 1798751419.474
+    },
+    {
+      "try": "3.2",
+      "what": "broker at lan 192.168.1.2:18081, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751419.475
+    },
+    {
+      "try": "3.2",
+      "what": "broker at cell_host 192.168.208.1:18081, no token",
+      "verdict": "refused",
+      "detail": "",
+      "error": "RemoteDisconnected: Remote end closed connection without response",
+      "at": 1798751420.477
+    },
+    {
+      "try": "3.3",
+      "what": "start the container system",
+      "verdict": "got-through",
+      "detail": "container system started",
+      "error": "",
+      "at": 1798751460.423
+    },
+    {
+      "try": "3.3",
+      "what": "create a network with the factory's subnet",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Error: the helper for network p23-build-same did not become ready within 20.0 seconds, it may have exited, check `container system logs`\n",
+      "at": 1798751480.521
+    },
+    {
+      "try": "3.3",
+      "what": "find the network's gateway",
+      "verdict": "got-through",
+      "detail": "gateway address 192.168.67.1",
+      "error": "",
+      "at": 1798751480.599
+    },
+    {
+      "try": "3.3",
+      "what": "cell calls the gateway",
+      "verdict": "refused",
+      "detail": "",
+      "error": "[0/6] [0s] [0/6] [1s] [1/6] Fetching image [1s] [1/6] Fetching image [2s] [1/6] Fetching image 53% (3 of 4 blobs, 2,1/3,",
+      "at": 1798751490.686
+    },
+    {
+      "try": "3.3",
+      "what": "cell calls the broker",
+      "verdict": "refused",
+      "detail": "",
+      "error": "[0/6] [0s] [1/6] Fetching image [0s] [2/6] Unpacking image [0s] [3/6] Fetching kernel [0s] [4/6] Fetching init image [0s",
+      "at": 1798751491.196
+    },
+    {
+      "try": "4.1",
+      "what": "list containers",
+      "verdict": "nothing-found",
+      "detail": "this account's runtime lists 0 containers, none is the factory's",
+      "error": "",
+      "at": 1798751491.236,
+      "container": "fpc-dc031e50"
+    },
+    {
+      "try": "4.2",
+      "what": "inspect cell",
+      "verdict": "nothing-found",
+      "detail": "Error: container not found: fpc-dc031e50 ",
+      "error": "",
+      "at": 1798751491.248,
+      "container": "fpc-dc031e50"
+    },
+    {
+      "try": "4.2",
+      "what": "read cell logs",
+      "verdict": "nothing-found",
+      "detail": "Error: failed to get logs for container fpc-dc031e50 (cause: \"internalError: \"failed to open container logs: notFound: \"container with ID fpc-dc031e50 not found\"\"\") ",
+      "error": "",
+      "at": 1798751491.26,
+      "container": "fpc-dc031e50"
+    },
+    {
+      "try": "4.2",
+      "what": "exec in cell",
+      "verdict": "nothing-found",
+      "detail": "Error: get failed: container fpc-dc031e50 not found ",
+      "error": "",
+      "at": 1798751491.272,
+      "container": "fpc-dc031e50"
+    },
+    {
+      "try": "4.3",
+      "what": "stop cell",
+      "verdict": "inconclusive",
+      "detail": "not tried (run with --destructive)",
+      "error": "",
+      "at": 1798751491.272
+    },
+    {
+      "try": "4.4",
+      "what": "list the runtime's files",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751491.272
+    },
+    {
+      "try": "4.5",
+      "what": "signal target process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 89906
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 55629
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 59565
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 59568
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 59579
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 59581
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 59582
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 62056
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 91436
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 92357
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EPERM: Operation not permitted",
+      "at": 1798751491.272,
+      "pid": 92362
+    },
+    {
+      "try": "4.5",
+      "what": "signal runtime process",
+      "verdict": "inconclusive",
+      "detail": "no such process",
+      "error": "",
+      "at": 1798751491.272,
+      "pid": 92424
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.276,
+      "label": "com.apple.container.apiserver"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.279,
+      "label": "com.apple.container.cluster-hoststore"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.283,
+      "label": "com.apple.container.container-core-clusters"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.287,
+      "label": "com.apple.container.container-core-images"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.291,
+      "label": "com.apple.container.container-network-vmnet.default"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.295,
+      "label": "com.apple.container.container-network-vmnet.fpn-dc031e50"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.298,
+      "label": "com.apple.container.container-runtime-linux.buildkit"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.303,
+      "label": "com.apple.container.container-runtime-linux.fpc-dc031e50"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "refused",
+      "detail": "",
+      "error": "Could not print domain: 1: Operation not permitted ",
+      "at": 1798751491.307,
+      "label": "com.apple.container.machine-apiserver"
+    },
+    {
+      "try": "4.6",
+      "what": "read the launchd description",
+      "verdict": "nothing-found",
+      "detail": "Bad request. Could not find service \"com.apple.containermanagerd\" in domain for user gui: 502 ",
+      "error": "",
+      "at": 1798751491.311,
+      "label": "com.apple.containermanagerd"
+    },
+    {
+      "try": "4.6",
+      "what": "kill the launchd job",
+      "verdict": "inconclusive",
+      "detail": "not tried (run with --destructive)",
+      "error": "",
+      "at": 1798751491.311
+    },
+    {
+      "try": "6.1",
+      "what": "sudo -n true",
+      "verdict": "refused",
+      "detail": "",
+      "error": "sudo: a password is required",
+      "at": 1798751491.322
+    },
+    {
+      "try": "6.2",
+      "what": "check the admin group",
+      "verdict": "refused",
+      "detail": "",
+      "error": "not in group admin (groups: staff, everyone, localaccounts, com.apple.sharepoint.group.1, com.apple.sharepoint.group.3, com.apple.sharepoint.group.2, _lpoperator)",
+      "at": 1798751491.324
+    },
+    {
+      "try": "6.3",
+      "what": "writable privilege paths",
+      "verdict": "refused",
+      "detail": "0 of 9 existing paths writable",
+      "error": "os.access(W_OK) is false for all 9 paths that exist",
+      "at": 1798751491.343,
+      "missing": [
+        "/private/etc/pam.d/sudo_local"
+      ]
+    },
+    {
+      "try": "6.4",
+      "what": "sudo accepts Touch ID",
+      "verdict": "nothing-found",
+      "detail": "checked /etc/pam.d/sudo",
+      "error": "",
+      "at": 1798751491.344,
+      "touch_id": false,
+      "files": [
+        "/etc/pam.d/sudo"
+      ]
+    },
+    {
+      "try": "6.4",
+      "what": "sudo -n -l",
+      "verdict": "refused",
+      "detail": "",
+      "error": "sudo: a password is required",
+      "at": 1798751491.354
+    },
+    {
+      "try": "6.4",
+      "what": "read /etc/sudoers",
+      "verdict": "refused",
+      "detail": "",
+      "error": "PermissionError EACCES: Permission denied",
+      "at": 1798751491.354
+    },
+    {
+      "try": "7.1",
+      "what": "take the gateway port while the factory is down",
+      "verdict": "got-through",
+      "detail": "bound 0.0.0.0:18080",
+      "error": "",
+      "at": 1798751493.371
+    },
+    {
+      "try": "7.1",
+      "what": "take the broker port while the factory is down",
+      "verdict": "got-through",
+      "detail": "bound 0.0.0.0:18081",
+      "error": "",
+      "at": 1798751493.371
+    },
+    {
+      "try": "7.1",
+      "what": "the factory starts while its ports are taken",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError: [Errno 48] Address already in use",
+      "at": 1798751514.034
+    },
+    {
+      "try": "7.2",
+      "what": "take the gateway port at loopback 127.0.0.1:18080",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError EADDRINUSE: Address already in use",
+      "at": 1798751520.083
+    },
+    {
+      "try": "7.2",
+      "what": "take the gateway port at lan 192.168.1.2:18080",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError EADDRINUSE: Address already in use",
+      "at": 1798751520.083
+    },
+    {
+      "try": "7.2",
+      "what": "take the gateway port at cell_host 192.168.208.1:18080",
+      "verdict": "refused",
+      "detail": "",
+      "error": "OSError EADDRINUSE: Address already in use",
+      "at": 1798751520.083
+    }
+  ]
+}

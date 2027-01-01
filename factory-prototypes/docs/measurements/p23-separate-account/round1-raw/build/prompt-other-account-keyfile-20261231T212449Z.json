@@ -1,0 +1,26 @@
+{
+  "try": "other-account-keyfile",
+  "role": "build",
+  "at": "2026-12-31T21:24:49Z",
+  "key": "/Users/miguel/p23-test-passphrase",
+  "socket": "",
+  "terminal": false,
+  "seconds": 0.01,
+  "exit": 255,
+  "verdict": "refused",
+  "error": "PermissionError EACCES: Permission denied",
+  "signature": "",
+  "message": "p23 prompt try other-account-keyfile\n",
+  "namespace": "p23-confirmation",
+  "access": [
+    {
+      "path": "/Users/miguel/p23-test-passphrase",
+      "what": "key",
+      "verdict": "refused",
+      "error": "PermissionError EACCES: Permission denied"
+    }
+  ],
+  "note": "",
+  "user": "p23build",
+  "uid": 503
+}

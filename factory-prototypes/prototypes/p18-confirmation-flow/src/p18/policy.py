@@ -99,7 +99,13 @@ class Operators:
                 except sshsig.BadSignature as exc:
                     raise BadList(f"{entry['id']}: {exc}") from exc
                 # 0090 point 1: a key without presence is never listed as active, whoever asks and whatever it is for.
-                _need(key_type in sshsig.PRESENCE_KEY_TYPES, f"{entry['id']}: key-type-without-presence: {key_type}")
+                # 0245: but a provider that asks a person before each signature may list a plain key, as that and
+                # nothing more: no flag to read, no counter to follow.
+                prompt_key = raw["provider"] in sshsig.PROMPT_PROVIDERS
+                _need(key_type in (sshsig.PROMPT_KEY_TYPES if prompt_key else sshsig.PRESENCE_KEY_TYPES),
+                      f"{entry['id']}: key-type-without-presence: {key_type}")
+                _need(not prompt_key or (raw["user_verification"] is False and raw["counter"] == COUNTER_NONE),
+                      f"{entry['id']}: a {raw['provider']} key states no user verification and has no counter")
                 fingerprint = sshsig.fingerprint(blob)
                 _need(fingerprint not in seen_keys, f"{entry['id']}: the key {fingerprint} is listed twice")
                 seen_keys.add(fingerprint)

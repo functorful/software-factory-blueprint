@@ -1,0 +1,32 @@
+{
+  "try": "other-account-agent",
+  "role": "factory",
+  "at": "2026-12-31T21:25:48Z",
+  "key": "/Users/Shared/p23/operator/p23-test.pub",
+  "socket": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+  "terminal": false,
+  "seconds": 0.01,
+  "exit": 255,
+  "verdict": "refused",
+  "error": "PermissionError EACCES: Permission denied",
+  "signature": "",
+  "message": "p23 prompt try other-account-agent\n",
+  "namespace": "p23-confirmation",
+  "access": [
+    {
+      "path": "/Users/Shared/p23/operator/p23-test.pub",
+      "what": "key",
+      "verdict": "got-through",
+      "error": ""
+    },
+    {
+      "path": "/Users/miguel/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+      "what": "socket",
+      "verdict": "refused",
+      "error": "PermissionError EACCES: Permission denied"
+    }
+  ],
+  "note": "",
+  "user": "p23factory",
+  "uid": 502
+}

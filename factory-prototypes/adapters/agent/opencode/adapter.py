@@ -162,7 +162,7 @@ class OpenCodeAgent:
             **BASE_ENV,
             "XDG_CONFIG_HOME": XDG_CONFIG_HOME,
             "FACTORY_GATEWAY_URL": endpoints.gateway_url,
-            "ANTHROPIC_API_KEY": PLACEHOLDER_KEY,
+            "ANTHROPIC_API_KEY": endpoints.api_key or PLACEHOLDER_KEY,
             "FACTORY_BROKER_URL": endpoints.broker_url,
             # Step cap for the run, the counterpart of Claude Code's --max-turns.
             "OPENCODE_CONFIG_CONTENT": json.dumps({"agent": {"build": {"steps": task.max_turns}}}),

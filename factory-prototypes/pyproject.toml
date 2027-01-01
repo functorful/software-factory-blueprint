@@ -18,7 +18,7 @@ package = false
 [tool.pytest.ini_options]
 # P2's held-out examples run in gate cells against a candidate, never here.
 norecursedirs = ["held-out", ".*", "build", "dist", "node_modules", "venv", "*.egg", "__pycache__"]
-pythonpath = [".", "shared", "shared/stub_agent", "prototypes/p1-containment/src", "prototypes/p14-gate-core/src", "prototypes/p15-test-integrity/src", "prototypes/p18-confirmation-flow/src", "prototypes/p20-scheduler/src", "prototypes/p12-package-path/src", "prototypes/p11-reader/src", "prototypes/p10-token-economics/src", "prototypes/p2-end-to-end/src", "prototypes/p17-reviewer-calibration/src", "prototypes/p24-capability-check/src"]
+pythonpath = [".", "shared", "shared/stub_agent", "prototypes/p1-containment/src", "prototypes/p14-gate-core/src", "prototypes/p15-test-integrity/src", "prototypes/p18-confirmation-flow/src", "prototypes/p20-scheduler/src", "prototypes/p12-package-path/src", "prototypes/p11-reader/src", "prototypes/p10-token-economics/src", "prototypes/p2-end-to-end/src", "prototypes/p17-reviewer-calibration/src", "prototypes/p23-separate-account/src", "prototypes/p24-capability-check/src"]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
 markers = [

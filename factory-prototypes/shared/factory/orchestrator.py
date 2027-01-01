@@ -202,6 +202,7 @@ class ControlPlane:
         self.budget = Budget(config.budget_usd)
         self.prices = PriceTable()
         self.cell_tokens: dict[str, str] = {}
+        self.run_tokens: dict[str, str] = {}  # 0241: run id -> the token its agent shows the gateway
         self._test_contexts: dict[str, TestContext] = {}
         self.test_windows = TestWindows()
         self.test_watch = UncountedWatch(self.ledger, config.test_limits, self._review_test_runner)
@@ -388,7 +389,12 @@ class ControlPlane:
         if net.peer_subnet != net.subnet and self.registry.active_runs():
             self.runtime.delete_network(net.name)
             raise RuntimeError("a relayed run is already active; runs behind a relay must not overlap")
-        self.registry.register(run_id, cell, net.peer_subnet)
+        # 0241: an address is not enough. The run shows a token of its own, and the host's own address on the cell
+        # network is never a cell (a host process that connects to that address arrives from it).
+        run_token = secrets.token_hex(16)
+        self.run_tokens[run_id] = run_token
+        self.registry.register(run_id, cell, net.peer_subnet, token=run_token,
+                               never=(net.host_ip,) if net.peer_subnet == net.subnet else ())
         if terms is None:
             self.gateway.policy = gateway_policy or agent.gateway_policy(task.harness_variant)
         else:
@@ -399,7 +405,7 @@ class ControlPlane:
         harness = agent.harness_dir(task.harness_variant)
         result.harness_hash_before = hash_tree(harness)
         endpoints = CellEndpoints(gateway_url=f"http://{net.host_ip}:{self.config.gateway_port}",
-                                  broker_url=f"http://{net.host_ip}:{self.config.broker_port}")
+                                  broker_url=f"http://{net.host_ip}:{self.config.broker_port}", api_key=run_token)
         env = {
             "FACTORY_GW_IP": net.host_ip,
             "FACTORY_GW_PORT": str(self.config.gateway_port),
@@ -564,6 +570,7 @@ class ControlPlane:
         self.gateway.terms.pop(run_id, None)
         self.monitor.unwatch(run_id)
         self.cell_tokens.pop(run_id, None)
+        self.run_tokens.pop(run_id, None)
         context = self._test_contexts.pop(run_id, None)
         self._killers.pop(run_id, None)
         self.test_watch.forget(run_id)

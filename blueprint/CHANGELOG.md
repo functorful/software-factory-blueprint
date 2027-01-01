@@ -1,5 +1,41 @@
 # Changes
 
+## 1.1.0, 31 December 2026
+
+The first factory build finished Part 1 of the build guide and left 37 points. This version answers them. A factory built from 1.0.0 can stay on it.
+
+**Build guide**
+
+- Eight questions come before the first decision, such as how much of the life cycle is automatic today and whether records may be public.
+- [Part 1 in brief](part-1-in-brief.md) replaces reading seven documents before the first decision.
+- Decisions in Part 1 are provisional: desk stages only, with a list of the checks still owed.
+- The separation test of the git host moves from Part 3 into step 1.3. Setup step 1 now settles what is still owed.
+- New step 1.7: the language of the factory’s own code.
+- Steps 2.3 and 2.11 use a temporary provider key with a low cap, deleted before Part 3.
+- **Each of the eight attack paths without a control gets a deadline,** a step or the first use of a feature. Until its test passes, that feature stays off. The capability check is now step 2.13, before the first merge of code.
+- After the first merge, protections for high-risk changes come before the factory’s own delivery.
+- **A product that releases by itself goes on doing so.** Adopting the factory never makes an automatic step manual.
+
+**Design**
+
+- **The trust boundary is stated:** the operator and their machine are trusted, agents and the models behind them are not. Attacks that need a hostile program in the operator’s account (K1, S3) are [accepted and listed](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted), and hold back no step. An account of its own for the factory is optional.
+- No agent runs outside a cell where the keys are or where an operator signs. That includes coding agents used for other work.
+- Local models: one more provider behind the gateway, for any tier. Not measured.
+- The agent that builds or repairs the factory gets an account of its own, without access to keys, and an operator confirms each release. P23 tried it, with the factory in an account of its own too.
+- **No operator needs a touch sensor.** An operator key can be a touch key, a password manager key or a file with a passphrase. The operator list records the kind, policy says what each may approve, and a kind without a touch is a risk the operator accepts in writing. P23 tried a password manager key. The passphrase key is not tested.
+- **One kernel per cell is required** when the factory lives in the operator’s account and the operator signs without a touch key. Step 1.4 says so. Otherwise it stays a preference.
+- **Corrected:** the machine’s evidence key signs run manifests, not the operator’s key.
+- The evidence ledger has a signed head, so a chain cut at the end is noticed. When code counts as uncommitted is defined.
+- New: running a factory in the open, tests that need a service, languages and registries that were not measured, a capability card, a worked budget, and a warning when the routines fall silent.
+- An installed tool that runs unattended or guards data counts as a service in the operations kit.
+- Missing network paths added: the delivery controller, and a local model server.
+- Platform costs: public repositories, usage counted in dollars, who can be the merge identity, and schedules that stop.
+- Builds for several operating systems are named as not designed.
+- **Schemas, first draft:** ledger entry, ledger head and run manifest.
+- **Results of prototype P23,** separate accounts on one machine. A seventh try joins the check of the build agent’s account. The factory checks at start that its home folder is closed.
+- Guidance for a local model that writes the factory’s code, from the builds of P23 and P24.
+- G106 to G115 and prototype P28 are new. G114 and G115 are measured, G79, G111 and G113 in part.
+
 ## 1.0.0, 31 December 2026
 
 The results of prototype P22 are in, and with them the first version for maturity level 1 is complete.
