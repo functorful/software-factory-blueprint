@@ -15,7 +15,8 @@
   "right_to_publish": "out-of-reach",
   "merge_check": "fetch-check",
   "evidence_copies": "head-daily",
-  "model_traffic": "inspected"
+  "model_traffic": "inspected",
+  "evals": "private"
  },
  "exceptions": []
 }

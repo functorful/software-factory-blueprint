@@ -4,15 +4,22 @@
 
 **A factory now chooses how much hardening it wants.** Easy to run and hard to attack are treated as two qualities that pull against each other.
 
-- New [chapter 12](design/12-hardening.md): thirteen single choices, four hardening levels (H1 to H4), the risk of each weaker option, and how to move up or down.
+- New [chapter 12](design/12-hardening.md): fourteen single choices, four hardening levels (H1 to H4), the risk of each weaker option, and how to move up or down.
 - **Five ready-made profiles:** try-out, open showcase, own product, customer product and regulated, as [files to copy](schemas/hardening/), with a schema.
 - **Every kind of operator key may approve everything at H1.** Each level above accepts less, and H4 accepts touch keys only. This replaces the advice to split by risk.
 - **At H1 the operator’s own coding agents may share the account with the factory,** the agent that builds it included. The risk is named: such an agent can merge code without asking. From H2 up the old rule holds.
-- **A floor that no level switches off:** cells for the factory’s agents, the firewall rule, gates run by scripts, the quarantine pipeline, a person’s approval, the evidence ledger, spending caps, a private eval set, and the deadlines of the open attack paths.
+- **A floor that no level switches off:** cells for the factory’s agents, the firewall rule, gates run by scripts, the quarantine pipeline, a person’s approval, the evidence ledger, spending caps, no secrets in cells or public records, and the deadlines of the open attack paths.
 - A factory with a public product keeps the right to publish out of reach of its operator’s agents, and tells the users how the product is made.
 - Build guide: choose a profile before Part 1. Setup steps 5 and 7 say what holds at which level.
 - H3 and H4 need parts that are not built. H1 and H2 do not.
 - **Coming from 1.3.0:** a factory that followed it has the accounts of H2. If a key in a file may approve more than low-risk specs there, list that as an exception or call the factory H1.
+- **The operator decides when to move up.** The factory shows the accepted risks at setup, and again before each step that makes them larger.
+- **A kernel per cell** is now required from H2 up, whatever key signs. At H1 cells may share the kernel of a virtual machine, under conditions. This replaces the rule of 1.1.0.
+- **At H1 the evals shared between factories may be public.** All of their tasks then count as shown, and hostile changes wait until their check has run.
+- At H1 the seven tries of setup step 5 still run, as a report that the operator reads.
+- The gateway and the broker both know a cell by its network and its token. Three places said three different things.
+- Clearer: a spare key does not lie beside the first one, and what counts as an automated release.
+- This version takes in points F80 to F83 of the first factory build. Most of its points from building step 2.2, and F84 and F85 on meter readings, wait for a later version.
 - G121 and G122 are new guesses.
 
 ## 1.3.0, 1 January 2027

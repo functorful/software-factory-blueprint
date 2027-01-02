@@ -191,7 +191,7 @@ Root: a hostile agent reaches something outside its task, or carries data out.
 | **C8.** Asks a web scout agent a question that contains private code | Nothing limits or inspects the question | **None** |
 | **C9.** Is a scout agent with the repository and the open web | Scout agents are split in the design; nothing enforces it yet | **None** until the split is built |
 | **C10.** Leaves files that configure the next agent | Workspace passed on as a copy, without agent settings | **Measured.** P1 |
-| **C11.** Pretends to be another cell at the gateway | One network per cell; the gateway knows cells by address | **Partly.** P1 showed that a cell with root can forge its address. Doing so against another cell was not tried |
+| **C11.** Pretends to be another cell at the gateway | One network per cell; the gateway and the broker know a cell by its network and by the token of its run | **Partly.** P1 showed that a cell with root can forge its address. Doing so against another cell was not tried |
 | **C12.** Sends requests that get the factory’s provider account blocked | Gateway checks and the intent monitor | **Design only.** P21 |
 
 ### Z2 to Z1: a bad change gets merged
@@ -346,11 +346,11 @@ What limits the damage without defending the machine: each machine has its own m
 
 ### An agent that breaks out of its cell
 
-**This is not an accepted risk.** It ends in the same place as the list above, because the control plane and its cells run in the account with the keys. But the attacker is an agent, and agents are not trusted.
+**This is not an accepted risk,** at any level. A level can only make the wall thinner. It ends in the same place as the list above, because the control plane and its cells run in the account with the keys. But the attacker is an agent, and agents are not trusted.
 
 - **Containment is then the only barrier.** With the factory in the operator’s own account and a key without a touch, an agent that breaks out can become the operator: it can take the keys, approve a change to the gates and clear the pause.
 - **What is known:** 22 kinds of attempt by a hostile script and two real agents did not get out (C1). Breaking the kernel of a cell was not tried (C2), and a shared kernel is an open path (C3).
-- **What makes it smaller:** a runtime with one kernel per cell, a touch key, and an account of its own for the factory. The first is the least work. **With the factory in the operator’s account and a key without a touch, use a runtime with one kernel per cell.**
+- **What makes it smaller:** a runtime with one kernel per cell, a touch key, and an account of its own for the factory. The first is the least work. **From [hardening level](12-hardening.md) H2 up, every cell has its own kernel.** At H1 cells may share the kernel of a virtual machine, under [conditions](12-hardening.md#which-choices-depend-on-each-other), and the operator accepts that in writing. They never share the kernel of the computer itself.
 - **What is required anyway:** the escape suite passes in steps 2.2 and 2.4, before Part 3 makes the factory’s own keys, and again after each change of the runtime.
 
 **An account of its own for the factory is optional up to hardening level H2.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started. In the operator’s own account the self-test passed, without the host firewall rule and on code with uncommitted changes.

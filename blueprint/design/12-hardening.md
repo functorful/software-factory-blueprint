@@ -35,12 +35,13 @@ Each row is one choice, and a factory may set each row on its own. Options get s
 | **Agents outside cells:** your everyday coding agent, the agent that builds or repairs the factory, and a local model server if there is one | May share the account that holds the keys, or where you sign | In another account or a virtual machine | In another account or a virtual machine | On another computer |
 | **Where the factory lives** | Your own account | Your own account | An account of its own | A computer of its own |
 | **Encrypted disk** | Optional | Required | Required | Required |
-| **Kernel per cell** | As [chapter 3](03-setup-and-agent-contract.md#sandboxes) says | The same | Every cell has its own | Every cell has its own |
+| **Kernel of the cells** | Cells may share one, inside a virtual machine that holds nothing else | Every cell has its own | Every cell has its own | Every cell has its own |
 | **Tools the factory runs,** such as the container runtime | As installed | As installed | In a folder that only an administrator can change, with their hashes checked at each start | The same |
 | **Right to publish a release** | May lie where your own agents can reach it | Out of reach of every agent outside a cell | The same | The same, and a person approves each release |
 | **Second check of a merge** | Every factory’s own [fetch check](03-setup-and-agent-contract.md#running-a-factory-in-the-open) | The same | The same | A referee outside the machine repeats the gates |
 | **Copies of the evidence** | The ledger’s signed head in each merge | The same | The head is also copied off the machine every day | The whole ledger is copied off the machine, to a place that refuses changes |
 | **Model traffic** | Budget and limits | Budget and limits | [Inspected](07-egress-gateway.md) | Inspected |
+| **Who can read the eval tasks** | The [part shared between factories](10-testing-the-factory.md#one-evals-repository-for-several-factories) may be public. Your own agents may be able to read the rest | Only operators and the test instance | The same | The same |
 
 **What a level means.** A factory is at a level when every choice is at least as strict as that level’s column. One weaker choice does not vanish in an average: it is listed as an **exception**, with a reason and a date to look at it again. “H3 with one exception” is a clear statement. “About H3” is not.
 
@@ -70,6 +71,8 @@ These are the sentences an operator accepts. The letters are attack paths in [ch
 | **The right to publish within reach of your agents** | Whoever takes over the account can sign and publish a release of their own making, which no public commit shows | B10, K1 | Design only |
 | **No second check of merges** | A merge with a stolen key is found at the next fetch, by the same machine that was taken over. So in the worst case nobody finds it | K1 | Design only |
 | **Evidence that stays on the machine** | If the machine is taken over or lost, you may not be able to show what ran | K3 | P1 and P14, in part |
+| **Cells that share a kernel** | An agent that breaks that kernel reaches the other cells and gets a way to the network. What keeps it from your files and keys is one virtual machine | C2, C3 | Not tried. The same kinds of attempt failed on a runtime of this sort (P1) |
+| **Eval tasks that others can read** | Scores prove less. A model may have learned the tasks, or an agent may have read the answers. They still show a sudden drop | – | Not measured |
 | **Traffic that is not inspected** | An agent can put private code in a request to the model, and only the budget limits how much | C7 | Design only |
 
 **The kind of key matters less when agents share the account.** An operator key guards approvals: specs and changes to the factory. Merges are signed by the machine’s own key, which has to work while nobody is there, so it is a file that every program in the account can read. A stronger operator key does not close that. Moving your agents out of the account does, for the price of one more account on the machine (guess G112).
@@ -86,7 +89,8 @@ These are the sentences an operator accepts. The letters are attack paths in [ch
 | Outside content goes through the quarantine pipeline or stays out | A page that misleads one agent can end up in the product |
 | A person approves each spec and each change to the factory, with a listed key. A key in a file has a passphrase | It is the only thing in the routine work that a person decides. A file without a passphrase signs for any program, so no person decides any more |
 | The evidence ledger, and spending caps at the gateway and at the provider | You cannot repair what you cannot see, and a bill can hurt at any level |
-| The eval set is private, and the [records are kept apart](03-setup-and-agent-contract.md#separation-requirements) | Scores mean nothing once an agent has seen the answers |
+| No key, token or password in a cell, a log or a public record | Once it is out, nobody can take it back |
+| The [records are kept apart](03-setup-and-agent-contract.md#separation-requirements). Hostile changes stay unpublished until the check they test has run, and a published task never counts as held out | A test whose answers are known says nothing |
 | [Each open attack path keeps its deadline](../build-guide.md#close-each-gap-before-it-can-hurt) | These paths harm the users of the product, who were not asked |
 
 **Is a fixed floor too strict for a factory that only has to be easy?** Most of it costs the operator little each day. A cell starts in about a second, and the checks run by themselves. What makes a first setup slow is mostly elsewhere: extra accounts, special hardware, a second person. Those are choices, and H1 drops all of them. The firewall rule is the exception, since it needs administrator rights once. A system service can load it again after each restart, so that is once and not daily.
@@ -105,7 +109,7 @@ A profile is a file with one value for each choice. The five below are in [`sche
 | **Customer product** | A product with paying customers, or work on a customer’s code and data | H3 | No difference |
 | **Regulated** | Work where an auditor or a regulator asks for proof | H4 | No difference |
 
-All five give every cell its own kernel. H1 and H2 need that because a key without a touch may approve something there. A factory with touch keys only may set it lower.
+All five give every cell its own kernel, which costs nothing extra where the runtime offers it. If yours has only a shared one, a factory at H1 may change that one choice.
 
 ### Open showcase
 
@@ -114,7 +118,8 @@ Anyone with one machine, a git host account and a model provider can run it. The
 - **Publishing is the one choice above H1,** because that is where the risk leaves your machine. The product’s own pipeline at the git host builds and publishes, in [separate jobs](09-operations-kit.md#a-product-that-already-releases-by-itself), and no key for it lies on your machine. Every release then comes from a public commit.
 - **Your own login at the git host counts too.** An agent that can use it can change the pipeline or switch the host’s rules off. So agents in your account get a login of their own, which can change neither. Your administrator login stays out of every tool that remembers it on that machine.
 - **That does not stop a bad merge from being released.** If each merge publishes by itself, whoever takes the merge key reaches your users. Two things narrow this without a person in the routine work: let a release wait for some hours after its merge and send the operator a notice from the host, or add the referee from H4. Workflow minutes cost nothing for public repositories on [at least one common host](../evidence/platform-costs.md). Neither is built.
-- **Move your agents out before the product matters.** When people start to rely on it, go to H2.
+- **The shared eval tasks are public,** so that people can see how a factory is tested. Publish the format, the scripts and the general tasks at once, and a hostile change only after its check has run. The factory’s own tasks stay private, and its held-out tasks come from there only. Before a private repository becomes public, read its whole history, because all of that becomes public too.
+- **A good moment to move your agents out** is before the factory gets credentials for a real machine, or when people start to rely on the product. You decide, as the next section says.
 
 ### Regulated
 
@@ -124,8 +129,18 @@ The operators sign on a device of their own where no agent runs. The factory’s
 
 ## How a factory uses its profile
 
+**The operator decides when to move to a higher level, or to stay. The factory never forces it.** It keeps the risk in sight instead. It shows the sentences of the risk table for the present profile during setup, and again before each step that makes them larger:
+
+- credentials for production or for any other real machine,
+- the first release that the factory publishes, or the first one that publishes by itself,
+- private code, or data of other people,
+- work at risk level R2 or R3,
+- a second operator.
+
+The step is then confirmed with those sentences on the page. A person who accepted a risk for a demonstration has not accepted it for a production server.
+
 - **It is part of the factory setup.** The file is in the release that an operator confirms, so every machine has the same one. With several operators, one weak machine weakens all of them, because they share the queue and the product. An operator may always be stricter on their own machine.
-- **The factory checks what it can see,** at each start, and refuses to start when it does not match. It marks the rest as the operator’s word.
+- **The factory checks what it can see,** at each start, and refuses to start when the machine is weaker than the profile says. That is no push to a higher level: the operator may also lower the profile. It marks the rest as the operator’s word.
 
 | The factory can check | Only the operator can say |
 | --- | --- |
@@ -157,7 +172,8 @@ A script refuses a profile that breaks one of these.
 
 | If | Then | Why |
 | --- | --- | --- |
-| The factory lives in your account, and a key without a touch may approve anything | Every cell has its own kernel | An agent that breaks out could [become the operator](02-threat-model.md#an-agent-that-breaks-out-of-its-cell) |
+| Cells share a kernel | It is the kernel of a virtual machine and never your computer’s own. No folder of yours is open to that machine; some runtimes open the home folder by default. [Gate cells](05-gates-and-learning.md) run in another virtual machine, or in this one after it was made anew | An agent that breaks out could otherwise [become the operator](02-threat-model.md#an-agent-that-breaks-out-of-its-cell), or judge its own work |
+| A part of the evals is public | Every task in it counts as shown | Anyone can know the answer |
 | A kind of key may approve changes to the factory | It may also approve every spec | Whoever can change the rules can allow it anyway |
 | A kind may approve high-risk specs | It may also approve low-risk ones | The same |
 | The factory lives in a virtual machine | No agent shares the account that runs it | That account controls the virtual machine |
@@ -180,12 +196,15 @@ A factory that wants H3 now takes H2, moves up each choice that exists, and call
 
 | Question | Chosen | Why | Not chosen |
 | --- | --- | --- | --- |
-| One level for everything, or single choices? | Single choices, with levels and profiles on top | One number hides the weak spot, and forces someone to buy five locks to get one | Levels only. Choices only, which leaves each builder alone with thirteen questions |
+| One level for everything, or single choices? | Single choices, with levels and profiles on top | One number hides the weak spot, and forces someone to buy five locks to get one | Levels only. Choices only, which leaves each builder alone with fourteen questions |
 | How many levels? | Four | Each one adds something a person would notice: nothing extra, an account for the agents, an account for the factory, another computer and another person | The two of the [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks/cis-benchmarks-faq), which also separate settings that leave usability alone from defence in depth. Two leave no place for a company’s own product |
 | May a level switch off the cells? | No | The price is about a second per cell, and the harm reaches other people | A level without containment for demonstrations |
+| May H1 use a runtime with a shared kernel? | Yes, inside a virtual machine | Otherwise a simple start is closed to everyone whose runtime has no kernel per cell. At H1 the operator’s own agents already have the rights that a break-out would give | Requiring a kernel per cell, as 1.3.0 did |
+| Should a password manager key change the factory at H2? | Yes | H2 then needs no new hardware, and moving the agents out is the larger gain. A file is refused there, because a copy of it signs anywhere without a trace | Holding both kinds without a touch to low-risk specs from H2 on |
+| Who decides to move up? | The operator, who sees the risks again when they grow | A forced move makes people leave the factory or work around it | The factory refusing to go on |
 | A key file without a passphrase at H1? | No | It saves a few seconds and removes the person from every approval | Allowing it with a warning |
 | Weaker choices | Listed as exceptions, with a date | They stay visible and get another look | A silent setting. Refusing them |
 
 ## What rests on guesses
 
-G121 and G122 belong to this chapter, and G79 and G111 to G113 say what is known about a factory in its own account. They are in [what is still a guess](../guesses.md). The split into four levels, and which option belongs to which, is a judgement from the threat model. No factory has tried it.
+G121 and G122 belong to this chapter, and G79 and G111 to G113 say what is known about a factory in its own account. They are in [what is still a guess](../guesses.md). The split into four levels, and which option belongs to which, is a judgement from the threat model. The operator of the first factory build sketched nearly the same four there, and has chosen H1 for it. Nothing of that factory has run at a level yet.

@@ -62,7 +62,7 @@ So the reviewer that looks for wrong tests is an agent, and the operator who sig
 | [9. Operations kit](design/09-operations-kit.md) | Shipping and operating, by the factory or by the customer |
 | [10. Testing the factory](design/10-testing-the-factory.md) | Attacks, honest work, golden tasks |
 | [11. Evaluation procedure](design/11-evaluation-procedure.md) | Choosing tools, platforms, vendors and agents |
-| [12. Hardening and ease of use](design/12-hardening.md) | Thirteen choices, four levels, five ready-made profiles |
+| [12. Hardening and ease of use](design/12-hardening.md) | Fourteen choices, four levels, five ready-made profiles |
 
 Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks, agents, evidence and hardening profiles, and a [script](tools/golden-set-power.py) that shows how many golden tasks are enough.
 

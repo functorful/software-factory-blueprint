@@ -6,7 +6,7 @@ Draft JSON Schemas (2020-12) for the files that pass between a person, the agent
 | --- | --- | --- |
 | `intake/` | `spec`: what a person signs. `plan`: what the planner agent proposes and a script completes. `task`: what the scheduler, a script, issues | [Chapter 4](../design/04-intake-and-planning.md) |
 | `evidence/` | `ledger-entry` and `ledger-head`: one line of the evidence ledger, and the signed note that names the last one. `run-manifest`: what ran and under which conditions | [Chapter 8](../design/08-cost-model.md#cost-meters), [chapter 11](../design/11-evaluation-procedure.md#the-run-manifest) |
-| `hardening/` | `profile`: the thirteen hardening choices of a factory. Five ready-made profiles, to copy | [Chapter 12](../design/12-hardening.md) |
+| `hardening/` | `profile`: the fourteen hardening choices of a factory. Five ready-made profiles, to copy | [Chapter 12](../design/12-hardening.md) |
 | `agent-contract/` | `adapter-declaration`: what the factory must know about a coding agent. `builder-report`: what a builder agent returns | [Chapter 3](../design/03-setup-and-agent-contract.md) |
 
 **Hashes.** A hash in the examples is the SHA-256 of the file’s compact JSON: keys sorted, no spaces, UTF-8. In Python: `json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`. The indentation of the files here is only for reading.

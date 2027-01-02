@@ -44,7 +44,8 @@
     "right_to_publish",
     "merge_check",
     "evidence_copies",
-    "model_traffic"
+    "model_traffic",
+    "evals"
    ],
    "properties": {
     "keys_low_risk_specs": {
@@ -108,10 +109,10 @@
     },
     "cell_kernel": {
      "enum": [
-      "as-chapter-3",
+      "shared-in-virtual-machine",
       "per-cell"
      ],
-     "description": "as-chapter-3: cells that read low-label content have their own, and gate cells are apart"
+     "description": "shared-in-virtual-machine: cells share the kernel of a virtual machine that holds nothing else, never the computer's own. Gate cells are apart"
     },
     "tools": {
      "enum": [
@@ -150,6 +151,13 @@
       "inspected"
      ],
      "description": "What the model gateway does with the content of calls"
+    },
+    "evals": {
+     "enum": [
+      "shared-part-public",
+      "private"
+     ],
+     "description": "Who can read the eval tasks. shared-part-public: the part shared between factories is public, and all of it counts as shown"
     }
    }
   },
@@ -179,7 +187,8 @@
        "right_to_publish",
        "merge_check",
        "evidence_copies",
-       "model_traffic"
+       "model_traffic",
+       "evals"
       ]
      },
      "reason": {
@@ -197,87 +206,6 @@
   }
  },
  "allOf": [
-  {
-   "$comment": "In the operator's account with a key without a touch, every cell has its own kernel",
-   "if": {
-    "allOf": [
-     {
-      "properties": {
-       "choices": {
-        "properties": {
-         "factory_place": {
-          "const": "operator-account"
-         }
-        }
-       }
-      }
-     },
-     {
-      "anyOf": [
-       {
-        "properties": {
-         "choices": {
-          "properties": {
-           "keys_low_risk_specs": {
-            "contains": {
-             "enum": [
-              "password-manager",
-              "passphrase"
-             ]
-            }
-           }
-          }
-         }
-        }
-       },
-       {
-        "properties": {
-         "choices": {
-          "properties": {
-           "keys_other_specs": {
-            "contains": {
-             "enum": [
-              "password-manager",
-              "passphrase"
-             ]
-            }
-           }
-          }
-         }
-        }
-       },
-       {
-        "properties": {
-         "choices": {
-          "properties": {
-           "keys_factory": {
-            "contains": {
-             "enum": [
-              "password-manager",
-              "passphrase"
-             ]
-            }
-           }
-          }
-         }
-        }
-       }
-      ]
-     }
-    ]
-   },
-   "then": {
-    "properties": {
-     "choices": {
-      "properties": {
-       "cell_kernel": {
-        "const": "per-cell"
-       }
-      }
-     }
-    }
-   }
-  },
   {
    "$comment": "touch: whoever may change the factory may approve every spec",
    "if": {

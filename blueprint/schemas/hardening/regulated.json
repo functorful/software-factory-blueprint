@@ -15,7 +15,8 @@
   "right_to_publish": "out-of-reach-and-approved",
   "merge_check": "referee",
   "evidence_copies": "whole-ledger",
-  "model_traffic": "inspected"
+  "model_traffic": "inspected",
+  "evals": "private"
  },
  "exceptions": []
 }
