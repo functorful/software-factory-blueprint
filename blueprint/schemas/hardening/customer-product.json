@@ -1,0 +1,22 @@
+{
+ "schema": "hardening-profile/1",
+ "name": "customer-product",
+ "level": "H3",
+ "choices": {
+  "keys_low_risk_specs": ["touch", "password-manager"],
+  "keys_other_specs": ["touch"],
+  "keys_factory": ["touch"],
+  "weakening_signatures": "two-if-possible",
+  "agents_outside_cells": "other-account",
+  "factory_place": "own-account",
+  "encrypted_disk": "required",
+  "cell_kernel": "per-cell",
+  "tools": "admin-folder-with-hashes",
+  "right_to_publish": "out-of-reach",
+  "merge_check": "fetch-check",
+  "evidence_copies": "head-daily",
+  "model_traffic": "inspected",
+  "evals": "private"
+ },
+ "exceptions": []
+}

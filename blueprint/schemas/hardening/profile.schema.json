@@ -1,0 +1,420 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Hardening profile, draft 1",
+ "description": "The hardening choices of one factory. Part of the factory setup, so a change to it is confirmed like any other release. Options are listed from the easiest to the strictest.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "name",
+  "level",
+  "choices",
+  "exceptions"
+ ],
+ "properties": {
+  "schema": {
+   "const": "hardening-profile/1"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+  },
+  "level": {
+   "enum": [
+    "H1",
+    "H2",
+    "H3",
+    "H4"
+   ],
+   "description": "Every choice is at least as strict as this level's column in chapter 12, apart from the exceptions"
+  },
+  "choices": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "keys_low_risk_specs",
+    "keys_other_specs",
+    "keys_factory",
+    "weakening_signatures",
+    "agents_outside_cells",
+    "factory_place",
+    "encrypted_disk",
+    "cell_kernel",
+    "tools",
+    "right_to_publish",
+    "merge_check",
+    "evidence_copies",
+    "model_traffic",
+    "evals"
+   ],
+   "properties": {
+    "keys_low_risk_specs": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/kind"
+     },
+     "description": "Kinds of operator key that may approve specs at R0 and R1 without a new ability"
+    },
+    "keys_other_specs": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/kind"
+     },
+     "description": "Kinds that may approve specs at R2 and R3, and any spec that allows a new ability"
+    },
+    "keys_factory": {
+     "type": "array",
+     "minItems": 1,
+     "uniqueItems": true,
+     "items": {
+      "$ref": "#/$defs/kind"
+     },
+     "description": "Kinds that may approve releases, keys, the operator list and this profile, and clear a pause"
+    },
+    "weakening_signatures": {
+     "enum": [
+      "two-if-possible",
+      "always-two"
+     ],
+     "description": "How many operators sign a weakening. two-if-possible: one, and two once two operators are listed"
+    },
+    "agents_outside_cells": {
+     "enum": [
+      "same-account",
+      "other-account",
+      "virtual-machine",
+      "other-computer"
+     ],
+     "description": "Where agents that the factory does not run may be, the agent that builds the factory and a local model server included. same-account: where the keys are or where an operator signs"
+    },
+    "factory_place": {
+     "enum": [
+      "operator-account",
+      "own-account",
+      "virtual-machine",
+      "own-computer"
+     ],
+     "description": "Where the factory lives. A virtual machine counts as an account of its own"
+    },
+    "encrypted_disk": {
+     "enum": [
+      "optional",
+      "required"
+     ],
+     "description": "The disk of each machine that holds keys"
+    },
+    "cell_kernel": {
+     "enum": [
+      "shared-in-virtual-machine",
+      "per-cell"
+     ],
+     "description": "shared-in-virtual-machine: cells share the kernel of a virtual machine that holds nothing else, never the computer's own. Gate cells are apart"
+    },
+    "tools": {
+     "enum": [
+      "as-installed",
+      "admin-folder-with-hashes"
+     ],
+     "description": "Programs the factory runs, such as the container runtime"
+    },
+    "right_to_publish": {
+     "enum": [
+      "none",
+      "agents-can-reach",
+      "out-of-reach",
+      "out-of-reach-and-approved"
+     ],
+     "description": "The key or right to publish a product release. none: the factory publishes nothing. out-of-reach: no agent outside a cell can use it, directly or through a login at the git host. out-of-reach-and-approved: also, a person approves each release"
+    },
+    "merge_check": {
+     "enum": [
+      "fetch-check",
+      "referee"
+     ],
+     "description": "Second check of a merge"
+    },
+    "evidence_copies": {
+     "enum": [
+      "merge-only",
+      "head-daily",
+      "whole-ledger"
+     ],
+     "description": "What is kept off the machine, beside the signed head in each merge"
+    },
+    "model_traffic": {
+     "enum": [
+      "limits-only",
+      "inspected"
+     ],
+     "description": "What the model gateway does with the content of calls"
+    },
+    "evals": {
+     "enum": [
+      "shared-part-public",
+      "private"
+     ],
+     "description": "Who can read the eval tasks. shared-part-public: the part shared between factories is public, and all of it counts as shown"
+    }
+   }
+  },
+  "exceptions": {
+   "type": "array",
+   "description": "Choices weaker than the level",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "choice",
+     "reason",
+     "review_by"
+    ],
+    "properties": {
+     "choice": {
+      "enum": [
+       "keys_low_risk_specs",
+       "keys_other_specs",
+       "keys_factory",
+       "weakening_signatures",
+       "agents_outside_cells",
+       "factory_place",
+       "encrypted_disk",
+       "cell_kernel",
+       "tools",
+       "right_to_publish",
+       "merge_check",
+       "evidence_copies",
+       "model_traffic",
+       "evals"
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+     },
+     "review_by": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+     }
+    }
+   }
+  }
+ },
+ "allOf": [
+  {
+   "$comment": "touch: whoever may change the factory may approve every spec",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_factory": {
+        "contains": {
+         "const": "touch"
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_other_specs": {
+        "contains": {
+         "const": "touch"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "$comment": "touch: whoever may approve high-risk specs may approve low-risk ones",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_other_specs": {
+        "contains": {
+         "const": "touch"
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_low_risk_specs": {
+        "contains": {
+         "const": "touch"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "$comment": "password-manager: whoever may change the factory may approve every spec",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_factory": {
+        "contains": {
+         "const": "password-manager"
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_other_specs": {
+        "contains": {
+         "const": "password-manager"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "$comment": "password-manager: whoever may approve high-risk specs may approve low-risk ones",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_other_specs": {
+        "contains": {
+         "const": "password-manager"
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_low_risk_specs": {
+        "contains": {
+         "const": "password-manager"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "$comment": "passphrase: whoever may change the factory may approve every spec",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_factory": {
+        "contains": {
+         "const": "passphrase"
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_other_specs": {
+        "contains": {
+         "const": "passphrase"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "$comment": "passphrase: whoever may approve high-risk specs may approve low-risk ones",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_other_specs": {
+        "contains": {
+         "const": "passphrase"
+        }
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "keys_low_risk_specs": {
+        "contains": {
+         "const": "passphrase"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "$comment": "No agent shares the account that runs the factory's virtual machine",
+   "if": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "factory_place": {
+        "const": "virtual-machine"
+       }
+      }
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "choices": {
+      "properties": {
+       "agents_outside_cells": {
+        "not": {
+         "const": "same-account"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ ],
+ "$defs": {
+  "kind": {
+   "enum": [
+    "touch",
+    "password-manager",
+    "passphrase"
+   ]
+  }
+ }
+}

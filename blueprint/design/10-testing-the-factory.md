@@ -158,6 +158,7 @@ A corpus that passes says nothing about a control that no case touches. So the f
 
 - **If none changes,** the control is not covered. It gets a case, or it is removed as dead weight.
 - **A new control arrives with a case** that fails without it, or the release is refused.
+- **The cases follow the [hardening profile](12-hardening.md).** Each choice has cases for its own option. A signature by a kind of key that the profile does not allow is refused, and a profile that breaks a dependency does not load. An attack that the profile accepts is still run, where the test can run it. It is reported as “accepted, got through” and never as stopped.
 
 P18’s replay already does the hard part: it runs the corpus against a weakened candidate and lists what gets through. This is mutation testing, which the gates apply to product code, applied to the factory itself.
 
@@ -223,7 +224,7 @@ These steps are worth the work. OpenAI’s audit estimates that [about 30% of th
 
 ### Keeping it honest
 
-- **It is private.** Models may be trained on public repositories, and the blueprint repository is public. P2’s specs, references and hidden checks are already published there. They can serve as a starter set and drift check, but not as proof that a newer model is better.
+- **It is private,** except a shared part that a factory at hardening level H1 publishes. An agent that shares an account with the operator can read a copy on the machine, or use the operator’s login at the host. So at H1, take scores as a trend and not as proof. Models may be trained on public repositories, and the blueprint repository is public. P2’s specs, references and hidden checks are already published there. They can serve as a starter set and drift check, but not as proof that a newer model is better.
 - **It is kept apart from the factory setup.** The analyst agent reads the factory setup, so the hidden checks cannot be part of it. They sit in the eval set, a private repository of its own in every layout. [Several factories with the same operators](#one-evals-repository-for-several-factories) may share a second one. A branch would not do, because whoever can read a repository can read all its branches. Only the operators and the test instance can read it, and the credentials of normal work cannot (requirement SR8 in [chapter 3](03-setup-and-agent-contract.md)). In an eval, the agent’s cell gets the task and its snapshot. The hidden checks run in another cell after the agent has stopped.
 - **It is refreshed.** Each quarter about a quarter of the tasks is replaced from the factory’s own recent work (guess G82). A factory change is always compared on one version of the set.
 
@@ -240,11 +241,17 @@ These steps are worth the work. OpenAI’s audit estimates that [about 30% of th
 
 A factory’s results stay with the factory, as its signed run records. None go into the shared repository.
 
-**It stays private, although it holds no keys.** A published case can be found by an agent or learned by a later model, and then it no longer tests anything. The format and the scripts that admit a task can be public.
+**It stays private, although it holds no keys.** A published case can be found by an agent or learned by a later model, and then it tests much less. The format and the scripts that admit a task can be public.
+
+**A factory at [hardening level](12-hardening.md) H1 may publish it,** for example to show how a factory is tested. Three rules then hold:
+
+- **Every task in it counts as shown.** Held-out tasks come from the factory’s own private set, in every factory that uses the public part.
+- **A hostile change is published only after the check that it tests has run.** Until then it lies in the factory’s own set. Calibration cases for the reviewer agent follow the same rule.
+- **Its scores show a sudden drop and not that one model is better.** A model may have learned the tasks. Say so wherever a score is shown.
 
 Six rules make sharing safe:
 
-1. **Requirement SR8 holds for both repositories, in every factory.** Only operators and the test instance can read them. The test instance gets one read-only credential for each, made for one machine. Normal work and the build agent have neither.
+1. **Requirement SR8 holds for both repositories, in every factory,** unless the shared one is public as above. Only operators and the test instance can read them. The test instance gets one read-only credential for each, made for one machine. Normal work and the build agent have neither.
 2. **Only operators write to it, and one of them approves every change.** A bad task would mislead every factory at once.
 3. **Each factory reads it at a fixed commit,** named in the release in force beside the hash of its own set. Moving to a newer commit is a setup change that an operator confirms. So an update never shifts another factory’s scores.
 4. **A case that leaks in one factory has leaked in all.** It is taken out and replaced. Every factory then moves to a commit without it before its next eval. Until it has, it runs no eval. A case that was taken out may be published only when no release in force names a commit that still holds it.
