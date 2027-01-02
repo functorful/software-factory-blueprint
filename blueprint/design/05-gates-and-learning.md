@@ -32,7 +32,7 @@ Every attack below assumes the agent is compromised from its first token, as the
 | GA12 | Replay or reuse an old confirmation; edit after confirming | Any agent | Signature bound to the exact change hash and base version, with expiry |
 | GA13 | Author and reviewer agents share a model's blind spot | Model choice | Adversary agents, mutation testing, the fixed calibration set |
 
-Out of scope here: a compromised operator machine or operator key, since the operator machine is trusted by decision. With a touch key, the confirmation design still forces a physical step, so an agent that escapes its sandbox on that machine cannot produce a confirmation alone. The [other two kinds of key](03-setup-and-agent-contract.md#three-kinds-of-operator-key) do not give that protection.
+Out of scope here: a compromised operator machine or operator key, since the operator machine is trusted by decision. With a touch key, the confirmation design still forces a physical step, so an agent that escapes its sandbox on that machine cannot produce a confirmation alone. The [other two kinds of key](03-setup-and-agent-contract.md#three-kinds-of-operator-key) do not give that protection. Which kinds count for what depends on the factory’s [hardening level](12-hardening.md).
 
 ## Gate architecture
 
@@ -375,7 +375,7 @@ The release train treats all factory setup as a Red Zone. It still separates two
 
 ## Red Zone confirmation mechanics
 
-A confirmation is a signature with an operator’s key over the hash of one exact change and its evidence. The key is one of [three kinds](03-setup-and-agent-contract.md#three-kinds-of-operator-key): a touch key, a password manager key or a passphrase key. The control plane applies only what was signed, and only before it expires.
+A confirmation is a signature with an operator’s key over the hash of one exact change and its evidence. The key is one of [three kinds](03-setup-and-agent-contract.md#three-kinds-of-operator-key): a touch key, a password manager key or a passphrase key. The [hardening profile](12-hardening.md) says which kinds count for which approval. The control plane applies only what was signed, and only before it expires.
 
 ### The confirmation request
 
@@ -406,7 +406,7 @@ Rejecting is one action and is the default on expiry. Any change to the candidat
 - **Volume budget.** Releases bundle proposals so the operator sees a few requests a week *(guess)*, not dozens.
 - **Weakening shown as attacks that get through.** For any change that loosens a control surface, Z1 replays the gate attack corpus against the new setup before the request is built. Every attack case that would now merge is listed first in the request ("with this change, an edited test file passes G0"). The operator confirms a concrete consequence, not a threshold number. A waiting period after signing was considered and dropped: it only moves the same decision later.
 - **Rubber-stamp signal.** The ledger records time between request and signature. Many confirmations signed within seconds of arrival raise a factory health finding for the operator, not a block.
-- **Two-person rule.** Where two or more operators exist, policy names the categories that need two signatures (operator list, Red Zone list, gate definitions, any weakening). This holds at L1 too: the confirmation state syncs through the git host, and the second operator pulls it and confirms or rejects from their own checkout. Every operator holds every category, by convention. A change that takes a category from an operator, moves a path into a weaker category, lists a weaker kind of key or lets a kind approve more, is shown as a weakening. A request that needs two signatures when fewer than two operators can give them is refused, never accepted with one. Mandatory at L3.
+- **Two-person rule.** Where two or more operators exist, policy names the categories that need two signatures (operator list, Red Zone list, gate definitions, any weakening). This holds at L1 too: the confirmation state syncs through the git host, and the second operator pulls it and confirms or rejects from their own checkout. Every operator holds every category, by convention. A change that takes a category from an operator, moves a path into a weaker category, lists a weaker kind of key, lets a kind approve more, or sets any choice of the [hardening profile](12-hardening.md) lower, is shown as a weakening. A request that needs two signatures when fewer than two operators can give them is refused, never accepted with one. Mandatory at L3.
 
 ### Evidence bound to the whole release
 

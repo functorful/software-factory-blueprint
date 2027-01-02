@@ -1,0 +1,21 @@
+{
+ "schema": "hardening-profile/1",
+ "name": "regulated",
+ "level": "H4",
+ "choices": {
+  "keys_low_risk_specs": ["touch"],
+  "keys_other_specs": ["touch"],
+  "keys_factory": ["touch"],
+  "weakening_signatures": "always-two",
+  "agents_outside_cells": "other-computer",
+  "factory_place": "own-computer",
+  "encrypted_disk": "required",
+  "cell_kernel": "per-cell",
+  "tools": "admin-folder-with-hashes",
+  "right_to_publish": "out-of-reach-and-approved",
+  "merge_check": "referee",
+  "evidence_copies": "whole-ledger",
+  "model_traffic": "inspected"
+ },
+ "exceptions": []
+}

@@ -1,6 +1,6 @@
 # Software factory blueprint
 
-**Version 1.3.0**, 1 January 2027 · [changes](CHANGELOG.md)
+**Version 1.4.0**, 2 January 2027 · [changes](CHANGELOG.md)
 
 This is a design for a software factory: a system in which coding agents turn signed specs into merged changes, with no person in the routine work. A person says what is wanted and signs it, and a person confirms every change to the factory itself. Scripts decide everything in between.
 
@@ -10,7 +10,7 @@ Three ideas carry the design:
 - **Nothing from outside reaches an agent directly.** Web pages, packages and tickets are fetched, scanned, stripped and labelled first.
 - **Every unit of work has a price and a limit,** measured outside the agent.
 
-The blueprint names capabilities and not products, so you choose the tools. It covers **maturity level 1 (L1)**: the factory runs on the operators’ own machines and shares its setup and state through git. Remote and mixed factories (L2 and L3) are outlined only.
+The blueprint names capabilities and not products, so you choose the tools. You also choose [how much hardening](design/12-hardening.md) your factory needs, from an open example that anyone can run to one for regulated work. It covers **maturity level 1 (L1)**: the factory runs on the operators’ own machines and shares its setup and state through git. Remote and mixed factories (L2 and L3) are outlined only.
 
 ## Where to start
 
@@ -19,6 +19,7 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 | Understand the design | [Chapter 1, architecture](design/01-architecture.md) |
 | Decide whether to trust it | [What is still a guess](guesses.md), then the [evidence](evidence/README.md) |
 | Build a factory | [Build guide](build-guide.md), with [Part 1 in brief](part-1-in-brief.md) |
+| Choose between easy to run and hard to attack | [Chapter 12, hardening](design/12-hardening.md) |
 | Attack it | [Chapter 2, threat model](design/02-threat-model.md) |
 
 ## How far to trust it
@@ -26,8 +27,8 @@ The blueprint names capabilities and not products, so you choose the tools. It c
 - **Tested in prototypes:** containment of agents, the gates against scripted attacks, forged test results, the confirmation flow, the scheduler, the package path, one end-to-end run with real agents on small tasks, the reviewer agent on small test changes, and the intake of small specs, mostly with a model in the person’s place.
 - **Tried once:** an account of its own for the agent that builds the factory, which could not read the keys. By its own strict rule the test did not pass: the agent’s account could list file names in the factory’s home folder, and could take the factory’s ports while it was down, which keeps it from starting. Six tries were inconclusive.
 - **Tried on honest changes only:** the check for hidden behaviour. It raised under 10% of them in each of three small libraries. Whether it catches a hostile change is not shown.
-- **Designed and never run:** local models inside the factory, the factory in the operator’s own account beside that agent’s, adversary agents, inspection at the gateway, the operations kit, the learning loop.
-- **Trusted by decision:** the operator and their machine. Agents and models are not. [What that accepts](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) is listed.
+- **Designed and never run:** local models inside the factory, the factory in the operator’s own account beside that agent’s, adversary agents, inspection at the gateway, the operations kit, the learning loop, the two upper hardening levels.
+- **Trusted by decision:** the operator and their machine. Agents and models are not. At the lowest hardening level an operator may let their own agents into the factory’s account, and accepts that risk. [What that accepts](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) is listed.
 - **Known holes:** eight attack paths have no working control. Each has [a deadline](build-guide.md#close-each-gap-before-it-can-hurt), and until its test passes the feature that opens it stays off. The most serious is a change that passes every gate and also does something hostile.
 - **Started:** a first factory build has made the decisions of Part 1 and has [corrected this text](evidence/README.md#what-the-first-factory-build-showed). Nobody has built a whole factory from it.
 
@@ -61,8 +62,9 @@ So the reviewer that looks for wrong tests is an agent, and the operator who sig
 | [9. Operations kit](design/09-operations-kit.md) | Shipping and operating, by the factory or by the customer |
 | [10. Testing the factory](design/10-testing-the-factory.md) | Attacks, honest work, golden tasks |
 | [11. Evaluation procedure](design/11-evaluation-procedure.md) | Choosing tools, platforms, vendors and agents |
+| [12. Hardening and ease of use](design/12-hardening.md) | Thirteen choices, four levels, five ready-made profiles |
 
-Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks, agents and evidence, and a [script](tools/golden-set-power.py) that shows how many golden tasks are enough.
+Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks, agents, evidence and hardening profiles, and a [script](tools/golden-set-power.py) that shows how many golden tasks are enough.
 
 ## Ids in the text
 
@@ -71,6 +73,7 @@ Beside the chapters: [schemas](schemas/README.md) for specs, plans, tasks, agent
 | Z0 to Z4 | Zones, from trusted policy to the outside world | [1](design/01-architecture.md) |
 | D1 to D7 | Scope decisions | [1](design/01-architecture.md) |
 | L1 to L3 | Maturity levels: local, mixed, remote | [1](design/01-architecture.md) |
+| H1 to H4 | Hardening levels: open, guarded, strict, assured | [12](design/12-hardening.md) |
 | A letter and a number such as B5 or K1 | Attack paths | [2](design/02-threat-model.md) |
 | SR1 to SR8 | Requirements for keeping records apart | [3](design/03-setup-and-agent-contract.md) |
 | R0 to R3 | Risk levels of a task | [4](design/04-intake-and-planning.md) |

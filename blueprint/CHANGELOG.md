@@ -1,5 +1,20 @@
 # Changes
 
+## 1.4.0, 2 January 2027
+
+**A factory now chooses how much hardening it wants.** Easy to run and hard to attack are treated as two qualities that pull against each other.
+
+- New [chapter 12](design/12-hardening.md): thirteen single choices, four hardening levels (H1 to H4), the risk of each weaker option, and how to move up or down.
+- **Five ready-made profiles:** try-out, open showcase, own product, customer product and regulated, as [files to copy](schemas/hardening/), with a schema.
+- **Every kind of operator key may approve everything at H1.** Each level above accepts less, and H4 accepts touch keys only. This replaces the advice to split by risk.
+- **At H1 the operator’s own coding agents may share the account with the factory,** the agent that builds it included. The risk is named: such an agent can merge code without asking. From H2 up the old rule holds.
+- **A floor that no level switches off:** cells for the factory’s agents, the firewall rule, gates run by scripts, the quarantine pipeline, a person’s approval, the evidence ledger, spending caps, a private eval set, and the deadlines of the open attack paths.
+- A factory with a public product keeps the right to publish out of reach of its operator’s agents, and tells the users how the product is made.
+- Build guide: choose a profile before Part 1. Setup steps 5 and 7 say what holds at which level.
+- H3 and H4 need parts that are not built. H1 and H2 do not.
+- **Coming from 1.3.0:** a factory that followed it has the accounts of H2. If a key in a file may approve more than low-risk specs there, list that as an exception or call the factory H1.
+- G121 and G122 are new guesses.
+
 ## 1.3.0, 1 January 2027
 
 - **New option: one evals repository for several factories** with the same operators. It holds the [general golden tasks, hostile changes and calibration cases](design/10-testing-the-factory.md#one-evals-repository-for-several-factories), stays private, and is read at a fixed commit. Each factory keeps the tasks of its own products in its own repository. Not tried yet.

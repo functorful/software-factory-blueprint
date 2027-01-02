@@ -1,6 +1,6 @@
 # What is still a guess
 
-This is the list to read before trusting a number or a mechanism in this blueprint. 77 of the 120 numbered values are guesses in full or in part, and 56 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
+This is the list to read before trusting a number or a mechanism in this blueprint. 79 of the 122 numbered values are guesses in full or in part, and 56 are [measured](evidence/measurements.md) in full or in part. Some whole mechanisms have never run at all, and eight known attacks have no working control. Two more are accepted.
 
 A guess is not a random number. It is a starting value with a reason, and a named way to replace it. A factory can start with these values and correct them from its own records.
 
@@ -15,7 +15,7 @@ These are ordered by how much would have to change if the guess is wrong.
 | A person signs a spec that is complete and means one thing | Everything downstream builds the wrong product correctly | The first real specs. P22 tried twelve small ideas, almost all with a model in the person’s place |
 | A reviewer agent does as well on larger changes and on builds as on small test changes | Wrong tests and defects pass at higher risk levels | P27, not run, and each factory’s calibration set |
 | A check for undeclared capabilities finds hidden behaviour | The most serious attack path (B5) stays open | Step 2.13, with hostile changes its author did not write. [P24](evidence/README.md#p24-does-a-capability-check-find-hidden-behaviour) showed only that it raises under 10% of honest changes in three small libraries |
-| The operator’s machine is clean, and no agent runs in the account with the keys | Whoever gets in can act as the factory (K1, S3) | Nothing. It is [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) |
+| The operator’s machine is clean, and from hardening level H2 up no agent runs in the account with the keys | Whoever gets in can act as the factory (K1, S3) | Nothing. It is [accepted](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) |
 | A build agent in an account of its own cannot reach the factory’s keys, cells or gateway | Whoever repairs the factory with an agent hands it the keys | The seven tries in setup steps 5 and 7. [P23](evidence/README.md#p23-separate-accounts-on-one-machine) saw the keys and every call to the gateway refused, with the factory in an account of its own. Stopping a cell and joining the factory’s network were not settled |
 | A local model does T1 and T2 work well enough | A factory that relies on one pays in failed tries and waiting time | [Two builds](evidence/README.md#two-builds-with-a-local-model) give a first hint. P28, not run, and each factory’s golden tasks |
 | Costs of small tasks say something about larger ones | Prices, tier choice and budgets need new values | The first real product |
@@ -73,7 +73,7 @@ Of 58 attack paths, 14 are answered by a measured control, 18 are partly tested,
 | Q10 | A documentation routine leaks its write key | No such routine at L1 | A hostile document |
 | K7 | A revocation is hidden from a new machine | Compare its state with a second operator or a signed checkpoint | P13 |
 
-**Accepted:** K1, a program with the operator’s rights uses the merge key, and S3, a background program steals an approval. Both need a hostile program on the operator’s trusted machine. [Chapter 2](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) says what each could do and what would close it.
+**Accepted:** K1, a program with the operator’s rights uses the merge key, and S3, a background program steals an approval. Both need a hostile program on the operator’s trusted machine, or an agent that the operator lets into that account at [hardening level](design/12-hardening.md) H1. [Chapter 2](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted) says what each could do and what would close it.
 
 ## Mechanisms that have never run
 
@@ -94,6 +94,8 @@ Each is designed in full and rests on reasoning alone.
 | Test integrity and package rules for languages other than Python and TypeScript | [5](design/05-gates-and-learning.md#a-language-nobody-has-measured), [6](design/06-remote-resources.md) | The first such product |
 | The factory’s release path taking over from a product’s own pipeline | [9](design/09-operations-kit.md#a-product-that-already-releases-by-itself) | The first product that has one |
 | Release builds for several operating systems | [3](design/03-setup-and-agent-contract.md#sandboxes) | Not designed |
+| Hardening levels and profiles as a whole: the check at start, moving up, and every option of H3 and H4 that is not in another row | [12](design/12-hardening.md) | The first factories that use them |
+| A referee outside the machine that repeats the gates | [12](design/12-hardening.md) | Nothing planned |
 | Inspection of model calls and tool calls at the gateway | [7](design/07-egress-gateway.md) | P21 |
 | Runaway detection and budget extensions | [8](design/08-cost-model.md) | P5 |
 | Operations kit, rollout and rollback | [9](design/09-operations-kit.md) | P26 |
@@ -124,6 +126,8 @@ Ids are never reused, and a prototype refers to the id it measures. The prototyp
 | G111 | Extra time per confirmation when the factory has its own account | Under 60 s | Guess where each confirmation needs a switch of account, as with a touch key. With a password manager only the total is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
 | G112 | Extra setup time for the build agent’s account and one for the factory | 45 minutes | Guess. P23 took about 75 minutes, most of it lost to faults in its own scripts | The first factory that does it |
 | G113 | The factory keeps working in the background in its own account | Yes | Guess for the self-test. A running factory is [measured](evidence/measurements.md#separate-accounts-on-one-machine) | Whoever chooses this layout |
+| G121 | Time to move a factory from hardening level H1 to H2, with new keys and a look back | An afternoon | Guess | The first factory that moves up |
+| G122 | A factory in a virtual machine can start cells with a kernel each | Not on macOS as the guest, by its maker’s word. On other systems it depends on the processor and the system | Guess, from vendor pages | Step 1.4, by whoever wants this option |
 | G109 | Days without a sign of life from the routines before the factory warns | 2 | Guess | First months of a real factory |
 
 ### Intake and budgets (chapter 4)

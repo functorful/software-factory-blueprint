@@ -195,22 +195,22 @@ Only an operator key grants authority. There are [three kinds](#three-kinds-of-o
 | Production credentials | Environment, for a product the factory operates, one each for reading, releasing and operating | Delivery controller | Running the actions of the operations kit. Short-lived where the platform allows it | Can release or restart in that environment. None can delete data; a signed one-way step gets its own credential, once |
 | Eval set credential | Machine that runs evals | Test instance, never the control plane of normal work | Reading the eval set during an eval. Read-only. A shared part has a second credential of the same kind | The golden tasks are no longer secret and have to be replaced, shared ones in every factory. Changes nothing |
 
-**The merge key is the weakest point.** An agent that escaped its cell, or one that runs outside a cell in the same account, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. An agent that breaks out is [not an accepted risk](02-threat-model.md#an-agent-that-breaks-out-of-its-cell). The answers at L1 are containment, the rule that no agent runs outside a cell in that account, the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes, and stays off at L1.
+**The merge key is the weakest point.** An agent that escaped its cell, or one that runs outside a cell in the same account, would have the operator’s own rights on the machine, and could sign a merge that looks right. P18 recorded this as a known gap. An agent that breaks out is [not an accepted risk](02-threat-model.md#an-agent-that-breaks-out-of-its-cell). The answers at L1 are containment, the rule that no agent runs outside a cell in that account (from [hardening level](12-hardening.md) H2 up), the fetch check on product merges, and listing merge keys so that one machine can be shut out. A remote referee that repeats the gates closes the gap, at the price of billed minutes. At L1 only hardening level H4 asks for it.
 
 **A merge key per machine.** P14 used one merge key, which was enough for one machine. With several operators a shared key would have to be copied, and removing one person would mean replacing it everywhere. P18 already lists writer keys per operator in the confirmation state, so merge keys can sit beside them. On the host, every machine’s push credential belongs to the same merge identity.
 
 **Losing a key.** With a second operator key at hand, the operator retires the lost one by a normal request, which a colleague also signs if there is one. With every operator key lost, the state is seeded again by hand from the printed first commit, and each factory is pointed to the new seed. Both paths were tested in P18 with test keys. The printed copy of the first commit’s hash is part of the setup. One risk stays with the key itself: the touch prompt does not say what is being signed, so the operator starts every signing from the factory’s own command and types a short code first.
 
-**Which account the factory lives in.** Either way, no agent runs outside a cell in the account that holds the factory’s keys, or where an operator signs.
+**Which account the factory lives in** is one of the choices of the [hardening profile](12-hardening.md). From level H2 up, no agent runs outside a cell in the account that holds the factory’s keys, or where an operator signs. At H1 the operator’s own agents may stay, and the operator accepts what they could do there. The table is for H2 and up.
 
-| | In the operator’s own account | In an account of its own (optional) |
+| | In the operator’s own account | In an account of its own (required from H3) |
 | --- | --- | --- |
 | Setup and daily use | Simple. Notices and signing prompts appear where the operator works | Harder. The operator switches account to confirm |
 | Other coding agents the operator uses | They move to another account | They may stay, if the operator signs elsewhere |
 | A hostile program in the operator’s account | Accepted | Kept away from the keys, not from the operator |
 | An agent that escaped its cell | Reaches the operator’s own files as well | Reaches the factory only |
 
-The first is enough, because the operator’s machine is trusted. An operator who will not move their everyday coding agent takes the second. [Chapter 2](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) has the risks each one leaves.
+The first is enough up to H2, because the operator’s machine is trusted. An operator at H2 who will not move their everyday coding agent takes the second. [Chapter 2](02-threat-model.md#risks-accepted-because-the-machine-is-trusted) has the risks each one leaves.
 
 ### Three kinds of operator key
 
@@ -232,17 +232,27 @@ These rules hold for the two kinds without a touch:
 - **The password manager asks every time.** Some allow a whole program for hours by default. The factory cannot read this setting, so the operator tests it: two signatures in a row must bring two prompts. They repeat the test after each update of the password manager. The signing command talks to this one signing service and no other.
 - **The key file really has a passphrase.** Setup tries to sign without one, and that must fail. In P23 the passphrase was empty and nobody noticed.
 - **The passphrase is typed each time.** It is never stored, never passed as an argument or a setting, and the key is never loaded into a service that keeps it open.
-- **No agent runs in the account where the operator signs.** With a touch key, an agent there could steal a touch. With the other kinds it could also take the key or the passphrase.
+- **No agent runs in the account where the operator signs,** except at hardening level H1. With a touch key, an agent there could steal a touch. With the other kinds it could also take the key or the passphrase.
 
-**Recommended: split by risk.** Use a touch key for changes to the factory, keys, the operator list, clearing a pause, and specs at R2 and R3. Let the other kinds approve specs at R0 and R1. A false approval there starts work that nobody asked for. The gates hold that work to the same false spec, so what limits the harm is the low risk level and not the gates.
+**What each kind may approve depends on the [hardening level](12-hardening.md).** Policy holds one list of kinds for each of three groups of approvals, and a factory may set each list on its own:
 
-**A clause that allows a new ability is signed like R2.** The [capability check](05-gates-and-learning.md#the-capability-check) lets a change use the network, processes, files, dynamic code or credentials in a new way when the spec allows it for a clause. A forged R1 spec could do that. So under this split, a spec that allows any new ability needs a touch key at every risk level. The mark is the spec’s [`capabilities` field](04-intake-and-planning.md#new-abilities), and the check accepts nothing else as permission. P24 tried the field. The rule about keys is not built. Expect it to apply often: 4 of P24’s 10 small specs needed an entry, 2 of them for reading one environment variable. An operator without a touch key does not use this split, and accepts the risk in writing.
+| Approval | H1 | H2 | H3 | H4 |
+| --- | --- | --- | --- | --- |
+| Specs at R0 and R1 without a new ability | Every kind | Every kind | Touch, password manager | Touch |
+| Every other spec | Every kind | Touch, password manager | Touch | Touch |
+| Changes to the factory, keys and the operator list, and clearing a pause | Every kind | Touch, password manager | Touch | Touch |
 
-The split is advice and not a requirement: a factory may allow one kind for everything, and the operator then accepts that one stolen approval can change the gates themselves.
+Low-risk specs accept the most kinds for a reason. A false approval there starts work that nobody asked for. The gates hold that work to the same false spec, so what limits the harm is the low risk level and not the gates.
+
+**A clause that allows a new ability is signed like R2.** The [capability check](05-gates-and-learning.md#the-capability-check) lets a change use the network, processes, files, dynamic code or credentials in a new way when the spec allows it for a clause. A forged R1 spec could do that. So a spec that allows any new ability belongs to the second row, whatever its risk level. The mark is the spec’s [`capabilities` field](04-intake-and-planning.md#new-abilities), and the check accepts nothing else as permission. P24 tried the field. The rule about keys is not built. Expect it to apply often: 4 of P24’s 10 small specs needed an entry, 2 of them for reading one environment variable.
+
+**Where a kind without a touch may change the factory,** one stolen approval can change the gates themselves. The operator accepts that in writing.
 
 **The second key may be of another kind,** if policy lets it replace the first. Where only touch keys may change the operator list, both keys must be touch keys, or losing one means seeding the state again.
 
 ### Who fixes the factory once its keys exist
+
+**This section is for hardening level H2 and up.** At H1 the build agent may work in the operator’s account, on a clone of the setup. The operator still reads each change and confirms it as a release. The check below is left out there, because most of its tries would succeed.
 
 A build agent in an account of its own writes the fix, and an operator confirms it as a release. The account belongs to the operator’s machine, has no administrator rights, and can read nothing of the factory’s. It is made just before the keys are, and the home folder of the account that holds the keys is closed to every other account. The factory checks that at each start, because some systems let other accounts look into home folders by default. In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) the build agent’s account could not read the keys, the state or the cell’s logs, enter the cell or call the gateway, with the factory in an account of its own. Whether it can stop a cell, or make a network with the factory’s subnet, was not settled. The factory itself works in the operator’s account: its self-test passed there, without the host firewall rule and on code with uncommitted changes. **Whether the build agent’s account is kept out of it in that place is not tested,** so the check below counts for more: it runs on each machine and in the layout you use.
 
@@ -451,7 +461,7 @@ Removing an agent takes a new release without it, which needs a confirmation lik
 | Question | Chosen | Why | Not chosen |
 | --- | --- | --- | --- |
 | Who holds the merge key when there are several operators? | One key per machine, listed in the confirmation state | One machine can be shut out without touching the others, and every merge shows which machine made it. Shutting one out takes two signatures, and the pause covers the wait | One key copied to every machine |
-| How does an operator sign? | One of three kinds of key, recorded per key, with policy on what each may approve | A factory should not depend on buying hardware, and the difference in strength stays visible | Touch keys only, as P18 had it. Treating every kind as equal |
+| How does an operator sign? | One of three kinds of key, recorded per key. The [hardening level](12-hardening.md) says what each may approve | A factory should not depend on buying hardware, and the difference in strength stays visible | Touch keys only, as P18 had it. Treating every kind as equal |
 | Which evidence is shared through git? | A short record per merge. Transcripts stay local | Any operator can check why a merge was allowed, even after a laptop is lost | Sharing everything, which would put prompts and code in a repository for good. Sharing nothing |
 | Repositories or branches? | Each factory chooses, as long as SR1 to SR8 hold | Hosts and plans differ in what they can enforce | One fixed layout |
 | Is vetted content shared between operators? | No, each factory keeps its own | A shared verdict is also a shared way in | One factory checks for everyone. P13 would measure it |

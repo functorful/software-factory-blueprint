@@ -38,7 +38,7 @@ This chapter covers a factory at maturity level L1: everything runs on operators
 | Author of outside content | A page, package, issue or log line that the factory reads | Always present |
 | Agent in a cell | Everything its cell can read, and code of its choice inside the cell | Always hostile, from its first token |
 | Hostile or hijacked remote service | A model provider, git host or tool server the factory depends on | Possible |
-| Uncontained process with the operator’s rights | The operator’s files, keys and screen | Accepted, not defended against. If the process is an agent, the [rule below](#where-the-trust-ends) keeps it out of that account |
+| Uncontained process with the operator’s rights | The operator’s files, keys and screen | Accepted, not defended against. If the process is an agent, the [rule below](#where-the-trust-ends) keeps it out of that account from hardening level H2 up |
 | Operator | Policy and operator key | Trusted, but can be tired, rushed or misled |
 
 ### Assumptions the model rests on
@@ -217,7 +217,7 @@ Root: the attacker makes the factory’s own decisions, or falsifies its records
 
 | Path | Control that stops it | Evidence |
 | --- | --- | --- |
-| **K1.** A process with the operator’s rights takes the merge key, or writes false evidence | The operator’s machine is trusted. Agents are kept out of the account | **Accepted.** P18 records it as a known gap |
+| **K1.** A process with the operator’s rights takes the merge key, or writes false evidence | The operator’s machine is trusted. Agents are kept out of the account from hardening level H2 up | **Accepted.** P18 records it as a known gap. At H1 the process can be the operator’s own agent |
 | **K2.** A plan changes what the factory does next | The plan is data, checked by a script | **Partly.** The intake schemas refused 24 of 24 broken specs and plans. No hostile planner agent was run |
 | **K3.** The evidence ledger is rewritten | Hash chain, with a head signed by the evidence key; the evidence hash is part of each merge commit | **Partly.** P1 and P14 tested the chain without a signed head: a chain cut at the end or rewritten whole was not noticed. The signed head should show a cut end (not tested). A whole rewrite with the key, or an old copy put back with its old head, shows only against a head kept elsewhere, such as in a merge commit |
 | **K4.** Shared state is rewound or rewritten | Each factory refuses to go back | **Partly.** P20 stopped 44 of 48 attacks. A machine that never saw the newer state believes the old one |
@@ -318,19 +318,21 @@ Two of these stay partly open at L1. The capability check for B5 sees new abilit
 | Trusted | Not trusted |
 | --- | --- |
 | The operator | Every agent, in a cell or outside one |
-| The operator’s machine, its operating system, and the programs the operator installed | Every model, remote or local, and what it writes |
+| The operator’s machine, its operating system, and the programs the operator installed. An agent is never one of them | Every model, remote or local, and what it writes |
 | The control plane, once an operator has read and confirmed its release | Code that an agent wrote, until it has passed what is meant to check it |
 
-**No agent runs outside a cell in the account that holds the factory’s keys, or in an account where an operator signs.** An agent there would have the rights of the trusted operator, and nothing in this design would stop it. This rule is what makes it safe to trust the machine. It covers:
+**No agent runs outside a cell in the account that holds the factory’s keys, or in an account where an operator signs.** An agent there would have the rights of the trusted operator, and nothing in this design would stop it. This rule is what makes it safe to trust the machine, and it holds from [hardening level](12-hardening.md) H2 up. It covers:
 
 - **the agent that builds or repairs the factory.** It works in [an account of its own](03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist) without keys, and setup steps 5 and 7 try to get from there to the factory;
 - **any other coding agent the operator uses,** also for work that has nothing to do with the factory. It moves to an account without keys too, or the factory gets an account of its own.
+
+**At H1 an operator may set this rule aside,** so that a factory is easy to start. Then K1 and S3 no longer need a hostile program. An agent that the operator runs, or a page that misleads it, is enough, and it can merge code without any approval. The operator accepts that [in writing](12-hardening.md#the-risk-of-each-weaker-option). The factory’s own agents stay in cells at every level.
 
 **Code that an agent wrote is not trusted because it was merged.** Until the capability check for B5 has passed its test, an operator who runs a product built by the factory does so in another account or on another machine, or reads the change first.
 
 ## Risks accepted because the machine is trusted
 
-A hostile program in the operator’s own account can do what the operator can do. The factory accepts that for now, because closing it makes setup and daily use much harder. **These risks block no step, not even the making of real keys.** They stay on this list until someone works on them.
+A hostile program in the operator’s own account can do what the operator can do. The factory accepts that for now, because closing it makes setup and daily use much harder. **These risks block no step, not even the making of real keys.** They stay on this list until someone works on them. A factory that needs fewer of them picks a higher [hardening level](12-hardening.md), which closes them one by one. Where agents share the account (H1), read “it” in this table as “an agent” too.
 
 | Risk | Path | What it could do | What would close it |
 | --- | --- | --- | --- |
@@ -351,7 +353,7 @@ What limits the damage without defending the machine: each machine has its own m
 - **What makes it smaller:** a runtime with one kernel per cell, a touch key, and an account of its own for the factory. The first is the least work. **With the factory in the operator’s account and a key without a touch, use a runtime with one kernel per cell.**
 - **What is required anyway:** the escape suite passes in steps 2.2 and 2.4, before Part 3 makes the factory’s own keys, and again after each change of the runtime.
 
-**An account of its own for the factory is optional.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started. In the operator’s own account the self-test passed, without the host firewall rule and on code with uncommitted changes.
+**An account of its own for the factory is optional up to hardening level H2.** It closes or narrows most of this list, and it also limits what an agent that broke out of a cell could reach. The price is a harder setup and switching account to confirm (guess G79). In [P23](../evidence/README.md#p23-separate-accounts-on-one-machine) that account kept another account away from the keys, and its notifications did not reach the operator. Whether the whole factory works there is open, because the containment part of its self-test never started. In the operator’s own account the self-test passed, without the host firewall rule and on code with uncommitted changes.
 
 ## What rests on guesses
 

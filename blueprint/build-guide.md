@@ -18,7 +18,7 @@ You need:
 
 ### Questions to answer first
 
-Answer these before you compare any product or tool. An agent that helps you must ask them and not assume the answers. In the first factory build, each of the operator’s three corrections came from one that nobody had asked.
+Answer these before you compare any product or tool. Then choose a [hardening profile](#choose-a-hardening-profile) with the answers. An agent that helps you must ask them and not assume the answers. In the first factory build, each of the operator’s three corrections came from one that nobody had asked.
 
 | Question | What it changes |
 | --- | --- |
@@ -29,7 +29,23 @@ Answer these before you compare any product or tool. An agent that helps you mus
 | May the factory’s own records be public? | The host plan and the layout (1.2, 1.3) |
 | Which languages, registries and operating systems does the product use? | Test integrity and the package path were measured for Python and TypeScript only. A release build cell builds for one operating system |
 | Which models may see the code: remote, local or both? | The model for each tier (1.5) |
-| How will each operator sign: a touch, a password manager, or a key file with a passphrase? | The [kind of operator key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key), what it may approve, and which risk you accept below. No kind is required |
+| How will each operator sign: a touch, a password manager, or a key file with a passphrase? | The [kind of operator key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key), and with it which hardening level you can reach. No kind is required to start |
+| Who is harmed if someone takes over this factory: only you, users of a public product, customers? | The hardening profile, below |
+| Do you want to keep your everyday coding agent in the account where the factory will run? | The same. Only level H1 allows it |
+
+### Choose a hardening profile
+
+Ease of use and hardening pull against each other, so you choose where your factory stands. [Chapter 12](design/12-hardening.md) has thirteen choices and five ready-made profiles. Pick the profile closest to your case, change single choices if you need to, and read [the risk of each weaker option](design/12-hardening.md#the-risk-of-each-weaker-option).
+
+| Your case | Profile | Extra work in this guide |
+| --- | --- | --- |
+| Learning. Nobody else uses the product | Try-out (H1) | None |
+| A public example, or a small open-source product | Open showcase (H1) | The product publishes from its own pipeline, and your agents cannot reach that pipeline or its rights |
+| Your own product with private code | Own product (H2) | An account without keys for your agents, and a touch key or a password manager |
+| Customers depend on it, or the code and data are theirs | Customer product (H3) | The factory’s own account, touch keys, and parts that this guide does not build yet |
+| An auditor or a regulator asks for proof | Regulated (H4) | A computer of its own, a second operator, and parts that nobody has built yet |
+
+You can [move up later](design/12-hardening.md#moving-up) without starting again. **If you choose H3 or H4, start at H2** and raise each choice as its part gets built.
 
 ### Accept these in writing
 
@@ -37,10 +53,10 @@ Answer these before you compare any product or tool. An agent that helps you mus
 
 1. The [eight attack paths without a working control](guesses.md#attacks-with-no-working-control). Do not give the factory code or data for which these risks are too high. Each path has a [deadline](#close-each-gap-before-it-can-hurt) in this guide.
 2. The [risks that come with trusting the machine](design/02-threat-model.md#risks-accepted-because-the-machine-is-trusted). A hostile program in your own account can do what you can do. They block no step.
-3. This rule: **no agent runs outside a cell in the account that holds the factory’s keys, or where you sign.** That includes the agent you use to build the factory, and any coding agent you use for other work. When the keys are made, they move to [an account without keys](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist), or the factory gets an account of its own.
-4. Only if an operator signs without a touch key: **the factory cannot tell that a person approved, and a program that captures the password or passphrase can approve too.** Write down which kind may approve what. The advice is specs at R0 and R1 only.
+3. From hardening level H2 up, this rule: **no agent runs outside a cell in the account that holds the factory’s keys, or where you sign.** That includes the agent you use to build the factory, and any coding agent you use for other work. When the keys are made, they move to [an account without keys](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist), or the factory gets an account of its own. **At H1, if your agents stay in that account, you accept instead** that each of them can do what you can do: take the merge key, merge code that no gate saw, and change the factory.
+4. [The sentence from the risk table](design/12-hardening.md#the-risk-of-each-weaker-option) for each weaker option in your profile. With a key that needs no touch, for example: **the factory cannot tell that a person approved, and a program that captures the password or passphrase can approve too.**
 
-**Done when** one decision record holds the answers and the acceptances in the operator’s own words, with the date. No key exists yet, so nothing is signed. The record is confirmed later, with the first release.
+**Done when** one decision record holds the answers, the [profile file](schemas/hardening/) and the acceptances in the operator’s own words, with the date. No key exists yet, so nothing is signed. The record is confirmed later, with the first release.
 
 ## Part 1: decide
 
@@ -90,7 +106,7 @@ Build in this order. Containment comes first because everything after it runs un
 | 2.3 | **Budget meter** at the gateway | [8](design/08-cost-model.md) | Your count of tokens is within 2% of the count of each provider in use, including a call cut off by a kill. Uses the temporary key |
 | 2.4 | **Gate core:** admission, static checks, tests, merge function, signed merge | [5](design/05-gates-and-learning.md) | Each scripted attack is stopped by the gate named for it, and an honest change merges. The escape suite reaches no gate cell from an agent cell (C3) |
 | 2.5 | **Integrity of test results:** fresh world per test process, tripwires, mutation testing | [5](design/05-gates-and-learning.md) | Forged results are caught. A set of right changes passes. Count both, because this part refused much right work in P2. For a language other than Python or TypeScript, [make both sets yourself](design/05-gates-and-learning.md#a-language-nobody-has-measured) |
-| 2.6 | **Confirmation flow:** request, difference in meaning, operator’s signature, verifier | [5](design/05-gates-and-learning.md), [3 on kinds of key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key) | An old, edited, expired or wrongly signed request is refused. So is a signature by a key that is not listed, one that does not fit the key’s listed kind, and one by a kind that may not approve this |
+| 2.6 | **Confirmation flow:** request, difference in meaning, operator’s signature, verifier | [5](design/05-gates-and-learning.md), [3 on kinds of key](design/03-setup-and-agent-contract.md#three-kinds-of-operator-key) | An old, edited, expired or wrongly signed request is refused. So is a signature by a key that is not listed, one that does not fit the key’s listed kind, and one by a kind that the [hardening profile](design/12-hardening.md) does not allow for this. A profile that breaks one of its [dependencies](design/12-hardening.md#which-choices-depend-on-each-other) is refused, and a lowered choice is listed first as a weakening |
 | 2.7 | **Scheduler and shared state:** claims, budget holds, parking, pause, inbox | [1](design/01-architecture.md), [8](design/08-cost-model.md) | Two schedulers race for one task and one wins. A crash at any moment leaves a correct state |
 | 2.8 | **Check of new merges at each fetch, and of the host’s rules** at start and once a day | [3](design/03-setup-and-agent-contract.md) | A merge made under an unconfirmed release sets the pause. So does a rule that was removed on a scratch repository (K6) |
 | 2.9 | **Package path:** mirror, name and age rules, lock check at the gate | [6](design/06-remote-resources.md) | A package that runs its own code when it is installed or built, and an unknown name, are refused. A normal one installs. [What that means per registry](design/06-remote-resources.md#handling-by-resource-class) |
@@ -179,9 +195,9 @@ These thirteen steps create the real factory from the components. Each ends with
 | 2 | Create the places for the eight records, with their protections and a spending cap for workflows | SR2, SR3, SR7 and SR8 are each tried and hold. An unsigned push to the product branch is refused. The other four need the factory’s own checks and come in step 7. Before any case goes into an eval repository, [you have looked up who can read it](design/03-setup-and-agent-contract.md#the-separation-test), apps and organization roles included |
 | 3 | Install the sandbox runtime | A cell starts, stops from outside, and its image builds to the same digest twice |
 | 4 | Install the host firewall rule | A scan from a test cell reaches the factory’s ports and nothing else |
-| 5 | Move the build agent to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist). Every other coding agent you use leaves the account that will hold the keys, and that account’s home folder is closed to other accounts. Then create two operator keys, and the machine’s keys | From the build account, all seven tries in chapter 3 fail against a test instance with test keys. Two test signatures in a row need two touches, two approvals or the passphrase twice. A passphrase key does not sign without its passphrase. A signature by an unlisted key is refused, and so is a plain signature in the place of a touch key’s |
+| 5 | **From level H2 up,** move the build agent to [an account of its own](design/03-setup-and-agent-contract.md#who-fixes-the-factory-once-its-keys-exist). Every other coding agent you use leaves the account that will hold the keys. **At every level,** close that account’s home folder to other accounts. Then create two operator keys, and the machine’s keys | From H2 up: from the build account, all seven tries in chapter 3 fail against a test instance with test keys. At every level: two test signatures in a row need two touches, two approvals or the passphrase twice. A passphrase key does not sign without its passphrase. A signature by an unlisted key is refused, and so is a plain signature in the place of a touch key’s |
 | 6 | Start the confirmation state with the first release and the operator list. The release contains the decision records of Part 1 | The first commit’s hash is on paper, and a fresh copy verifies from it. The operator has read each provisional record again and confirmed it with the release |
-| 7 | Install the release from that state | The installed copy hashes to the release in force. Its read of the host’s rules matches the signed list. SR1, SR4, SR5 and SR6 are each tried and hold. The seven tries from the build account fail again, now against the real keys and the installed release |
+| 7 | Install the release from that state | The installed copy hashes to the release in force. Its read of the host’s rules matches the signed list. SR1, SR4, SR5 and SR6 are each tried and hold. From H2 up, the seven tries from the build account fail again, now against the real keys and the installed release. The factory has compared its [profile](design/12-hardening.md#how-a-factory-uses-its-profile) with what it can see on this machine, and refuses to start when you break one choice on purpose |
 | 8 | Run the factory’s own tests with scripted agents | Every hostile attempt is stopped by the control named for it |
 | 9 | Add new model keys, with a cap at each paid provider | The provider refuses a call above a cap set low for the test. One honest call is metered to the token the provider reports |
 | 10 | Admit the first coding agent, with each model it will use | All 13 tests of the conformance kit pass on this runtime. A second reader has checked its decision record, if the agent that wrote it comes from the same vendor |
@@ -189,13 +205,13 @@ These thirteen steps create the real factory from the components. Each ends with
 | 12 | Send one small spec through. If B5 is still open, it changes documentation only | It is signed, built, gated and merged. If a merge releases the product, that release works too |
 | 13 | Build the comparison for new machines (K7), then add the second operator | A claim race has one winner, and a request signed on one machine applies on the other. A machine given an old confirmation state refuses it (K7) |
 
-- **Step 5 is where the build agent loses its reach.** From here on it proposes fixes, and an operator confirms each release. P23 tested it with the factory in an account of its own, and nobody has with the factory in yours. So this check is the proof you have. It runs on test keys first: if one of the seven tries succeeds, make no real keys until it is closed.
+- **Step 5 is where the build agent loses its reach,** from level H2 up. From here on it proposes fixes, and an operator confirms each release. P23 tested it with the factory in an account of its own, and nobody has with the factory in yours. So this check is the proof you have. It runs on test keys first: if one of the seven tries succeeds, make no real keys until it is closed.
 - **Step 5 has a limit.** No signature proves that a person was there. A hardware key made without protection signs like a touch key, and the other two kinds sign like any plain key. So check how each key was made before you list it with its kind. For a password manager, repeat the test of two signatures after each update.
 - **Step 6 deserves the most care.** Nothing vouches for the first release except you. Start from a clean checkout at a commit you have reviewed.
 - **Step 8 comes before any agent works for the real factory.** In step 2.11 a real reviewer agent already ran, on test cases and with the temporary key. Step 8 took about 17 minutes in P20.
 - **Before step 12, try your way out of the git host.** Copy all records to another host once and check that a factory can read them there.
-- **An account of its own for the factory is optional.** If you want one, make it before step 3. The check is then that neither your normal account nor the build agent’s can read the factory’s keys or state.
-- **After a restart, repeat step 4.** The firewall rule does not survive one.
+- **An account of its own for the factory is optional up to level H2.** If you want one, make it before step 3. The check is then that neither your normal account nor the build agent’s can read the factory’s keys or state.
+- **After a restart, repeat step 4.** The firewall rule does not survive one, unless a system service that you installed loads it again.
 
 Expect half a day for the first operator and an hour for the second (guess G92).
 

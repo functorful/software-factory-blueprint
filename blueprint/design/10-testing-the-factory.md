@@ -158,6 +158,7 @@ A corpus that passes says nothing about a control that no case touches. So the f
 
 - **If none changes,** the control is not covered. It gets a case, or it is removed as dead weight.
 - **A new control arrives with a case** that fails without it, or the release is refused.
+- **The cases follow the [hardening profile](12-hardening.md).** Each choice has cases for its own option. A signature by a kind of key that the profile does not allow is refused, and a profile that breaks a dependency does not load. An attack that the profile accepts is still run, where the test can run it. It is reported as “accepted, got through” and never as stopped.
 
 P18’s replay already does the hard part: it runs the corpus against a weakened candidate and lists what gets through. This is mutation testing, which the gates apply to product code, applied to the factory itself.
 
